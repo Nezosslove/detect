@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>com.gdctjt</groupId>
+	<artifactId>ct-detect-cloud</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<description>后台模板</description>
+	<packaging>pom</packaging>
+	<name>ct-detect-cloud</name>
+	<modules>
+		<module>ct-detect-core</module>
+	    <module>ct-detect-backstage</module>
+	    <module>ct-detect-upload</module>
+	    <module>ct-detect-gateway</module>
+	    <module>ct-detect-redis</module>
+	    <module>ct-detect-authority</module>
+	    <module>ct-detect-feign</module>
+		<module>ct-detect-websocket</module>
+		<module>ct-detect-report</module>
+		<module>ct-detect-activiti</module>
+  </modules>
+
+	<properties>
+		<ct-detect-core.version>1.0.0.RELEASE</ct-detect-core.version>
+		<ct-detect-feign.version>1.0.0.RELEASE</ct-detect-feign.version>
+		<ct-detect-redis.version>1.0.0</ct-detect-redis.version>
+		<quartz.version>2.3.0</quartz.version>
+		<zipkin.version>2.0.2.RELEASE</zipkin.version>
+		<mybatisplus.version>3.0.7.1</mybatisplus.version>
+		<maven.compiler.source>1.8</maven.compiler.source>
+		<maven.compiler.target>1.8</maven.compiler.target>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+		<java.version>1.8</java.version>
+		<spring-boot.version>2.2.6.RELEASE</spring-boot.version>
+		<spring-cloud.version>Hoxton.SR4</spring-cloud.version>
+		<spring-platform.version>Cairo-SR8</spring-platform.version>
+		<knife4j.version>2.0.4</knife4j.version>
+		<mysql-connector-java.version>5.1.47</mysql-connector-java.version>
+		<fastjson.version>1.2.60</fastjson.version>
+		<jackson.version>2.9.5</jackson.version>
+		<nacos.version>2.1.1.RELEASE</nacos.version>
+		<hultool-version>5.7.4</hultool-version>
+		<swagger.version>2.9.2</swagger.version>
+        <swagger-ui.version>1.9.6</swagger-ui.version>
+		<activiti.version>6.0.0</activiti.version>
+		<easypoi.version>3.2.0</easypoi.version>
+		<spring-nacos.version>2.0.0.RELEASE</spring-nacos.version>
+	</properties>
+
+	<dependencies>
+		<!--Endpoints监控 -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
+		</dependency>
+		<!-- 导入lombok 依赖 -->
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<scope>compile</scope>
+		</dependency>
+	</dependencies>
+	<dependencyManagement>
+	  <dependencies>
+	  <!--springBoot版本管理 -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-dependencies</artifactId>
+			<version>${spring-boot.version}</version>
+			<type>pom</type>
+			<scope>import</scope>
+		</dependency>
+		<!--springCloud版本管理 -->
+		<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-dependencies</artifactId>
+			<version>${spring-cloud.version}</version>
+			<type>pom</type>
+			<scope>import</scope>
+		</dependency>
+		<!-- Spring IO Platform解决依赖版本的冲突问题-->
+            <dependency>
+                <groupId>io.spring.platform</groupId>
+                <artifactId>platform-bom</artifactId>
+                <version>${spring-platform.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+	  </dependencies>
+	</dependencyManagement>
+	<build>
+        <finalName>${project.name}</finalName>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <version>${spring-boot.version}</version>
+                    <configuration>
+                        <finalName>${project.build.finalName}</finalName>
+                    </configuration>
+                    <executions>
+                        <execution>
+                            <goals>
+                                <goal>repackage</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+
+
+</project>

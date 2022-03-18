@@ -1,0 +1,127 @@
+image: docker:18.09.7-dind
+
+variables:
+  MAVEN_CLI_OPTS: "-s ./settings.xml --batch-mode"
+  MAVEN_OPTS: "-Dmaven.repo.local=/data/maven-repository"
+  DOCKER_DRIVER: overlay2
+  REF_SHA: $CI_COMMIT_REF_NAME-$CI_COMMIT_SHA
+  COMMIT_TAG: $CI_COMMIT_TAG
+
+cache:
+  paths:
+    - .m2/repository/
+
+stages:
+  - build
+  - test_package #没有打tag标签的时候执行 
+  - test_deploy  #没有打tag标签的时候执行
+  - tag_build    #打tag标签的时候执行
+  - tag_package  #打tag标签的时候执行 
+  - tag_deploy   #打tag标签的时候执行
+  
+maven-build:
+  variables:
+    DOCKER_HOST: tcp://192.1.80.36:2375/
+  only:
+    variables:
+      - $RUN_FLAG == "true"
+  tags:
+    - ct-detect
+  image: maven:3-jdk-8
+  stage: build
+  script:
+    - ls -l /bin | grep sh
+    - ln -sf /bin/bash /bin/sh
+    - sed -i "s/shName/bash/" deploy.sh
+    - cat deploy.sh
+    - chmod -R 777 deploy.sh
+    - sh deploy.sh "mavenBuild" "192.1.80.36" $REF_SHA $envVal $systemList
+  artifacts:
+    paths:
+      - deploy_config
+    expire_in: 40min
+
+test_docker-build:
+  before_script:
+    - docker login http://192.1.80.36:5000 -u "admin" -p "chengtai123.com"
+  variables:
+    DOCKER_HOST: tcp://192.1.80.36:2375/
+  only:
+    variables:
+      - $RUN_FLAG == "true"
+  tags:
+    - ct-detect
+  stage: test_package
+  except:
+    - tags
+  script:
+    #- echo -e "http://mirrors.aliyun.com/alpine/latest-stable/main/" > /etc/apk/repositories
+    - echo -e "http://mirrors.aliyun.com/alpine/v3.8/main/" > /etc/apk/repositories
+    - apk update && apk upgrade && apk add --no-cache bash
+    - ln -sf /bin/bash /bin/sh
+    - ls -l /bin | grep sh
+    - sed -i "s/shName/bash/" deploy.sh
+    - cat deploy.sh
+    - chmod -R 777 deploy.sh
+    - sh deploy.sh "dockerBuild" "192.1.80.36" $REF_SHA $envVal $systemList
+  
+test_k8s-deploy:
+  variables:
+    DOCKER_HOST: tcp://192.1.80.36:2375/
+  only:
+    variables:
+      - $RUN_FLAG == "true"
+  tags:
+    - ct-detect
+  stage: test_deploy
+  image: bitnami/kubectl:1.14
+  except:
+    - tags 
+  script:
+    - mkdir -p ~.kube
+    - echo ${CI_JOB_KUBE_CONFIG} | base64 -d > ~.kube/config
+    - sed -i "s/shName/bash/" deploy.sh
+    - cat deploy.sh
+    - bash deploy.sh "deploy" "192.1.80.36" $REF_SHA $envVal $systemList
+
+tag_maven-build:
+  variables:
+    DOCKER_HOST: tcp://192.1.80.36:2375/
+  only:
+    variables:
+      - $RUN_FLAG == "tag"
+  tags:
+    - ct-detect
+  image: maven:3-jdk-8
+  stage: tag_build
+  script:
+    - ls -l /bin | grep sh
+    - ln -sf /bin/bash /bin/sh
+    - sed -i "s/shName/bash/" deploy.sh
+    - cat deploy.sh
+    - chmod -R 777 deploy.sh
+    - sh deploy.sh "mavenBuild" "192.1.80.36" $COMMIT_TAG $envVal $systemList
+  artifacts:
+    paths:
+      - deploy_config
+    expire_in: 40min
+
+tag_docker-build:
+  variables:
+    DOCKER_HOST: tcp://192.1.80.36:2375/
+  only:
+    variables:
+      - $RUN_FLAG == "tag"
+  tags:
+    - ct-detect
+  stage: tag_package
+  script:
+    #- echo -e "http://mirrors.aliyun.com/alpine/latest-stable/main/" > /etc/apk/repositories
+    - echo -e "http://mirrors.aliyun.com/alpine/v3.8/main/" > /etc/apk/repositories
+    - apk update && apk upgrade && apk add --no-cache bash
+    - ln -sf /bin/bash /bin/sh
+    - ls -l /bin | grep sh
+    - sed -i "s/shName/bash/" deploy.sh
+    - cat deploy.sh
+    - chmod -R 777 deploy.sh
+    - sh deploy.sh "dockerBuild" "192.1.80.36" $COMMIT_TAG $envVal $systemList

@@ -1,0 +1,68 @@
+package com.gdctjt.backstage.sys.bs.dept;
+
+import java.util.List;
+import java.util.Map;
+
+import com.gdctjt.backstage.core.service.IBackService;
+
+/**
+ * 部门接口
+ * @author chenguang
+ * @date 2021年7月2日下午2:13:23
+ */
+public interface IDeptService extends IBackService<Dept> 
+{
+
+	/**
+	 * 获取部门树
+	 * @author chenguang </p>
+	 * @date 2020年9月26日下午1:19:20</p>
+	 * @return</p>
+	 */
+	Map<String, Object> getTree(String deptIds) throws Exception;
+
+	/**
+	 * 移除部门
+	 * @author chenguang </p>
+	 * @date 2019-08-16 10:51:50 </p>
+	 * @param id </p>
+	 */
+	void removeById(String id);
+
+	/**
+	 * 查询所有部门
+	 * @author chenguang </p>
+	 * @date 2020-06-01 10:34:30 </p>
+	 * @return </p>
+	 */
+	List<Dept> listDept();
+
+	/**
+	 * 验证部门编码唯一性
+	 * @author chenguang </p>
+	 * @date 2020年11月29日下午12:15:00</p>
+	 * @param code
+	 * @param id
+	 * @return</p>
+	 */
+	Boolean validateCode(String code, String id);
+
+	/**
+	 * 根据父节点id查询下面的所有子节点部门id
+	 * @author chenguang
+	 * @date 2021年7月12日上午10:46:27
+	 * @param deptId
+	 * @return
+	 */
+	List<String> findByParentId(String deptId);
+
+	/**
+	 * 用户树
+	 * @author durenniu
+	 * @date 2021-12-25 14:43:24
+	 * @param userIds
+	 * @return
+	 */
+	Map<String, Object> getUserTree(String userIds);
+
+}

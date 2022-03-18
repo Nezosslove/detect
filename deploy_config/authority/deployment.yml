@@ -1,0 +1,78 @@
+---
+#安装命令：kubectl apply -f sys/service.yml
+#service，用于kubenetes对外开放端口，是外部请求能够通过nodePort端口访问
+apiVersion: v1
+kind: Service
+metadata:
+  #别名
+  name: ct-detect-authority
+  #命名空间
+  namespace: ct-detect
+spec:
+  #开放端口的类型，有三种
+  type: ClusterIP
+  ports:
+  - protocol: TCP
+    #kubernetes中的服务之间访问的端口，尽管mysql容器暴露了3306端口（参考https://github.com/docker-library/mysql/的DockerFile），但是集群内其他容器需要通过33306端口访问该服务，外部机器不能访问mysql服务，因为他没有配置NodePort类型
+    port: 8815
+    #容器的端口（最根本的端口入口），与制作容器时暴露的端口一致（DockerFile中EXPOSE），即deployment.yml中的containerPort值
+    targetPort: 8815
+    #kubenetes暴露给外部机器访问的端口
+    #nodePort: 30812
+  selector:
+    #此处巨坑，要和deployment.yml的labels的app名一样，且key要是app
+    app: ct-detect-authority
+
+#---
+#apiVersion: v1
+#kind: Namespace
+#metadata:
+#  name: supervision
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ct-detect-authority
+  namespace: ct-detect
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ct-detect-authority
+  template:
+    metadata:
+      labels:
+        app: ct-detect-authority
+      annotations:
+        prometheus.io/path: '/actuator/prometheus'
+        prometheus.io/port: '8815'
+        prometheus.io/scrape: 'true'
+    spec:
+      containers:
+      - name: ct-detect-authority
+        image: server_ip:5000/ct-detect/ct-detect-authority:IMAGE_TAG
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8815
+        resources: #资源限制
+          limits:
+            cpu: 2
+            memory: 2048Mi
+          requests:
+            cpu: 500m
+            memory: 1024Mi
+        env:
+        - name: JAVA_OPTS
+          value: -Xms1024m -Xmx1024m
+        volumeMounts:
+        - name: host-time
+          mountPath: /etc/localtime
+        - name: time-zone
+          mountPath: /etc/timezone
+      volumes:
+      - name: host-time
+        hostPath:
+          path: /etc/localtime
+      - name: time-zone
+        hostPath:
+          path: /etc/timezone

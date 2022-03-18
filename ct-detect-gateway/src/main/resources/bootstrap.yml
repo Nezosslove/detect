@@ -1,0 +1,21 @@
+server:
+  port: 39060 #服务端口
+spring:
+  application:
+    name: ct-detect-gateway #指定服务名
+  main:
+    allow-bean-definition-overriding: true
+    allow-circular-references: true
+  cloud:
+    nacos:
+      discovery:
+        server-addr: nacos-headless.nacos.svc.cluster.local:8848
+        namespace: template
+      config:
+        server-addr: ${spring.cloud.nacos.discovery.server-addr}
+        namespace: template
+        file-extension: yml
+        shared-configs: 
+          - data-id: application-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
+  profiles:
+    active: dev
