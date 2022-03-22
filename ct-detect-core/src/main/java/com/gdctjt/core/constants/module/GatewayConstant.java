@@ -18,7 +18,7 @@ public class GatewayConstant {
     /**
      * 认证令牌
      */
-	public final String TOKEN = "token";
+	public final String TOKEN = "CTtoken";
 	/**
 	 * 网关请求标识(标明当前请求来源于网关)
 	 */
