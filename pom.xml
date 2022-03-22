@@ -15,9 +15,6 @@
 	    <module>ct-detect-redis</module>
 	    <module>ct-detect-authority</module>
 	    <module>ct-detect-feign</module>
-		<module>ct-detect-websocket</module>
-		<module>ct-detect-report</module>
-		<module>ct-detect-activiti</module>
   </modules>
 
 	<properties>
