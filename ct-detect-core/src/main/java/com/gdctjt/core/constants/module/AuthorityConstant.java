@@ -45,7 +45,7 @@ public class AuthorityConstant {
 	/**
 	 * token前缀
 	 */
-	public final static String TOKEN_PREFIX = "zltoken";
+	public final static String TOKEN_PREFIX = "CTtoken";
 	/**
 	 * 用户主要信息
 	 */
