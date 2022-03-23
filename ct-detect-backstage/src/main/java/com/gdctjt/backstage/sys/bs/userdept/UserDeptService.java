@@ -1,12 +1,16 @@
 package com.gdctjt.backstage.sys.bs.userdept;
 
+import java.util.ArrayList;
 import java.util.List;
 
+import com.gdctjt.core.utils.BlankUtil;
+import com.gdctjt.core.utils.Util;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.service.BaseService;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * 用户部门service
@@ -42,6 +46,26 @@ public class UserDeptService extends BaseService<UserDept> implements IUserDeptS
 	public List<UserDept> findByUserId(String userId)
 	{
 		return userDeptRepository.findByUserId(userId);
+	}
+
+	@Transactional
+	@Override
+	public void saveOrUpdateByUserIdAndDeptIds(String userId, String deptIds)
+	{
+		userDeptRepository.removeByUserId(userId);
+		if(Util.blank.isNotBlank(deptIds))
+		{
+			List<UserDept> userDeptList = new ArrayList<>();
+			String[] deptIdArr = deptIds.split(",");
+			for(String deptId : deptIdArr)
+			{
+				UserDept userDept = new UserDept();
+				userDept.setUserId(userId);
+				userDept.setDeptId(deptId);
+				userDeptList.add(userDept);
+			}
+			userDeptRepository.saveAll(userDeptList);
+		}
 	}
 
 }

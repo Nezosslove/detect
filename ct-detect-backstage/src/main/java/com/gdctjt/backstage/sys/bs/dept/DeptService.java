@@ -1,18 +1,7 @@
 package com.gdctjt.backstage.sys.bs.dept;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.function.Function;
-import java.util.stream.Collectors;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
+import cn.hutool.core.util.ObjectUtil;
+import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.sys.bs.user.User;
 import com.gdctjt.backstage.sys.bs.user.UserRepository;
 import com.gdctjt.backstage.sys.bs.userdept.UserDept;
@@ -21,8 +10,12 @@ import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.ZtreeEntity;
 import com.gdctjt.core.service.BaseService;
 import com.gdctjt.core.utils.TreeUtil;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
-import cn.hutool.core.util.StrUtil;
+import java.util.*;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 /**
  * 部门service
@@ -53,7 +46,7 @@ public class DeptService extends BaseService<Dept> implements IDeptService
 
 		Map<String, Object> map = new HashMap<String, Object>();
 		List<ZtreeEntity> ztreeList = new ArrayList<ZtreeEntity>();
-		ZtreeEntity root = ZtreeEntity.getRoot("部门列表");
+		ZtreeEntity root = ZtreeEntity.getRoot("机构列表");
 		root.setNocheck(true);
 		List<Dept> list = deptRepository.findByDelFlagOrderBySortOrderAsc(Constant.operate.YES);
 		for (Dept dept : list)
@@ -71,16 +64,16 @@ public class DeptService extends BaseService<Dept> implements IDeptService
 	}
 
 	@Override
-	public Boolean validateCode(String code, String id)
+	public Boolean validateName(String name, String id)
 	{
 		Integer count = 0;
 		if (StrUtil.isBlank(id))
 		{ // 新增
-			count = deptRepository.countByCodeAndDelFlag(code, Constant.operate.YES);
+			count = deptRepository.countByNameAndDelFlag(name, Constant.operate.YES);
 		}
 		else
 		{ // 更新
-			count = deptRepository.countByCodeAndIdNotAndDelFlag(code, id, Constant.operate.YES);
+			count = deptRepository.countByNameAndIdNotAndDelFlag(name, id, Constant.operate.YES);
 		}
 		return count == 0;
 	}
@@ -168,6 +161,18 @@ public class DeptService extends BaseService<Dept> implements IDeptService
 		newZtList.addAll(ztreeList);
 		map.put("list", TreeUtil.toTree(newZtList));
 		return map;
+	}
+
+	@Override
+	public Dept getDept(String id)
+	{
+		Dept dept = this.getOne(id);
+		//获取上级部门
+		Dept parent = this.getOne(dept.getParentId());
+		String parentName = ObjectUtil.isNotNull(parent) ? parent.getName() : "";
+		//设置上级部门名称
+		dept.setParentName(parentName);
+		return dept;
 	}
 
 }

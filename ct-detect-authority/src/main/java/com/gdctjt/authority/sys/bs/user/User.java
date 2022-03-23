@@ -28,13 +28,13 @@ public class User extends BaseTreeEntity implements Cloneable{
 	 */
 	private static final long serialVersionUID = 1L;
 
-	@Column(name="loginname",columnDefinition=("varchar(40) COMMENT '登录名.'"))
+	@Column(name="loginname",columnDefinition=("varchar(255) COMMENT '登录名.'"))
 	private String loginname;
 
 	@Column(name="password",columnDefinition=("varchar(100) COMMENT '密码.'"))
 	private String password;
 
-	@Column(name="username",columnDefinition=("varchar(20) COMMENT '用户名.'"))
+	@Column(name="username",columnDefinition=("varchar(255) COMMENT '用户名.'"))
 	private String username;
 
 	@Column(name="phone",columnDefinition=("varchar(20) COMMENT '电话.'"))
@@ -51,6 +51,12 @@ public class User extends BaseTreeEntity implements Cloneable{
 
 	@Column(name="status",columnDefinition=("varchar(15) COMMENT '账号状态.'"))
 	private String status;
+
+	@Column(name="avatar",columnDefinition=("varchar(255) COMMENT '用户头像文件名.'"))
+	private String avatar;
+
+	@Column(name="employeeNumber",columnDefinition=("varchar(255) COMMENT '员工号.'"))
+	private String employeeNumber;
 
 	@Override
 	protected Object clone() throws CloneNotSupportedException

@@ -16,6 +16,7 @@ import com.gdctjt.backstage.sys.bs.user.User;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.service.BaseService;
 import com.gdctjt.core.utils.Util;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * 用户角色service
@@ -38,25 +39,28 @@ public class UserRoleService extends BaseService<UserRole> implements IUserRoleS
 		return userRoleRepository.findByUserIdAndDelFlag(userId, delFlag);
 	}
 
+	@Transactional
 	@Override
 	public void saveOrUpdateByUserIdAndRoleIds(String userId, String roleIds)
 	{
 		// 删除原关联
-		this.userRoleRepository.removeByUserIdForHard(userId);
+		this.userRoleRepository.removeByUserId(userId);
 		List<Object> listRoleId = new ArrayList<Object>();
 		securityResourceInit.removeRoleUser(userId);
 		if (Util.blank.isNotBlank(roleIds))
 		{
 			String[] roleIdsArr = roleIds.split(",");
 			// 新增关联
+			List<UserRole> userRoleList = new ArrayList<>();
 			for (String roleId : roleIdsArr)
 			{
 				UserRole userRole = new UserRole();
 				userRole.setRoleId(roleId);
 				userRole.setUserId(userId);
 				listRoleId.add(roleId);
-				this.userRoleRepository.save(userRole);
+				userRoleList.add(userRole);
 			}
+			userRoleRepository.saveAll(userRoleList);
 			securityResourceInit.addRoleUser(userId, listRoleId);
 		}
 	}

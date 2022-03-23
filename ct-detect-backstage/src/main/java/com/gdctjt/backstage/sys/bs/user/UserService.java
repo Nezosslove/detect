@@ -29,6 +29,7 @@ import com.gdctjt.core.utils.Util;
 
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.StrUtil;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * 用户service
@@ -64,15 +65,12 @@ public class UserService extends BaseService<User> implements IUserService
 		return userRepository.findByPhone(phone);
 	}
 
-	@Override
-	public Page<User> listJson(String deptId, Pageable buildPageRequest)
-	{
-		String delFlag = Constant.operate.YES;
-		List<String> deptIds = deptService.findByParentId(deptId);
-		deptIds.add(deptId);
-		List<String> userIds = userDeptService.findUserIdByDeptIdIn(deptIds);
-		return userRepository.findByIdInAndDelFlag(userIds, delFlag, buildPageRequest);
-	}
+//	@Override
+//	public Page<User> listJson(String deptId, Pageable buildPageRequest)
+//	{
+//		Page<User> page;
+//		return page;
+//	}
 
 	@Override
 	public List<User> findAll()
@@ -141,8 +139,9 @@ public class UserService extends BaseService<User> implements IUserService
 		return count == 0;
 	}
 
+	@Transactional
 	@Override
-	public User save(User user)
+	public void save(User user)
 	{
 		String password = PasswordEncoderFactories.createDelegatingPasswordEncoder().encode(user.getPassword());
 		user.setPassword(password);
@@ -152,9 +151,11 @@ public class UserService extends BaseService<User> implements IUserService
 			User originalUser = this.getOne(user.getId());
 			user.setPassword(originalUser.getPassword());
 		}
+		String deptIds = user.getDeptIds();
+		String roleIds = user.getRoleIds();
 		user = this.userRepository.save(user);
-		return user;
-
+		userRoleService.saveOrUpdateByUserIdAndRoleIds(user.getId(), roleIds);
+		userDeptService.saveOrUpdateByUserIdAndDeptIds(user.getId(), deptIds);
 	}
 
 	@Override

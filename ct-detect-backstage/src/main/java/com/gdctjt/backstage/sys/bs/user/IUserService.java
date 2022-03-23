@@ -43,7 +43,7 @@ public interface IUserService extends IBackService<User>
 	 * @param buildPageRequest
 	 * @return
 	 */
-	Page<User> listJson(String deptId, Pageable buildPageRequest);
+//	Page<User> listJson(String deptId, Pageable buildPageRequest);
 
 	/**
 	 * 查询所有用户
@@ -98,7 +98,7 @@ public interface IUserService extends IBackService<User>
 	 * @param user
 	 * @return</p>
 	 */
-	User save(User user);
+	void save(User user);
 
 	/**
 	 * 根据删除标识查询用户
