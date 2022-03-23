@@ -1,14 +1,17 @@
 package com.gdctjt.backstage.sys.bs.dept;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.gdctjt.core.model.BaseTreeEntity;
+import com.gdctjt.core.model.ZtreeEntity;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-
-import com.gdctjt.core.model.BaseTreeEntity;
-import com.gdctjt.core.model.ZtreeEntity;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
+import javax.persistence.Transient;
+import javax.validation.constraints.NotBlank;
 
 /**
  * 部门实体
@@ -30,11 +33,16 @@ public class Dept extends BaseTreeEntity
 	 */
 	private static final long serialVersionUID = 1L;
 
-	@Column(name = "name", columnDefinition = ("varchar(50) COMMENT '部门名称.'"))
+	@Column(name = "name", columnDefinition = ("varchar(255) COMMENT '部门名称.'"))
+	@NotBlank
 	private String name;
 
 	@Column(name = "code", columnDefinition = ("varchar(50) COMMENT '部门编码.'"))
 	private String code;
+
+	@ApiModelProperty(value = "上级节点")
+	@Transient
+	private String parentName;
 
 	@Override
 	public ZtreeEntity toZtree()

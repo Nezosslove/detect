@@ -38,14 +38,14 @@ public interface IDeptService extends IBackService<Dept>
 	List<Dept> listDept();
 
 	/**
-	 * 验证部门编码唯一性
+	 * 验证部门名称唯一性
 	 * @author chenguang </p>
 	 * @date 2020年11月29日下午12:15:00</p>
-	 * @param code
+	 * @param name
 	 * @param id
 	 * @return</p>
 	 */
-	Boolean validateCode(String code, String id);
+	Boolean validateName(String name, String id);
 
 	/**
 	 * 根据父节点id查询下面的所有子节点部门id
@@ -64,5 +64,14 @@ public interface IDeptService extends IBackService<Dept>
 	 * @return
 	 */
 	Map<String, Object> getUserTree(String userIds);
+
+	/**
+	 * 获取部门信息
+	 * @author houxiaohui
+	 * @date 2022/3/23 11:44
+	 * @param id	
+	 * @return com.gdctjt.backstage.sys.bs.dept.Dept
+	 */
+	Dept getDept(String id);
 
 }
