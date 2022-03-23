@@ -52,6 +52,17 @@ public interface UserRoleRepository extends IBaseRepository<UserRole, String>
 	public void removeByUserIdForHard(@Param("userId") String userId);
 
 	/**
+	 * 软删除用户的角色
+	 * @author houxiaohui
+	 * @date 2022/3/23 14:25
+	 * @param userId 用户Id
+	 * @return void
+	 */
+	@Modifying
+	@Query(value = "UPDATE ct_sys_user_role SET delFlag = '0' WHERE userId = :userId AND delFlag = '1'", nativeQuery = true)
+	void removeByUserId(@Param("userId") String userId);
+
+	/**
 	 * 根据用户id删除对应的用户角色关系
 	 * 
 	 * @author chenguang
