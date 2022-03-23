@@ -10,6 +10,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -53,16 +54,12 @@ public class UserController extends BackController<User>
 	@Autowired
 	private IDeptService deptService;
 
-	@SuppressWarnings("deprecation")
-	@PostMapping(value = "list")
-	@ApiOperation(value = "获取用户列表数据.")
-	public RestResult<Map<String, Object>> list(String deptId, GridPageInfo gridPageInfo)
-	{
-		Map<String, Object> map = new HashMap<String, Object>();
-		map.putAll(redisDictionaryUtil.getDictionaryMap(Arrays.asList("accountStatus")));
-		Page<User> page = userService.listJson(deptId, buildPageRequest(gridPageInfo));
-		return toListPage(page, map, true);
-	}
+//	@PostMapping(value = "list")
+//	@ApiOperation(value = "获取用户列表数据.")
+//	public RestResult<Map<String, Object>> list(GridPageInfo gridPageInfo)
+//	{
+//
+//	}
 
 	@PostMapping(value = "getDeptTree")
 	@ApiOperation(value = "获取部门树.")
@@ -99,10 +96,10 @@ public class UserController extends BackController<User>
 
 	@PostMapping("resetPwd")
 	@ApiOperation(value = "重置密码.")
-	public RestResult<String> resetPwd(String userId)
+	public RestResult<String> resetPwd(String userId, String password)
 	{
-		String password = PasswordEncoderFactories.createDelegatingPasswordEncoder().encode("123456");
-		userService.resetPassword(userId, password);
+		String newPassword = PasswordEncoderFactories.createDelegatingPasswordEncoder().encode(password);
+		userService.resetPassword(userId, newPassword);
 		return RestResult.ok();
 	}
 
@@ -160,27 +157,13 @@ public class UserController extends BackController<User>
 		return toFormPage(new User(), map);
 	}
 
-	@SuppressWarnings("static-access")
 	@PostMapping(value = "save")
 	@ApiOperation(value = "保存或更新用户信息.")
-	public RestResult<String> save(@RequestBody Map<String, Object> map)
+	public RestResult<String> save(@Validated @RequestBody User user)
 	{
-		String deptId = (String) map.get("deptId");
-		boolean addFlag = true;
-		User user = JSON.parseObject(new JSONObject().toJSONString(map.get("user")), User.class);
-		if (Util.blank.isNotBlank(user.getId()))
-		{
-			addFlag = false;
-		}
-		user = userService.save(user);
-		if (addFlag)
-		{
-			UserDept userDept = new UserDept();
-			userDept.setUserId(user.getId());
-			userDept.setDeptId(deptId);
-			userDeptService.saveOrUpdate(userDept);
-		}
-		return RestResult.ok();
+		userService.saveOrUpdate(user);
+
+		return toOpSuccess();
 	}
 
 	@PostMapping(value = "validate/loginname")

@@ -6,10 +6,14 @@ import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.persistence.Transient;
+import javax.validation.constraints.NotBlank;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+import com.gdctjt.backstage.core.entity.DetectEntity;
 import com.gdctjt.core.model.BaseEntity;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 /**
@@ -23,7 +27,8 @@ import lombok.EqualsAndHashCode;
 @Table(name = "ct_sys_user")
 @org.hibernate.annotations.Table(appliesTo="ct_sys_user", comment="用户实体.")
 @JsonIgnoreProperties(value = {"hibernateLazyInitializer", "handler"})
-public class User extends BaseEntity implements Cloneable
+@ApiModel(value = "用户实体类")
+public class User extends DetectEntity implements Cloneable
 {
 
 	/**
@@ -31,13 +36,16 @@ public class User extends BaseEntity implements Cloneable
 	 */
 	private static final long serialVersionUID = 1L;
 
-	@Column(name="loginname",columnDefinition=("varchar(40) COMMENT '登录名.'"))
+	@Column(name="loginname",columnDefinition=("varchar(255) COMMENT '登录名.'"))
+	@NotBlank
 	private String loginname;
 
 	@Column(name="password",columnDefinition=("varchar(100) COMMENT '密码.'"))
+	@NotBlank
 	private String password;
 
-	@Column(name="username",columnDefinition=("varchar(20) COMMENT '用户名.'"))
+	@Column(name="username",columnDefinition=("varchar(255) COMMENT '用户名.'"))
+	@NotBlank
 	private String username;
 
 	@Column(name="phone",columnDefinition=("varchar(20) COMMENT '电话.'"))
@@ -53,13 +61,32 @@ public class User extends BaseEntity implements Cloneable
 	private String address;
 
 	@Column(name="status",columnDefinition=("varchar(15) COMMENT '账号状态.'"))
+	@NotBlank
 	private String status;
 
 	@Column(name="avatar",columnDefinition=("varchar(255) COMMENT '用户头像文件名.'"))
 	private String avatar;
 
+	@Column(name="employeeNumber",columnDefinition=("varchar(255) COMMENT '员工号.'"))
+	@ApiModelProperty(value = "员工号")
+	@NotBlank
+	private String employeeNumber;
+
+	@ApiModelProperty(value = "部门Ids")
 	@Transient
-	private List<String> roleIds;
+	private String deptIds;
+
+	@ApiModelProperty(value = "所属部门")
+	@Transient
+	private String deptNames;
+
+	@ApiModelProperty(value = "角色Ids")
+	@Transient
+	private String roleIds;
+
+	@ApiModelProperty(value = "所属角色")
+	@Transient
+	private String roleNames;
 
 	@Transient
 	private boolean isCheck;
@@ -76,4 +103,9 @@ public class User extends BaseEntity implements Cloneable
 		return super.clone();
 	}
 
+	@Override
+	public Object toVO()
+	{
+		return null;
+	}
 }
