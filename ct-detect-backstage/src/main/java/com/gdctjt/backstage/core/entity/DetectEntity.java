@@ -33,7 +33,7 @@ public abstract class DetectEntity implements Serializable
     @Column(name = "id", nullable = false, length = 36,columnDefinition=("varchar(36) COMMENT '主键id.'"))
     @GeneratedValue(generator = "system-uuid")
     @GenericGenerator(name = "system-uuid", strategy = "uuid")
-    protected String id;
+    public String id;
 
     @Column(name = "delFlag", columnDefinition = ("varchar(1) COMMENT '删除标志'"))
     @ApiModelProperty(value="删除标志",allowableValues="0,1")

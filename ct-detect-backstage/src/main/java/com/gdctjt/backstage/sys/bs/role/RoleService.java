@@ -4,6 +4,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -101,4 +103,11 @@ public class RoleService extends BaseService<Role> implements IRoleService
 		return this.roleRepository.findByIdInAndDelFlag(roleIdList, Constant.operate.YES);
 	}
 
+	@Override
+	public Map<String, String> getRoleIdAndNameMap()
+	{
+		List<Role> roleList = roleRepository.findByDelFlagOrderBySortOrderAsc(Constant.operate.YES);
+		Map<String, String> map = roleList.stream().collect(Collectors.toMap(Role::getId, Role::getName));
+		return map;
+	}
 }
