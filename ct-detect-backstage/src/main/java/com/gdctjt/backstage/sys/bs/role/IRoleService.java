@@ -116,4 +116,12 @@ public interface IRoleService extends IBackService<Role>
 	 */
 	List<Role> findByRoleIds(List<String> roleIdList);
 
+	/**
+	 * 获取角色Id和名称Map
+	 * @author houxiaohui
+	 * @date 2022/3/23 16:24
+	 * @return java.util.Map<java.lang.String,java.lang.String>
+	 */
+	Map<String, String> getRoleIdAndNameMap();
+
 }
