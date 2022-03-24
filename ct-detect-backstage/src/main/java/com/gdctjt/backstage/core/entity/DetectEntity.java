@@ -29,20 +29,10 @@ import java.util.Date;
 public abstract class DetectEntity implements Serializable
 {
 
-    /**
-     * id生成策略的名称.
-     */
-    public static final String GENERATOR_NAME = "idGenerator";
-    /**
-     * id生成策略的方式.
-     */
-    public static final String GENERATOR_STRATEGY = "uuid";
-
     @Id
-    @GenericGenerator(name = GENERATOR_NAME, strategy = GENERATOR_STRATEGY)
-    @GeneratedValue(generator = GENERATOR_NAME)
-    @Column(name = "id", columnDefinition = ("varchar(255) COMMENT 'id'"))
-    @ApiModelProperty(value="id主键")
+    @Column(name = "id", nullable = false, length = 36,columnDefinition=("varchar(36) COMMENT '主键id.'"))
+    @GeneratedValue(generator = "system-uuid")
+    @GenericGenerator(name = "system-uuid", strategy = "uuid")
     public String id;
 
     @Column(name = "delFlag", columnDefinition = ("varchar(1) COMMENT '删除标志'"))
