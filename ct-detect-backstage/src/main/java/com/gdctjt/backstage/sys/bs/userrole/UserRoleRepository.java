@@ -140,4 +140,47 @@ public interface UserRoleRepository extends IBaseRepository<UserRole, String>
 	 * @return
 	 */
 	public List<UserRole> findByRoleIdInAndDelFlag(List<String> ids, String delFlag);
+
+	/**
+	 * 获取指定角色对应的用户Id
+	 * @author houxiaohui
+	 * @date 2022/3/24 16:00
+	 * @param roleIdList	角色Id列表
+	 * @param delFlag	删除标识
+	 * @return java.util.List<java.lang.String>
+	 */
+	@Query(value = "SELECT userId FROM ct_sys_user_role WHERE roleId IN :roleIdList AND delFlag = :delFlag ", nativeQuery = true)
+	List<String> findUserIdByRoleIdInAndDelFlag(@Param("roleIdList") List<String> roleIdList, @Param("delFlag") String delFlag);
+
+	/**
+	 * 根据用户Id列表获取用户角色
+	 * @author houxiaohui
+	 * @date 2022/3/25 10:57
+	 * @param userIdList	用户Id列表
+	 * @param delFlag	删除标识
+	 * @return java.util.List<com.gdctjt.backstage.sys.bs.userrole.UserRole>
+	 */
+	List<UserRole> findByUserIdInAndDelFlag(List<String> userIdList, String delFlag);
+
+	/**
+	 * 删除指定roleId数据
+	 * @author houxiaohui
+	 * @date 2022/3/28 16:48
+	 * @param
+	 * @return void
+	 */
+	@Transactional
+	@Query(value = "UPDATE ct_sys_user_role SET delFlag = '0' where roleId IN :roleIdList", nativeQuery = true)
+	void removeByRoleIdIn(@Param("roleIdList") List<String> roleIdList);
+
+	/**
+	 * 删除指定roleId对应数据
+	 * @author houxiaohui
+	 * @date 2022/3/29 9:47
+	 * @param roleId
+	 * @return void
+	 */
+	@Modifying
+	@Query(value = "UPDATE ct_sys_user_role SET delFlag = '0' WHERE roleId = :roleId AND delFlag = '1'", nativeQuery = true)
+	void removeByRoleId(@Param("roleId") String roleId);
 }

@@ -68,4 +68,10 @@ public class UserDeptService extends BaseService<UserDept> implements IUserDeptS
 		}
 	}
 
+	@Override
+	public List<UserDept> findByUserIdIn(List<String> userIdList)
+	{
+		return userDeptRepository.findByUserIdInAndDelFlag(userIdList, Constant.operate.YES);
+	}
+
 }

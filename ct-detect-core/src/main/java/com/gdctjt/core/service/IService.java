@@ -220,4 +220,5 @@ public interface IService<T> {
 	 * @return
 	 */
 	List<T> fuzzyQuerySearch(String search, String condition, String extraCondition, String extraConditionDateName, String orderBy, List<String> columnName);
+
 }

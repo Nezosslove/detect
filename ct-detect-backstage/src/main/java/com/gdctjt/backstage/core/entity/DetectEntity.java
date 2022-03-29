@@ -67,7 +67,6 @@ public abstract class DetectEntity implements Serializable
     public void preUpdate()
     {
         this.updateDate = new Date();
-        this.delFlag = Constant.operate.YES;
         HttpServletRequest request = Util.request.getRequest();
         try
         {

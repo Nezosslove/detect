@@ -3,8 +3,11 @@ package com.gdctjt.backstage.sys.bs.role;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
+import javax.persistence.Transient;
+
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+import com.gdctjt.backstage.core.entity.DetectEntity;
 import com.gdctjt.core.model.BaseSortEntity;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -19,21 +22,32 @@ import lombok.EqualsAndHashCode;
 @Table(name = "ct_sys_role")
 @org.hibernate.annotations.Table(appliesTo="ct_sys_role", comment="角色实体.")
 @JsonIgnoreProperties(value = {"hibernateLazyInitializer", "handler"})
-public class Role extends BaseSortEntity 
+public class Role extends DetectEntity
 {
-
-	/**
-	 *
-	 */
-	private static final long serialVersionUID = 1L;
-
 	@Column(name="name",columnDefinition=("varchar(50) COMMENT '角色名称.'"))
 	private String name;
 
-	@Column(name="code",columnDefinition=("varchar(50) COMMENT '角色名称.'"))
+	@Column(name="code",columnDefinition=("varchar(50) COMMENT '角色编码.'"))
 	private String code;
 
 	@Column(name="description",columnDefinition=("TEXT COMMENT '备注.'"))
 	private String description;
 
+	/**
+	 * 用户ids
+	 */
+	@Transient
+	private String userIds;
+
+	/**
+	 * 菜单权限
+	 */
+	@Transient
+	private String permitStr;
+
+	@Override
+	public Object toVO()
+	{
+		return null;
+	}
 }

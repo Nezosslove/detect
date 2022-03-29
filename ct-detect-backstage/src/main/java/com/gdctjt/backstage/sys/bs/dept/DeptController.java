@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.constraints.NotBlank;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -32,7 +33,7 @@ public class DeptController extends BackController<Dept>
 	@Autowired
 	private IUserDeptService userDeptService;
 
-    @PostMapping(value = "getTree")
+    @PostMapping(value = "/getTree")
 	@ApiOperation(value = "获取部门树.")
 	public RestResult<Map<String, Object>> getTree() throws Exception
 	{
@@ -40,28 +41,28 @@ public class DeptController extends BackController<Dept>
     	return RestResult.ok(map);
 	}
 
-    @PostMapping(value = "show")
+    @PostMapping(value = "/show")
 	@ApiOperation(value = "查看部门.")
-	public RestResult<Map<String, Object>> show(String id)
+	public RestResult<Map<String, Object>> show(@NotBlank String id)
 	{
     	return toShow(deptService.getDept(id));
 	}
 
-    @PostMapping(value = "edit")
+    @PostMapping(value = "/edit")
 	@ApiOperation(value = "编辑部门.")
-	public RestResult<Map<String, Object>> edit(String id)
+	public RestResult<Map<String, Object>> edit(@NotBlank String id)
 	{
     	return toAddEdit(deptService.getDept(id));
 	}
 
-    @PostMapping(value = "add")
+    @PostMapping(value = "/add")
 	@ApiOperation(value = "新增部门.")
 	public RestResult<Map<String, Object>> add()
 	{
     	return toAddEdit(new Dept());
 	}
 
-	@PostMapping(value = "save")
+	@PostMapping(value = "/save")
 	@ApiOperation(value = "保存或更新部门信息.")
 	public RestResult<Map<String, Object>> save(@RequestBody @Validated Dept dept)
 	{
@@ -72,14 +73,14 @@ public class DeptController extends BackController<Dept>
 		return RestResult.ok(map);
 	}
 
-	@PostMapping(value = "validate/name")
+	@PostMapping(value = "/validate/name")
 	@ApiOperation(value = "验证部门名称唯一性.")
 	public RestResult<Boolean> validateCode(String name, String id)
 	{
 		return RestResult.ok(deptService.validateName(name, id));
 	}
 
-	@PostMapping(value = "remove")
+	@PostMapping(value = "/remove")
 	@ResponseBody
 	@ApiOperation(value = "删除部门信息.")
 	public RestResult<String> remove(String id)
@@ -100,7 +101,7 @@ public class DeptController extends BackController<Dept>
 		}
 	}
 
-	@PostMapping(value = "dragDrop")
+	@PostMapping(value = "/dragDrop")
 	@ApiOperation(value = "拖拽菜单信息")
 	public RestResult dragDrop(ZtreeEntity ztreeEntity)
 	{

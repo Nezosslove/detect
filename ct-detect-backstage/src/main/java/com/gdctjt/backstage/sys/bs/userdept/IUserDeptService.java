@@ -62,4 +62,13 @@ public interface IUserDeptService extends IBackService<UserDept>
 	 */
 	void saveOrUpdateByUserIdAndDeptIds(String userId, String deptIds);
 
+	/**
+	 * 根据用户Id列表获取用户部门
+	 * @author houxiaohui
+	 * @date 2022/3/25 11:02
+	 * @param userIdList	用户Id列表
+	 * @return java.util.List<com.gdctjt.backstage.sys.bs.userdept.UserDept>
+	 */
+	List<UserDept> findByUserIdIn(List<String> userIdList);
+
 }

@@ -79,12 +79,11 @@ public interface UserRepository extends IBaseRepository<User, String>
 	    * 软删除用户
 	    * @author chenguang </p>
 	    * @date 2020-06-01 16:21:51 </p>
-	    * @param userId </p>
+	    * @param userIdList </p>
 	    */
 	   @Modifying
-	   @Transactional(readOnly=false)
-	   @Query("update User u set delFlag=0 where id =:id")
-	   void removeById(@Param("id")String userId);
+	   @Query(value = "UPDATE ct_sys_user SET delFlag = '0' where id IN :userIdList", nativeQuery = true)
+	   void removeByIdIn(@Param("userIdList")List<String> userIdList);
 
 	   /**
 	    * 保存用户头像信息
@@ -148,8 +147,8 @@ public interface UserRepository extends IBaseRepository<User, String>
 
 		@Transactional
 		@Modifying(clearAutomatically = true)
-		@Query("update User u set u.password=:password where u.id=:userId")
-		void resetPassword(@Param("userId")String userId, @Param("password")String password);
+		@Query(value = "UPDATE ct_sys_user SET `password` = :password where id IN :userIdList", nativeQuery = true)
+		void resetPassword(@Param("userIdList")List<String> userIdList, @Param("password")String password);
 
 		@Transactional
 		@Modifying(clearAutomatically = true)
@@ -167,4 +166,14 @@ public interface UserRepository extends IBaseRepository<User, String>
 		 */
 		List<User> findByIdInAndStatusAndDelFlag(List<String> idList, String status, String delFlag);
 
+	/**
+	 * 获取用户列表信息
+	 * @author zhangke
+	 * @date 2021/8/11 15:31
+	 * @param search 查询关键字
+	 * @return List<User>
+	 */
+	@Query(value = "select * from sys_bs_user where if (:search is not null && :search <> '', user_name like concat('%',:search,'%') " +
+			"or phone like concat('%',:search,'%'), 1 = 1) order by CONVERT(user_name USING gbk ) COLLATE gbk_chinese_ci ASC ", nativeQuery = true)
+	List<User> findByUserNameOrPhone(@Param("search") String search);
 }
