@@ -1,35 +1,30 @@
 package com.gdctjt.backstage.sys.bs.user;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.stream.Collectors;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.security.crypto.factory.PasswordEncoderFactories;
-import org.springframework.stereotype.Service;
-
+import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.date.DateTime;
+import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.commandLinerunner.init.SecurityResourceInit;
+import com.gdctjt.backstage.sys.bs.dept.Dept;
 import com.gdctjt.backstage.sys.bs.dept.IDeptService;
+import com.gdctjt.backstage.sys.bs.role.IRoleService;
 import com.gdctjt.backstage.sys.bs.role.Role;
-import com.gdctjt.backstage.sys.bs.role.RoleService;
 import com.gdctjt.backstage.sys.bs.userdept.IUserDeptService;
+import com.gdctjt.backstage.sys.bs.userdept.UserDept;
 import com.gdctjt.backstage.sys.bs.userrole.IUserRoleService;
 import com.gdctjt.backstage.sys.bs.userrole.UserRole;
 import com.gdctjt.core.constants.Constant;
+import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.ZtreeEntity;
 import com.gdctjt.core.service.BaseService;
 import com.gdctjt.core.utils.Util;
-
-import cn.hutool.core.collection.CollUtil;
-import cn.hutool.core.util.StrUtil;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.*;
+import org.springframework.security.crypto.factory.PasswordEncoderFactories;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * 用户service
@@ -49,7 +44,7 @@ public class UserService extends BaseService<User> implements IUserService
 	@Autowired
 	private IUserRoleService userRoleService;
 	@Autowired
-	private RoleService roleService;
+	private IRoleService roleService;
 	@Autowired
 	private SecurityResourceInit securityResourceInit;
 
@@ -65,12 +60,329 @@ public class UserService extends BaseService<User> implements IUserService
 		return userRepository.findByPhone(phone);
 	}
 
-//	@Override
-//	public Page<User> listJson(String deptId, Pageable buildPageRequest)
-//	{
-//		Page<User> page;
-//		return page;
-//	}
+	@Override
+	public Page<User> listJson(String search, UserRequest userRequest, String sort, String direction, Pageable pageable)
+	{
+		List<String> sqls = generateSQL(search, userRequest, sort, direction);
+		Page<Object[]> objects = executeSqlForPage(sqls.get(0), sqls.get(1), pageable);
+		List<User> userList = convertToUser(objects.getContent());
+		processList(userList);
+		return new PageImpl<>(userList, pageable, objects.getTotalElements());
+	}
+
+	private void processList(List<User> list)
+	{
+		List<String> userIdList = list.stream().map(User::getId).collect(Collectors.toList());
+		//获取用户-角色数据
+		List<UserRole> userRoleList = userRoleService.findByUserIdIn(userIdList);
+		//角色Id列表
+		List<String> roleIdList = userRoleList.stream().map(UserRole::getRoleId).collect(Collectors.toList());
+		//角色Id-名称Map
+		Map<String, String> roleIdAndNameMap = roleService.getRoleIdAndNameMap(roleIdList);
+		Map<String, List<UserRole>> userRoleListMap = userRoleList.stream().collect(Collectors.groupingBy(UserRole::getUserId));
+		Map<String, List<String>> userIdRoleIdListMap = new HashMap<>();
+		for(Map.Entry<String, List<UserRole>> entry : userRoleListMap.entrySet())
+		{
+			userIdRoleIdListMap.put(entry.getKey(), entry.getValue().stream().map(UserRole::getRoleId).collect(Collectors.toList()));
+		}
+		//获取用户-部门数据
+		List<UserDept> userDeptList = userDeptService.findByUserIdIn(userIdList);
+		//部门Id列表
+		List<String> deptIdList = userDeptList.stream().map(UserDept::getDeptId).collect(Collectors.toList());
+		//部门Id-名称Map
+		Map<String, String> deptIdAndNameMap = deptService.getDeptIdAndNameMap(deptIdList);
+		Map<String, List<UserDept>> userDeptListMap = userDeptList.stream().collect(Collectors.groupingBy(UserDept::getUserId));
+		Map<String, List<String>> userIdDeptIdListMap = new HashMap<>();
+		for(Map.Entry<String, List<UserDept>> entry : userDeptListMap.entrySet())
+		{
+			userIdDeptIdListMap.put(entry.getKey(), entry.getValue().stream().map(UserDept::getDeptId).collect(Collectors.toList()));
+		}
+		for(User user : list)
+		{
+			List<String> roleIds = userIdRoleIdListMap.get(user.getId());
+			List<String> roleNames = new ArrayList<>();
+			for(String roleId : roleIds)
+			{
+				roleNames.add(roleIdAndNameMap.get(roleId));
+			}
+			user.setRoleNames(roleNames.stream().collect(Collectors.joining(",")));
+			List<String> deptIds = userIdDeptIdListMap.get(user.getId());
+			List<String> deptNames = new ArrayList<>();
+			for(String deptId : deptIds)
+			{
+				deptNames.add(deptIdAndNameMap.get(deptId));
+			}
+			user.setDeptNames(deptNames.stream().collect(Collectors.joining(",")));
+		}
+	}
+
+	//集合平铺
+	private String listConvertToString(List<String> list)
+	{
+		//每个字符串前后补”’“
+		List<String> tmp = list.stream().map(s-> "'" + s + "'").collect(Collectors.toList());
+		//把集合平铺前后补圆括号
+		String res = tmp.stream().collect(Collectors.joining(",", "(", ")"));
+		return res;
+	}
+
+	//生成模糊搜索条件
+	private String generateFuzzySearchCondition(String search)
+	{
+		StringBuilder condition = new StringBuilder();
+		if(Util.blank.isNotBlank(search))
+		{
+			String[] arr = search.split(" ");
+			//拼接模糊搜索条件
+			for(String str : arr)
+			{
+				//姓名
+				condition.append(" username LIKE '%");
+				condition.append(str);
+				condition.append("%' OR ");
+				//员工号
+				condition.append(" employeeNumber LIKE '%");
+				condition.append(str);
+				condition.append("%' OR ");
+				//账号
+				condition.append(" loginname LIKE '%");
+				condition.append(str);
+				condition.append("%' OR ");
+				//手机号
+				condition.append(" phone LIKE '%");
+				condition.append(str);
+				condition.append("%' OR ");
+				//状态
+				condition.append(" `status` LIKE '%");
+				condition.append(str);
+				condition.append("%' OR ");
+			}
+			//角色、部门模糊搜索字段：名称
+			List<String> columnName = new ArrayList<>();
+			columnName.add("name");
+			//获取部门模糊搜索得出数据
+			List<Dept> deptList = deptService.getSearchData(search, null, null, null, null, columnName);
+			//获取角色模糊搜索得出数据
+			List<Role> roleList = roleService.getSearchData(search, null, null, null, null, columnName);
+			//模糊搜索得出部门Id列表
+			List<String> deptIdList = deptList.stream().map(Dept::getId).collect(Collectors.toList());
+			//模糊搜索得出角色Id列表
+			List<String> roleIdList = roleList.stream().map(Role::getId).collect(Collectors.toList());
+			//模糊搜索得出部门Id列表对应的用户Id
+			List<String> userIdByDeptId = userDeptService.findUserIdByDeptIdIn(deptIdList);
+			//模糊搜索得出角色Id列表对应的用户Id
+			List<String> userIdByRoleId = userRoleService.findUserIdByRoleIdIn(roleIdList);
+			//按照部门名称所得用户Id查询
+			condition.append(" id IN ");
+			String userIdByDeptIdStr = listConvertToString(userIdByDeptId);
+			condition.append(userIdByDeptIdStr);
+			condition.append(" OR ");
+			//按照角色名称所得用户Id查询
+			condition.append(" id IN ");
+			String userIdByRoleIdStr = listConvertToString(userIdByRoleId);
+			condition.append(userIdByRoleIdStr);
+			condition.append(" ");
+		}
+		return condition.toString();
+	}
+
+	//生成高级搜索条件
+	private String generateAdvancedSearchCondition(UserRequest userRequest)
+	{
+		StringBuilder condition = new StringBuilder();
+		if(Util.blank.isNotBlank(userRequest))
+		{
+			//姓名
+			if(Util.blank.isNotBlank(userRequest.getUsername()))
+			{
+				condition.append(" username LIKE '%");
+				condition.append(userRequest.getUsername());
+				condition.append("%' AND ");
+			}
+			//员工号
+			if(Util.blank.isNotBlank(userRequest.getEmployeeNumber()))
+			{
+				condition.append(" employeeNumber LIKE '%");
+				condition.append(userRequest.getEmployeeNumber());
+				condition.append("%' AND ");
+			}
+			//账号
+			if(Util.blank.isNotBlank(userRequest.getLoginname()))
+			{
+				condition.append(" loginname LIKE '%");
+				condition.append(userRequest.getLoginname());
+				condition.append("%' AND ");
+			}
+			//手机号
+			if(Util.blank.isNotBlank(userRequest.getPhone()))
+			{
+				condition.append(" phone LIKE '%");
+				condition.append(userRequest.getPhone());
+				condition.append("%' AND ");
+			}
+			//状态
+			if(Util.blank.isNotBlank(userRequest.getStatus()))
+			{
+				condition.append(" `status` LIKE '%");
+				condition.append(userRequest.getStatus());
+				condition.append("%' AND ");
+			}
+			//机构名称
+			if(Util.blank.isNotBlank(userRequest.getDeptName()))
+			{
+				String deptCondition = "`name` LIKE '%" + userRequest.getDeptName() + "%' ";
+                //获取部门搜索得出数据
+				List<Dept> deptList = deptService.getSearchData("", deptCondition, null, null, null, new ArrayList<>());
+				//搜索得出部门Id列表
+				List<String> deptIdList = deptList.stream().map(Dept::getId).collect(Collectors.toList());
+				//搜索得出部门Id列表对应的用户Id
+				List<String> userIdByDeptId = userDeptService.findUserIdByDeptIdIn(deptIdList);
+				//按照部门名称所得用户Id查询
+				condition.append(" id IN ");
+				String userIdByDeptIdStr = listConvertToString(userIdByDeptId);
+				condition.append(userIdByDeptIdStr);
+				condition.append(" AND ");
+			}
+			//角色名称
+			if(Util.blank.isNotBlank(userRequest.getRoleName()))
+			{
+				String roleCondition = "`name` LIKE '%" + userRequest.getRoleName() + "%' ";
+				//获取角色搜索得出数据
+				List<Role> roleList = roleService.getSearchData("", roleCondition, null, null, null, new ArrayList<>());
+				//搜索得出角色Id列表
+				List<String> roleIdList = roleList.stream().map(Role::getId).collect(Collectors.toList());
+				//搜索得出角色Id列表对应的用户Id
+				List<String> userIdByRoleId = userRoleService.findUserIdByRoleIdIn(roleIdList);
+				//按照角色名称所得用户Id查询
+				condition.append(" id IN ");
+				String userIdByRoleIdStr = listConvertToString(userIdByRoleId);
+				condition.append(userIdByRoleIdStr);
+				condition.append(" AND ");
+			}
+		}
+		String tmp = condition.toString();
+		String result = tmp.length() > 0 ? tmp.substring(0, tmp.length() - 4) : tmp;
+		return result;
+	}
+
+	//生成排序条件
+	private String generateSortCondition(String sort, String direction)
+	{
+		StringBuilder condition = new StringBuilder();
+		condition.append(" ORDER BY ");
+		if(Util.blank.isBlank(sort))
+		{
+			condition.append("createDate DESC ");
+		}
+		else
+		{
+			if("username".equals(sort))
+			{
+				condition.append("CONVERT(username USING GBK)");
+			}
+			else
+			{
+				condition.append(sort);
+			}
+			condition.append(" ");
+			condition.append(direction);
+		}
+		return condition.toString();
+	}
+
+	//生成SQL
+	private List<String> generateSQL(String search, UserRequest userRequest, String sort, String direction)
+	{
+		StringBuilder condition = new StringBuilder(" FROM ct_sys_user WHERE ");
+		//模糊搜索条件
+		String fuzzySearchCondition = generateFuzzySearchCondition(search);
+		condition.append(fuzzySearchCondition);
+		//高级搜索条件
+		String advancedSearchCondition = generateAdvancedSearchCondition(userRequest);
+		condition.append(advancedSearchCondition);
+		if(fuzzySearchCondition.length() > 0 || advancedSearchCondition.length() > 0)
+		{
+			condition.append(" AND ");
+		}
+		condition.append(" delFlag = '1' ");
+		//排序条件
+		String sortCondition = generateSortCondition(sort, direction);
+		//结果查询sql
+		String querySql = "SELECT *" + condition.toString() + sortCondition;
+		//总数查询sql
+		String countSql = "SELECT COUNT(*) " + condition.toString();
+		List<String> result = new ArrayList<>();
+		result.add(querySql);
+		result.add(countSql);
+		return result;
+	}
+
+	List<User> convertToUser(List<Object[]> list)
+	{
+		List<User> resultList = new ArrayList<>();
+		String format = "yyyy-MM-dd HH:mm:ss";
+		for(Object[] objects : list)
+		{
+			User user = new User();
+			//0：Id
+			user.setId(objects[0].toString());
+			//1：创建时间
+			user.setCreateDate(DateTime.of(objects[1].toString(), format));
+			//2：删除标识
+			user.setDelFlag(objects[2].toString());
+			//3：更新时间
+			user.setUpdateDate(DateTime.of(objects[3].toString(), format));
+			//4：地址
+			if(Util.blank.isNotBlank(objects[4]))
+			{
+				user.setAddress(objects[4].toString());
+			}
+			//5：email
+			if(Util.blank.isNotBlank(objects[5]))
+			{
+				user.setEmail(objects[5].toString());
+			}
+			//6：登录名
+			user.setLoginname(objects[6].toString());
+			//7：密码
+			user.setPassword("");
+			//8：手机号
+			user.setPhone(objects[8].toString());
+			//9：性别
+			if(Util.blank.isNotBlank(objects[9]))
+			{
+				user.setSex(objects[9].toString());
+			}
+			//10：账号状态
+			user.setStatus(objects[10].toString());
+			//11：用户名
+			user.setUsername(objects[11].toString());
+			//12：排序字段
+			if(Util.blank.isNotBlank(objects[12]))
+			{
+				user.setSortOrder(Long.parseLong(objects[12].toString()));
+			}
+			//13、14为parentId、parentIds（Authority使用同一张表，但此2个字段不在backstage）
+			//15：头像
+			if(Util.blank.isNotBlank(objects[15]))
+			{
+				user.setAvatar(objects[15].toString());
+			}
+			//16：创建人
+			if(Util.blank.isNotBlank(objects[16]))
+			{
+				user.setCreateBy(objects[16].toString());
+			}
+			//17：更新人
+			if(Util.blank.isNotBlank(objects[17]))
+			{
+				user.setUpdateBy(objects[17].toString());
+			}
+			//18：员工号
+			user.setEmployeeNumber(objects[18].toString());
+		}
+		return resultList;
+	}
 
 	@Override
 	public List<User> findAll()
@@ -78,12 +390,15 @@ public class UserService extends BaseService<User> implements IUserService
 		return userRepository.findByDelFlagAndStatus(Constant.operate.YES, "激活");
 	}
 
+	@Transactional
 	@Override
-	public void removeByIdIn(List<String> userIds)
+	public void removeByIdIn(String userIds)
 	{
-		for (String userId : userIds)
+		String[] arr = userIds.split(StrUtil.COMMA);
+		List<String> userIdList = Arrays.asList(arr);
+		userRepository.removeByIdIn(userIdList);
+		for (String userId : arr)
 		{
-			userRepository.removeById(userId);
 			securityResourceInit.removeRoleUser(userId);// 移除redis用户角色数据
 		}
 	}
@@ -171,9 +486,11 @@ public class UserService extends BaseService<User> implements IUserService
 	}
 
 	@Override
-	public void resetPassword(String userId, String password)
+	public void resetPassword(String userIds, String password)
 	{
-		userRepository.resetPassword(userId, password);
+		String[] arr = userIds.split(",");
+		List<String> userIdList = Arrays.asList(arr);
+		userRepository.resetPassword(userIdList, password);
 	}
 
 	@Override
@@ -301,4 +618,43 @@ public class UserService extends BaseService<User> implements IUserService
 		return listZtreeEntity;
 	}
 
+	@Override
+	public Map<String, String> getUserRoleInfo(String userId)
+	{
+		List<UserRole> userRoleList = userRoleService.findByUserId(userId);
+		List<String> roleIdList = userRoleList.stream().map(UserRole::getRoleId).collect(Collectors.toList());
+		List<Role> roleList = roleService.findByRoleIds(roleIdList);
+		String roleName = roleList.stream().map(Role::getName).collect(Collectors.joining(","));
+		String roleId = roleList.stream().map(Role::getId).collect(Collectors.joining(","));
+		Map<String, String> map = new HashMap<>();
+		map.put("roleId", roleId);
+		map.put("roleName", roleName);
+		return map;
+	}
+
+	@Override
+	public Map<String, String> getUserDeptInfo(String userId)
+	{
+		List<UserDept> userDeptList = userDeptService.findByUserId(userId);
+		List<String> deptIdList = userDeptList.stream().map(UserDept::getDeptId).collect(Collectors.toList());
+		List<Dept> deptList = deptService.findByDeptIdIn(deptIdList);
+		String deptName = deptList.stream().map(Dept::getName).collect(Collectors.joining(","));
+		String deptId = deptList.stream().map(Dept::getId).collect(Collectors.joining(","));
+		Map<String, String> map = new HashMap<>();
+		map.put("deptId", deptId);
+		map.put("deptName", deptName);
+		return map;
+	}
+
+	@Override
+	public Boolean validateEmployeeNumber(String userId, String employeeNumber)
+	{
+		return this.validateUnique(userId, "employeeNumber", employeeNumber);
+	}
+
+	@Override
+	public List<User> findByUserNameOrPhone(String search)
+	{
+		return this.userRepository.findByUserNameOrPhone(search);
+	}
 }

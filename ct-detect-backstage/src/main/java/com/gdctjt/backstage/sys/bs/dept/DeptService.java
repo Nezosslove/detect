@@ -35,7 +35,7 @@ public class DeptService extends BaseService<Dept> implements IDeptService
 	private UserDeptRepository userDeptRepository;
 
 	@Override
-	public Map<String, Object> getTree(String deptIds) throws Exception
+	public Map<String, Object> getTree(String deptIds)
 	{
 		Set<String> checkedDeptIdSet = new HashSet<>();
 		if (StrUtil.isNotBlank(deptIds))
@@ -173,6 +173,27 @@ public class DeptService extends BaseService<Dept> implements IDeptService
 		//设置上级部门名称
 		dept.setParentName(parentName);
 		return dept;
+	}
+
+	@Override
+	public List<Dept> getSearchData(String search, String condition, String extraCondition, String extraConditionDateName, String orderBy, List<String> columnName)
+	{
+		return this.fuzzyQuerySearch(search, condition, extraCondition, extraConditionDateName, orderBy, columnName);
+	}
+
+	@Override
+	public Map<String, String> getDeptIdAndNameMap(List<String> deptIdList)
+	{
+		List<Dept> deptList = deptRepository.findByIdInAndDelFlag(deptIdList, Constant.operate.YES);
+		Map<String, String> map = deptList.stream().collect(Collectors.toMap(Dept::getId, Dept::getName));
+		return map;
+	}
+
+	@Override
+	public List<Dept> findByDeptIdIn(List<String> deptIdList)
+	{
+		List<Dept> deptList = deptRepository.findByIdInAndDelFlag(deptIdList, Constant.operate.YES);
+		return deptList;
 	}
 
 }

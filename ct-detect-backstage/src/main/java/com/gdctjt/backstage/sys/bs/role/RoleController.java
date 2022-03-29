@@ -2,14 +2,21 @@ package com.gdctjt.backstage.sys.bs.role;
 
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
+
+import com.gdctjt.backstage.sys.bs.user.IUserService;
+import com.gdctjt.backstage.sys.bs.user.User;
+import com.gdctjt.backstage.sys.bs.userrole.UserRole;
+import com.gdctjt.core.constants.Constant;
+import com.gdctjt.core.model.RestPageResult;
+import com.gdctjt.core.utils.Util;
+import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiImplicitParams;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.permission.IPermissionService;
@@ -19,6 +26,8 @@ import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestResult;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+
+import javax.validation.constraints.NotBlank;
 
 /**
  * 角色controller
@@ -38,38 +47,42 @@ public class RoleController extends BackController<Role>
 	private IUserRoleService userRoleService;
 	@Autowired
 	private IPermissionService permissionService;
+	@Autowired
+	private IUserService userService;
 
-	@SuppressWarnings("deprecation")
-	@PostMapping(value = "list")
+	@GetMapping(value = "/listJson")
 	@ApiOperation(value = "获取角色列表数据.")
-	public RestResult<?> list(String search, GridPageInfo gridPageInfo)
+	public RestPageResult list(String search, String name, String createBy, GridPageInfo gridPageInfo)
 	{
-		Map<String, Object> map = new HashMap<String, Object>();
-		Page<Role> page = roleService.listJson(search, buildPageRequest(gridPageInfo));
-		return toListPage(page, map, true);
+		Page<Role> page = roleService.listJson(search, name, createBy, gridPageInfo.getSort(), gridPageInfo.getDirection(), buildPageRequest(gridPageInfo));
+		return toList(page);
 	}
 
-	@PostMapping(value = "save")
+	@PostMapping(value = "/save")
 	@ApiOperation(value = "保存或更新角色信息.")
-	public RestResult<Map<String, Object>> save(@RequestBody Role role)
+	public RestResult save(@RequestBody Role role)
 	{
-		role = this.roleService.saveOrUpdate(role);
-		Map<String, Object> map = new HashMap<String, Object>();
-		map.put("entity", role);
-		return RestResult.ok(map);
+		role = roleService.save(role);
+		return toShow(role);
 	}
 
-	@PostMapping(value = "edit")
+	@PostMapping(value = "/saveUser")
+	@ApiOperation(value = "保存或更新用户角色信息.")
+	public RestResult saveUser(@NotBlank String roleId, @NotBlank @RequestBody String userIds)
+	{
+		userRoleService.saveOrUpdateByRoleIdAndUserIds(roleId, userIds);
+		return toOpSuccess();
+	}
+
+	@GetMapping(value = "/edit")
 	@ApiOperation(value = "编辑角色.")
-	public RestResult<Map<String, Object>> edit(String id)
+	public RestResult<Map<String, Object>> edit(@NotBlank String id)
 	{
-		Map<String, Object> map = new HashMap<String, Object>();
 		Role role = roleService.getOne(id);
-		map.put("entity", role);
-		return RestResult.ok(map);
+		return toAddEdit(role);
 	}
 
-	@PostMapping(value = "add")
+	@GetMapping(value = "/add")
 	@ApiOperation(value = "添加角色.")
 	public RestResult<Map<String, Object>> add()
 	{
@@ -78,7 +91,7 @@ public class RoleController extends BackController<Role>
 		return RestResult.ok(map);
 	}
 
-	@PostMapping(value = "validate/name")
+    @GetMapping(value = "/validate/name")
 	@ApiOperation(value = "验证角色名称唯一性.")
 	public RestResult<Boolean> validateName(String name, String id)
 	{
@@ -92,20 +105,33 @@ public class RoleController extends BackController<Role>
 		return RestResult.ok(roleService.validateCode(code, id));
 	}
 
-	@PostMapping(value = "remove")
+	@PostMapping(value = "/remove")
 	@ResponseBody
 	@ApiOperation(value = "删除角色信息.")
-	public RestResult<String> remove(String id)
+	public RestResult<String> remove(String roleIds)
 	{
-		if (this.userRoleService.countByRoleIdIn(Arrays.asList(id)) != 0)
-		{
-			return RestResult.failure(RestCode.ROLE_REMOVE_FAILURE_EXIST_USER);
-		}
-		else
-		{
-			this.roleService.removeById(id); // 删除角色
-			permissionService.removeByRoleId(id); // 删除对应的角色权限数据
-			return RestResult.ok();
-		}
+		// 删除角色
+		roleService.removeById(roleIds);
+		// 删除对应的角色权限数据
+		permissionService.removeByRoleId(roleIds);
+		//删除用户角色
+		userRoleService.removeByRoleIdIn(roleIds);
+		return toOpSuccess();
+	}
+
+	@GetMapping(value = "/listUserJson")
+	@ApiOperation(value = "获取用户列表")
+	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "角色id", paramType = "path", dataType = "string"),
+			@ApiImplicitParam(name = "search", value = "姓名或手机号", paramType = "path", dataType = "string")})
+	public RestResult listUserJson(String id, String search)
+	{
+		List<String> userIds = userRoleService.findByRoleId(id).stream().map(UserRole::getUserId).collect(Collectors.toList());
+		List<User> users = userService.findByUserNameOrPhone(search);
+		List<User> allUsers = users.stream().filter(u -> !userIds.contains(u.getId())).collect(Collectors.toList());
+		List<User> selectUsers = users.stream().filter(u -> userIds.contains(u.getId())).collect(Collectors.toList());
+		Map<String, Object> map = new HashMap<>();
+		map.put("allUsers", allUsers);
+		map.put("selectUsers", selectUsers);
+		return toShow(map);
 	}
 }

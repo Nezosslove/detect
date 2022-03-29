@@ -220,12 +220,22 @@ public class PermissonService extends BaseService<Permission> implements IPermis
 		return permissionRepository.findByDelFlagAndTypeAndRoleIdIn(delFlag, type, roleIds);
 	}
 
+	@Transactional
 	@Override
-	public void removeByRoleId(String roleId)
+	public void removeByRoleId(String roleIds)
 	{
-		List<Permission> listPermission = findAllByRoleId(roleId);
-		securityResourceInit.removePermissionRole(roleId, listPermission);
-		permissionRepository.deleteByRoleId(roleId);
+		String[] arr = roleIds.split(StrUtil.COMMA);
+		//roleId列表
+		List<String> roleIdList = Arrays.asList(arr);
+		//获取roleId列表对应的权限
+		List<Permission> permissionList = permissionRepository.findByRoleIdInAndDelFlag(roleIdList, Constant.operate.YES);
+		//按roleId分组
+		Map<String, List<Permission>> map = permissionList.stream().collect(Collectors.groupingBy(Permission::getRoleId));
+		for(Map.Entry<String, List<Permission>> entry : map.entrySet())
+		{
+			securityResourceInit.removePermissionRole(entry.getKey(), entry.getValue());
+		}
+		permissionRepository.removeByRoleIdIn(roleIdList);
 	}
 
 	private List<Permission> findAllByRoleId(String roleId)
@@ -376,7 +386,7 @@ public class PermissonService extends BaseService<Permission> implements IPermis
 	 *         </p>
 	 * @date 2020年11月24日上午11:32:28
 	 *       </p>
-	 * @param resource
+	 * @param menu
 	 * @param btnList
 	 * @param permissionMenuIdList
 	 * @return
@@ -422,7 +432,7 @@ public class PermissonService extends BaseService<Permission> implements IPermis
 	 *         </p>
 	 * @date 2020年11月24日上午11:23:36
 	 *       </p>
-	 * @param resource
+	 * @param menu
 	 * @param permissionMenuIdList
 	 * @return
 	 * </p>
@@ -451,7 +461,7 @@ public class PermissonService extends BaseService<Permission> implements IPermis
 	 * @date 2020年11月24日上午10:51:26
 	 *       </p>
 	 * @param menu
-	 * @param permissionList
+	 * @param permissionMenuIdList
 	 * @return
 	 * </p>
 	 */
@@ -551,4 +561,5 @@ public class PermissonService extends BaseService<Permission> implements IPermis
 		}).collect(Collectors.toList()));
 		return TreeUtil.toTree(list);
 	}
+
 }
