@@ -1,16 +1,14 @@
 package com.gdctjt.backstage.sys.bs.userdept;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import com.gdctjt.core.utils.BlankUtil;
+import com.gdctjt.core.constants.Constant;
+import com.gdctjt.core.service.BaseService;
 import com.gdctjt.core.utils.Util;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
-import com.gdctjt.core.constants.Constant;
-import com.gdctjt.core.service.BaseService;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 用户部门service
@@ -74,4 +72,10 @@ public class UserDeptService extends BaseService<UserDept> implements IUserDeptS
 		return userDeptRepository.findByUserIdInAndDelFlag(userIdList, Constant.operate.YES);
 	}
 
+	@Transactional
+	@Override
+	public void removeByDeptId(List<String> deptIdList)
+	{
+		userDeptRepository.removeByDeptId(deptIdList);
+	}
 }

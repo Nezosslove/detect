@@ -71,4 +71,12 @@ public interface IUserDeptService extends IBackService<UserDept>
 	 */
 	List<UserDept> findByUserIdIn(List<String> userIdList);
 
+	/**
+	 * 根据部门软删除用户-部门信息
+	 * @author houxiaohui
+	 * @date 2022/3/30 9:14
+	 * @param deptIdList
+	 * @return void
+	 */
+	void removeByDeptId(List<String> deptIdList);
 }

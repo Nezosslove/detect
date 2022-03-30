@@ -88,4 +88,8 @@ public interface UserDeptRepository extends IBaseRepository<UserDept, String>
 	 * @return java.util.List<com.gdctjt.backstage.sys.bs.userdept.UserDept>
 	 */
 	List<UserDept> findByUserIdInAndDelFlag(List<String> userIdList, String delFlag);
+
+	@Modifying
+	@Query(value = "UPDATE ct_sys_user_dept SET delFlag = '0' WHERE deptId IN :deptIdList AND delFlag = '1'", nativeQuery = true)
+	void removeByDeptId(@Param("deptIdList") List<String> deptIdList);
 }
