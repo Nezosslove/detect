@@ -1,33 +1,27 @@
 package com.gdctjt.backstage.sys.bs.role;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
-
+import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.sys.bs.permission.IPermissionService;
 import com.gdctjt.backstage.sys.bs.user.IUserService;
 import com.gdctjt.backstage.sys.bs.user.User;
+import com.gdctjt.backstage.sys.bs.userrole.IUserRoleService;
 import com.gdctjt.backstage.sys.bs.userrole.UserRole;
-import com.gdctjt.core.constants.Constant;
+import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
-import com.gdctjt.core.utils.Util;
+import com.gdctjt.core.model.RestResult;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
+import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
 
-import com.gdctjt.backstage.core.controller.BackController;
-import com.gdctjt.backstage.sys.bs.permission.IPermissionService;
-import com.gdctjt.backstage.sys.bs.userrole.IUserRoleService;
-import com.gdctjt.core.enums.RestCode;
-import com.gdctjt.core.model.GridPageInfo;
-import com.gdctjt.core.model.RestResult;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-
 import javax.validation.constraints.NotBlank;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * 角色controller
@@ -66,29 +60,30 @@ public class RoleController extends BackController<Role>
 		return toShow(role);
 	}
 
-	@PostMapping(value = "/saveUser")
-	@ApiOperation(value = "保存或更新用户角色信息.")
-	public RestResult saveUser(@NotBlank String roleId, @NotBlank @RequestBody String userIds)
-	{
-		userRoleService.saveOrUpdateByRoleIdAndUserIds(roleId, userIds);
-		return toOpSuccess();
-	}
-
 	@GetMapping(value = "/edit")
 	@ApiOperation(value = "编辑角色.")
 	public RestResult<Map<String, Object>> edit(@NotBlank String id)
 	{
 		Role role = roleService.getOne(id);
-		return toAddEdit(role);
+		Map<String, Object> extMap = permissionService.getTree(id);
+		return toAddEditExt(role, extMap);
+	}
+
+	@GetMapping(value = "/show")
+	@ApiOperation(value = "查看角色.")
+	public RestResult<Map<String, Object>> show(@NotBlank String id)
+	{
+		Role role = roleService.getOne(id);
+		Map<String, Object> extMap = permissionService.getTree(id);
+		return toShowExt(role, extMap);
 	}
 
 	@GetMapping(value = "/add")
 	@ApiOperation(value = "添加角色.")
 	public RestResult<Map<String, Object>> add()
 	{
-		Map<String, Object> map = new HashMap<String, Object>();
-		map.put("entity", new Role());
-		return RestResult.ok(map);
+		Map<String, Object> extMap = permissionService.getTree(null);
+		return toAddEditExt(new Role(), extMap);
 	}
 
     @GetMapping(value = "/validate/name")

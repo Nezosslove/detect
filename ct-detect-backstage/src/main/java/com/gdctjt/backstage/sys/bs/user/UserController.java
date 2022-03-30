@@ -1,40 +1,32 @@
 package com.gdctjt.backstage.sys.bs.user;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-
+import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.util.StrUtil;
+import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.sys.bs.dept.Dept;
+import com.gdctjt.backstage.sys.bs.dept.IDeptService;
 import com.gdctjt.backstage.sys.bs.role.IRoleService;
+import com.gdctjt.backstage.sys.bs.userdept.IUserDeptService;
+import com.gdctjt.backstage.sys.bs.userdept.UserDept;
+import com.gdctjt.backstage.sys.bs.userrole.IUserRoleService;
+import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
+import com.gdctjt.core.model.RestResult;
+import com.gdctjt.core.model.ZtreeEntity;
+import com.gdctjt.core.utils.TreeUtil;
+import com.gdctjt.core.utils.Util;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONObject;
-import com.gdctjt.backstage.core.controller.BackController;
-import com.gdctjt.backstage.sys.bs.dept.Dept;
-import com.gdctjt.backstage.sys.bs.dept.IDeptService;
-import com.gdctjt.backstage.sys.bs.userdept.IUserDeptService;
-import com.gdctjt.backstage.sys.bs.userdept.UserDept;
-import com.gdctjt.backstage.sys.bs.userrole.IUserRoleService;
-import com.gdctjt.core.model.GridPageInfo;
-import com.gdctjt.core.model.RestResult;
-import com.gdctjt.core.model.ZtreeEntity;
-import com.gdctjt.core.utils.TreeUtil;
-import com.gdctjt.core.utils.Util;
-
-import cn.hutool.core.collection.CollectionUtil;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-
 import javax.validation.constraints.NotBlank;
+import java.util.*;
 
 /**
  * 用户 controller
@@ -58,7 +50,7 @@ public class UserController extends BackController<User>
 	@Autowired
 	private IRoleService roleService;
 
-	@PostMapping(value = "/list")
+	@GetMapping(value = "/listJson")
 	@ApiOperation(value = "获取用户列表数据.")
 	public RestPageResult list(String search, UserRequest userRequest, GridPageInfo gridPageInfo)
 	{
@@ -107,7 +99,7 @@ public class UserController extends BackController<User>
 	{
 		if(Util.blank.isBlank(password))
 		{
-			password = "123456";
+			password = "ca123456";
 		}
 		String newPassword = PasswordEncoderFactories.createDelegatingPasswordEncoder().encode(password);
 		userService.resetPassword(userIds, newPassword);
@@ -138,7 +130,9 @@ public class UserController extends BackController<User>
 	@ApiOperation(value = "查看用户详细信息.")
 	public RestResult<Map<String, Object>> show(@NotBlank String id)
 	{
-		User user = userService.getOne(id);
+		User u = userService.getOne(id);
+		User user = new User();
+		BeanUtils.copyProperties(u, user);
 		user.setPassword("");
 		Map<String, String> roleInfoMap = userService.getUserRoleInfo(id);
 		user.setRoleNames(roleInfoMap.get("roleName"));
@@ -151,7 +145,9 @@ public class UserController extends BackController<User>
 	@ApiOperation(value = "编辑用户详细信息.")
 	public RestResult<Map<String, Object>> edit(@NotBlank String id)
 	{
-		User user = userService.getOne(id);
+		User u = userService.getOne(id);
+		User user = new User();
+		BeanUtils.copyProperties(u, user);
 		user.setPassword("");
 		Map<String, String> roleInfoMap = userService.getUserRoleInfo(id);
 		user.setRoleIds(roleInfoMap.get("roleId"));
@@ -213,7 +209,7 @@ public class UserController extends BackController<User>
 		return RestResult.ok(userService.validatePhone(phone, id));
 	}
 
-	@GetMapping(value = "validate/employeeNumber")
+	@GetMapping(value = "/validate/employeeNumber")
 	@ApiOperation(value = "验证员工号唯一性.")
 	public RestResult<Boolean> validateEmployeeNumber(String userId, @NotBlank String employeeNumber)
 	{

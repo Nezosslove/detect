@@ -8,9 +8,11 @@ import com.gdctjt.backstage.sys.bs.permission.IPermissionService;
 import com.gdctjt.backstage.sys.bs.userrole.IUserRoleService;
 import com.gdctjt.backstage.sys.bs.userrole.UserRole;
 import com.gdctjt.core.constants.Constant;
+import com.gdctjt.core.model.PermitDetail;
 import com.gdctjt.core.service.BaseService;
 import com.gdctjt.core.utils.Util;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -34,7 +36,9 @@ public class RoleService extends BaseService<Role> implements IRoleService
 	private RoleRepository roleRepository;
 	@Autowired
 	private SecurityResourceInit securityResourceInit;
-
+	@Lazy
+	@Autowired
+	private IPermissionService permissionService;
 	@Autowired
 	private IUserRoleService userRoleService;
 
@@ -278,19 +282,19 @@ public class RoleService extends BaseService<Role> implements IRoleService
 	@Override
 	public Role save(Role role)
 	{
-		String permitStr = role.getPermitStr();
+		List<PermitDetail> permitDetails = role.getPermitDetailList();
 		String userIds = role.getUserIds();
 		Role save = this.saveOrUpdate(role);
 		//移除redis中的角色权限数据
 		this.securityResourceInit.removeRolePermit(role.getId());
-		if (StrUtil.isNotBlank(permitStr))
+		if (Util.blank.isNotBlank(permitDetails))
 		{
-//			// 保存新角色权限
-//			this.permissionService.savePermission(role.getId(), permitStr);
+			// 保存新角色权限
+			permissionService.save(role.getId(), permitDetails);
 		}
 		if (StrUtil.isNotBlank(userIds))
 		{
-			List<String> userIdList =  StrUtil.split(userIds, StrUtil.COMMA);
+			List<String> userIdList = StrUtil.split(userIds, StrUtil.COMMA);
 			//删除角色用户
 			this.userRoleService.removeByRoleId(save.getId());
 			UserRole userRole;

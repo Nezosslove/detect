@@ -13,12 +13,13 @@ import com.gdctjt.backstage.sys.bs.userdept.UserDept;
 import com.gdctjt.backstage.sys.bs.userrole.IUserRoleService;
 import com.gdctjt.backstage.sys.bs.userrole.UserRole;
 import com.gdctjt.core.constants.Constant;
-import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.ZtreeEntity;
 import com.gdctjt.core.service.BaseService;
 import com.gdctjt.core.utils.Util;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -129,61 +130,97 @@ public class UserService extends BaseService<User> implements IUserService
 	//生成模糊搜索条件
 	private String generateFuzzySearchCondition(String search)
 	{
-		StringBuilder condition = new StringBuilder();
+		String finalResult = "";
 		if(Util.blank.isNotBlank(search))
 		{
+			StringBuilder userCondition = new StringBuilder();
+			StringBuilder deptCondition = new StringBuilder();
+			StringBuilder roleCondition = new StringBuilder();
 			String[] arr = search.split(" ");
 			//拼接模糊搜索条件
 			for(String str : arr)
 			{
 				//姓名
-				condition.append(" username LIKE '%");
-				condition.append(str);
-				condition.append("%' OR ");
+				userCondition.append(" username LIKE '%");
+				userCondition.append(str);
+				userCondition.append("%' OR ");
 				//员工号
-				condition.append(" employeeNumber LIKE '%");
-				condition.append(str);
-				condition.append("%' OR ");
+				userCondition.append(" employeeNumber LIKE '%");
+				userCondition.append(str);
+				userCondition.append("%' OR ");
 				//账号
-				condition.append(" loginname LIKE '%");
-				condition.append(str);
-				condition.append("%' OR ");
+				userCondition.append(" loginname LIKE '%");
+				userCondition.append(str);
+				userCondition.append("%' OR ");
 				//手机号
-				condition.append(" phone LIKE '%");
-				condition.append(str);
-				condition.append("%' OR ");
+				userCondition.append(" phone LIKE '%");
+				userCondition.append(str);
+				userCondition.append("%' OR ");
 				//状态
-				condition.append(" `status` LIKE '%");
-				condition.append(str);
-				condition.append("%' OR ");
+				userCondition.append(" `status` LIKE '%");
+				userCondition.append(str);
+				userCondition.append("%' OR ");
 			}
 			//角色、部门模糊搜索字段：名称
 			List<String> columnName = new ArrayList<>();
 			columnName.add("name");
 			//获取部门模糊搜索得出数据
-			List<Dept> deptList = deptService.getSearchData(search, null, null, null, null, columnName);
+			List<Dept> deptList = deptService.getSearchData(search, "", "", null, null, columnName);
 			//获取角色模糊搜索得出数据
-			List<Role> roleList = roleService.getSearchData(search, null, null, null, null, columnName);
-			//模糊搜索得出部门Id列表
-			List<String> deptIdList = deptList.stream().map(Dept::getId).collect(Collectors.toList());
-			//模糊搜索得出角色Id列表
-			List<String> roleIdList = roleList.stream().map(Role::getId).collect(Collectors.toList());
-			//模糊搜索得出部门Id列表对应的用户Id
-			List<String> userIdByDeptId = userDeptService.findUserIdByDeptIdIn(deptIdList);
-			//模糊搜索得出角色Id列表对应的用户Id
-			List<String> userIdByRoleId = userRoleService.findUserIdByRoleIdIn(roleIdList);
-			//按照部门名称所得用户Id查询
-			condition.append(" id IN ");
-			String userIdByDeptIdStr = listConvertToString(userIdByDeptId);
-			condition.append(userIdByDeptIdStr);
-			condition.append(" OR ");
-			//按照角色名称所得用户Id查询
-			condition.append(" id IN ");
-			String userIdByRoleIdStr = listConvertToString(userIdByRoleId);
-			condition.append(userIdByRoleIdStr);
-			condition.append(" ");
+			List<Role> roleList = roleService.getSearchData(search, "", "", null, null, columnName);
+			//生成部门名模糊查询条件
+			if(Util.blank.isNotBlank(deptList))
+			{
+				//模糊搜索得出部门Id列表
+				List<String> deptIdList = deptList.stream().map(Dept::getId).collect(Collectors.toList());
+				//模糊搜索得出部门Id列表对应的用户Id
+				List<String> userIdByDeptId = userDeptService.findUserIdByDeptIdIn(deptIdList);
+				//按照部门名称所得用户Id查询
+				deptCondition.append(" id IN ");
+				String userIdByDeptIdStr = listConvertToString(userIdByDeptId);
+				deptCondition.append(userIdByDeptIdStr);
+			}
+			//生成角色模糊查询条件
+			if(Util.blank.isNotBlank(roleList))
+			{
+				//模糊搜索得出角色Id列表
+				List<String> roleIdList = roleList.stream().map(Role::getId).collect(Collectors.toList());
+				//模糊搜索得出角色Id列表对应的用户Id
+				List<String> userIdByRoleId = userRoleService.findUserIdByRoleIdIn(roleIdList);
+				//按照角色名称所得用户Id查询
+				roleCondition.append(" id IN ");
+				String userIdByRoleIdStr = listConvertToString(userIdByRoleId);
+				roleCondition.append(userIdByRoleIdStr);
+				roleCondition.append(" ");
+			}
+			//用户模糊搜索条件
+			String userConditionTmp = userCondition.toString();
+			//用户模糊搜索条件（去除最后的‘OR’）
+			String userConditionStr = userConditionTmp.length() > 0 ? userConditionTmp.substring(0, userConditionTmp.length() - 3) : userConditionTmp;
+			//部门模糊搜索条件
+			String deptConditionStr = deptCondition.toString();
+			//角色模糊搜索条件
+			String roleConditionStr = roleCondition.toString();
+			StringBuilder midCondition = new StringBuilder();
+			StringBuilder finalCondition = new StringBuilder();
+			midCondition.append(userConditionStr);
+			//只有用户模糊搜索条件和部门模糊搜索条件都非空才在中间加OR
+			if(userConditionStr.length() > 0 && deptConditionStr.length() > 0)
+			{
+				midCondition.append(" OR ");
+			}
+			midCondition.append(deptConditionStr);
+			String midConditionStr = midCondition.toString();
+			finalCondition.append(midConditionStr);
+			//只有中间条件（用户模糊搜索条件和部门模糊搜索条件）和角色模糊搜索条件都非空才在中间加OR
+			if(midConditionStr.length() > 0 && roleConditionStr.length() > 0)
+			{
+				finalCondition.append(" OR ");
+			}
+			finalCondition.append(roleConditionStr);
+			finalResult = finalCondition.toString();
 		}
-		return condition.toString();
+		return finalResult;
 	}
 
 	//生成高级搜索条件
@@ -230,7 +267,7 @@ public class UserService extends BaseService<User> implements IUserService
 			//机构名称
 			if(Util.blank.isNotBlank(userRequest.getDeptName()))
 			{
-				String deptCondition = "`name` LIKE '%" + userRequest.getDeptName() + "%' ";
+				String deptCondition = "name LIKE '%" + userRequest.getDeptName() + "%' AND ";
                 //获取部门搜索得出数据
 				List<Dept> deptList = deptService.getSearchData("", deptCondition, null, null, null, new ArrayList<>());
 				//搜索得出部门Id列表
@@ -246,7 +283,7 @@ public class UserService extends BaseService<User> implements IUserService
 			//角色名称
 			if(Util.blank.isNotBlank(userRequest.getRoleName()))
 			{
-				String roleCondition = "`name` LIKE '%" + userRequest.getRoleName() + "%' ";
+				String roleCondition = "name LIKE '%" + userRequest.getRoleName() + "%'  AND ";
 				//获取角色搜索得出数据
 				List<Role> roleList = roleService.getSearchData("", roleCondition, null, null, null, new ArrayList<>());
 				//搜索得出角色Id列表
@@ -380,6 +417,7 @@ public class UserService extends BaseService<User> implements IUserService
 			}
 			//18：员工号
 			user.setEmployeeNumber(objects[18].toString());
+			resultList.add(user);
 		}
 		return resultList;
 	}
@@ -498,11 +536,11 @@ public class UserService extends BaseService<User> implements IUserService
 	{
 		if (isLock.equals(Constant.operate.YES))
 		{
-			userRepository.updateStatus(userId, Constant.user.ACCOUNT_STATUS_ACTIVE);
+			userRepository.updateStatus(userId, Constant.user.ACCOUNT_STATUS_ENABLE);
 		}
 		else
 		{
-			userRepository.updateStatus(userId, Constant.user.ACCOUNT_STATUS_LOCK);
+			userRepository.updateStatus(userId, Constant.user.ACCOUNT_STATUS_DEACTIVATE);
 		}
 	}
 
@@ -529,7 +567,7 @@ public class UserService extends BaseService<User> implements IUserService
 	@Override
 	public List<User> findByIdList(List<String> idList)
 	{
-		return userRepository.findByIdInAndStatusAndDelFlag(idList, Constant.user.ACCOUNT_STATUS_ACTIVE,
+		return userRepository.findByIdInAndStatusAndDelFlag(idList, Constant.user.ACCOUNT_STATUS_ENABLE,
 				Constant.operate.YES);
 	}
 
