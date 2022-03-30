@@ -1,16 +1,17 @@
 package com.gdctjt.backstage.sys.bs.role;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.gdctjt.backstage.core.entity.DetectEntity;
+import com.gdctjt.core.model.PermitDetail;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.persistence.Transient;
+import java.util.List;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-
-import com.gdctjt.backstage.core.entity.DetectEntity;
-import com.gdctjt.core.model.BaseSortEntity;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
 /**
  * 角色实体
  * @author chenguang
@@ -43,7 +44,7 @@ public class Role extends DetectEntity
 	 * 菜单权限
 	 */
 	@Transient
-	private String permitStr;
+	private List<PermitDetail> permitDetailList;
 
 	@Override
 	public Object toVO()
