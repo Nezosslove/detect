@@ -42,7 +42,7 @@ public enum RestCode {
     WRONG_CREDENTIAL(1005,"账号不存在"),
     WRONG_PASSWORD(1006,"用户名或密码错误"),
     USER_NOT_ACTIVE(1007, "账号仍未激活"),
-    USER_LOCKED(1008, "账号已被锁定"),
+    USER_DEACTIVATE(1008, "账号已被停用"),
     INVALID_PARAM(1009, "参数错误"),
     //树相关操作错误码
   	TREE_REMOVE_FAILURE(650, "删除失败，请重新再试。"),

@@ -7,9 +7,7 @@ package com.gdctjt.core.constants.module;
  */
 public class UserConstant {
 
-	public final String ACCOUNT_STATUS_ACTIVE = "激活";
+	public final String ACCOUNT_STATUS_ENABLE = "启用";
 
-	public final String ACCOUNT_STATUS_UNACTIVE = "未激活";
-
-	public final String ACCOUNT_STATUS_LOCK = "锁定";
+	public final String ACCOUNT_STATUS_DEACTIVATE = "停用";
 }
