@@ -1,16 +1,14 @@
 package com.gdctjt.backstage.sys.bs.userrole;
 
-import java.util.List;
-
+import com.gdctjt.core.repository.IBaseRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
 
-import com.gdctjt.core.repository.IBaseRepository;
+import java.util.List;
 
 /**
  * 用户角色repository
@@ -18,7 +16,6 @@ import com.gdctjt.core.repository.IBaseRepository;
  * @author chenguang
  * @date 2019-09-12 08:54:37
  */
-@Transactional
 @Repository
 public interface UserRoleRepository extends IBaseRepository<UserRole, String>
 {
@@ -103,7 +100,6 @@ public interface UserRoleRepository extends IBaseRepository<UserRole, String>
 	 * @param roleId
 	 *               </p>
 	 */
-	@Transactional
 	@Modifying(clearAutomatically = true)
 	@Query("delete from UserRole where roleId=:roleId")
 	public void removeByRoleIdForHard(@Param("roleId") String roleId);
@@ -115,7 +111,7 @@ public interface UserRoleRepository extends IBaseRepository<UserRole, String>
 	 *         </p>
 	 * @date 2019-10-29 09:42:38
 	 *       </p>
-	 * @param yes
+	 * @param delFlag
 	 * @param ids
 	 * @return
 	 *         </p>
@@ -126,7 +122,6 @@ public interface UserRoleRepository extends IBaseRepository<UserRole, String>
 
 	public List<UserRole> findByRoleIdAndDelFlag(String roleId, String delFlag);
 
-	@Transactional
 	@Modifying(clearAutomatically = true)
 	@Query("delete from UserRole where roleId=:roleId and userId=:userId")
 	public void deleteByUserIdAndRoleId(@Param("userId") String userId, @Param("roleId") String roleId);
@@ -169,7 +164,6 @@ public interface UserRoleRepository extends IBaseRepository<UserRole, String>
 	 * @param
 	 * @return void
 	 */
-	@Transactional
 	@Query(value = "UPDATE ct_sys_user_role SET delFlag = '0' where roleId IN :roleIdList", nativeQuery = true)
 	void removeByRoleIdIn(@Param("roleIdList") List<String> roleIdList);
 
