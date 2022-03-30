@@ -1,7 +1,6 @@
 package com.gdctjt.backstage.sys.bs.user;
 
 import com.gdctjt.backstage.core.service.IBackService;
-import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.ZtreeEntity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -217,4 +216,5 @@ public interface IUserService extends IBackService<User>
 	 * @return List<User>
 	 */
 	List<User> findByUserNameOrPhone(String search);
+
 }
