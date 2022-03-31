@@ -47,4 +47,10 @@ public class DeptAuthorityService extends BaseService<DeptAuthority> implements 
             deptAuthorityRepository.saveAll(deptAuthorityList);
         }
     }
+
+    @Override
+    public List<String> findByParentDeptIdIn(List<String> parentDeptIdList)
+    {
+        return deptAuthorityRepository.findByParentDeptIdIn(parentDeptIdList);
+    }
 }
