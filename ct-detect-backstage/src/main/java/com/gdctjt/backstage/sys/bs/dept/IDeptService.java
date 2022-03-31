@@ -112,7 +112,7 @@ public interface IDeptService extends IBackService<Dept>
 
 
 	/**
-	 * 获取所以子节点Id
+	 * 获取所有子节点Id
 	 * @author houxiaohui
 	 * @date 2022/3/30 15:54
 	 * @param idList
