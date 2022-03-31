@@ -1,0 +1,31 @@
+package com.gdctjt.backstage.sys.bs.deptauthority;
+
+import com.gdctjt.backstage.core.service.IBackService;
+
+import java.util.List;
+
+/**
+ * @author houxiaohui
+ * @date 2022/3/31 8:56
+ */
+public interface IDeptAuthorityService extends IBackService<DeptAuthority>
+{
+    /**
+     * 根据父机构Id获取全部子机构数据Id
+     * @author houxiaohui
+     * @date 2022/3/31 9:29
+     * @param parentDeptId	父机构Id
+     * @return java.util.List<com.gdctjt.backstage.sys.bs.deptauthority.DeptAuthority>
+     */
+    List<String> findByParentDeptId(String parentDeptId);
+
+    /**
+     * 保存
+     * @author houxiaohui
+     * @date 2022/3/31 10:01
+     * @param parentDeptId	父机构Id
+     * @param deptIds	子机构Id
+     * @return void
+     */
+    void batchSave(String parentDeptId, String deptIds);
+}
