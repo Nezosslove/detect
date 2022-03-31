@@ -101,4 +101,22 @@ public interface IDeptService extends IBackService<Dept>
 	 */
 	List<Dept> findByDeptIdIn(List<String> deptIdList);
 
+	/**
+	 * 根据Id获取信息
+	 * @author houxiaohui
+	 * @date 2022/3/30 15:46
+	 * @param id
+	 * @return com.gdctjt.backstage.sys.bs.dept.Dept
+	 */
+	Dept findById(String id);
+
+
+	/**
+	 * 获取所以子节点Id
+	 * @author houxiaohui
+	 * @date 2022/3/30 15:54
+	 * @param idList
+	 * @return java.util.List<java.lang.String>
+	 */
+	List<String> getAllSubId(List<String> idList);
 }
