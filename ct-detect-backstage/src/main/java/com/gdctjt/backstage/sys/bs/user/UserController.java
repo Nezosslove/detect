@@ -37,6 +37,7 @@ import java.util.*;
 @RestController
 @RequestMapping("/sys/bs/user")
 @Api(tags = { "用户模块" })
+@Validated
 public class UserController extends BackController<User>
 {
 	@Autowired
