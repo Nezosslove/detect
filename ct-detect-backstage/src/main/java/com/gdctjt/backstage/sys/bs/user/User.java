@@ -16,6 +16,8 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import org.hibernate.validator.constraints.Length;
+
 /**
  * 用户实体类
  * @author chenguang
@@ -38,6 +40,7 @@ public class User extends DetectEntity implements Cloneable
 
 	@Column(name="loginname",columnDefinition=("varchar(255) COMMENT '登录名.'"))
 	@NotBlank
+	@Length(max = 255, message = "账号过长")
 	private String loginname;
 
 	@Column(name="password",columnDefinition=("varchar(100) COMMENT '密码.'"))
@@ -46,6 +49,7 @@ public class User extends DetectEntity implements Cloneable
 
 	@Column(name="username",columnDefinition=("varchar(255) COMMENT '用户名.'"))
 	@NotBlank
+	@Length(max = 255, message = "姓名过长")
 	private String username;
 
 	@Column(name="phone",columnDefinition=("varchar(20) COMMENT '电话.'"))
@@ -70,6 +74,7 @@ public class User extends DetectEntity implements Cloneable
 	@Column(name="employeeNumber",columnDefinition=("varchar(255) COMMENT '员工号.'"))
 	@ApiModelProperty(value = "员工号")
 	@NotBlank
+	@Length(max = 255, message = "员工号过长")
 	private String employeeNumber;
 
 	@ApiModelProperty(value = "部门Ids")

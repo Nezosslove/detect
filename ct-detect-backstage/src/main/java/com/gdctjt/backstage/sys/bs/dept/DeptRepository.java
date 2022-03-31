@@ -73,4 +73,13 @@ public interface DeptRepository extends IBaseRepository<Dept, String>
 	 */
 	List<Dept> findByIdInAndDelFlag(List<String> deptIdList, String delFlag);
 
+	/**
+	 * 获取指定部门信息
+	 * @author houxiaohui
+	 * @date 2022/3/31 11:21
+	 * @param id	id
+	 * @param delFlag 删除标识
+	 * @return com.gdctjt.backstage.sys.bs.dept.Dept
+	 */
+	Dept findByIdAndDelFlag(String id, String delFlag);
 }

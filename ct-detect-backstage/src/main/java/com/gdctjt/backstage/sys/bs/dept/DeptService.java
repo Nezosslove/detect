@@ -1,6 +1,5 @@
 package com.gdctjt.backstage.sys.bs.dept;
 
-import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.sys.bs.user.User;
 import com.gdctjt.backstage.sys.bs.user.UserRepository;
@@ -10,6 +9,7 @@ import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.ZtreeEntity;
 import com.gdctjt.core.service.BaseService;
 import com.gdctjt.core.utils.TreeUtil;
+import com.gdctjt.core.utils.Util;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -47,6 +47,7 @@ public class DeptService extends BaseService<Dept> implements IDeptService
 		Map<String, Object> map = new HashMap<String, Object>();
 		List<ZtreeEntity> ztreeList = new ArrayList<ZtreeEntity>();
 		ZtreeEntity root = ZtreeEntity.getRoot("机构列表");
+		root.setParentIds("root");
 		root.setNocheck(true);
 		List<Dept> list = deptRepository.findByDelFlagOrderBySortOrderAsc(Constant.operate.YES);
 		for (Dept dept : list)
@@ -166,12 +167,13 @@ public class DeptService extends BaseService<Dept> implements IDeptService
 	@Override
 	public Dept getDept(String id)
 	{
-		Dept dept = this.getOne(id);
+		Dept dept = deptRepository.findByIdAndDelFlag(id, Constant.operate.YES);
 		//获取上级部门
-		Dept parent = this.getOne(dept.getParentId());
-		String parentName = ObjectUtil.isNotNull(parent) ? parent.getName() : "";
-		//设置上级部门名称
-		dept.setParentName(parentName);
+		Dept parent = deptRepository.findByIdAndDelFlag(dept.getParentId(), Constant.operate.YES);
+		if(Util.blank.isNotBlank(parent))
+		{
+			dept.setParentName(parent.getName());
+		}
 		return dept;
 	}
 
@@ -194,6 +196,29 @@ public class DeptService extends BaseService<Dept> implements IDeptService
 	{
 		List<Dept> deptList = deptRepository.findByIdInAndDelFlag(deptIdList, Constant.operate.YES);
 		return deptList;
+	}
+
+	@Override
+	public Dept findById(String id)
+	{
+		return deptRepository.findByIdAndDelFlag(id, Constant.operate.YES);
+	}
+
+	@Override
+	public List<String> getAllSubId(List<String> idList)
+	{
+		List<String> listId = new ArrayList<>();
+		// 查出所有的id信息（如果是树节点就包含子节点id信息）.
+		for(String deptId : idList)
+		{
+			deptId = deptId.trim();
+			List<String> listIdTemp = getListId(deptId);
+			if(Util.blank.isNotBlank(listIdTemp))
+			{
+				listId.addAll(listIdTemp);
+			}
+		}
+		return listId;
 	}
 
 }

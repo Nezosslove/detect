@@ -12,7 +12,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -25,6 +24,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/sys/bs/dept")
 @Api(tags={"部门模块"})
+@Validated
 public class DeptController extends BackController<Dept> 
 {
 
@@ -35,7 +35,7 @@ public class DeptController extends BackController<Dept>
 
     @PostMapping(value = "/getTree")
 	@ApiOperation(value = "获取部门树.")
-	public RestResult<Map<String, Object>> getTree() throws Exception
+	public RestResult<Map<String, Object>> getTree()
 	{
 		Map<String, Object> map = this.deptService.getTree(null);
     	return RestResult.ok(map);
@@ -62,10 +62,14 @@ public class DeptController extends BackController<Dept>
 		Dept dept = new Dept();
 		if(Util.blank.isNotBlank(parentId))
 		{
-			Dept parent = deptService.getOne(parentId);
-			dept.setParentId(parentId);
-			dept.setParentName(parent.getName());
+			Dept parent = deptService.findById(parentId);
+			if(Util.blank.isNotBlank(parent))
+			{
+				dept.setParentId(parentId);
+				dept.setParentName(parent.getName());
+			}
 		}
+		else
 		{
 			dept.setParentId("root");
 		}
@@ -101,17 +105,7 @@ public class DeptController extends BackController<Dept>
 		ids.add(id);
 		if(Util.blank.isNotBlank(ids))
 		{
-			List<String> listId = new ArrayList<>();
-			// 查出所有的id信息（如果是树节点就包含子节点id信息）.
-			for(String deptId : ids)
-			{
-				deptId = deptId.trim();
-				List<String> listIdTemp = getListId(deptId);
-				if(Util.blank.isNotBlank(listIdTemp))
-				{
-					listId.addAll(listIdTemp);
-				}
-			}
+			List<String> listId = deptService.getAllSubId(ids);
 			//删除用户-部门信息
 			userDeptService.removeByDeptId(listId);
 		}
