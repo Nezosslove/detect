@@ -19,7 +19,7 @@ public interface IDeptService extends IBackService<Dept>
 	 * @date 2020年9月26日下午1:19:20</p>
 	 * @return</p>
 	 */
-	Map<String, Object> getTree(String deptIds) throws Exception;
+	Map<String, Object> getTree(String deptIds);
 
 	/**
 	 * 移除部门
@@ -38,14 +38,14 @@ public interface IDeptService extends IBackService<Dept>
 	List<Dept> listDept();
 
 	/**
-	 * 验证部门编码唯一性
+	 * 验证部门名称唯一性
 	 * @author chenguang </p>
 	 * @date 2020年11月29日下午12:15:00</p>
-	 * @param code
+	 * @param name
 	 * @param id
 	 * @return</p>
 	 */
-	Boolean validateCode(String code, String id);
+	Boolean validateName(String name, String id);
 
 	/**
 	 * 根据父节点id查询下面的所有子节点部门id
@@ -64,5 +64,41 @@ public interface IDeptService extends IBackService<Dept>
 	 * @return
 	 */
 	Map<String, Object> getUserTree(String userIds);
+
+	/**
+	 * 获取部门信息
+	 * @author houxiaohui
+	 * @date 2022/3/23 11:44
+	 * @param id	
+	 * @return com.gdctjt.backstage.sys.bs.dept.Dept
+	 */
+	Dept getDept(String id);
+
+	/**
+	 * 获取模糊搜索数据
+	 * @author houxiaohui
+	 * @date 2022/3/24 9:25
+	 * @param search 搜索词
+	 * @param columnName 搜索字段
+	 * @return java.util.List<com.gdctjt.backstage.sys.bs.dept.Dept>
+	 */
+	List<Dept> getSearchData(String search, String condition, String extraCondition, String extraConditionDateName, String orderBy, List<String> columnName);
+
+	/**
+	 * 获取全部部门Id-名称的Map
+	 * @author houxiaohui
+	 * @date 2022/3/24 9:43
+	 * @return java.util.Map<java.lang.String,java.lang.String>
+	 */
+	Map<String, String> getDeptIdAndNameMap(List<String> deptIdList);
+
+	/**
+	 * 获取指定部门信息
+	 * @author houxiaohui
+	 * @date 2022/3/25 14:34
+	 * @param deptIdList	部门Id列表
+	 * @return java.util.List<com.gdctjt.backstage.sys.bs.dept.Dept>
+	 */
+	List<Dept> findByDeptIdIn(List<String> deptIdList);
 
 }

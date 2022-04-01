@@ -198,12 +198,27 @@ public interface IService<T> {
 	Set<String> getSubIds(String parentId, boolean isIncludeCurrentIdFlag);
 	
 	/**
-	 * 校验设备编号/断面编号唯一性
+	 * 校验字段唯一性
 	 * @author houxiaohui
 	 * @date 2021/8/5 9:53
-	 * @param id
-	 * @param number
+	 * @param id id
+	 * @param field 字段名称
+	 * @param fieldValue 字段值
 	 * @return boolean
 	 */
 	boolean validateUnique(String id, String field, String fieldValue);
+
+	/**
+	 * 模糊查询（不分页）
+	 * @author durenniu
+	 * @date 2022-02-23 14:33:05
+	 * @param search
+	 * @param condition
+	 * @param extraCondition
+	 * @param extraConditionDateName
+	 * @param columnName 模糊搜索的字段名
+	 * @return
+	 */
+	List<T> fuzzyQuerySearch(String search, String condition, String extraCondition, String extraConditionDateName, String orderBy, List<String> columnName);
+
 }

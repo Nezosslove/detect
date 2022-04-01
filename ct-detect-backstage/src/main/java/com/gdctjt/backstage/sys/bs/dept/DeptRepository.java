@@ -63,4 +63,14 @@ public interface DeptRepository extends IBaseRepository<Dept, String>
 	@Query("select id from Dept where parentIds like %?1% and delFlag=?2")
 	public List<String> findByParentId(String deptId, String delFlag);
 
+	/**
+	 * 获取指定部门信息
+	 * @author houxiaohui
+	 * @date 2022/3/25 11:35
+	 * @param deptIdList	部门Id列表
+	 * @param delFlag	删除标识
+	 * @return java.util.List<com.gdctjt.backstage.sys.bs.dept.Dept>
+	 */
+	List<Dept> findByIdInAndDelFlag(List<String> deptIdList, String delFlag);
+
 }

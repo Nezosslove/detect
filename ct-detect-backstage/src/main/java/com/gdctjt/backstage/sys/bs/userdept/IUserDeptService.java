@@ -18,7 +18,7 @@ public interface IUserDeptService extends IBackService<UserDept>
 	 * 
 	 * @author chenguang
 	 * @date 2021年7月12日上午10:52:08
-	 * @param deptIds
+	 * @param deptId
 	 * @return
 	 */
 
@@ -47,9 +47,36 @@ public interface IUserDeptService extends IBackService<UserDept>
 	 * 
 	 * @author durenniu
 	 * @date 2022-01-06 11:45:19
-	 * @param id
+	 * @param userId
 	 * @return
 	 */
 	List<UserDept> findByUserId(String userId);
 
+	/**
+	 * 保存用户对应部门信息
+	 * @author houxiaohui
+	 * @date 2022/3/23 14:32
+	 * @param userId	用户Id
+	 * @param deptIds	部门Ids
+	 * @return void
+	 */
+	void saveOrUpdateByUserIdAndDeptIds(String userId, String deptIds);
+
+	/**
+	 * 根据用户Id列表获取用户部门
+	 * @author houxiaohui
+	 * @date 2022/3/25 11:02
+	 * @param userIdList	用户Id列表
+	 * @return java.util.List<com.gdctjt.backstage.sys.bs.userdept.UserDept>
+	 */
+	List<UserDept> findByUserIdIn(List<String> userIdList);
+
+	/**
+	 * 根据部门软删除用户-部门信息
+	 * @author houxiaohui
+	 * @date 2022/3/30 9:14
+	 * @param deptIdList
+	 * @return void
+	 */
+	void removeByDeptId(List<String> deptIdList);
 }

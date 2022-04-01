@@ -67,14 +67,10 @@ public abstract class AbstractCustomProvider implements AuthenticationProvider, 
     }
 
     public void checkAccountStatus(UserDetail userDetail) throws AuthenticationException{
-    	if (userDetail.getStatus().equals(Constant.user.ACCOUNT_STATUS_LOCK))
+    	if (userDetail.getStatus().equals(Constant.user.ACCOUNT_STATUS_DEACTIVATE))
     	{
-    		throw new BadCredentialsException(RestCode.USER_LOCKED.getMessage());
+    		throw new BadCredentialsException(RestCode.USER_DEACTIVATE.getMessage());
     	}
-    	else if (userDetail.getStatus().equals(Constant.user.ACCOUNT_STATUS_UNACTIVE))
-    	{
-    		throw new BadCredentialsException(RestCode.USER_NOT_ACTIVE.getMessage());
-		}
     }
 
     protected abstract Authentication createSuccessAuthentication(Object principal, Authentication authentication, UserDetails user);

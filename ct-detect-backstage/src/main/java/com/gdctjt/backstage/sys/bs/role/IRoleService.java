@@ -73,10 +73,10 @@ public interface IRoleService extends IBackService<Role>
 	 * @author chenguang
 	 * @date 2021年7月4日上午11:58:54
 	 * @param search
-	 * @param buildPageRequest
+	 * @param pageable
 	 * @return
 	 */
-	Page<Role> listJson(String search, Pageable buildPageRequest);
+	Page<Role> listJson(String search, String name, String createBy, String sort, String direction, Pageable pageable);
 
 	/**
 	 * 验证角色名称唯一性
@@ -116,4 +116,31 @@ public interface IRoleService extends IBackService<Role>
 	 */
 	List<Role> findByRoleIds(List<String> roleIdList);
 
+	/**
+	 * 获取全部角色Id-名称的Map
+	 * @author houxiaohui
+	 * @date 2022/3/23 16:24
+	 * @param roleIdList 角色Id列表
+	 * @return java.util.Map<java.lang.String,java.lang.String>
+	 */
+	Map<String, String> getRoleIdAndNameMap(List<String> roleIdList);
+
+	/**
+	 * 获取模糊搜索数据
+	 * @author houxiaohui
+	 * @date 2022/3/24 9:25
+	 * @param search 搜索词
+	 * @param columnName 搜索字段
+	 * @return java.util.List<com.gdctjt.backstage.sys.bs.role.Role>
+	 */
+	List<Role> getSearchData(String search, String condition, String extraCondition, String extraConditionDateName, String orderBy, List<String> columnName);
+
+	/**
+	 * 保存获取更新角色信息
+	 * @author zhangke
+	 * @date 2021/1/18 17:09
+	 * @param role 角色参数
+	 * @return Role
+	 */
+	Role save(Role role);
 }

@@ -1,37 +1,32 @@
 package com.gdctjt.backstage.sys.bs.user;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-
-import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
-import org.springframework.security.crypto.factory.PasswordEncoderFactories;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONObject;
+import cn.hutool.core.collection.CollectionUtil;
+import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.dept.Dept;
 import com.gdctjt.backstage.sys.bs.dept.IDeptService;
+import com.gdctjt.backstage.sys.bs.role.IRoleService;
 import com.gdctjt.backstage.sys.bs.userdept.IUserDeptService;
 import com.gdctjt.backstage.sys.bs.userdept.UserDept;
 import com.gdctjt.backstage.sys.bs.userrole.IUserRoleService;
 import com.gdctjt.core.model.GridPageInfo;
+import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.model.ZtreeEntity;
 import com.gdctjt.core.utils.TreeUtil;
 import com.gdctjt.core.utils.Util;
-
-import cn.hutool.core.collection.CollectionUtil;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.security.crypto.factory.PasswordEncoderFactories;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+import javax.validation.constraints.NotBlank;
+import java.util.*;
 
 /**
  * 用户 controller
@@ -52,19 +47,20 @@ public class UserController extends BackController<User>
 	private IUserDeptService userDeptService;
 	@Autowired
 	private IDeptService deptService;
+	@Autowired
+	private IRoleService roleService;
 
-	@SuppressWarnings("deprecation")
-	@PostMapping(value = "list")
+	@GetMapping(value = "/listJson")
 	@ApiOperation(value = "获取用户列表数据.")
-	public RestResult<Map<String, Object>> list(String deptId, GridPageInfo gridPageInfo)
+	public RestPageResult list(String search, UserRequest userRequest, GridPageInfo gridPageInfo)
 	{
-		Map<String, Object> map = new HashMap<String, Object>();
-		map.putAll(redisDictionaryUtil.getDictionaryMap(Arrays.asList("accountStatus")));
-		Page<User> page = userService.listJson(deptId, buildPageRequest(gridPageInfo));
-		return toListPage(page, map, true);
+		Page<User> page = userService.listJson(search, userRequest, gridPageInfo.getSort(), gridPageInfo.getDirection(), buildPageRequest(gridPageInfo));
+		Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
+		fieldNameAndDictValueMap.put("accountStatus", "accountStatus");
+		return toList(page, fieldNameAndDictValueMap);
 	}
 
-	@PostMapping(value = "getDeptTree")
+	@PostMapping(value = "/getDeptTree")
 	@ApiOperation(value = "获取部门树.")
 	public RestResult<Map<String, Object>> getTree(String deptIds) throws Exception
 	{
@@ -97,13 +93,17 @@ public class UserController extends BackController<User>
 		return RestResult.ok(map);
 	}
 
-	@PostMapping("resetPwd")
+	@PostMapping("/resetPwd")
 	@ApiOperation(value = "重置密码.")
-	public RestResult<String> resetPwd(String userId)
+	public RestResult<String> resetPwd(@NotBlank String userIds, @NotBlank String password)
 	{
-		String password = PasswordEncoderFactories.createDelegatingPasswordEncoder().encode("123456");
-		userService.resetPassword(userId, password);
-		return RestResult.ok();
+		if(Util.blank.isBlank(password))
+		{
+			password = "ca123456";
+		}
+		String newPassword = PasswordEncoderFactories.createDelegatingPasswordEncoder().encode(password);
+		userService.resetPassword(userIds, newPassword);
+		return toOpSuccess();
 	}
 
 	@SuppressWarnings("deprecation")
@@ -126,66 +126,71 @@ public class UserController extends BackController<User>
 		return RestResult.ok();
 	}
 
-	@SuppressWarnings("deprecation")
-	@PostMapping("show")
+	@GetMapping("/show")
 	@ApiOperation(value = "查看用户详细信息.")
-	public RestResult<Map<String, Object>> show(String id)
+	public RestResult<Map<String, Object>> show(@NotBlank String id)
 	{
-		Map<String, Object> map = new HashMap<String, Object>();
-		map.putAll(redisDictionaryUtil.getDictionaryMap(Arrays.asList("accountStatus", "sex")));
-		User user = userService.getOne(id);
+		User u = userService.getOne(id);
+		User user = new User();
+		BeanUtils.copyProperties(u, user);
 		user.setPassword("");
-		return toFormPage(user, map);
+		Map<String, String> roleInfoMap = userService.getUserRoleInfo(id);
+		user.setRoleNames(roleInfoMap.get("roleName"));
+		Map<String, String> deptInfoMap = userService.getUserDeptInfo(id);
+		user.setDeptNames(deptInfoMap.get("deptName"));
+		return toShow(user);
 	}
 
-	@SuppressWarnings("deprecation")
-	@PostMapping("edit")
+	@GetMapping("/edit")
 	@ApiOperation(value = "编辑用户详细信息.")
-	public RestResult<Map<String, Object>> edit(String id)
+	public RestResult<Map<String, Object>> edit(@NotBlank String id)
 	{
-		Map<String, Object> map = new HashMap<String, Object>();
-		map.putAll(redisDictionaryUtil.getDictionaryMap(Arrays.asList("accountStatus", "sex")));
-		User user = userService.getOne(id);
+		User u = userService.getOne(id);
+		User user = new User();
+		BeanUtils.copyProperties(u, user);
 		user.setPassword("");
-		return toFormPage(user, map);
+		Map<String, String> roleInfoMap = userService.getUserRoleInfo(id);
+		user.setRoleIds(roleInfoMap.get("roleId"));
+		user.setRoleNames(roleInfoMap.get("roleName"));
+		Map<String, String> deptInfoMap = userService.getUserDeptInfo(id);
+		user.setDeptIds(deptInfoMap.get("deptId"));
+		user.setDeptNames(deptInfoMap.get("deptName"));
+		Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
+		fieldNameAndDictValueMap.put("accountStatus", "accountStatus");
+		Map<String, Object> extMap = new HashMap<>();
+		//部门信息
+		extMap.putAll(deptService.getTree(deptInfoMap.get("deptId")));
+		extMap.put("roleList", roleService.listRole());
+		return toAddEditExt(user, fieldNameAndDictValueMap, extMap);
 	}
 
-	@SuppressWarnings("deprecation")
-	@PostMapping("add")
+	@GetMapping("/add")
 	@ApiOperation(value = "新增用户详细信息.")
-	public RestResult<Map<String, Object>> add(String id)
+	public RestResult<Map<String, Object>> add()
 	{
-		Map<String, Object> map = new HashMap<String, Object>();
-		map.putAll(redisDictionaryUtil.getDictionaryMap(Arrays.asList("accountStatus", "sex")));
-		return toFormPage(new User(), map);
+		Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
+		fieldNameAndDictValueMap.put("accountStatus", "accountStatus");
+		Map<String, Object> extMap = new HashMap<>();
+		//部门信息
+		extMap.putAll(deptService.getTree(null));
+		return toAddEditExt(new User(), fieldNameAndDictValueMap, extMap);
 	}
 
-	@SuppressWarnings("static-access")
-	@PostMapping(value = "save")
+	@PostMapping(value = "/save")
 	@ApiOperation(value = "保存或更新用户信息.")
-	public RestResult<String> save(@RequestBody Map<String, Object> map)
+	public RestResult<String> save(@Validated @RequestBody User user)
 	{
-		String deptId = (String) map.get("deptId");
-		boolean addFlag = true;
-		User user = JSON.parseObject(new JSONObject().toJSONString(map.get("user")), User.class);
-		if (Util.blank.isNotBlank(user.getId()))
-		{
-			addFlag = false;
-		}
-		user = userService.save(user);
-		if (addFlag)
-		{
-			UserDept userDept = new UserDept();
-			userDept.setUserId(user.getId());
-			userDept.setDeptId(deptId);
-			userDeptService.saveOrUpdate(userDept);
-		}
-		return RestResult.ok();
+		String deptIds = user.getDeptIds();
+		String roleIds = user.getRoleIds();
+		user = userService.saveOrUpdate(user);
+		userDeptService.saveOrUpdateByUserIdAndDeptIds(user.getId(), deptIds);
+		userRoleService.saveOrUpdateByUserIdAndRoleIds(user.getId(), roleIds);
+		return toOpSuccess();
 	}
 
-	@PostMapping(value = "validate/loginname")
+	@GetMapping(value = "/validate/loginname")
 	@ApiOperation(value = "验证用户名唯一性.")
-	public RestResult<Boolean> validateLoginname(String loginname, String id)
+	public RestResult<Boolean> validateLoginname(@NotBlank String loginname, String id)
 	{
 		return RestResult.ok(userService.validateLoginname(loginname, id));
 	}
@@ -197,11 +202,18 @@ public class UserController extends BackController<User>
 		return RestResult.ok(userService.validateEmail(email, id));
 	}
 
-	@PostMapping(value = "validate/phone")
+	@GetMapping(value = "/validate/phone")
 	@ApiOperation(value = "验证手机号码唯一性.")
-	public RestResult<Boolean> validatePhone(String phone, String id)
+	public RestResult<Boolean> validatePhone(@NotBlank String phone, String id)
 	{
 		return RestResult.ok(userService.validatePhone(phone, id));
+	}
+
+	@GetMapping(value = "/validate/employeeNumber")
+	@ApiOperation(value = "验证员工号唯一性.")
+	public RestResult<Boolean> validateEmployeeNumber(String userId, @NotBlank String employeeNumber)
+	{
+		return RestResult.ok(userService.validateEmployeeNumber(userId, employeeNumber));
 	}
 
 	@PostMapping("showFromPersonal")
@@ -213,17 +225,18 @@ public class UserController extends BackController<User>
 		return RestResult.ok(user);
 	}
 
-	@PostMapping(value = "remove")
+	@PostMapping(value = "/remove")
 	@ApiOperation(value = "删除用户信息.")
-	public RestResult<String> remove(@RequestBody List<String> userIds)
+	public RestResult<String> remove(@NotBlank String userIds)
 	{
 		if (Util.blank.isNotBlank(userIds))
 		{
 			this.userService.removeByIdIn(userIds); // 删除用户数据
-			this.userRoleService.removeByUserIds(userIds); // 删除用户角色数据
-			this.userDeptService.removeByUserIds(userIds); // 删除用户部门数据
+			List<String> userIdList = Arrays.asList(userIds.split(StrUtil.COMMA));
+			this.userRoleService.removeByUserIds(userIdList); // 删除用户角色数据
+			this.userDeptService.removeByUserIds(userIdList); // 删除用户部门数据
 		}
-		return RestResult.ok("删除成功");
+		return toOpSuccess();
 	}
 
 	@PostMapping(value = "getUserRoleCodes")

@@ -1,10 +1,9 @@
 package com.gdctjt.backstage.sys.bs.userrole;
 
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
 import java.util.stream.Collectors;
 
+import cn.hutool.core.util.StrUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -16,6 +15,7 @@ import com.gdctjt.backstage.sys.bs.user.User;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.service.BaseService;
 import com.gdctjt.core.utils.Util;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * 用户角色service
@@ -38,25 +38,28 @@ public class UserRoleService extends BaseService<UserRole> implements IUserRoleS
 		return userRoleRepository.findByUserIdAndDelFlag(userId, delFlag);
 	}
 
+	@Transactional
 	@Override
 	public void saveOrUpdateByUserIdAndRoleIds(String userId, String roleIds)
 	{
 		// 删除原关联
-		this.userRoleRepository.removeByUserIdForHard(userId);
+		this.userRoleRepository.removeByUserId(userId);
 		List<Object> listRoleId = new ArrayList<Object>();
 		securityResourceInit.removeRoleUser(userId);
 		if (Util.blank.isNotBlank(roleIds))
 		{
 			String[] roleIdsArr = roleIds.split(",");
 			// 新增关联
+			List<UserRole> userRoleList = new ArrayList<>();
 			for (String roleId : roleIdsArr)
 			{
 				UserRole userRole = new UserRole();
 				userRole.setRoleId(roleId);
 				userRole.setUserId(userId);
 				listRoleId.add(roleId);
-				this.userRoleRepository.save(userRole);
+				userRoleList.add(userRole);
 			}
+			userRoleRepository.saveAll(userRoleList);
 			securityResourceInit.addRoleUser(userId, listRoleId);
 		}
 	}
@@ -95,13 +98,14 @@ public class UserRoleService extends BaseService<UserRole> implements IUserRoleS
 		{
 			String[] userIdsArr = userIds.split(",");
 			// 新增关联
+			List<UserRole> userRoleList = new ArrayList<>();
 			for (String userId : userIdsArr)
 			{
 				UserRole userRole = new UserRole();
 				userRole.setRoleId(roleId);
 				userRole.setUserId(userId);
-				this.userRoleRepository.save(userRole);
 			}
+			userRoleRepository.saveAll(userRoleList);
 		}
 	}
 
@@ -155,5 +159,53 @@ public class UserRoleService extends BaseService<UserRole> implements IUserRoleS
 	public List<UserRole> findByRoleIdIn(List<String> roleIdList)
 	{
 		return this.userRoleRepository.findByRoleIdInAndDelFlag(roleIdList, Constant.operate.YES);
+	}
+
+	@Override
+	public List<String> findUserIdByRoleIdIn(List<String> roleIdList)
+	{
+		return userRoleRepository.findUserIdByRoleIdInAndDelFlag(roleIdList, Constant.operate.YES);
+	}
+
+	@Override
+	public List<UserRole> findByUserIdIn(List<String> userIdList)
+	{
+		return userRoleRepository.findByUserIdInAndDelFlag(userIdList, Constant.operate.YES);
+	}
+
+	@Transactional
+	@Override
+	public void removeByRoleIdIn(String roleIds)
+	{
+		String[] arr = roleIds.split(StrUtil.COMMA);
+		List<String> roleIdList = Arrays.asList(arr);
+		userRoleRepository.removeByRoleIdIn(roleIdList);
+	}
+
+
+	@Override
+	public void removeByRoleId(String roleId)
+	{
+		userRoleRepository.removeByRoleId(roleId);
+	}
+
+	@Override
+	public void saveList(List<UserRole> userRoleList)
+	{
+		userRoleRepository.saveAll(userRoleList);
+	}
+
+	@Override
+	public Map<String, List<String>> getUserIdRoleIdsMap(List<String> userIds)
+	{
+		List<UserRole> userRoleList = userRoleRepository.findByUserIdInAndDelFlag(userIds, Constant.operate.YES);
+		Map<String, List<UserRole>> userIdEntityMap = userRoleList.stream().collect(Collectors.groupingBy(UserRole::getUserId));
+		Map<String, List<String>> map = new HashMap<>();
+		for(Map.Entry<String, List<UserRole>> entry : userIdEntityMap.entrySet())
+		{
+			List<String> list = entry.getValue().stream().map(UserRole::getRoleId).collect(Collectors.toList());
+			map.put(entry.getKey(), list);
+		}
+		return map;
 	}
 }
