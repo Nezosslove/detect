@@ -1,12 +1,15 @@
 package com.gdctjt.core.utils;
 
+import org.springframework.beans.BeanWrapper;
+import org.springframework.beans.BeanWrapperImpl;
+
 import java.beans.PropertyDescriptor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
+import java.time.LocalDateTime;
+import java.util.*;
 
 /**
  * 反射工具类
@@ -39,10 +42,17 @@ public class ReflectUtil {
 	 * @throws Exception
 	 */
 	
-	public String getString(Object obj, String fieldName) throws Exception
+	public String getString(Object obj, String fieldName)
 	{
 		String result = "";
-		Object value = getValue(obj, fieldName);
+		Object value = null;
+		try{
+			value = getValue(obj, fieldName);
+		}
+		catch (Exception e)
+		{
+			e.printStackTrace();
+		}
 		if(Util.blank.isNotBlank(value))
 		{
 			if(value.getClass().getSimpleName().equals("Date"))
@@ -333,5 +343,64 @@ public class ReflectUtil {
         }
         return null;
 	}
+	/**
+	 * 获取需要忽略的属性（不忽略数值型字段信息）.
+	 * @author liyuci
+	 * @date 2022-03-20 14:45:57
+	 * @param source
+	 * @return
+	 */
+	public String[] getNullPropertyNamesWithoutNumeric(Object source)
+	{
+		final BeanWrapper src = new BeanWrapperImpl(source);
+		PropertyDescriptor[] pds = src.getPropertyDescriptors();
+		Set<String> emptyNames = new HashSet<>();
+		for(PropertyDescriptor pd : pds)
+		{
+			Object srcValue = src.getPropertyValue(pd.getName());
+			// 不能被忽略的字段
+			if(pd.getPropertyType().getName().equals(BigDecimal.class.getName())
+					|| pd.getPropertyType().getName().equals(Double.class.getName())
+					|| pd.getPropertyType().getName().equals(Long.class.getName())
+					|| pd.getPropertyType().getName().equals(Integer.class.getName()))
+			{
+				continue;
+			}
+			// 此处判断可根据需求修改
+			if (srcValue == null && pd.getName() != null)
+			{
+				emptyNames.add(pd.getName());
+			}
+		}
+		String[] result = new String[emptyNames.size()];
+		String[] re = emptyNames.toArray(result);
+		return re;
+	}
 
+	/**
+	 * 获取日期值.
+	 * @author liyuci
+	 * @date 2022-03-20 09:45:16
+	 * @param obj
+	 * @param fieldName
+	 * @return
+	 */
+	public LocalDateTime getLocalDateTime(Object obj, String fieldName)
+	{
+		LocalDateTime result = null;
+		Object value;
+		try
+		{
+			value = getValue(obj, fieldName);
+			if(Util.blank.isNotBlank(value))
+			{
+				result = (LocalDateTime)value;
+			}
+		}
+		catch(Exception e)
+		{
+			e.printStackTrace();
+		}
+		return result;
+	}
 }

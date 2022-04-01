@@ -15,8 +15,18 @@ import java.util.stream.Collectors;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 
+import cn.hutool.core.bean.BeanUtil;
+import com.gdctjt.backstage.core.entity.RevisePosition;
+import com.gdctjt.backstage.core.util.BaseUtils;
+import com.gdctjt.backstage.events.ReviseEvent;
+import com.gdctjt.backstage.reviseconfig.fieldmetadata.FieldMetadata;
+import com.gdctjt.backstage.reviseconfig.fieldmetadata.IFieldMetadataService;
+import com.gdctjt.backstage.reviseconfig.reviserecord.IReviseRecordService;
+import com.gdctjt.backstage.reviseconfig.reviserecord.ReviseRecord;
+import com.gdctjt.core.service.IService;
 import org.hibernate.proxy.HibernateProxy;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Page;
 
 import com.gdctjt.backstage.sys.bs.dictionary.Dictionary;
@@ -50,6 +60,12 @@ public abstract class BackController<T> extends BaseController<T>
 	private RedisUtil redisUtil;
 	@Autowired
 	private IDictionaryService dictionaryService;
+	@Autowired
+	private IFieldMetadataService fieldMetadataService;
+	@Autowired
+	private IReviseRecordService reviseRecordService;
+	@Autowired
+	private ApplicationEventPublisher applicationEventPublisher;
 	
 	/**
 	 *
@@ -969,5 +985,259 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return map;
 	}
+
+// ---------------------痕迹处理Start-----------------------
+	/**
+	 * 获取带默认值的实体信息.
+	 * @author liyuci
+	 * @date 2022-03-19 09:33:49
+	 * @return
+	 */
+	@SuppressWarnings("unchecked")
+	public T getDefaultValueEntity()
+	{
+		Object obj = null;
+		Class<?> clazz = getEntityClass(null, null, false);
+		if(BaseUtils.blank.isNotBlank(clazz))
+		{
+			// 获取有默认值的元数据信息
+			Map<String, String> fieldNameAndDefaultValueMap = getMetadataFieldNameAndDefaultValueMap(clazz.getSimpleName());
+			if(BaseUtils.blank.isNotBlank(fieldNameAndDefaultValueMap))
+			{
+				try
+				{
+					// 实例化对象信息
+					obj = clazz.newInstance();
+					// 通过反射设置对象字段的默认值信息
+					for(Map.Entry<String, String> map : fieldNameAndDefaultValueMap.entrySet())
+					{
+						if(BaseUtils.reflect.isExistField(obj.getClass(), map.getKey())
+								&& BaseUtils.blank.isNotBlank(map.getValue()))
+						{
+							BaseUtils.reflect.setProperty(obj, map.getKey(), map.getValue());
+						}
+					}
+				}
+				catch(Exception e)
+				{
+					e.printStackTrace();
+				}
+			}
+		}
+		return (T)obj;
+	}
+
+	/**
+	 * 获取元数据的默认值信息.
+	 * @author liyuci
+	 * @date 2022-03-18 17:49:23
+	 * @param type		类名.
+	 * @return
+	 */
+	private Map<String, String> getMetadataFieldNameAndDefaultValueMap(String type)
+	{
+		// 1、在缓存中查看相关的默认值数据信息，Key：ReviseMetadata:AppName:类名:defaults
+		Map<String, String> fieldNameAndDefaultValueMap = BaseUtils.reviseCache.getFieldNameAndDefaultValueMap(BaseUtils.appContext.getAppName(), type);
+		// 2、如果缓存中不存在，就去数据库中查找相关数据信息
+		if(BaseUtils.blank.isBlank(fieldNameAndDefaultValueMap))
+		{
+			fieldNameAndDefaultValueMap = this.fieldMetadataService.getFieldNameAndDefaultValueMap(type);
+		}
+		return fieldNameAndDefaultValueMap;
+	}
+
+	/**
+	 * 保存修订记录（留痕）.
+	 * @author liyuci
+	 * @date 2022-03-19 11:08:40
+	 * @param entity
+	 * @return
+	 */
+	@SuppressWarnings("unchecked")
+	public T revise(Object entity)
+	{
+		Object obj = null;
+		// 1、是否为首次保存
+		String id = null;
+		if(BaseUtils.blank.isNotBlank(entity)
+				&& BaseUtils.reflect.isExistField(entity.getClass(), Constant.field.FIELD_ID))
+		{
+			try
+			{
+				id = BaseUtils.reflect.getString(entity, Constant.field.FIELD_ID);
+			}
+			catch(Exception e)
+			{
+				e.printStackTrace();
+			}
+		}
+
+		// 2、获取上一次历史数据信息
+		Object latestRevise = null;
+		if(BaseUtils.blank.isNotBlank(id))
+		{
+			String type = entity.getClass().getSimpleName();
+			latestRevise = getLatestRevise(type, id, entity.getClass());
+		}
+
+		// 3、保存业务数据信息.
+		obj = saveOrUpdate(entity);
+
+		// 4、异步处理
+		ReviseEvent reviseEvent = new ReviseEvent(this, latestRevise, obj, getUserId(), getUserName());
+		this.applicationEventPublisher.publishEvent(reviseEvent);
+		return (T)obj;
+	}
+
+	/**
+	 * 保存业务数据信息.
+	 * @author liyuci
+	 * @date 2022-03-19 14:35:13
+	 * @param entity
+	 * @return
+	 */
+	@SuppressWarnings({"rawtypes", "unchecked"})
+	private Object saveOrUpdate(Object entity)
+	{
+		if(BaseUtils.blank.isNotBlank(entity))
+		{
+			String type = entity.getClass().getSimpleName();
+			// 1、保存到数据库
+			IService service = (IService)BaseUtils.appContext.getBean(toLowerCaseFirstOne(type) + "Service");
+			if(BaseUtils.blank.isNotBlank(service))
+			{
+				entity = service.saveOrUpdateWithNumeric(entity);
+			}
+
+			// 2、保存到缓存，Key：ReviseObj:AppName:类名:业务id，一般缓存两天即可
+			BaseUtils.reviseCache.saveOrUpdateLastesReviseObj(BaseUtils.appContext.getAppName(), entity, 24*2*60*60L);
+		}
+		return entity;
+	}
+
+	/**
+	 * 获取上一次历史数据信息.
+	 * @author liyuci
+	 * @date 2022-03-19 14:40:00
+	 * @param type
+	 * @param id
+	 * @return
+	 */
+	@SuppressWarnings("rawtypes")
+	private Object getLatestRevise(String type, String id, Class<?> clazz)
+	{
+		// 1、从缓存中获取，Key：ReviseObj:AppName:类名:业务id
+		Object obj = BaseUtils.reviseCache.getLastesReviseObj(BaseUtils.appContext.getAppName(), type, id);
+
+		// 2、从数据库中获取
+		if(BaseUtils.blank.isBlank(obj))
+		{
+			IService service = (IService)BaseUtils.appContext.getBean(toLowerCaseFirstOne(type) + "Service");
+			if(BaseUtils.blank.isNotBlank(service))
+			{
+				obj = service.getOne(id);
+			}
+		}
+		return obj;
+	}
+
+	/**
+	 * 首字母转小写.
+	 * @author liyuci
+	 * @date 2022-03-19 15:07:19
+	 * @param type
+	 * @return
+	 */
+	private String toLowerCaseFirstOne(String type)
+	{
+		if(Character.isLowerCase(type.charAt(0)))
+		{
+			return type;
+		}
+		else
+		{
+			return (new StringBuilder()).append(Character.toLowerCase(type.charAt(0))).append(type.substring(1)).toString();
+		}
+	}
+
+	/**
+	 * 获取编辑/查看的修订信息（哪些字段有修订）.
+	 * @author liyuci
+	 * @date 2022-03-20 17:24:35
+	 * @param id
+	 * @return
+	 */
+	public Map<String, Object> getEditShowReviseMap(String id)
+	{
+		Map<String, Object> reviseFieldNamesMap = new HashMap<>();
+		Class<?> clazz = getEntityClass(null, null, false);
+		String type = "";
+		List<String> listFieldName = new ArrayList<>();
+		if(BaseUtils.blank.isNotBlank(clazz))
+		{
+			type = clazz.getSimpleName();
+			listFieldName = this.reviseRecordService.listFieldName(type, id);
+		}
+		reviseFieldNamesMap.put("type", type);
+		reviseFieldNamesMap.put("reviseFieldNames", listFieldName);
+		return reviseFieldNamesMap;
+	}
+
+	/**
+	 * 获取修订信息，包括修订位置信息和修订记录信息.
+	 * @author liyuci
+	 * @date 2022-03-20 17:52:44
+	 * @param type
+	 * @param id
+	 * @param fieldName
+	 * @return
+	 */
+	public Map<String, Object> getReviseMap(String type, String id, String fieldName)
+	{
+		Map<String, Object> reviseMap = new HashMap<>();
+		// 修订位置信息：
+		List<RevisePosition> listRevisePosition = getListRevisePosition(type, fieldName);
+		// 修订记录信息：
+		List<ReviseRecord> listReviseRecord = this.reviseRecordService.listReviseRecord(type, id, fieldName);
+		reviseMap.put("revisePositionList", listRevisePosition);
+		reviseMap.put("reviseRecordList", listReviseRecord);
+		return reviseMap;
+	}
+
+	/**
+	 * 获取修订位置信息.
+	 * @author liyuci
+	 * @date 2022-03-21 10:35:53
+	 * @param type
+	 * @param fieldName
+	 * @return
+	 */
+	private List<RevisePosition> getListRevisePosition(String type, String fieldName)
+	{
+		List<RevisePosition> listRevisePosition = new ArrayList<>();
+		// 1、从缓存中获取
+		List<FieldMetadata> listFieldMetadata = BaseUtils.reviseCache.getListFieldMetadata(BaseUtils.appContext.getAppName(), type, fieldName);
+
+		// 2、从数据库中获取
+		if(BaseUtils.blank.isBlank(listFieldMetadata))
+		{
+			listFieldMetadata = this.fieldMetadataService.listByTypeAndFieldName(type, fieldName);
+		}
+
+		if(BaseUtils.blank.isNotBlank(listFieldMetadata))
+		{
+			RevisePosition revisePosition = null;
+			for(FieldMetadata fieldMetadata : listFieldMetadata)
+			{
+				revisePosition = new RevisePosition();
+				BeanUtil.copyProperties(fieldMetadata, revisePosition);
+				listRevisePosition.add(revisePosition);
+			}
+		}
+		return listRevisePosition;
+	}
+
+	// ---------------------痕迹处理End-----------------------
+
 
 }
