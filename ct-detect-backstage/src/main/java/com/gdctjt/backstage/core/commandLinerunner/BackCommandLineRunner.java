@@ -2,6 +2,7 @@ package com.gdctjt.backstage.core.commandLinerunner;
 
 import javax.annotation.Resource;
 
+import com.gdctjt.backstage.core.commandLinerunner.init.MetadataRunner;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,6 +27,8 @@ public class BackCommandLineRunner implements CommandLineRunner
 	private SecurityResourceInit securityResourceInit;
 	@Autowired
 	private DictionaryResourceInit dictionaryResourceInit;
+	@Autowired
+	private MetadataRunner metadataRunner;
 
 	@Resource
 	private ApplicationArguments arguments;
@@ -85,6 +88,10 @@ public class BackCommandLineRunner implements CommandLineRunner
 		securityResourceInit.storeMenu();
 
 		LOGGER.info("权限数据初始化完成。");
+
+		LOGGER.info("生成痕迹元数据信息初始化。。。。。");
+		this.metadataRunner.run();
+		LOGGER.info("生成痕迹元数据信息完成。");
 	}
 
 }

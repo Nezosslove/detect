@@ -1,0 +1,48 @@
+package com.gdctjt.backstage.reviseconfig.reviserecord;
+
+import com.gdctjt.backstage.core.entity.DetectEntity;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Table;
+import java.time.LocalDateTime;
+
+/**
+ * 修订记录.
+ * @author liyuci
+ * @date 2022-03-20 08:54:22
+ */
+@Data
+@EqualsAndHashCode(callSuper = true)
+@Entity
+@Table(name = "sys_revise_record")
+@SuppressWarnings("serial")
+public class ReviseRecord extends DetectEntity
+{
+	
+	@Column(name="fieldName", columnDefinition=("varchar(200) COMMENT '字段名称.'"))
+  	private String fieldName;
+	@Column(name="objId", columnDefinition=("varchar(64) COMMENT '业务id.'"))
+	private String objId;
+	@Column(name="type", columnDefinition=("varchar(200) COMMENT '业务类型/类名.'"))
+	private String type;
+	@Column(name = "reviseDate", columnDefinition = ("datetime COMMENT '修订日期'"), nullable = false)
+	private LocalDateTime reviseDate;
+	@Column(name="reviseUserId", columnDefinition=("varchar(64) COMMENT '修订人id.'"))
+	private String reviseUserId;
+	@Column(name="reviseUserName", columnDefinition=("varchar(200) COMMENT '修订人名称.'"))
+	private String reviseUserName;
+	@Column(name="reviseBefore", columnDefinition=("varchar(200) COMMENT '修订前值.'"))
+	private String reviseBefore;
+	@Column(name="reviseAfter", columnDefinition=("varchar(200) COMMENT '修订后值.'"))
+	private String reviseAfter;
+	
+	@Override
+	public Object toVO()
+	{
+		return null;
+	}
+
+}

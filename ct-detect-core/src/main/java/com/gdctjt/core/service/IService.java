@@ -221,4 +221,13 @@ public interface IService<T> {
 	 */
 	List<T> fuzzyQuerySearch(String search, String condition, String extraCondition, String extraConditionDateName, String orderBy, List<String> columnName);
 
+	/**
+	 * 更新或保存对象（就算字段为空也不忽略数值型字段信息）.
+	 * @author liyuci
+	 * @date 2022-03-20 14:41:32
+	 * @param t
+	 * @return
+	 */
+	T saveOrUpdateWithNumeric(T t);
+
 }
