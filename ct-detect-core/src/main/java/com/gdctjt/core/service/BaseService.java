@@ -23,6 +23,7 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
 
 import org.apache.commons.lang3.reflect.FieldUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -1199,5 +1200,40 @@ public class BaseService<T> implements IService<T>
 		return list;
 	}
 
+	@Override
+	public T saveOrUpdateWithNumeric(T t)
+	{
+		Class<? super T> clazz = getClazz();
+		// 若存在sortorder字段，对该字段填入值
+		try {
+			// 存在sortOrder字段
+			if (Util.reflect.isExistField(clazz, Constant.field.FIELD_SORTORDER))
+			{
+				Long sortOrder = Util.reflect.getLong(t, Constant.field.FIELD_SORTORDER);
+				if (Util.blank.isBlank(sortOrder) || sortOrder == 0)
+				{
+					Util.reflect.setProperty(t, Constant.field.FIELD_SORTORDER, nextSortOrder());
+				}
+			}
+			String id = Util.reflect.getString(t, Constant.field.FIELD_ID);
+			// 不为空则将传过来的对象字段赋值给根据id查出的对象
+			if (Util.blank.isNotBlank(id))
+			{
+				T oldT = this.baseRepository.findById(id).get();
+				String[] propertyNames = Util.reflect.getNullPropertyNamesWithoutNumeric(t);
+				BeanUtils.copyProperties(t, oldT, propertyNames);
+				return this.baseRepository.save(oldT);
+			}
+			else
+			{
+				return this.baseRepository.save(t);
+			}
+		}
+		catch (Exception e)
+		{
+			log.error(e.getMessage());
+		}
+		return null;
+	}
 
 }
