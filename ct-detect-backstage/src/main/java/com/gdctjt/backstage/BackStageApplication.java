@@ -27,9 +27,8 @@ import springfox.documentation.swagger2.annotations.EnableSwagger2;
 @EnableKnife4j
 @EnableSwagger2
 @EnableAsync
-@EnableFeignClients(basePackages = {"com.gdctjt.feign.activiti"})
 @SpringBootApplication(scanBasePackages = { "com.gdctjt.backstage", "com.gdctjt.feign.config",
-		"com.gdctjt.core", "com.gdctjt.redis", "com.gdctjt.feign.activiti"})
+		"com.gdctjt.core", "com.gdctjt.redis"})
 // 开启日志记录功能
 @ServletComponentScan(basePackages = {"com.gdctjt.core.filter"})
 public class BackStageApplication
