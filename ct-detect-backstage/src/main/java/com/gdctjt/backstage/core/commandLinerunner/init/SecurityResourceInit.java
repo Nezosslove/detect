@@ -119,7 +119,7 @@ public class SecurityResourceInit
 	 *         </p>
 	 * @date 2021年4月29日下午14:38:40
 	 *       </p>
-	 * @param userId
+	 * @param needToRefresh
 	 * @throws Exception
 	 * </p>
 	 */
@@ -166,7 +166,6 @@ public class SecurityResourceInit
 	 * 
 	 * @author chenguang
 	 * @date 2018-07-01 19:30:29
-	 * @param permissions
 	 * @throws Exception
 	 * @throws IllegalArgumentException
 	 * @throws IllegalAccessException
@@ -295,7 +294,7 @@ public class SecurityResourceInit
 	 *         </p>
 	 * @date 2020年12月3日上午8:33:14
 	 *       </p>
-	 * @param resourceId
+	 * @param menuId
 	 * </p>
 	 */
 	public void removeMenu(String menuId)
@@ -384,7 +383,7 @@ public class SecurityResourceInit
 	 *         </p>
 	 * @date 2019-09-02 21:57:36
 	 *       </p>
-	 * @param ids
+	 * @param id
 	 *            </p>
 	 */
 	public void removeRolePermit(String id)

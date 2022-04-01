@@ -1,12 +1,14 @@
 package com.gdctjt.backstage.sys.bs.userdept;
 
-import java.util.List;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.service.BaseService;
+import com.gdctjt.core.utils.Util;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 用户部门service
@@ -44,4 +46,36 @@ public class UserDeptService extends BaseService<UserDept> implements IUserDeptS
 		return userDeptRepository.findByUserId(userId);
 	}
 
+	@Transactional
+	@Override
+	public void saveOrUpdateByUserIdAndDeptIds(String userId, String deptIds)
+	{
+		userDeptRepository.removeByUserId(userId);
+		if(Util.blank.isNotBlank(deptIds))
+		{
+			List<UserDept> userDeptList = new ArrayList<>();
+			String[] deptIdArr = deptIds.split(",");
+			for(String deptId : deptIdArr)
+			{
+				UserDept userDept = new UserDept();
+				userDept.setUserId(userId);
+				userDept.setDeptId(deptId);
+				userDeptList.add(userDept);
+			}
+			userDeptRepository.saveAll(userDeptList);
+		}
+	}
+
+	@Override
+	public List<UserDept> findByUserIdIn(List<String> userIdList)
+	{
+		return userDeptRepository.findByUserIdInAndDelFlag(userIdList, Constant.operate.YES);
+	}
+
+	@Transactional
+	@Override
+	public void removeByDeptId(List<String> deptIdList)
+	{
+		userDeptRepository.removeByDeptId(deptIdList);
+	}
 }

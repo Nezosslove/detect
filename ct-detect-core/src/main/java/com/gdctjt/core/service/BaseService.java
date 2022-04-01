@@ -23,6 +23,7 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
 
 import org.apache.commons.lang3.reflect.FieldUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -1052,10 +1053,10 @@ public class BaseService<T> implements IService<T>
 		{
 			Class<? super T> clazz = getClazz();
 			String className = clazz.getSimpleName();
-			// 判断查询的类是否包含有设备编号字段
-			boolean isIncludeNumber = Util.reflect.isExistField(clazz, field);
+			// 判断查询的类是否包含有字段
+			boolean isIncludeField = Util.reflect.isExistField(clazz, field);
 			Object object = new Object();
-			if(Util.blank.isNotBlank(id) && isIncludeNumber)
+			if(Util.blank.isNotBlank(id) && isIncludeField)
 			{
 				Query query = em.createQuery("select count(*) from " + className + " o where o." + field + "=:" + field + " and o.id!=:id and o.delFlag=:delFlag");
 				query.setParameter(field, fieldValue);
@@ -1063,7 +1064,7 @@ public class BaseService<T> implements IService<T>
 				query.setParameter(Constant.field.FIELD_DELFLAG, Constant.operate.YES);
 				object = query.getSingleResult();
 			}
-			else if(Util.blank.isBlank(id) && isIncludeNumber)
+			else if(Util.blank.isBlank(id) && isIncludeField)
 			{
 				Query query = em.createQuery("select count(*) from " + className + " o where o." + field + "=:" + field + " and o.delFlag=:delFlag");
 				query.setParameter(field, fieldValue);
@@ -1085,6 +1086,154 @@ public class BaseService<T> implements IService<T>
 			}
 		}
 		return result;
+	}
+
+	@SuppressWarnings("static-access")
+	public Page executeSqlForPage(String querySql, String countSql, Pageable pageable)
+	{
+		List<?> list = new ArrayList<>();
+		Object obj = new Object();
+		EntityManager em = getEntityManager();
+		try {
+			if (Util.blank.isNotBlank(querySql)) {
+				Query query = em.createNativeQuery(querySql);
+				query.setFirstResult(pageable.getPageNumber() * pageable.getPageSize());
+				query.setMaxResults(pageable.getPageSize());
+				list = query.getResultList();
+				Query countQuery = em.createNativeQuery(countSql);
+				obj = countQuery.getSingleResult();
+			}
+		} catch (Exception e) {
+			log.error(e.getMessage());
+		} finally {
+			EntityManagerFactoryUtils.closeEntityManager(em);
+		}
+		Number num = (Number) obj;
+		PageImpl pageImpl = new PageImpl(list, pageable, num.longValue());
+		return pageImpl;
+	}
+
+	@SuppressWarnings({ "unchecked", "rawtypes" })
+	@Override
+	public List<T> fuzzyQuerySearch(String search, String condition, String extraCondition, String extraConditionDateName, String orderBy, List<String> columnName)
+	{
+		EntityManager em = null;
+		List<T> list = new ArrayList<>();
+		try {
+			em = getEntityManager();
+			Class<? super T> tClass = getClazz();
+			Class clazz = null;
+			String className = tClass.getTypeName();
+			clazz = Class.forName(className);
+			Field[] declaredFields = FieldUtils.getAllFields(tClass); // 反射获取当前模块的实体类
+			// 兼容不传输列信息的展示，即对listGridColumnInfo进行判断
+//			List<String> columnName = new ArrayList<>();
+//			if (Util.blank.isNotBlank(Util.request.getRequest().getParameter("listGridColumnInfo"))) {
+//				columnName = Arrays.asList(Util.request.getRequest().getParameter("listGridColumnInfo").split(","));
+//			}
+			// 判断查询的类是否包含有delFlag字段
+			boolean isIncludeDelFlag = Util.reflect.isExistField(clazz, Constant.field.FIELD_DELFLAG);
+			String delFlagHql = " 1=1 and ";
+			if (isIncludeDelFlag) {
+				delFlagHql = " delFlag=:delFlag and ";
+			}
+			StringBuffer hql = new StringBuffer();
+			hql.append("from ").append(className).append(" where ").append(delFlagHql).append(condition);
+			if (Util.blank.isNotBlank(search))
+			{
+				String[] searchArray = search.split(" ");
+				hql.append("(");
+				for (Field field : declaredFields)
+				{// 只有string类型的字段才能进行模糊匹配
+					if (field.getType() == String.class && columnName.contains(field.getName()) && !field.isAnnotationPresent(Transient.class)) {
+						for (int i = 0; i < searchArray.length; i++)
+						{
+							hql.append(field.getName()).append(" like:").append(field.getName()).append(i).append(" or ");
+						}
+					}
+				}
+				hql = new StringBuffer(hql.substring(0, hql.length() - 3));
+				hql.append(")");
+			}
+			else
+			{
+				hql = new StringBuffer(hql.substring(0, hql.length() - 5));
+			}
+			if (Util.blank.isNotBlank(extraCondition))
+			{// 额外的查询条件不为空
+				hql = new StringBuffer(setExtraCondition(hql.toString(), extraConditionDateName, extraCondition));
+			}
+			// 排序
+			if(Util.blank.isNotBlank(orderBy))
+			{
+				hql.append(orderBy);
+			}
+			Query listJsonQuery = em.createQuery(hql.toString());
+			if (isIncludeDelFlag)
+			{
+				listJsonQuery.setParameter(Constant.field.FIELD_DELFLAG, Constant.operate.YES);
+			}
+			if (Util.blank.isNotBlank(search))
+			{
+				String[] searchArray = search.split(" ");
+				for (Field field : declaredFields)
+				{// 只有string类型的字段才能进行模糊匹配
+					if (field.getType() == String.class && columnName.contains(field.getName()) && !field.isAnnotationPresent(Transient.class))
+					{
+						for (int i = 0; i < searchArray.length; i++)
+						{
+							String str = searchArray[i];
+							listJsonQuery.setParameter(field.getName() + i, "%" + str + "%");
+						}
+					}
+				}
+			}
+			list = listJsonQuery.getResultList();
+		}
+		catch (ClassNotFoundException e)
+		{
+			log.error(e.getMessage());
+		}
+		finally {
+			EntityManagerFactoryUtils.closeEntityManager(em);
+		}
+		return list;
+	}
+
+	@Override
+	public T saveOrUpdateWithNumeric(T t)
+	{
+		Class<? super T> clazz = getClazz();
+		// 若存在sortorder字段，对该字段填入值
+		try {
+			// 存在sortOrder字段
+			if (Util.reflect.isExistField(clazz, Constant.field.FIELD_SORTORDER))
+			{
+				Long sortOrder = Util.reflect.getLong(t, Constant.field.FIELD_SORTORDER);
+				if (Util.blank.isBlank(sortOrder) || sortOrder == 0)
+				{
+					Util.reflect.setProperty(t, Constant.field.FIELD_SORTORDER, nextSortOrder());
+				}
+			}
+			String id = Util.reflect.getString(t, Constant.field.FIELD_ID);
+			// 不为空则将传过来的对象字段赋值给根据id查出的对象
+			if (Util.blank.isNotBlank(id))
+			{
+				T oldT = this.baseRepository.findById(id).get();
+				String[] propertyNames = Util.reflect.getNullPropertyNamesWithoutNumeric(t);
+				BeanUtils.copyProperties(t, oldT, propertyNames);
+				return this.baseRepository.save(oldT);
+			}
+			else
+			{
+				return this.baseRepository.save(t);
+			}
+		}
+		catch (Exception e)
+		{
+			log.error(e.getMessage());
+		}
+		return null;
 	}
 
 }

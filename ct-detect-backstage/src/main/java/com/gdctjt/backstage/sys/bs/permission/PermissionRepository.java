@@ -91,8 +91,18 @@ public interface PermissionRepository extends IBaseRepository<Permission, String
 	 * @param delFlag
 	 * @return </p>
 	 */
-	public List<Permission> findByRoleIdInAndDelFlag(List<String> roleIds, String delFlag);
+	List<Permission> findByRoleIdInAndDelFlag(List<String> roleIds, String delFlag);
 
-	public List<Permission> findByDelFlagAndResourceDataIdContaining(String yes, String btnStr);
+	List<Permission> findByDelFlagAndResourceDataIdContaining(String yes, String btnStr);
 
+	/**
+	 * 根据用户Id删除权限
+	 * @author houxiaohui
+	 * @date 2022/3/28 16:13
+	 * @param roleIdList
+	 * @return void
+	 */
+	@Modifying
+	@Query(value = "UPDATE ct_sys_permission SET delFlag = '0' where roleId IN :roleIdList", nativeQuery = true)
+	void removeByRoleIdIn(@Param("roleIdList") List<String> roleIdList);
 }

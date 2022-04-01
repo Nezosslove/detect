@@ -1,12 +1,12 @@
 package com.gdctjt.backstage.sys.bs.user;
 
-import java.util.List;
-
+import com.gdctjt.backstage.core.service.IBackService;
+import com.gdctjt.core.model.ZtreeEntity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
-import com.gdctjt.backstage.core.service.IBackService;
-import com.gdctjt.core.model.ZtreeEntity;
+import java.util.List;
+import java.util.Map;
 
 /**
  * 用户接口
@@ -39,11 +39,10 @@ public interface IUserService extends IBackService<User>
 	 * @author chenguang
 	 * @date 2021年7月12日上午10:41:57
 	 * @param search
-	 * @param deptId
-	 * @param buildPageRequest
+	 * @param
 	 * @return
 	 */
-	Page<User> listJson(String deptId, Pageable buildPageRequest);
+	Page<User> listJson(String search, UserRequest userRequest, String sort, String direction, Pageable pageable);
 
 	/**
 	 * 查询所有用户
@@ -59,7 +58,7 @@ public interface IUserService extends IBackService<User>
 	 * @date 2020-06-01 16:19:21 </p>
 	 * @param userIds </p>
 	 */
-	void removeByIdIn(List<String> userIds);
+	void removeByIdIn(String userIds);
 
 	/**
 	 * 验证用户名唯一性
@@ -98,7 +97,7 @@ public interface IUserService extends IBackService<User>
 	 * @param user
 	 * @return</p>
 	 */
-	User save(User user);
+	void save(User user);
 
 	/**
 	 * 根据删除标识查询用户
@@ -119,10 +118,10 @@ public interface IUserService extends IBackService<User>
 
 	/**
 	 * 重置密码
-	 * @param userId
+	 * @param userIds
 	 * @param password
 	 */
-	void resetPassword(String userId, String password);
+	void resetPassword(String userIds, String password);
 
 	/**
 	 * 账户锁定/解除锁定
@@ -179,5 +178,43 @@ public interface IUserService extends IBackService<User>
 	 * @return
 	 */
 	List<ZtreeEntity> getRoleUserTree(String roleIds, String userIds, Boolean nocheck);
+
+	/**
+	 * 获取指定用户的角色信息
+	 * @author houxiaohui
+	 * @date 2022/3/25 14:29
+	 * @param userId	用户Id
+	 * @return java.lang.String
+	 */
+	Map<String, String> getUserRoleInfo(String userId);
+
+	/**
+	 * 获取指定用户的单位信息
+	 * @author houxiaohui
+	 * @date 2022/3/25 14:30
+	 * @param userId	用户Id
+	 * @return java.lang.String
+	 */
+	Map<String, String> getUserDeptInfo(String userId);
+
+	/**
+	 * 验证员工号唯一
+	 * @author houxiaohui
+	 * @date 2022/3/28 13:51
+	 * @param userId	用户名
+	 * @param employeeNumber	员工号
+	 * @return java.lang.Boolean
+	 */
+	Boolean validateEmployeeNumber(String userId, String employeeNumber);
+
+
+	/**
+	 * 获取用户列表信息
+	 * @author zhangke
+	 * @date 2021/8/11 15:24
+	 * @param search 姓名或手机号
+	 * @return List<User>
+	 */
+	List<User> findByUserNameOrPhone(String search);
 
 }

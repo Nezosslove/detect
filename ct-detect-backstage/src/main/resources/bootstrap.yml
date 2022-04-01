@@ -9,10 +9,10 @@ spring:
     nacos:
       discovery:
         server-addr: nacos-headless.nacos.svc.cluster.local:8848
-        namespace: template
+        namespace: detect
       config:
         server-addr: ${spring.cloud.nacos.discovery.server-addr}
-        namespace: template
+        namespace: detect
         file-extension: yml
         shared-dataids: application-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
   profiles:

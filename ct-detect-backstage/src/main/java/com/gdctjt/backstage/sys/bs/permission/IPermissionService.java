@@ -58,7 +58,7 @@ public interface IPermissionService extends IBackService<Permission>
 	 * @date 2019-10-29 09:46:31 </p>
 	 * @param id </p>
 	 */
-	void removeByRoleId(String id);
+	void removeByRoleId(String roleIds);
 
 	/**
 	 * 更新权限信息

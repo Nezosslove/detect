@@ -1,12 +1,12 @@
 package com.gdctjt.backstage.sys.bs.userrole;
 
-import java.util.List;
-
+import com.gdctjt.backstage.core.service.IBackService;
+import com.gdctjt.backstage.sys.bs.user.User;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
-import com.gdctjt.backstage.core.service.IBackService;
-import com.gdctjt.backstage.sys.bs.user.User;
+import java.util.List;
+import java.util.Map;
 
 /**
  * 用户角色接口
@@ -146,4 +146,57 @@ public interface IUserRoleService extends IBackService<UserRole>
 	 */
 	List<UserRole> findByRoleIdIn(List<String> roleIdList);
 
+	/**
+	 * 获取指定角色对应的用户Id
+	 * @author houxiaohui
+	 * @date 2022/3/24 16:02
+	 * @param roleIdList	角色Id列表
+	 * @return java.util.List<java.lang.String>
+	 */
+	List<String> findUserIdByRoleIdIn(List<String> roleIdList);
+
+	/**
+	 * 根据用户Id列表获取用户角色
+	 * @author houxiaohui
+	 * @date 2022/3/25 10:58
+	 * @param userIdList	用户Id列表
+	 * @return java.util.List<com.gdctjt.backstage.sys.bs.userrole.UserRole>
+	 */
+	List<UserRole> findByUserIdIn(List<String> userIdList);
+
+	/**
+	 * 删除指定roleId数据
+	 * @author houxiaohui
+	 * @date 2022/3/28 16:51
+	 * @param roleIds
+	 * @return void
+	 */
+	void removeByRoleIdIn(String roleIds);
+
+	/**
+	 * 删除指定roleId数据
+	 * @author houxiaohui
+	 * @date 2022/3/29 9:48
+	 * @param roleId
+	 * @return void
+	 */
+	void removeByRoleId(String roleId);
+
+	/**
+	 * 保存列表数据
+	 * @author houxiaohui
+	 * @date 2022/3/29 9:50
+	 * @param userRoleList
+	 * @return void
+	 */
+	void saveList(List<UserRole> userRoleList);
+
+	/**
+	 *
+	 * @author houxiaohui
+	 * @date 2022/3/29 9:54
+	 * @param userIds
+	 * @return java.util.Map<java.lang.String,java.util.List<java.lang.String>>
+	 */
+	Map<String, List<String>> getUserIdRoleIdsMap(List<String> userIds);
 }

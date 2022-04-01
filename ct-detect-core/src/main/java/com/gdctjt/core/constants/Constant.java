@@ -1,12 +1,7 @@
 package com.gdctjt.core.constants;
 
-import com.gdctjt.core.constants.module.AuthorityConstant;
-import com.gdctjt.core.constants.module.DictionaryConstant;
-import com.gdctjt.core.constants.module.FieldConstant;
-import com.gdctjt.core.constants.module.FileConstant;
-import com.gdctjt.core.constants.module.GatewayConstant;
-import com.gdctjt.core.constants.module.OperateConstant;
-import com.gdctjt.core.constants.module.UserConstant;
+import com.gdctjt.core.constants.module.*;
+import com.gdctjt.core.utils.EntityConstant;
 
 /**
  * 静态常量
@@ -28,6 +23,13 @@ public class Constant {
    public final static UserConstant user = new UserConstant();
 
    public final static GatewayConstant gateway = new GatewayConstant();
+
+   public final static SortDirection sortDirection = new SortDirection();
+
+   /**
+    * 实体常量.
+    */
+   public static EntityConstant entity = new EntityConstant();
 
    /**
     * 特殊，用于gateway请求鉴权中心feign携带token

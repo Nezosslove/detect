@@ -1,21 +1,21 @@
 package com.gdctjt.backstage.sys.bs.dept;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.RestController;
-
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.userdept.IUserDeptService;
-import com.gdctjt.core.enums.RestCode;
 import com.gdctjt.core.model.RestResult;
+import com.gdctjt.core.model.ZtreeEntity;
+import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+import javax.validation.constraints.NotBlank;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * 部门controller
@@ -33,72 +33,97 @@ public class DeptController extends BackController<Dept>
 	@Autowired
 	private IUserDeptService userDeptService;
 
-    @PostMapping(value = "getTree")
+    @PostMapping(value = "/getTree")
 	@ApiOperation(value = "获取部门树.")
-	public RestResult<Map<String, Object>> getTree(String deptIds) throws Exception
+	public RestResult<Map<String, Object>> getTree() throws Exception
 	{
-		Map<String, Object> map = this.deptService.getTree(deptIds);
+		Map<String, Object> map = this.deptService.getTree(null);
     	return RestResult.ok(map);
 	}
 
-    @PostMapping(value = "show")
+    @GetMapping(value = "/show")
 	@ApiOperation(value = "查看部门.")
-	public RestResult<Map<String, Object>> show(String id)
+	public RestResult<Map<String, Object>> show(@NotBlank String id)
 	{
-    	Map<String, Object> map = new HashMap<String, Object>();
-    	map.put("entity", deptService.getOne(id));
-    	return RestResult.ok(map);
+    	return toShow(deptService.getDept(id));
 	}
 
-    @PostMapping(value = "edit")
+    @GetMapping(value = "/edit")
 	@ApiOperation(value = "编辑部门.")
-	public RestResult<Map<String, Object>> edit(String id)
+	public RestResult<Map<String, Object>> edit(@NotBlank String id)
 	{
-    	Map<String, Object> map = new HashMap<String, Object>();
-    	map.put("entity", deptService.getOne(id));
-    	return RestResult.ok(map);
+    	return toAddEdit(deptService.getDept(id));
 	}
 
-    @PostMapping(value = "add")
+    @GetMapping(value = "/add")
 	@ApiOperation(value = "新增部门.")
-	public RestResult<Map<String, Object>> add()
+	public RestResult<Map<String, Object>> add(String parentId)
 	{
-    	Map<String, Object> map = new HashMap<String, Object>();
-    	map.put("entity", new Dept());
-    	return RestResult.ok(map);
+		Dept dept = new Dept();
+		if(Util.blank.isNotBlank(parentId))
+		{
+			Dept parent = deptService.getOne(parentId);
+			dept.setParentId(parentId);
+			dept.setParentName(parent.getName());
+		}
+		{
+			dept.setParentId("root");
+		}
+    	return toAddEdit(dept);
 	}
 
-	@PostMapping(value = "save")
-	@ApiOperation(value = "保存或更新角色信息.")
-	public RestResult<Map<String, Object>> save(@RequestBody Dept role)
+	@PostMapping(value = "/save")
+	@ApiOperation(value = "保存或更新部门信息.")
+	public RestResult<Map<String, Object>> save(@RequestBody @Validated Dept dept)
 	{
-		role = this.deptService.saveOrUpdate(role);
+		dept = this.deptService.saveOrUpdate(dept);
 		Map<String, Object> map = new HashMap<String, Object>();
-		map.put("treeNode", role.toZtree());
-		map.put("entity", role);
+		map.put("treeNode", dept.toZtree());
+		map.put("entity", dept);
 		return RestResult.ok(map);
 	}
 
-	@PostMapping(value = "validate/code")
-	@ApiOperation(value = "验证部门编码唯一性.")
-	public RestResult<Boolean> validateCode(String code, String id)
+	@PostMapping(value = "/validate/name")
+	@ApiOperation(value = "验证部门名称唯一性.")
+	public RestResult<Boolean> validateCode(String name, String id)
 	{
-		return RestResult.ok(deptService.validateCode(code,id));
+		return RestResult.ok(deptService.validateName(name, id));
 	}
 
-	@PostMapping(value = "remove")
+	@PostMapping(value = "/remove")
 	@ResponseBody
 	@ApiOperation(value = "删除部门信息.")
 	public RestResult<String> remove(String id)
 	{
-		if(this.userDeptService.countByDeptIdIn(Arrays.asList(id)) != 0)
+		//获取子部门Id
+		List<String> ids = deptService.findByParentId(id);
+		//全部部门Id
+		ids.add(id);
+		if(Util.blank.isNotBlank(ids))
 		{
-			return RestResult.failure(RestCode.USER_DEPT_EXIT);
+			List<String> listId = new ArrayList<>();
+			// 查出所有的id信息（如果是树节点就包含子节点id信息）.
+			for(String deptId : ids)
+			{
+				deptId = deptId.trim();
+				List<String> listIdTemp = getListId(deptId);
+				if(Util.blank.isNotBlank(listIdTemp))
+				{
+					listId.addAll(listIdTemp);
+				}
+			}
+			//删除用户-部门信息
+			userDeptService.removeByDeptId(listId);
 		}
-		else
-		{
-			this.deptService.removeById(id);              //删除部门
-			return RestResult.ok();
-		}
+		//软删除全部部门
+		this.deptService.removeByIds(ids);
+		return toOpSuccess();
+	}
+
+	@PostMapping(value = "/dragDrop")
+	@ApiOperation(value = "拖拽菜单信息")
+	public RestResult dragDrop(ZtreeEntity ztreeEntity)
+	{
+		return RestResult.moveTreeNode(dragDropTree(ztreeEntity));
 	}
 }
