@@ -101,19 +101,31 @@ public class UserService extends BaseService<User> implements IUserService
 		for(User user : list)
 		{
 			List<String> roleIds = userIdRoleIdListMap.get(user.getId());
-			List<String> roleNames = new ArrayList<>();
-			for(String roleId : roleIds)
+			if(Util.blank.isNotBlank(roleIds))
 			{
-				roleNames.add(roleIdAndNameMap.get(roleId));
+				List<String> roleNames = new ArrayList<>();
+				for(String roleId : roleIds)
+				{
+					if(Util.blank.isNotBlank(roleIdAndNameMap.get(roleId)))
+					{
+						roleNames.add(roleIdAndNameMap.get(roleId));
+					}
+				}
+				user.setRoleNames(roleNames.stream().collect(Collectors.joining(",")));
 			}
-			user.setRoleNames(roleNames.stream().collect(Collectors.joining(",")));
 			List<String> deptIds = userIdDeptIdListMap.get(user.getId());
-			List<String> deptNames = new ArrayList<>();
-			for(String deptId : deptIds)
+			if(Util.blank.isNotBlank(deptIds))
 			{
-				deptNames.add(deptIdAndNameMap.get(deptId));
+				List<String> deptNames = new ArrayList<>();
+				for(String deptId : deptIds)
+				{
+					if(Util.blank.isNotBlank(deptIdAndNameMap.get(deptId)))
+					{
+						deptNames.add(deptIdAndNameMap.get(deptId));
+					}
+				}
+				user.setDeptNames(deptNames.stream().collect(Collectors.joining(",")));
 			}
-			user.setDeptNames(deptNames.stream().collect(Collectors.joining(",")));
 		}
 	}
 
@@ -384,7 +396,10 @@ public class UserService extends BaseService<User> implements IUserService
 			//7：密码
 			user.setPassword("");
 			//8：手机号
-			user.setPhone(objects[8].toString());
+			if(Util.blank.isNotBlank(objects[8]))
+			{
+				user.setPhone(objects[8].toString());
+			}
 			//9：性别
 			if(Util.blank.isNotBlank(objects[9]))
 			{
