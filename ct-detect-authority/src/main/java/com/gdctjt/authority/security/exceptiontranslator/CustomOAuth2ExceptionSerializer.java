@@ -29,6 +29,10 @@ public class CustomOAuth2ExceptionSerializer extends StdSerializer<CustomOAuth2E
 		{
 			gen.writeObject(RestResult.failure(RestCode.WRONG_PASSWORD));
 		}
+		else if(exception.getMessage().equals(RestCode.USER_DEACTIVATE.getMessage()))
+		{
+			gen.writeObject(RestResult.failure(RestCode.USER_DEACTIVATE));
+		}
 		else
 		{
 			RestResult<String> restResult = RestResult.failure(RestCode.LOGIN_FAILURE);
