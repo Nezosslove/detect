@@ -164,7 +164,8 @@ public interface UserRoleRepository extends IBaseRepository<UserRole, String>
 	 * @param
 	 * @return void
 	 */
-	@Query(value = "UPDATE ct_sys_user_role SET delFlag = '0' where roleId IN :roleIdList", nativeQuery = true)
+	@Modifying
+	@Query(value = "UPDATE ct_sys_user_role SET delFlag = '0' where roleId IN :roleIdList AND delFlag = '1'", nativeQuery = true)
 	void removeByRoleIdIn(@Param("roleIdList") List<String> roleIdList);
 
 	/**
