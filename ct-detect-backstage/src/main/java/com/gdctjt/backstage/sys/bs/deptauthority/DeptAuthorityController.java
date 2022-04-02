@@ -8,10 +8,7 @@ import io.swagger.annotations.ApiOperation;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
 import java.util.List;
@@ -53,9 +50,9 @@ public class DeptAuthorityController extends BackController<DeptAuthority>
 
     @PostMapping("/save")
     @ApiOperation(value = "保存")
-    public RestResult save(String parentDeptId, String deptIds)
+    public RestResult save(@RequestBody @Validated DeptAuthorityVO deptAuthorityVO)
     {
-        deptAuthorityService.batchSave(parentDeptId, deptIds);
+        deptAuthorityService.batchSave(deptAuthorityVO.parentDeptId, deptAuthorityVO.getDeptIds());
         return toOpSuccess();
     }
 }

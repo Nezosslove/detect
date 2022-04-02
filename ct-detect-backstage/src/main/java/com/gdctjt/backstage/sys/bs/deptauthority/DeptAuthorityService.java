@@ -28,16 +28,15 @@ public class DeptAuthorityService extends BaseService<DeptAuthority> implements 
 
     @Transactional
     @Override
-    public void batchSave(String parentDeptId, String deptIds)
+    public void batchSave(String parentDeptId, List<String> deptIds)
     {
         //先删除旧数据
         deptAuthorityRepository.removeByParentDeptId(parentDeptId);
         //保存新数据
         if(Util.blank.isNotBlank(deptIds))
         {
-            String[] deptIdArr = deptIds.split(StrUtil.COMMA);
             List<DeptAuthority> deptAuthorityList = new ArrayList<>();
-            for(String deptId : deptIdArr)
+            for(String deptId : deptIds)
             {
                 DeptAuthority deptAuthority = new DeptAuthority();
                 deptAuthority.setParentDeptId(parentDeptId);
