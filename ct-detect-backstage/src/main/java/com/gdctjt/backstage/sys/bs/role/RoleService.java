@@ -185,14 +185,19 @@ public class RoleService extends BaseService<Role> implements IRoleService
 	//生成SQL
 	private List<String> generateSQL(String search, String name, String createBy, String sort, String direction)
 	{
+		//生成SQL过程：SELECT/SELECT COUNT(*) + FROM表名 + 模糊搜索条件 + 高级搜索条件 + 排序条件
 		StringBuilder condition = new StringBuilder(" FROM ct_sys_role WHERE ");
 		//模糊搜索条件
 		String fuzzySearchCondition = generateFuzzySearchCondition(search);
 		condition.append(fuzzySearchCondition);
+		if(fuzzySearchCondition.length() > 0)
+		{
+			condition.append(" AND ");
+		}
 		//高级搜索条件
 		String advancedSearchCondition = generateAdvancedSearchCondition(name, createBy);
 		condition.append(advancedSearchCondition);
-		if(fuzzySearchCondition.length() > 0 || advancedSearchCondition.length() > 0)
+		if(advancedSearchCondition.length() > 0)
 		{
 			condition.append(" AND ");
 		}
