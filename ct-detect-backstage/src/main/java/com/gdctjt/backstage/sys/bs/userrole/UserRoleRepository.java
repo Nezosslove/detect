@@ -158,10 +158,10 @@ public interface UserRoleRepository extends IBaseRepository<UserRole, String>
 	List<UserRole> findByUserIdInAndDelFlag(List<String> userIdList, String delFlag);
 
 	/**
-	 * 删除指定roleId数据
+	 * 删除指定roleIdList数据
 	 * @author houxiaohui
 	 * @date 2022/3/28 16:48
-	 * @param
+	 * @param roleIdList
 	 * @return void
 	 */
 	@Modifying
