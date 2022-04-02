@@ -175,11 +175,9 @@ public class UserRoleService extends BaseService<UserRole> implements IUserRoleS
 
 	@Transactional
 	@Override
-	public void removeByRoleIdIn(String roleIds)
+	public void removeByRoleIdIn(List<String> roleIds)
 	{
-		String[] arr = roleIds.split(StrUtil.COMMA);
-		List<String> roleIdList = Arrays.asList(arr);
-		userRoleRepository.removeByRoleIdIn(roleIdList);
+		userRoleRepository.removeByRoleIdIn(roleIds);
 	}
 
 

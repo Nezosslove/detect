@@ -222,20 +222,17 @@ public class PermissonService extends BaseService<Permission> implements IPermis
 
 	@Transactional
 	@Override
-	public void removeByRoleId(String roleIds)
+	public void removeByRoleId(List<String> roleIds)
 	{
-		String[] arr = roleIds.split(StrUtil.COMMA);
-		//roleId列表
-		List<String> roleIdList = Arrays.asList(arr);
 		//获取roleId列表对应的权限
-		List<Permission> permissionList = permissionRepository.findByRoleIdInAndDelFlag(roleIdList, Constant.operate.YES);
+		List<Permission> permissionList = permissionRepository.findByRoleIdInAndDelFlag(roleIds, Constant.operate.YES);
 		//按roleId分组
 		Map<String, List<Permission>> map = permissionList.stream().collect(Collectors.groupingBy(Permission::getRoleId));
 		for(Map.Entry<String, List<Permission>> entry : map.entrySet())
 		{
 			securityResourceInit.removePermissionRole(entry.getKey(), entry.getValue());
 		}
-		permissionRepository.removeByRoleIdIn(roleIdList);
+		permissionRepository.removeByRoleIdIn(roleIds);
 	}
 
 	private List<Permission> findAllByRoleId(String roleId)

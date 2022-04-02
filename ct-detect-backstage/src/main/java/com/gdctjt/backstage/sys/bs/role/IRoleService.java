@@ -37,10 +37,10 @@ public interface IRoleService extends IBackService<Role>
 	 *         </p>
 	 * @date 2019-08-16 10:51:50
 	 *       </p>
-	 * @param id
+	 * @param roleIds
 	 *           </p>
 	 */
-	void removeById(String id);
+	void removeById(List<String> roleIds);
 
 	/**
 	 * 根据部门Id统计角色
