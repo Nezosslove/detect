@@ -44,7 +44,6 @@ public class User extends DetectEntity implements Cloneable
 	private String loginname;
 
 	@Column(name="password",columnDefinition=("varchar(100) COMMENT '密码.'"))
-	@NotBlank
 	private String password;
 
 	@Column(name="username",columnDefinition=("varchar(255) COMMENT '用户名.'"))

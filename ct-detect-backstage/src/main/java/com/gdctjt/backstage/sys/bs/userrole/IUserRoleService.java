@@ -171,7 +171,7 @@ public interface IUserRoleService extends IBackService<UserRole>
 	 * @param roleIds
 	 * @return void
 	 */
-	void removeByRoleIdIn(String roleIds);
+	void removeByRoleIdIn(List<String> roleIds);
 
 	/**
 	 * 删除指定roleId数据

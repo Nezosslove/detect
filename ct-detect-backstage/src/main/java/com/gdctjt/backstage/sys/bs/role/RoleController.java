@@ -19,6 +19,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -105,7 +106,7 @@ public class RoleController extends BackController<Role>
 	@PostMapping(value = "/remove")
 	@ResponseBody
 	@ApiOperation(value = "删除角色信息.")
-	public RestResult<String> remove(String roleIds)
+	public RestResult<String> remove(@RequestBody @NotNull List<String> roleIds)
 	{
 		// 删除角色
 		roleService.removeById(roleIds);

@@ -26,6 +26,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 import java.util.*;
 
 /**
@@ -96,14 +97,11 @@ public class UserController extends BackController<User>
 
 	@PostMapping("/resetPwd")
 	@ApiOperation(value = "重置密码.")
-	public RestResult<String> resetPwd(@NotBlank String userIds, @NotBlank String password)
+	public RestResult<String> resetPwd(@Validated ResetPasswordVO resetPasswordVO)
 	{
-		if(Util.blank.isBlank(password))
-		{
-			password = "ca123456";
-		}
+		String password = Util.blank.isBlank(resetPasswordVO.getPassword()) ? resetPasswordVO.getPassword() : "ca123456";
 		String newPassword = PasswordEncoderFactories.createDelegatingPasswordEncoder().encode(password);
-		userService.resetPassword(userIds, newPassword);
+		userService.resetPassword(resetPasswordVO.getUserIds(), newPassword);
 		return toOpSuccess();
 	}
 
@@ -135,11 +133,23 @@ public class UserController extends BackController<User>
 		User user = new User();
 		BeanUtils.copyProperties(u, user);
 		user.setPassword("");
+		//设置角色数据
 		Map<String, String> roleInfoMap = userService.getUserRoleInfo(id);
+		user.setRoleIds(roleInfoMap.get("roleId"));
 		user.setRoleNames(roleInfoMap.get("roleName"));
+		//设置部门数据
 		Map<String, String> deptInfoMap = userService.getUserDeptInfo(id);
+		user.setDeptIds(deptInfoMap.get("deptId"));
 		user.setDeptNames(deptInfoMap.get("deptName"));
-		return toShow(user);
+		//账号状态数据字典
+		Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
+		fieldNameAndDictValueMap.put("accountStatus", "accountStatus");
+		Map<String, Object> extMap = new HashMap<>();
+		//部门信息
+		extMap.putAll(deptService.getTree(deptInfoMap.get("deptId")));
+		//角色信息
+		extMap.put("roleList", roleService.listRole());
+		return toShowExt(user, fieldNameAndDictValueMap, extMap);
 	}
 
 	@GetMapping("/edit")
@@ -150,17 +160,21 @@ public class UserController extends BackController<User>
 		User user = new User();
 		BeanUtils.copyProperties(u, user);
 		user.setPassword("");
+		//设置角色数据
 		Map<String, String> roleInfoMap = userService.getUserRoleInfo(id);
 		user.setRoleIds(roleInfoMap.get("roleId"));
 		user.setRoleNames(roleInfoMap.get("roleName"));
+		//设置部门数据
 		Map<String, String> deptInfoMap = userService.getUserDeptInfo(id);
 		user.setDeptIds(deptInfoMap.get("deptId"));
 		user.setDeptNames(deptInfoMap.get("deptName"));
+		//账号状态数据字典
 		Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
 		fieldNameAndDictValueMap.put("accountStatus", "accountStatus");
 		Map<String, Object> extMap = new HashMap<>();
 		//部门信息
 		extMap.putAll(deptService.getTree(deptInfoMap.get("deptId")));
+		//角色信息
 		extMap.put("roleList", roleService.listRole());
 		return toAddEditExt(user, fieldNameAndDictValueMap, extMap);
 	}
@@ -174,7 +188,11 @@ public class UserController extends BackController<User>
 		Map<String, Object> extMap = new HashMap<>();
 		//部门信息
 		extMap.putAll(deptService.getTree(null));
-		return toAddEditExt(new User(), fieldNameAndDictValueMap, extMap);
+		//角色信息
+		extMap.put("roleList", roleService.listRole());
+		User user = new User();
+		user.setPassword("ca123456");
+		return toAddEditExt(user, fieldNameAndDictValueMap, extMap);
 	}
 
 	@PostMapping(value = "/save")
@@ -183,6 +201,11 @@ public class UserController extends BackController<User>
 	{
 		String deptIds = user.getDeptIds();
 		String roleIds = user.getRoleIds();
+		if(Util.blank.isNotBlank(user.getPassword()))
+		{
+			String password = PasswordEncoderFactories.createDelegatingPasswordEncoder().encode(Util.rsa.decrypt(user.getPassword()));
+			user.setPassword(password);
+		}
 		user = userService.saveOrUpdate(user);
 		userDeptService.saveOrUpdateByUserIdAndDeptIds(user.getId(), deptIds);
 		userRoleService.saveOrUpdateByUserIdAndRoleIds(user.getId(), roleIds);
@@ -228,14 +251,13 @@ public class UserController extends BackController<User>
 
 	@PostMapping(value = "/remove")
 	@ApiOperation(value = "删除用户信息.")
-	public RestResult<String> remove(@NotBlank String userIds)
+	public RestResult remove(@NotNull @RequestBody List<String> userIds)
 	{
 		if (Util.blank.isNotBlank(userIds))
 		{
 			this.userService.removeByIdIn(userIds); // 删除用户数据
-			List<String> userIdList = Arrays.asList(userIds.split(StrUtil.COMMA));
-			this.userRoleService.removeByUserIds(userIdList); // 删除用户角色数据
-			this.userDeptService.removeByUserIds(userIdList); // 删除用户部门数据
+			this.userRoleService.removeByUserIds(userIds); // 删除用户角色数据
+			this.userDeptService.removeByUserIds(userIds); // 删除用户部门数据
 		}
 		return toOpSuccess();
 	}

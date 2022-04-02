@@ -10,6 +10,7 @@ import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.persistence.Transient;
+import javax.validation.constraints.NotBlank;
 import java.util.List;
 
 /**
@@ -26,6 +27,7 @@ import java.util.List;
 public class Role extends DetectEntity
 {
 	@Column(name="name",columnDefinition=("varchar(50) COMMENT '角色名称.'"))
+	@NotBlank
 	private String name;
 
 	@Column(name="code",columnDefinition=("varchar(50) COMMENT '角色编码.'"))

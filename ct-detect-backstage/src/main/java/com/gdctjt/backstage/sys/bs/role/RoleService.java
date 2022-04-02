@@ -82,15 +82,13 @@ public class RoleService extends BaseService<Role> implements IRoleService
 
 	@Transactional
 	@Override
-	public void removeById(String roleIds)
+	public void removeById(List<String> roleIds)
 	{
-		String[] arr = roleIds.split(StrUtil.COMMA);
-		List<String> idList = Arrays.asList(arr);
-		for(String roleId : arr)
+		for(String roleId : roleIds)
 		{
 			securityResourceInit.removeRolePermit(roleId);
 		}
-		roleRepository.removeByIdIn(idList);
+		roleRepository.removeByIdIn(roleIds);
 	}
 
 	@Override
@@ -238,7 +236,10 @@ public class RoleService extends BaseService<Role> implements IRoleService
 				role.setCode(objects[5].toString());
 			}
 			//名称
-			role.setName(objects[6].toString());
+			if(Util.blank.isNotBlank(objects[6]))
+			{
+				role.setName(objects[6].toString());
+			}
 			//描述
 			if(Util.blank.isNotBlank(objects[7]))
 			{
@@ -269,7 +270,7 @@ public class RoleService extends BaseService<Role> implements IRoleService
 	public Map<String, String> getRoleIdAndNameMap(List<String> roleIdList)
 	{
 		List<Role> roleList = roleRepository.findByIdInAndDelFlag(roleIdList, Constant.operate.YES);
-		Map<String, String> map = roleList.stream().collect(Collectors.toMap(Role::getId, Role::getName));
+		Map<String, String> map = roleList.stream().filter(r -> Util.blank.isNotBlank(r.getName())).collect(Collectors.toMap(Role::getId, Role::getName));
 		return map;
 	}
 
