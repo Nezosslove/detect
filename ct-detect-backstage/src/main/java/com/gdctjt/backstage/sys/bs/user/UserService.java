@@ -445,12 +445,10 @@ public class UserService extends BaseService<User> implements IUserService
 
 	@Transactional
 	@Override
-	public void removeByIdIn(String userIds)
+	public void removeByIdIn(List<String> userIds)
 	{
-		String[] arr = userIds.split(StrUtil.COMMA);
-		List<String> userIdList = Arrays.asList(arr);
-		userRepository.removeByIdIn(userIdList);
-		for (String userId : arr)
+		userRepository.removeByIdIn(userIds);
+		for (String userId : userIds)
 		{
 			securityResourceInit.removeRoleUser(userId);// 移除redis用户角色数据
 		}
@@ -539,11 +537,9 @@ public class UserService extends BaseService<User> implements IUserService
 	}
 
 	@Override
-	public void resetPassword(String userIds, String password)
+	public void resetPassword(List<String> userIds, String password)
 	{
-		String[] arr = userIds.split(",");
-		List<String> userIdList = Arrays.asList(arr);
-		userRepository.resetPassword(userIdList, password);
+		userRepository.resetPassword(userIds, password);
 	}
 
 	@Override

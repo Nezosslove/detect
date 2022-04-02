@@ -58,7 +58,7 @@ public interface IUserService extends IBackService<User>
 	 * @date 2020-06-01 16:19:21 </p>
 	 * @param userIds </p>
 	 */
-	void removeByIdIn(String userIds);
+	void removeByIdIn(List<String> userIds);
 
 	/**
 	 * 验证用户名唯一性
@@ -121,7 +121,7 @@ public interface IUserService extends IBackService<User>
 	 * @param userIds
 	 * @param password
 	 */
-	void resetPassword(String userIds, String password);
+	void resetPassword(List<String> userIds, String password);
 
 	/**
 	 * 账户锁定/解除锁定
