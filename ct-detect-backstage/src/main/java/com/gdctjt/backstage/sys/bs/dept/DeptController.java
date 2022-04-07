@@ -38,6 +38,7 @@ public class DeptController extends BackController<Dept>
 	public RestResult<Map<String, Object>> getTree()
 	{
 		Map<String, Object> map = this.deptService.getTree(null);
+		toAddEdit(map);
     	return RestResult.ok(map);
 	}
 
