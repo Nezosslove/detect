@@ -22,6 +22,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
 
+import cn.hutool.core.util.StrUtil;
 import org.apache.commons.lang3.reflect.FieldUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -113,6 +114,17 @@ public class BaseService<T> implements IService<T>
 				}
 			}
 			return remove(listId);
+		}
+		return false;
+	}
+
+	@Override
+	public boolean removeByIds(String ids)
+	{
+		if(Util.blank.isNotBlank(ids))
+		{
+			List<String> idList = StrUtil.split(ids, StrUtil.COMMA);
+			return removeByIds(idList);
 		}
 		return false;
 	}
@@ -467,6 +479,7 @@ public class BaseService<T> implements IService<T>
 		return this.baseRepository.findAll(pageable);
 	}
 
+	@Override
 	@SuppressWarnings({ "unchecked" })
 	public String getParentIds(String id)
 	{

@@ -38,7 +38,6 @@ public class BaseEntity implements Serializable {
 	@GenericGenerator(name = "system-uuid", strategy = "uuid")
 	protected String id;
 
-	//删除标示
 	@Column(name="delFlag",columnDefinition=("varchar(1) COMMENT '删除标识.'"))
 	protected String delFlag = Constant.operate.YES;
 
