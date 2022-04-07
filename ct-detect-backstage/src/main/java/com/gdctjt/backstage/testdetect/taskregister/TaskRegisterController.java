@@ -55,9 +55,9 @@ public class TaskRegisterController extends BackController<TaskRegister>
 	{
 		Page<TaskRegister> page = taskRegisterService.listJson(search, projectName, trustDept, deptIds, trustDateStart, trustDateEnd, createBy, buildPageRequest(gridPageInfo));
 		List<Dept> deptList = deptService.listDept();
-		Map<Object, Object> extMap = new HashMap<>();
+		Map<String, Object> extMap = new HashMap<>();
 		extMap.put("deptList", deptList);
-		return toList(page);
+		return toListExt(page, extMap);
 	}
 
 	/**
