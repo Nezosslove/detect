@@ -27,7 +27,7 @@ public interface IDeptAuthorityService extends IBackService<DeptAuthority>
      * @param deptIds	子机构Id
      * @return void
      */
-    void batchSave(String parentDeptId, String deptIds);
+    void batchSave(String parentDeptId, List<String> deptIds);
 
     /**
      * 根据父机构Id列表获取全部子机构数据Id
