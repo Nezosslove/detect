@@ -1,10 +1,10 @@
 package com.gdctjt.core.service;
 
-import java.util.List;
-import java.util.Set;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+
+import java.util.List;
+import java.util.Set;
 
 /**
  * 通用service方法
@@ -18,7 +18,7 @@ public interface IService<T> {
 	 * @date 2019-06-23 11:29:42 </p>
 	 * @return </p>
 	 */
-	public Class<? super T> getClazz();
+	Class<? super T> getClazz();
 
 	/**
 	 * 根据id软删除对象.
@@ -27,7 +27,7 @@ public interface IService<T> {
 	 * @param id
 	 * @return </p>
 	 */
-	public boolean remove(String id);
+	boolean remove(String id);
 
 	/**
 	 * 软删除对象.
@@ -36,7 +36,7 @@ public interface IService<T> {
 	 * @param t
 	 * @return </p>
 	 */
-	public boolean remove(T t);
+	boolean remove(T t);
 
 	/**
 	 * 根据ids软删除对象.
@@ -45,7 +45,16 @@ public interface IService<T> {
 	 * @param ids
 	 * @return
 	 */
-	public boolean removeByIds(List<String> ids);
+	boolean removeByIds(List<String> ids);
+
+	/**
+	 * 根据ids软删除对象.
+	 * @author chenguang
+	 * @date 2020年9月13日下午5:37:07
+	 * @param ids
+	 * @return
+	 */
+	boolean removeByIds(String ids);
 
 	/**
 	 * 根据id硬删除对象.
@@ -53,7 +62,7 @@ public interface IService<T> {
 	 * @date 2019-06-23 11:31:01 </p>
 	 * @param id </p>
 	 */
-	public void removeForHard(String id);
+	void removeForHard(String id);
 
 	/**
 	 * 硬删除对象.
@@ -61,7 +70,7 @@ public interface IService<T> {
 	 * @date 2019-06-23 11:31:11 </p>
 	 * @param t </p>
 	 */
-	public void removeForHard(T t);
+	void removeForHard(T t);
 
 	/**
 	 * 根据id查找对象.
@@ -70,7 +79,7 @@ public interface IService<T> {
 	 * @param id
 	 * @return </p>
 	 */
-	public T getOne(String id);
+	T getOne(String id);
 
 	/**
 	 * 分页信息列表.
@@ -79,7 +88,7 @@ public interface IService<T> {
 	 * @param pageable
 	 * @return </p>
 	 */
-	public Page<T> list(Pageable pageable);
+	Page<T> list(Pageable pageable);
 
 	/**
 	 * list信息列表.
@@ -87,7 +96,7 @@ public interface IService<T> {
 	 * @date 2019-06-23 11:31:58 </p>
 	 * @return </p>
 	 */
-	public List<T> list();
+	List<T> list();
 
 	/**
 	 * 根据软删除表示查询数据
@@ -96,7 +105,7 @@ public interface IService<T> {
 	 * @param delFlag
 	 * @return
 	 */
-	public List<T> listByDelFlag(String delFlag);
+	List<T> listByDelFlag(String delFlag);
 
 	/**
 	 * 更新或保存对象.
@@ -105,7 +114,7 @@ public interface IService<T> {
 	 * @param t
 	 * @return </p>
 	 */
-	public T saveOrUpdate(T t);
+	T saveOrUpdate(T t);
 
 	/**
 	 * 获取下一个排序值.
@@ -113,7 +122,7 @@ public interface IService<T> {
 	 * @date 2019-08-13 08:22:41 </p>
 	 * @return </p>
 	 */
-	public Long nextSortOrder();
+	Long nextSortOrder();
 	/**
 	 * 根据parentId获取下一个排序值.
 	 * @author liyuci
@@ -121,7 +130,7 @@ public interface IService<T> {
 	 * @param parentId
 	 * @return
 	 */
-	public Long nextSortOrderByParentId(String targetId);
+	Long nextSortOrderByParentId(String targetId);
 
 	/**
 	 * 获取所有子节点的id信息列表.
@@ -130,7 +139,7 @@ public interface IService<T> {
 	 * @param parentId
 	 * @return </p>
 	 */
-	public List<String> getIdsByParentId(String parentId);
+	List<String> getIdsByParentId(String parentId);
 
 	/**
 	 * 对节点信息进行重新排序(以传入的list顺序为准).
@@ -138,7 +147,7 @@ public interface IService<T> {
 	 * @date 2018-05-10 14:00:58
 	 * @param listIds
 	 */
-	public void reUpdateSortOrder(List<String> listMovedIds);
+	void reUpdateSortOrder(List<String> listMovedIds);
 
 	/**
 	 * 批量执行jpql.
@@ -146,7 +155,7 @@ public interface IService<T> {
 	 * @date 2018-05-11 08:49:10
 	 * @param listJpql
 	 */
-	public void batchJpql(List<String> listJpql);
+	void batchJpql(List<String> listJpql);
 
 	/**
 	 * 根据parentId获取所有的子节点信息.
@@ -155,7 +164,7 @@ public interface IService<T> {
 	 * @param parentId
 	 * @return
 	 */
-	public List<T> listSub(String parentId);
+	List<T> listSub(String parentId);
 
 	/**
 	 * 批量更新.
@@ -163,7 +172,7 @@ public interface IService<T> {
 	 * @date 2018-04-27 14:12:37
 	 * @param list
 	 */
-	public void batchUpdate(List<T> list);
+	void batchUpdate(List<T> list);
 
 	/**
 	 * 批量插入.
@@ -171,7 +180,7 @@ public interface IService<T> {
 	 * @date 2018-04-27 14:12:26
 	 * @param list
 	 */
-	public void batchInsert(List<T> list);
+	void batchInsert(List<T> list);
 
 	/**
 	 * 模糊查询
@@ -229,5 +238,14 @@ public interface IService<T> {
 	 * @return
 	 */
 	T saveOrUpdateWithNumeric(T t);
+
+	/**
+	 * 获取当前节点的parentIds.
+	 * @author liyuci
+	 * @date 2018-04-26 16:09:12
+	 * @param id
+	 * @return
+	 */
+	String getParentIds(String id);
 
 }

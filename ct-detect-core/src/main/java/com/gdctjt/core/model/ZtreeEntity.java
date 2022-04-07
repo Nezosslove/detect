@@ -4,12 +4,20 @@ import java.util.List;
 
 import com.gdctjt.core.constants.Constant;
 import cn.hutool.core.util.StrUtil;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * ztree实体类
  * @author chenguang
  * @date 2019-06-23 11:12:18
  */
+@Builder
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class ZtreeEntity implements TreeInterface {
 	/**
 	 *
