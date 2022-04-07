@@ -24,6 +24,7 @@ import com.gdctjt.backstage.reviseconfig.fieldmetadata.IFieldMetadataService;
 import com.gdctjt.backstage.reviseconfig.reviserecord.IReviseRecordService;
 import com.gdctjt.backstage.reviseconfig.reviserecord.ReviseRecord;
 import com.gdctjt.core.service.IService;
+import lombok.extern.slf4j.Slf4j;
 import org.hibernate.proxy.HibernateProxy;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
@@ -50,6 +51,7 @@ import cn.hutool.core.util.ObjectUtil;
  * @author chenguang
  * @date 2018-10-16 13:59:38
  */
+@Slf4j
 public abstract class BackController<T> extends BaseController<T>
 {
 	@PersistenceContext
@@ -984,6 +986,32 @@ public abstract class BackController<T> extends BaseController<T>
 			}
 		}
 		return map;
+	}
+
+	protected void setParentIds(Object entity)
+	{
+		String parentIds = "";
+		Class<T> clazz = (Class<T>) ((ParameterizedType) getClass().getGenericSuperclass()).getActualTypeArguments()[0];
+		if (Util.reflect.isExistField(clazz, Constant.entity.FIELD_PARENTIDS))
+		{
+			try
+			{
+				String parentId = Util.reflect.getString(entity, Constant.entity.FIELD_PARENTID);
+				parentIds = service.getParentIds(parentId);
+				if(Util.blank.isNotBlank(parentIds))
+				{
+					parentIds += "," + parentId;
+				}
+				else
+				{
+					parentIds = parentId;
+				}
+				Util.reflect.setProperty(entity, Constant.entity.FIELD_PARENTIDS, parentIds);
+			} catch (Exception e)
+			{
+				log.error(e.getMessage());
+			}
+		}
 	}
 
 // ---------------------痕迹处理Start-----------------------
