@@ -31,7 +31,7 @@ import java.util.stream.Collectors;
 @RequestMapping("/workoverview")
 @RequiredArgsConstructor
 @Slf4j
-public class WorkbenchController extends BackController
+public class WorkbenchController extends BackController<RecordReview>
 {
 	private final IRecordReviewService recordReviewService;
 

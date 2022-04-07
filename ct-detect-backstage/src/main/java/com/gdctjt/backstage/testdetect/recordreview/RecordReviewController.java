@@ -28,7 +28,7 @@ import java.util.Date;
 @RequestMapping("/recordreview")
 @AllArgsConstructor
 @Api(value = "记录与复核模块",tags = "记录与复核模块")
-public class RecordReviewController extends BackController
+public class RecordReviewController extends BackController<RecordReview>
 {
 	private final IRecordReviewService recordReviewService;
 

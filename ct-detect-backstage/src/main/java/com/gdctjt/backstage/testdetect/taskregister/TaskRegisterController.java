@@ -32,7 +32,7 @@ import java.util.Map;
 @RequestMapping("/taskregister")
 @AllArgsConstructor
 @Api(value = "app任务登记模块",tags = "app任务登记模块")
-public class TaskRegisterController extends BackController
+public class TaskRegisterController extends BackController<TaskRegister>
 {
 	private final ITaskRegisterService taskRegisterService;
 	private final IDeptService deptService;
@@ -57,7 +57,7 @@ public class TaskRegisterController extends BackController
 		List<Dept> deptList = deptService.listDept();
 		Map<Object, Object> extMap = new HashMap<>();
 		extMap.put("deptList", deptList);
-		return toListExt(page, extMap);
+		return toList(page);
 	}
 
 	/**

@@ -26,7 +26,7 @@ import java.util.Date;
 @RequestMapping("/originalrecordexport")
 @AllArgsConstructor
 @Api(value = "原始记录导出模块",tags = "原始记录导出模块")
-public class OriginalRecordExportController extends BackController
+public class OriginalRecordExportController extends BackController<OriginalRecordExport>
 {
 	private final IOriginalRecordExportService originalRecordExportService;
 	private final TaskRegisterService taskRegisterService;
