@@ -217,4 +217,14 @@ public interface IUserService extends IBackService<User>
 	 */
 	List<User> findByUserNameOrPhone(String search);
 
+	/**
+	 * 修改密码
+	 * @author houxiaohui
+	 * @date 2022/4/7 16:57
+	 * @param userId	用户Id
+	 * @param password	密码
+	 * @return void
+	 */
+	void changePassword(String userId, String password);
+
 }

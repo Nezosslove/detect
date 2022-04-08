@@ -162,6 +162,10 @@ public interface UserRepository extends IBaseRepository<User, String>
     @Query(value = "UPDATE ct_sys_user SET `password` = :password where id IN :userIdList", nativeQuery = true)
     void resetPassword(@Param("userIdList") List<String> userIdList, @Param("password") String password);
 
+    @Modifying(clearAutomatically = true)
+    @Query(value = "UPDATE ct_sys_user SET `password` = :password where id = :userIdList", nativeQuery = true)
+    void changePassword(@Param("userIdList") String userId, @Param("password") String password);
+
     @Transactional
     @Modifying(clearAutomatically = true)
     @Query("update User u set u.status=:status where u.id=:userId")
