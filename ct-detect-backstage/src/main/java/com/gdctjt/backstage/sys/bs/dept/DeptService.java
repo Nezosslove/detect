@@ -57,6 +57,10 @@ public class DeptService extends BaseService<Dept> implements IDeptService
 			{
 				ztree.setChecked(true);
 			}
+			if("root".equals(dept.getParentId()))
+			{
+				ztree.setType("company");
+			}
 			ztreeList.add(ztree);
 		}
 		ztreeList.add(root);
