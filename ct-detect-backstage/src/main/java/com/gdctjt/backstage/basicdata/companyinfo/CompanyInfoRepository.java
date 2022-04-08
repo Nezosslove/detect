@@ -3,6 +3,8 @@ package com.gdctjt.backstage.basicdata.companyinfo;
 import com.gdctjt.core.repository.IBaseRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 /**
  * @author houxiaohui
  * @date 2022/3/23 10:07
@@ -17,5 +19,5 @@ public interface CompanyInfoRepository extends IBaseRepository<CompanyInfo, Stri
      * @param delFlag	删除标识
      * @return com.gdctjt.backstage.basicdata.companyinfo.CompanyInfo
      */
-    CompanyInfo findByDelFlag(String delFlag);
+    List<CompanyInfo> findByDelFlag(String delFlag);
 }
