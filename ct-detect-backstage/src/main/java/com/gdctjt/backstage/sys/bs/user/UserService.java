@@ -134,8 +134,8 @@ public class UserService extends BaseService<User> implements IUserService
 	{
 		//每个字符串前后补”’“
 		List<String> tmp = list.stream().map(s-> "'" + s + "'").collect(Collectors.toList());
-		//把集合平铺前后补圆括号
-		String res = tmp.stream().collect(Collectors.joining(",", "(", ")"));
+		//把集合平铺前后补圆括号(如若为空返回空集合)
+		String res = Util.blank.isNotBlank(tmp) ? tmp.stream().collect(Collectors.joining(",", "(", ")")) : "('')";
 		return res;
 	}
 

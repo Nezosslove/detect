@@ -35,7 +35,7 @@ public class DeptAuthorityController extends BackController<DeptAuthority>
     public RestResult<Map<String, Object>> getTree()
     {
         Map<String, Object> map = deptService.getTree(null);
-        return toShow(map);
+        return toOpExt(map);
     }
 
     @GetMapping(value = "/getSubTree")
@@ -45,7 +45,7 @@ public class DeptAuthorityController extends BackController<DeptAuthority>
         List<String> subDeptIdList = deptAuthorityService.findByParentDeptId(parentDeptId);
         String subDeptIds = subDeptIdList.stream().collect(Collectors.joining(","));
         Map<String, Object> map = deptService.getTree(subDeptIds);
-        return toShow(map);
+        return toOpExt(map);
     }
 
     @PostMapping("/save")
