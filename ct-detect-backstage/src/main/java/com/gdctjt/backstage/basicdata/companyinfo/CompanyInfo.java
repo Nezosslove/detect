@@ -13,7 +13,7 @@ import org.hibernate.annotations.Where;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
-import javax.validation.constraints.NotNull;
+import javax.validation.constraints.NotBlank;
 
 /**
  * @author houxiaohui
@@ -32,6 +32,6 @@ public class CompanyInfo extends BaseEntity
 {
     @ApiModelProperty(value = "公司名称")
     @Column(columnDefinition = ("varchar(255) COMMENT '公司名称'"))
-    @NotNull
+    @NotBlank
     private String companyName;
 }

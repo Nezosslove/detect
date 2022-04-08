@@ -711,4 +711,10 @@ public class UserService extends BaseService<User> implements IUserService
 	{
 		return this.userRepository.findByUserNameOrPhone(search);
 	}
+
+	@Override
+	public void changePassword(String userId, String password)
+	{
+		userRepository.changePassword(userId, password);
+	}
 }

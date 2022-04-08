@@ -1,7 +1,6 @@
 package com.gdctjt.backstage.sys.bs.user;
 
 import cn.hutool.core.collection.CollectionUtil;
-import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.dept.Dept;
 import com.gdctjt.backstage.sys.bs.dept.IDeptService;
@@ -288,4 +287,20 @@ public class UserController extends BackController<User>
 		return RestResult.ok(map);
 	}
 
+	@PostMapping("/changePwd")
+	@ApiOperation(value="修改密码.")
+	public RestResult changePwd(@RequestBody @Validated PasswordVO passwordVO)
+	{
+		String inputOrignPassword = Util.rsa.decrypt(passwordVO.getOriginPassword());
+		String userId = getUserId();
+		User user = this.userService.getOne(userId);
+		boolean flag = PasswordEncoderFactories.createDelegatingPasswordEncoder().matches(inputOrignPassword, user.getPassword());
+		if(!flag)
+		{
+			return toOpFailure("输入原密码不正确");
+		}
+		String inputNewPassword = PasswordEncoderFactories.createDelegatingPasswordEncoder().encode(Util.rsa.decrypt(passwordVO.getNewPassword()));
+		userService.changePassword(userId, inputNewPassword);
+		return toOpSuccess();
+	}
 }
