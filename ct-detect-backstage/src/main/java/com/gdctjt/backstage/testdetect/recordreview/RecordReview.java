@@ -4,6 +4,7 @@ import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.gdctjt.backstage.core.entity.BackEntity;
+import com.gdctjt.core.annotation.SearchField;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -15,6 +16,7 @@ import org.hibernate.annotations.Where;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 import java.util.Date;
 
 /**
@@ -34,8 +36,13 @@ import java.util.Date;
 public class RecordReview extends BackEntity
 {
 
+	@ApiModelProperty(value="任务登记id")
+	@Column(columnDefinition = ("varchar(255) COMMENT '任务登记id'"))
+	private String taskRegisterId;
+
+	@Transient
+	@SearchField(mappingField = "taskRegisterId", tableName = "TaskRegister", searchField = "projectName" , serviceName = "ct-detect-backstage")
 	@ApiModelProperty(value="工程名称")
-	@Column(columnDefinition = ("varchar(255) COMMENT '工程名称'"))
 	private String projectName;
 
 	@ApiModelProperty(value="表类别id")
