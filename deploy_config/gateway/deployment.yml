@@ -8,8 +8,8 @@ spec:
   type: ClusterIP
   ports:
   - protocol: TCP
-    port: 8001
-    targetPort: 8001
+    port: 39060
+    targetPort: 39060
     #nodePort: 30820
   selector:
     app: ct-detect-gateway
@@ -31,7 +31,7 @@ spec:
         app: ct-detect-gateway
       annotations:
         prometheus.io/path: '/actuator/prometheus'
-        prometheus.io/port: '8001'
+        prometheus.io/port: '39060'
         prometheus.io/scrape: 'true'
     spec:
       containers:
@@ -40,7 +40,7 @@ spec:
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8001
-        resources: #资源限制
+        resources:
           limits:
             cpu: 2
             memory: 2048Mi
