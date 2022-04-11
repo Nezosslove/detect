@@ -23,7 +23,7 @@ public interface UserRepository extends IBaseRepository<User, String>{
 	    *
 	    * @author chenguang </p>
 	    * @date 2019-06-25 13:34:14 </p>
-	    * @param userId
+	    * @param ids
 	    * @return </p>
 	    */
 	   User findByDelFlag(String id);
@@ -40,7 +40,7 @@ public interface UserRepository extends IBaseRepository<User, String>{
 	    * @param userAccount
 	    * @return </p>
 	    */
-	   User findByLoginname(String userAccount);
+	   User findByLoginnameAndDelFlag(String userAccount, String delFlag);
 
 	   /**
 	    * 根据手机号码查询用户
@@ -49,7 +49,7 @@ public interface UserRepository extends IBaseRepository<User, String>{
 	    * @param phone
 	    * @return </p>
 	    */
-	   User findByPhone(String phone);
+	   User findByPhoneAndDelFlag(String phone, String delFlag);
 
 	   /**
 	    * 根据用户id列表查询用户
@@ -65,7 +65,7 @@ public interface UserRepository extends IBaseRepository<User, String>{
 	    * 根据状态查询用户
 	    * @author chenguang </p>
 	    * @date 2020-06-01 10:19:14 </p>
-	    * @param yes
+	    * @param delFlag
 	    * @param string
 	    * @return </p>
 	    */

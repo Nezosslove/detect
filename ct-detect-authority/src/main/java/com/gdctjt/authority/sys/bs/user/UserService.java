@@ -1,5 +1,6 @@
 package com.gdctjt.authority.sys.bs.user;
 
+import com.gdctjt.core.constants.Constant;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -18,12 +19,12 @@ public class UserService extends BaseService<User> implements IUserService {
 
 	@Override
 	public User findByLoginname(String userAccount) {
-		return userRepository.findByLoginname(userAccount);
+		return userRepository.findByLoginnameAndDelFlag(userAccount, Constant.operate.YES);
 	}
 
 	@Override
 	public User findByPhone(String phone) {
-		return userRepository.findByPhone(phone);
+		return userRepository.findByPhoneAndDelFlag(phone, Constant.operate.YES);
 	}
 
 }
