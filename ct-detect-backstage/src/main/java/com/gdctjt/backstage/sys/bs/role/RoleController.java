@@ -125,8 +125,13 @@ public class RoleController extends BackController<Role>
 	{
 		List<String> userIds = userRoleService.findByRoleId(id).stream().map(UserRole::getUserId).collect(Collectors.toList());
 		List<User> users = userService.findByUserNameOrPhone(search);
-		List<User> allUsers = users.stream().filter(u -> !userIds.contains(u.getId())).collect(Collectors.toList());
-		List<User> selectUsers = users.stream().filter(u -> userIds.contains(u.getId())).collect(Collectors.toList());
+		List<User> userList = users.stream().map(u ->
+		{
+			u.setPassword("");
+			return u;
+		}).collect(Collectors.toList());
+		List<User> allUsers = userList.stream().filter(u -> !userIds.contains(u.getId())).collect(Collectors.toList());
+		List<User> selectUsers = userList.stream().filter(u -> userIds.contains(u.getId())).collect(Collectors.toList());
 		Map<String, Object> map = new HashMap<>();
 		map.put("allUsers", allUsers);
 		map.put("selectUsers", selectUsers);
