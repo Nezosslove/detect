@@ -98,7 +98,7 @@ public class UserController extends BackController<User>
 	@ApiOperation(value = "重置密码.")
 	public RestResult<String> resetPwd(@Validated ResetPasswordVO resetPasswordVO)
 	{
-		String password = Util.blank.isBlank(resetPasswordVO.getPassword()) ? resetPasswordVO.getPassword() : "ca123456";
+		String password = Util.blank.isNotBlank(resetPasswordVO.getPassword()) ? Util.rsa.decrypt(resetPasswordVO.getPassword()) : "ca123456";
 		String newPassword = PasswordEncoderFactories.createDelegatingPasswordEncoder().encode(password);
 		userService.resetPassword(resetPasswordVO.getUserIds(), newPassword);
 		return toOpSuccess();

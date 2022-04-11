@@ -436,7 +436,10 @@ public class UserService extends BaseService<User> implements IUserService
 				user.setUpdateBy(objects[17].toString());
 			}
 			//18：员工号
-			user.setEmployeeNumber(objects[18].toString());
+			if(Util.blank.isNotBlank(objects[18]))
+			{
+				user.setEmployeeNumber(objects[18].toString());
+			}
 			resultList.add(user);
 		}
 		return resultList;
