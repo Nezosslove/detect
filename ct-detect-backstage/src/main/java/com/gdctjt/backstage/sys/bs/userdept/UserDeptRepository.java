@@ -66,7 +66,7 @@ public interface UserDeptRepository extends IBaseRepository<UserDept, String>
 	 * @param userId
 	 * @return
 	 */
-	List<UserDept> findByUserId(String userId);
+	List<UserDept> findByUserIdAndDelFlag(String userId, String delFlag);
 
 	/**
 	 * 软删除用户Id对应部门信息

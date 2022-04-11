@@ -43,7 +43,7 @@ public class UserDeptService extends BaseService<UserDept> implements IUserDeptS
 	@Override
 	public List<UserDept> findByUserId(String userId)
 	{
-		return userDeptRepository.findByUserId(userId);
+		return userDeptRepository.findByUserIdAndDelFlag(userId, Constant.operate.YES);
 	}
 
 	@Transactional
