@@ -23,7 +23,7 @@ public interface UserRepository extends IBaseRepository<User, String>{
 	    *
 	    * @author chenguang </p>
 	    * @date 2019-06-25 13:34:14 </p>
-	    * @param ids
+	    * @param id
 	    * @return </p>
 	    */
 	   User findByDelFlag(String id);
