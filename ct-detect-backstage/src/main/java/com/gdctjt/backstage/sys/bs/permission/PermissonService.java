@@ -362,6 +362,10 @@ public class PermissonService extends BaseService<Permission> implements IPermis
 			{
 				if (ztreeEntity.getId().equals(child.getParentId()))
 				{
+					if(Util.blank.isBlank(ztreeEntity.getChildren()))
+					{
+						ztreeEntity.setChildren(new ArrayList<>());
+					}
 					ztreeEntity.setChild(child);
 				}
 			}
@@ -411,7 +415,6 @@ public class PermissonService extends BaseService<Permission> implements IPermis
 				ztreeEntity.setText(dictionary.getDisplayName());
 				ztreeEntity.setType(Constant.authority.BTNS);
 				ztreeEntity.setActionUrl(url1);
-				ztreeEntity.setChildren(new ArrayList<ZtreeEntity>());
 				if (permissionMenuIdList.contains(id))
 				{
 					ztreeEntity.setChecked(true);
@@ -442,7 +445,6 @@ public class PermissonService extends BaseService<Permission> implements IPermis
 		ztreeEntity.setText(menu.getName());
 		ztreeEntity.setActionUrl(menu.getRouter());
 		ztreeEntity.setType(Constant.authority.URL);
-		ztreeEntity.setChildren(new ArrayList<ZtreeEntity>());
 		if (permissionMenuIdList.contains(menu.getId()))
 		{
 			ztreeEntity.setChecked(true);
@@ -473,7 +475,6 @@ public class PermissonService extends BaseService<Permission> implements IPermis
 		ztreeEntity.setActionUrl(menu.getRouter());
 		ztreeEntity.setIconSkin(menu.getIcon());
 		ztreeEntity.setType(menu.getType().equals("1") ? Constant.authority.SYSTEM : Constant.authority.MODULE);
-		ztreeEntity.setChildren(new ArrayList<ZtreeEntity>());
 		if (permissionMenuIdList.contains(menu.getId()))
 		{
 			ztreeEntity.setChecked(true);
