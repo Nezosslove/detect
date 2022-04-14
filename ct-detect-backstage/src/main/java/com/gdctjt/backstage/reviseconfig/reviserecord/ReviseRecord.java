@@ -6,6 +6,7 @@ import lombok.EqualsAndHashCode;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.Index;
 import javax.persistence.Table;
 import java.time.LocalDateTime;
 
@@ -17,8 +18,9 @@ import java.time.LocalDateTime;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @Entity
-@Table(name = "sys_revise_record")
-@SuppressWarnings("serial")
+@Table(name = "sys_revise_record", indexes = {
+		@Index(name = "type_objId_fieldName_delFlag_index", columnList = "type,objId,fieldName,delFlag"),
+		@Index(name = "type_objId_delFlag_index", columnList = "type,objId,delFlag")})
 public class ReviseRecord extends DetectEntity
 {
 	

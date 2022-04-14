@@ -1,0 +1,83 @@
+package com.gdctjt.backstage.testdetect.businesstable.reviewUser;
+
+import com.alibaba.fastjson.annotation.JSONField;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.gdctjt.backstage.core.entity.BackEntity;
+import com.gdctjt.core.annotation.FieldMetadataAnno;
+import com.gdctjt.core.annotation.TableMetadataAnno;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.SQLDeleteAll;
+import org.hibernate.annotations.Where;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Table;
+import java.util.Date;
+
+/**
+ * 复核人员记录实体
+ * @author zhangke
+ * @date 2022/4/1 14:08
+ */
+@Entity
+@Data
+@ApiModel
+@Table(name = "bs_review_user")
+@EqualsAndHashCode(callSuper = true)
+@JsonIgnoreProperties(value = {"hibernateLazyInitializer","handler"})
+@SQLDelete(sql = "update bs_review_user set del_flag= '0' where id=?")
+@SQLDeleteAll(sql = "update bs_review_user set del_flag= '0' where id=?")
+@Where(clause = "del_flag='1' ")
+@TableMetadataAnno(code = "ReviewUser", name = "复核人签名表")
+public class ReviewUser extends BackEntity
+{
+
+	@ApiModelProperty(value="类名")
+	@Column(columnDefinition = ("varchar(255) COMMENT '类名'"))
+	private String className;
+
+	@ApiModelProperty(value="业务数据id")
+	@Column(columnDefinition = ("varchar(64) COMMENT '业务数据id'"))
+	private String busKey;
+
+	@ApiModelProperty(value="用户id")
+	@Column(columnDefinition = ("varchar(255) COMMENT '用户id'"))
+	private String userId;
+
+	@ApiModelProperty(value="用户名称")
+	@Column(columnDefinition = ("varchar(255) COMMENT '用户名称'"))
+	private String userName;
+
+	@ApiModelProperty(value = "当前位置")
+	@Column(columnDefinition = ("varchar(500)  COMMENT '当前位置'"))
+	private String currentPlace;
+
+	@ApiModelProperty(value="签名sessionId")
+	@Column(columnDefinition = ("varchar(64) COMMENT '签名sessionId"))
+	private String signSessionId;
+
+	@ApiModelProperty(value="记录签名url")
+	@Column(columnDefinition = ("varchar(200) COMMENT '记录签名url"))
+	private String signUrl;
+
+	@ApiModelProperty(value = "自拍照sessionId")
+	@Column(columnDefinition = ("varchar(64) COMMENT '自拍照sessionId'"))
+	private String imgSessionId;
+
+	@ApiModelProperty(value = "自拍照url")
+	@Column(columnDefinition = ("varchar(255) COMMENT '自拍照url'"))
+	private String imgUrl;
+
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"复核人"})
+	@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", locale = "zh", timezone = "GMT+8")
+	@JSONField(format="yyyy-MM-dd HH:mm:ss")
+	@DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+	@Column(name = "updateDate", columnDefinition = ("datetime COMMENT '更新日期.'"))
+	public Date updateDate;
+}

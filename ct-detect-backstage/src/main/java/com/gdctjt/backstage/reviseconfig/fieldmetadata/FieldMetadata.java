@@ -7,6 +7,7 @@ import lombok.EqualsAndHashCode;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.Index;
 import javax.persistence.Table;
 
 /**
@@ -17,8 +18,9 @@ import javax.persistence.Table;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @Entity
-@Table(name = "sys_field_metadata")
-@SuppressWarnings("serial")
+@Table(name = "sys_field_metadata", indexes = {
+		@Index(name = "type_fieldName_delFlag_index", columnList = "type,fieldName,delFlag"),
+		@Index(name = "type_delFlag_index", columnList = "type,delFlag")})
 public class FieldMetadata extends DetectEntity
 {
 	@Column(name="fieldName", columnDefinition=("varchar(200) COMMENT '字段名称.'"))
