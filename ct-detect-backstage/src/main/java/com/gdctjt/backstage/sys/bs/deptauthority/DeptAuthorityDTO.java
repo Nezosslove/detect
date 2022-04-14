@@ -14,7 +14,7 @@ import java.util.List;
  */
 @Data
 @ApiModel(value = "机构权限VO")
-public class DeptAuthorityVO
+public class DeptAuthorityDTO
 {
     @ApiModelProperty(value = "父机构Id")
     @NotBlank

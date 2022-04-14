@@ -96,11 +96,11 @@ public class UserController extends BackController<User>
 
 	@PostMapping("/resetPwd")
 	@ApiOperation(value = "重置密码.")
-	public RestResult<String> resetPwd(@RequestBody @Validated ResetPasswordVO resetPasswordVO)
+	public RestResult<String> resetPwd(@RequestBody @Validated ResetPasswordDTO resetPasswordDTO)
 	{
-		String password = Util.blank.isNotBlank(resetPasswordVO.getPassword()) ? Util.rsa.decrypt(resetPasswordVO.getPassword()) : "ca123456";
+		String password = Util.blank.isNotBlank(resetPasswordDTO.getPassword()) ? Util.rsa.decrypt(resetPasswordDTO.getPassword()) : "ca123456";
 		String newPassword = PasswordEncoderFactories.createDelegatingPasswordEncoder().encode(password);
-		userService.resetPassword(resetPasswordVO.getUserIds(), newPassword);
+		userService.resetPassword(resetPasswordDTO.getUserIds(), newPassword);
 		return toOpSuccess();
 	}
 
@@ -289,9 +289,9 @@ public class UserController extends BackController<User>
 
 	@PostMapping("/changePwd")
 	@ApiOperation(value="修改密码.")
-	public RestResult changePwd(@RequestBody @Validated PasswordVO passwordVO)
+	public RestResult changePwd(@RequestBody @Validated PasswordDTO passwordDTO)
 	{
-		String inputOrignPassword = Util.rsa.decrypt(passwordVO.getOriginPassword());
+		String inputOrignPassword = Util.rsa.decrypt(passwordDTO.getOriginPassword());
 		String userId = getUserId();
 		User user = this.userService.getOne(userId);
 		boolean flag = PasswordEncoderFactories.createDelegatingPasswordEncoder().matches(inputOrignPassword, user.getPassword());
@@ -299,7 +299,7 @@ public class UserController extends BackController<User>
 		{
 			return toOpFailure("输入原密码不正确");
 		}
-		String inputNewPassword = PasswordEncoderFactories.createDelegatingPasswordEncoder().encode(Util.rsa.decrypt(passwordVO.getNewPassword()));
+		String inputNewPassword = PasswordEncoderFactories.createDelegatingPasswordEncoder().encode(Util.rsa.decrypt(passwordDTO.getNewPassword()));
 		userService.changePassword(userId, inputNewPassword);
 		return toOpSuccess();
 	}

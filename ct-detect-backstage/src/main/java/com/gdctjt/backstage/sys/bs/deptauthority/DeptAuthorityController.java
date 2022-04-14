@@ -50,9 +50,9 @@ public class DeptAuthorityController extends BackController<DeptAuthority>
 
     @PostMapping("/save")
     @ApiOperation(value = "保存")
-    public RestResult save(@RequestBody @Validated DeptAuthorityVO deptAuthorityVO)
+    public RestResult save(@RequestBody @Validated DeptAuthorityDTO deptAuthorityDTO)
     {
-        deptAuthorityService.batchSave(deptAuthorityVO.parentDeptId, deptAuthorityVO.getDeptIds());
+        deptAuthorityService.batchSave(deptAuthorityDTO.parentDeptId, deptAuthorityDTO.getDeptIds());
         return toOpSuccess();
     }
 }
