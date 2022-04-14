@@ -1,6 +1,7 @@
 package com.gdctjt.core.resttemplate;
 
-import cn.com.chengtech.core.constant.Constant;
+
+import com.gdctjt.core.constants.Constant;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpRequest;
 import org.springframework.http.client.ClientHttpRequestExecution;
