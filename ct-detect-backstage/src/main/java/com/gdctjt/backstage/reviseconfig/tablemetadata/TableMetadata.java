@@ -6,6 +6,7 @@ import lombok.EqualsAndHashCode;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.Index;
 import javax.persistence.Table;
 
 /**
@@ -16,8 +17,7 @@ import javax.persistence.Table;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @Entity
-@Table(name = "sys_table_metadata")
-@SuppressWarnings("serial")
+@Table(name = "sys_table_metadata", indexes = {@Index(name = "appName_delFlag_index", columnList = "appName,delFlag")})
 public class TableMetadata extends DetectEntity
 {
 	@Column(name="code", columnDefinition=("varchar(200) COMMENT '检测记录表编号.'"))
