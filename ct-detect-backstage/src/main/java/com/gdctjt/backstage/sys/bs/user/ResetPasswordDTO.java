@@ -14,7 +14,7 @@ import java.util.List;
  */
 @Data
 @ApiModel(value = "重置密码VO")
-public class ResetPasswordVO
+public class ResetPasswordDTO
 {
     @ApiModelProperty(value = "用户Id列表")
     @NotNull
