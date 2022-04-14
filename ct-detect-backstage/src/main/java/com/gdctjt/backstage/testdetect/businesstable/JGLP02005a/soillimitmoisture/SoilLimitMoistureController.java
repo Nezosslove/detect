@@ -106,7 +106,7 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 	 * @author zhangke
 	 * @date 2022/4/1 14:17
 	 */
-	@PostMapping(value = "save")
+	@PostMapping(value = "saveRecordUser")
 	@ApiOperation(value = "保存记录人签名")
 	public RestResult saveRecordUser(@RequestBody RecordUser recordUser)
 	{
@@ -119,9 +119,9 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 	 * @author zhangke
 	 * @date 2022/4/1 14:17
 	 */
-	@PostMapping(value = "save")
+	@PostMapping(value = "saveReviewUser")
 	@ApiOperation(value = "保存复核人签名")
-	public RestResult saveRecordUser(@RequestBody ReviewUser reviewUser)
+	public RestResult saveReviewUser(@RequestBody ReviewUser reviewUser)
 	{
 		reviewUser.setClassName(SoilLimitMoisture.class.getSimpleName());
 		revise(reviewUser);
