@@ -59,11 +59,11 @@ public class ReviewUser extends BackEntity
 	private String currentPlace;
 
 	@ApiModelProperty(value="签名sessionId")
-	@Column(columnDefinition = ("varchar(64) COMMENT '签名sessionId"))
+	@Column(columnDefinition = ("varchar(64) COMMENT '签名sessionId'"))
 	private String signSessionId;
 
 	@ApiModelProperty(value="记录签名url")
-	@Column(columnDefinition = ("varchar(200) COMMENT '记录签名url"))
+	@Column(columnDefinition = ("varchar(200) COMMENT '记录签名url'"))
 	private String signUrl;
 
 	@ApiModelProperty(value = "自拍照sessionId")
