@@ -1,31 +1,17 @@
 package com.gdctjt.core.service;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Date;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-import java.lang.reflect.Field;
-import java.lang.reflect.ParameterizedType;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.time.LocalDateTime;
-
-import javax.persistence.EntityManager;
-import javax.persistence.EntityManagerFactory;
-import javax.persistence.NoResultException;
-import javax.persistence.Query;
-import javax.persistence.Transient;
-import javax.persistence.TypedQuery;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Root;
-
 import cn.hutool.core.util.StrUtil;
+import com.alibaba.fastjson.JSONObject;
+import com.gdctjt.core.annotation.SearchField;
+import com.gdctjt.core.constants.Constant;
+import com.gdctjt.core.model.RestResult;
+import com.gdctjt.core.repository.IBaseRepository;
+import com.gdctjt.core.utils.Util;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.reflect.FieldUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -33,12 +19,17 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.domain.Sort.Order;
 import org.springframework.orm.jpa.EntityManagerFactoryUtils;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestTemplate;
 
-import com.alibaba.fastjson.JSONObject;
-import com.gdctjt.core.constants.Constant;
-import com.gdctjt.core.repository.IBaseRepository;
-import com.gdctjt.core.utils.Util;
-import lombok.extern.slf4j.Slf4j;
+import javax.persistence.*;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
+import java.lang.reflect.Field;
+import java.lang.reflect.ParameterizedType;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.*;
 
 /**
  * 通用service
@@ -53,6 +44,10 @@ public class BaseService<T> implements IService<T>
 	public IBaseRepository<T, String> baseRepository;
 	@Autowired
 	private EntityManagerFactory entityManagerFactory;
+	@Autowired
+	private RestTemplate restTemplate;
+	@Value("${spring.application.name}")
+	private String applicationName;
 
 	/**
 	 * 获取JPA的EntityManager对象管理器.
@@ -825,117 +820,181 @@ public class BaseService<T> implements IService<T>
 			EntityManagerFactoryUtils.closeEntityManager(em);
 		}
 	}
-	
-	@SuppressWarnings({ "rawtypes", "unchecked" })
+
 	@Override
 	public Page<T> fuzzySearch(String search, Pageable pageable, String condition, String extraCondition,
-			String extraConditionDateName)
-	{
+							   String extraConditionDateName) {
 		EntityManager em = null;
-		List<T> list = new ArrayList<>();
+		List list = new ArrayList<>();
 		Object obj = new Object();
-		try
-		{
+		StringBuilder searchCondition = new StringBuilder();
+		try {
 			em = getEntityManager();
 			Class<? super T> tClass = getClazz();
-			Class clazz = null;
+			Class clazz;
 			String className = tClass.getTypeName();
 			clazz = Class.forName(className);
-			// 反射获取当前模块的实体类的属性
+			// 反射获取当前模块的实体类
 			Field[] declaredFields = FieldUtils.getAllFields(tClass);
 			// 兼容不传输列信息的展示，即对listGridColumnInfo进行判断
 			List<String> columnName = new ArrayList<>();
-			if (Util.blank.isNotBlank(Util.request.getRequest().getParameter("listGridColumnInfo")))
-			{
+			if (Util.blank.isNotBlank(Util.request.getRequest().getParameter("listGridColumnInfo"))) {
 				columnName = Arrays.asList(Util.request.getRequest().getParameter("listGridColumnInfo").split(","));
 			}
-			StringBuffer hql = new StringBuffer();
-			hql.append("from ").append(className).append(" where ").append(condition);
-			String countHql = "";
-			// 额外的查询条件不为空
-			if (Util.blank.isNotBlank(extraCondition))
-			{
-				hql = new StringBuffer(setExtraCondition(hql.toString(), extraConditionDateName, extraCondition));
+			// 判断查询的类是否包含有delFlag字段
+			boolean isIncludeDelFlag = Util.reflect.isExistField(clazz, Constant.field.FIELD_DELFLAG);
+			String delFlagHql = " 1=1 and ";
+			if (isIncludeDelFlag) {
+				delFlagHql = " delFlag=:delFlag and ";
 			}
-			// 模糊查询：search查询条件不为空，且listGridColumnInfo参数不为空
-			if (Util.blank.isNotBlank(search) && Util.blank.isNotBlank(columnName))
-			{
-				String[] searchArray = search.split(" ");
-				hql.append("(");
-				for (Field field : declaredFields)
-				{
-					if (columnName.contains(field.getName()) && !field.isAnnotationPresent(Transient.class))
-					{
-						//string类型的字段进行模糊匹配
-						if(field.getType() == String.class)
-						{
-							for (int i = 0; i < searchArray.length; i++)
-							{
-								hql.append(field.getName()).append(" like '%").append(searchArray[i]).append("%'").append(" or ");
+			// 去除首尾空格
+			search = StrUtil.trim(search);
+			String[] searchArray = null;
+			// 处理联表查询注解的所有字段 @SearchField
+			if (Util.blank.isNotBlank(search)) {
+				searchArray = search.split(" ");
+				Map<String, Map<String, String>> serviceMap = new HashMap<>();
+				for (Field field : declaredFields) {
+					if (field.getType() == String.class && columnName.contains(field.getName()) && field.isAnnotationPresent(SearchField.class)) {
+						try {
+							SearchField annotation = field.getAnnotation(SearchField.class);
+							// 获取映射字段
+							String mappingField = Util.blank.isNotBlank(annotation.mappingField()) ? annotation.mappingField():field.getName();
+							// 判断是否为数据字典
+							boolean isDictionary = Util.blank.isNotBlank(annotation.dictionaryValue());
+							StringBuilder searchHql = new StringBuilder();
+							searchHql.append("select ").append(isDictionary ? "displayValue": annotation.resultField()).append(" from ").append(annotation.tableName()).append(" where").append(delFlagHql);
+							if (isDictionary) {
+								searchHql.append("value = '").append(annotation.dictionaryValue()).append("' and ");
 							}
-						}
-						//时间类型查询，支持yyyy-MM-dd日期等值查询DATE_FORMAT(backDate,'%Y-%m-%d %h:%i:%s')
-						if((field.getType() == Date.class || field.getType() == LocalDateTime.class))
-						{
-							for (int i = 0; i < searchArray.length; i++)
-							{
-								if(isValidDate("yyyy-MM-dd", searchArray[i]))
-								{
-									hql.append("DATE_FORMAT(").append(field.getName()).append(",'%Y-%m-%d')").append(" = '").append(searchArray[i]).append("'").append(" or ");
-								}
-								else if(isValidDate("yyyy-MM", searchArray[i]))
-								{
-									hql.append("DATE_FORMAT(").append(field.getName()).append(",'%Y-%m')").append(" = '").append(searchArray[i]).append("'").append(" or ");
-								}
-								else if(isValidDate("yyyy", searchArray[i]))
-								{
-									hql.append("DATE_FORMAT(").append(field.getName()).append(",'%Y')").append(" = '").append(searchArray[i]).append("'").append(" or ");
+							searchHql.append("( ");
+							for (int i = 0; i < searchArray.length; i++) {
+								List<String> searchFields = StrUtil.split(annotation.searchField(), StrUtil.COMMA);
+								for (String searchField : searchFields) {
+									searchHql.append(searchField).append(" like '%").append(searchArray[i]).append("%' or ");
 								}
 							}
+							String searchSql = searchHql.substring(0, searchHql.length() - 3) + " )";
+							// 判断通过RestTemplate或者jpa查询
+							List<String> searchList = new ArrayList<>();
+							// 填入微服务名称并且当前微服务不是则将需要restTemplate调用的sql语句放到map，统一微服务一起请求
+							if (StrUtil.isNotBlank(annotation.serviceName()) && !annotation.serviceName().equals(applicationName)) {
+								Map<String, String> listMap = serviceMap.getOrDefault(annotation.serviceName(), new HashMap<>());
+								listMap.put(mappingField, searchSql);
+								serviceMap.put(annotation.serviceName(), listMap);
+							}
+							// 就在当前服务的关联表直接查询
+							else {
+								Query searchQuery = em.createQuery(searchSql);
+								if (isIncludeDelFlag) {
+									searchQuery.setParameter(Constant.field.FIELD_DELFLAG, Constant.entity.YES);
+								}
+								searchList = searchQuery.getResultList();
+								if (Util.blank.isNotBlank(searchList)) {
+									if (annotation.isMultiValues()) {
+										for (String str : searchList) {
+											searchCondition.append(mappingField).append(" like '%").append(str).append("%' or ");
+										}
+									} else {
+										String searchString = String.join("','", searchList);
+										searchCondition.append(mappingField).append(" in ('").append(searchString).append("') or ");
+									}
+								}
+							}
+						} catch (Exception e) {
+							log.error(field.getName() + " 模糊搜索失败");
 						}
 					}
-
 				}
-				hql = new StringBuffer(hql.substring(0, hql.length() - 3));
-				hql.append(") and ");
+				// 统一处理RestTemplate调用sql语句
+				if (Util.blank.isNotBlank(serviceMap))
+				{
+					for (Map.Entry<String, Map<String, String>> entry : serviceMap.entrySet()) {
+						String serviceName = entry.getKey();
+						Map<String, String> map = entry.getValue();
+						try {
+							String url = "http://" + serviceName + "/server/fuzzySearch";
+							map.put("isIncludeDelFlag", (isIncludeDelFlag ? Constant.entity.YES : Constant.entity.NO));
+							RestResult restResult = restTemplate.postForObject(url, map, RestResult.class);
+							Map<String, List<String>> searchMap = (Map<String, List<String>>) restResult.getData();
+							if (Util.blank.isNotBlank(searchMap)) {
+								for (Map.Entry<String, List<String>> listEntry : searchMap.entrySet())
+								{
+									String searchString = String.join("','", listEntry.getValue());
+									searchCondition.append(listEntry.getKey()).append(" in ('").append(searchString).append("') or ");
+
+								}
+							}
+						}
+						catch (Exception e){
+							log.error(serviceName + "调用服务失败");
+						}
+					}
+				}
 			}
-			// 判断查询的类是否包含有delFlag字段
-			boolean isIncludeDelFlag = Util.reflect.isExistField(clazz, Constant.operate.FIELD_DELFLAG);
-			String delFlagHql = null;
-			if (isIncludeDelFlag)
-			{
-				delFlagHql = " delFlag=:delFlag";
+
+			condition = StrUtil.isBlank(condition) ? "" : condition;
+			StringBuilder hql = new StringBuilder("from " + className + " where " + delFlagHql + condition);
+			String countHql;
+			if (Util.blank.isNotBlank(search)) {
+				if (StrUtil.isNotBlank(searchCondition)) {
+					hql.append("( ");
+				}
+				hql.append("(");
+				// 只有string类型且不以Id结尾的字段才能进行模糊匹配
+				for (Field field : declaredFields) {
+					if (!field.getName().endsWith("Id") && field.getType() == String.class && columnName.contains(field.getName()) && !field.isAnnotationPresent(Transient.class)) {
+						for (int i = 0; i < searchArray.length; i++) {
+							hql.append(field.getName()).append(" like:").append(field.getName()).append(i).append(" or ");
+						}
+					}
+				}
+				hql = new StringBuilder(hql.substring(0, hql.length() - 3));
+				if (StrUtil.isNotBlank(searchCondition)) {
+					hql.append(") or ( ").append(searchCondition.substring(0, searchCondition.length() - 3)).append(" )");
+				}
+				hql.append(")");
+			} else {
+				hql = new StringBuilder(hql.substring(0, hql.length() - 5));
 			}
-			else if(Util.blank.isBlank(extraCondition) && Util.blank.isBlank(condition) && Util.blank.isBlank(search))
-			{
-				delFlagHql = " 1=1";
+			// 额外的查询条件不为空
+			if (Util.blank.isNotBlank(extraCondition)) {
+				hql = new StringBuilder(setExtraCondition(hql.toString(), extraConditionDateName, extraCondition));
 			}
-			hql.append(delFlagHql);
-			countHql = "select count(*) " + hql.toString();// 查询总记录数
-			Query listJsonQuery = em.createQuery(getSortHql(hql.toString(), pageable.getSort()));
+
+			// 查询总记录数
+			countHql = "select count(*) " + hql;
+			hql = new StringBuilder(getSortHql(hql.toString(), pageable.getSort()));
+			Query listJsonQuery = em.createQuery(hql.toString());
 			// 设置分页条件
 			listJsonQuery.setFirstResult(pageable.getPageNumber() * pageable.getPageSize());
 			listJsonQuery.setMaxResults(pageable.getPageSize());
 
 			Query countQuery = em.createQuery(countHql);
-			if (isIncludeDelFlag)
-			{
-				listJsonQuery.setParameter(Constant.operate.FIELD_DELFLAG, Constant.operate.YES);
-				countQuery.setParameter(Constant.operate.FIELD_DELFLAG, Constant.operate.YES);
+			if (isIncludeDelFlag) {
+				listJsonQuery.setParameter(Constant.field.FIELD_DELFLAG, Constant.entity.YES);
+				countQuery.setParameter(Constant.field.FIELD_DELFLAG, Constant.entity.YES);
+			}
+			if (Util.blank.isNotBlank(search)) {
+				// 只有string类型且不以Id结尾的字段才能进行模糊匹配
+				for (Field field : declaredFields) {
+					if (!field.getName().endsWith("Id") && field.getType() == String.class && columnName.contains(field.getName()) && !field.isAnnotationPresent(Transient.class)) {
+						for (int i = 0; i < searchArray.length; i++) {
+							String str = searchArray[i];
+							listJsonQuery.setParameter(field.getName() + i, "%" + str + "%");
+							countQuery.setParameter(field.getName() + i, "%" + str + "%");
+						}
+					}
+				}
 			}
 			list = listJsonQuery.getResultList();
 			obj = countQuery.getSingleResult();
-		} 
-		catch (ClassNotFoundException e) 
-		{
+		} catch (ClassNotFoundException e) {
 			log.error(e.getMessage());
-		} 
-		finally 
-		{
+		} finally {
 			EntityManagerFactoryUtils.closeEntityManager(em);
 		}
-		PageImpl<T> pageImpl = new PageImpl<T>(list, pageable, (long) obj);
-		return pageImpl;
+		return new PageImpl<T>(list, pageable, (long) obj);
 	}
 	
 	/**
