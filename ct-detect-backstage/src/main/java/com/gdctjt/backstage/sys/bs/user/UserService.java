@@ -448,7 +448,7 @@ public class UserService extends BaseService<User> implements IUserService
 	@Override
 	public List<User> findAll()
 	{
-		return userRepository.findByDelFlagAndStatus(Constant.operate.YES, "激活");
+		return userRepository.findByDelFlagAndStatus(Constant.operate.YES, Constant.user.ACCOUNT_STATUS_ENABLE);
 	}
 
 	@Transactional
