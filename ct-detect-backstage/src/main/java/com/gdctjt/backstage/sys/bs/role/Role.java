@@ -3,6 +3,7 @@ package com.gdctjt.backstage.sys.bs.role;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.gdctjt.backstage.core.entity.DetectEntity;
 import com.gdctjt.core.model.PermitDetail;
+import com.gdctjt.core.model.ZtreeEntity;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -52,5 +53,16 @@ public class Role extends DetectEntity
 	public Object toVO()
 	{
 		return null;
+	}
+
+	public ZtreeEntity toZtree()
+	{
+		ZtreeEntity ztree = new ZtreeEntity();
+		ztree.setId(getId());
+		ztree.setText(getName());
+		ztree.setCode(getCode());
+		ztree.setIconSkin("ct-icon-member-info-green");
+		ztree.setType("Role");
+		return ztree;
 	}
 }

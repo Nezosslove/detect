@@ -12,6 +12,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import com.gdctjt.backstage.core.entity.DetectEntity;
 import com.gdctjt.core.model.BaseEntity;
+import com.gdctjt.core.model.ZtreeEntity;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -105,6 +106,19 @@ public class User extends DetectEntity implements Cloneable
 	protected Object clone() throws CloneNotSupportedException
 	{
 		return super.clone();
+	}
+
+	public ZtreeEntity toZtree()
+	{
+		ZtreeEntity ztree = new ZtreeEntity();
+		ztree.setId(getId());
+		ztree.setText(getUsername());
+		ztree.setCode(getUsername());
+		ztree.setIconSkin("ct-icon-user-manage1-dark-orange");
+		ztree.setType("User");
+		ztree.setTelephone(getPhone());
+		ztree.setSortOrder(getSortOrder());
+		return ztree;
 	}
 
 	@Override
