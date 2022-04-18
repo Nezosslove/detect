@@ -79,7 +79,7 @@ public interface RoleRepository extends IBaseRepository<Role, String>
 	List<Role> findByIdInAndDelFlag(List<String> roleIdList, String delFlag);
 
 	@Modifying
-	@Query(value = "UPDATE ct_sys_role SET delFlag = '0' where id IN :idList", nativeQuery = true)
+	@Query(value = "UPDATE ct_sys_role SET del_flag = '0' where id IN :idList", nativeQuery = true)
 	void removeByIdIn(@Param("idList") List<String> idList);
 
 }

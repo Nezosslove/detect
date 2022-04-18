@@ -87,7 +87,7 @@ public interface PermissionRepository extends IBaseRepository<Permission, String
 	 * 根据角色Id查询权限数据
 	 * @author chenguang </p>
 	 * @date 2020-07-16 16:28:37 </p>
-	 * @param list
+	 * @param roleIds
 	 * @param delFlag
 	 * @return </p>
 	 */
@@ -103,6 +103,6 @@ public interface PermissionRepository extends IBaseRepository<Permission, String
 	 * @return void
 	 */
 	@Modifying
-	@Query(value = "UPDATE ct_sys_permission SET delFlag = '0' where roleId IN :roleIdList", nativeQuery = true)
+	@Query(value = "UPDATE ct_sys_permission SET del_flag = '0' where role_id IN :roleIdList", nativeQuery = true)
 	void removeByRoleIdIn(@Param("roleIdList") List<String> roleIdList);
 }

@@ -22,7 +22,7 @@ public interface DeptAuthorityRepository extends IBaseRepository<DeptAuthority, 
      * @param parentDeptId
      * @return java.util.List<java.lang.String>
      */
-    @Query(value = "SELECT deptId FROM ct_sys_dept_authority WHERE parentDeptId = :parentDeptId AND delFlag = '1' ", nativeQuery = true)
+    @Query(value = "SELECT dept_id FROM ct_sys_dept_authority WHERE parent_dept_id = :parentDeptId AND del_flag = '1' ", nativeQuery = true)
     List<String> findByParentDeptId(@Param("parentDeptId") String parentDeptId);
 
     /**
@@ -32,7 +32,7 @@ public interface DeptAuthorityRepository extends IBaseRepository<DeptAuthority, 
      * @param parentDeptIdList	
      * @return java.util.List<java.lang.String>
      */
-    @Query(value = "SELECT deptId FROM ct_sys_dept_authority WHERE parentDeptId IN :parentDeptIdList AND delFlag = '1' ", nativeQuery = true)
+    @Query(value = "SELECT dept_id FROM ct_sys_dept_authority WHERE parent_dept_id IN :parentDeptIdList AND del_flag = '1' ", nativeQuery = true)
     List<String> findByParentDeptIdIn(@Param("parentDeptIdList") List<String> parentDeptIdList);
 
     /**
@@ -43,6 +43,6 @@ public interface DeptAuthorityRepository extends IBaseRepository<DeptAuthority, 
      * @return void
      */
     @Modifying
-    @Query(value = "UPDATE ct_sys_dept_authority SET delFlag = '0' WHERE parentDeptId = :parentDeptId AND delFlag = '1'", nativeQuery = true)
+    @Query(value = "UPDATE ct_sys_dept_authority SET del_flag = '0' WHERE parent_dept_id = :parentDeptId AND del_flag = '1'", nativeQuery = true)
     void removeByParentDeptId(@Param("parentDeptId") String parentDeptId);
 }

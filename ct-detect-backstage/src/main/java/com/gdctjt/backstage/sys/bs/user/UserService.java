@@ -157,7 +157,7 @@ public class UserService extends BaseService<User> implements IUserService
 				userCondition.append(str);
 				userCondition.append("%' OR ");
 				//员工号
-				userCondition.append(" employeeNumber LIKE '%");
+				userCondition.append(" employee_number LIKE '%");
 				userCondition.append(str);
 				userCondition.append("%' OR ");
 				//账号
@@ -251,7 +251,7 @@ public class UserService extends BaseService<User> implements IUserService
 			//员工号
 			if(Util.blank.isNotBlank(userRequest.getEmployeeNumber()))
 			{
-				condition.append(" employeeNumber LIKE '%");
+				condition.append(" employee_number LIKE '%");
 				condition.append(userRequest.getEmployeeNumber());
 				condition.append("%' AND ");
 			}
@@ -321,7 +321,7 @@ public class UserService extends BaseService<User> implements IUserService
 		condition.append(" ORDER BY ");
 		if(Util.blank.isBlank(sort))
 		{
-			condition.append("createDate DESC ");
+			condition.append("create_date DESC ");
 		}
 		else
 		{
@@ -358,7 +358,7 @@ public class UserService extends BaseService<User> implements IUserService
 		{
 			condition.append(" AND ");
 		}
-		condition.append(" delFlag = '1' ");
+		condition.append(" del_flag = '1' ");
 		//排序条件
 		String sortCondition = generateSortCondition(sort, direction);
 		//结果查询sql

@@ -126,7 +126,7 @@ public class RoleService extends BaseService<Role> implements IRoleService
 				condition.append(str);
 				condition.append("%' OR ");
 				//创建人名称
-				condition.append(" createBy LIKE '%");
+				condition.append(" create_by LIKE '%");
 				condition.append(str);
 				condition.append("%' OR ");
 			}
@@ -148,7 +148,7 @@ public class RoleService extends BaseService<Role> implements IRoleService
 		}
 		if (Util.blank.isNotBlank(createBy))
 		{
-			stringBuilder.append("createBy LIKE '%");
+			stringBuilder.append("create_by LIKE '%");
 			stringBuilder.append(createBy.trim());
 			stringBuilder.append("%' AND ");
 		}
@@ -164,7 +164,7 @@ public class RoleService extends BaseService<Role> implements IRoleService
 		condition.append(" ORDER BY ");
 		if(Util.blank.isBlank(sort))
 		{
-			condition.append("createDate DESC ");
+			condition.append("create_date DESC ");
 		}
 		else
 		{
@@ -201,7 +201,7 @@ public class RoleService extends BaseService<Role> implements IRoleService
 		{
 			condition.append(" AND ");
 		}
-		condition.append(" delFlag = '1' ");
+		condition.append(" del_flag = '1' ");
 		//排序条件
 		String sortCondition = generateSortCondition(sort, direction);
 		//结果查询sql
