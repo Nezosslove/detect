@@ -1,5 +1,7 @@
 package com.gdctjt.core.utils;
 
+import cn.hutool.core.util.StrUtil;
+
 /**
  * 工具类集合
  * @author chenguang
@@ -8,6 +10,9 @@ package com.gdctjt.core.utils;
 public class Util {
 
 	public static BlankUtil blank= new BlankUtil();
+
+	//hutool字符串工具类
+	public static StrUtil str = new StrUtil();
 
 	public static UuidUtil uuid = new UuidUtil();
 
