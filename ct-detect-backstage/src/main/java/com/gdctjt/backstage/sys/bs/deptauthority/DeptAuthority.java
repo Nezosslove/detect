@@ -22,9 +22,9 @@ import javax.persistence.Table;
 @Table(name = "ct_sys_dept_authority")
 @Data
 @EqualsAndHashCode(callSuper = false)
-@SQLDelete(sql = "update ct_sys_dept_authority set delFlag = '0' where id=?")
-@SQLDeleteAll(sql = "update ct_sys_dept_authority set delFlag = '0' where id=?")
-@Where(clause = "delFlag = '1' ")
+@SQLDelete(sql = "update ct_sys_dept_authority set del_flag = '0' where id=?")
+@SQLDeleteAll(sql = "update ct_sys_dept_authority set del_flag = '0' where id=?")
+@Where(clause = "del_flag = '1' ")
 @JsonIgnoreProperties(value = {"hibernateLazyInitializer", "handler"})
 @ApiModel(value = "机构权限")
 public class DeptAuthority extends BaseEntity
