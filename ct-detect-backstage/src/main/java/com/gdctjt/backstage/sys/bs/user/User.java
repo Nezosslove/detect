@@ -1,22 +1,19 @@
 package com.gdctjt.backstage.sys.bs.user;
 
-import java.util.List;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.gdctjt.backstage.core.entity.DetectEntity;
+import com.gdctjt.core.model.ZtreeEntity;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import org.hibernate.validator.constraints.Length;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.persistence.Transient;
 import javax.validation.constraints.NotBlank;
-
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-
-import com.gdctjt.backstage.core.entity.DetectEntity;
-import com.gdctjt.core.model.BaseEntity;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-import org.hibernate.validator.constraints.Length;
 
 /**
  * 用户实体类
@@ -105,6 +102,19 @@ public class User extends DetectEntity implements Cloneable
 	protected Object clone() throws CloneNotSupportedException
 	{
 		return super.clone();
+	}
+
+	public ZtreeEntity toZtree()
+	{
+		ZtreeEntity ztree = new ZtreeEntity();
+		ztree.setId(getId());
+		ztree.setText(getUsername());
+		ztree.setCode(getUsername());
+		ztree.setIconSkin("ct-icon-user-manage1-dark-orange");
+		ztree.setType("User");
+		ztree.setTelephone(getPhone());
+		ztree.setSortOrder(getSortOrder());
+		return ztree;
 	}
 
 	@Override

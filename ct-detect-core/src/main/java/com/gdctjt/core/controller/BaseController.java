@@ -25,6 +25,8 @@ import com.google.gson.Gson;
 import cn.hutool.core.util.StrUtil;
 import lombok.extern.slf4j.Slf4j;
 
+import javax.servlet.http.HttpServletRequest;
+
 @Slf4j
 public class BaseController<T>
 {
@@ -487,6 +489,34 @@ public class BaseController<T>
 			}
 		}
 		return moveFlag;
+	}
+
+	/**
+	 * 获取请求对象.
+	 *
+	 * @author liyuci
+	 * @date 2018-05-03 09:47:50
+	 * @return </p>
+	 */
+	private HttpServletRequest getRequest()
+	{
+		return Util.request.getRequest();
+	}
+
+	/**
+	 * 获取当前用户所拥有的角色
+	 *
+	 * @author chenguang
+	 *         </p>
+	 * @date 2018-08-12 16:07:14
+	 *       </p>
+	 * @return
+	 *         </p>
+	 */
+	protected List<String> getUserRoles()
+	{
+		String userRoles = getRequest().getHeader("userRoles");
+		return new Gson().fromJson(userRoles, List.class);
 	}
 
 }
