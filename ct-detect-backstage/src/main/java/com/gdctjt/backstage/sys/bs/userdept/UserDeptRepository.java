@@ -76,7 +76,7 @@ public interface UserDeptRepository extends IBaseRepository<UserDept, String>
 	 * @return void
 	 */
 	@Modifying
-	@Query(value = "UPDATE ct_sys_user_dept SET delFlag = '0' WHERE userId = :userId AND delFlag = '1'", nativeQuery = true)
+	@Query(value = "UPDATE ct_sys_user_dept SET del_flag = '0' WHERE user_id = :userId AND del_flag = '1'", nativeQuery = true)
 	void removeByUserId(@Param("userId") String userId);
 
 	/**
@@ -90,6 +90,6 @@ public interface UserDeptRepository extends IBaseRepository<UserDept, String>
 	List<UserDept> findByUserIdInAndDelFlag(List<String> userIdList, String delFlag);
 
 	@Modifying
-	@Query(value = "UPDATE ct_sys_user_dept SET delFlag = '0' WHERE deptId IN :deptIdList AND delFlag = '1'", nativeQuery = true)
+	@Query(value = "UPDATE ct_sys_user_dept SET del_flag = '0' WHERE dept_id IN :deptIdList AND del_flag = '1'", nativeQuery = true)
 	void removeByDeptId(@Param("deptIdList") List<String> deptIdList);
 }
