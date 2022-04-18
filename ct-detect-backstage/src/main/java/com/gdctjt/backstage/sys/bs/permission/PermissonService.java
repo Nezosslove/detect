@@ -398,28 +398,31 @@ public class PermissonService extends BaseService<Permission> implements IPermis
 		List<ZtreeEntity> list = new ArrayList<ZtreeEntity>();
 		Set<String> btnSet = new HashSet<String>();
 		String url = menu.getRouter();
-		String urlPrefix = menu.getRouter().substring(0, url.lastIndexOf("/") + 1);// 获取链接的前缀
-		if (StrUtil.isNotBlank(menu.getOperateBtns()))
+		if(Util.blank.isNotBlank(url))
 		{
-			btnSet.addAll(Arrays.asList(menu.getOperateBtns().split(",")));
-		}
-		for (Dictionary dictionary : btnList)
-		{
-			if (btnSet.contains(dictionary.getDisplayValue()))
+			String urlPrefix = menu.getRouter().substring(0, url.lastIndexOf("/") + 1);// 获取链接的前缀
+			if (StrUtil.isNotBlank(menu.getOperateBtns()))
 			{
-				String url1 = urlPrefix + dictionary.getDisplayValue();
-				ZtreeEntity ztreeEntity = new ZtreeEntity();
-				String id = menu.getId() + dictionary.getDisplayValue();
-				ztreeEntity.setId(id);
-				ztreeEntity.setParentId(menu.getId());
-				ztreeEntity.setText(dictionary.getDisplayName());
-				ztreeEntity.setType(Constant.authority.BTNS);
-				ztreeEntity.setActionUrl(url1);
-				if (permissionMenuIdList.contains(id))
+				btnSet.addAll(Arrays.asList(menu.getOperateBtns().split(",")));
+			}
+			for (Dictionary dictionary : btnList)
+			{
+				if (btnSet.contains(dictionary.getDisplayValue()))
 				{
-					ztreeEntity.setChecked(true);
+					String url1 = urlPrefix + dictionary.getDisplayValue();
+					ZtreeEntity ztreeEntity = new ZtreeEntity();
+					String id = menu.getId() + dictionary.getDisplayValue();
+					ztreeEntity.setId(id);
+					ztreeEntity.setParentId(menu.getId());
+					ztreeEntity.setText(dictionary.getDisplayName());
+					ztreeEntity.setType(Constant.authority.BTNS);
+					ztreeEntity.setActionUrl(url1);
+					if (permissionMenuIdList.contains(id))
+					{
+						ztreeEntity.setChecked(true);
+					}
+					list.add(ztreeEntity);
 				}
-				list.add(ztreeEntity);
 			}
 		}
 		return list;
