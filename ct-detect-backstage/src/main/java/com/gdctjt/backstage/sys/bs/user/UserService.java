@@ -331,7 +331,8 @@ public class UserService extends BaseService<User> implements IUserService
 			}
 			else
 			{
-				condition.append(sort);
+				String sortStr = Util.str.toUnderlineCase(sort);
+				condition.append(sortStr);
 			}
 			condition.append(" ");
 			condition.append(direction);

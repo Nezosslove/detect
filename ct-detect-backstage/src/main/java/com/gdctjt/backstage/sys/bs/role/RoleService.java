@@ -174,7 +174,8 @@ public class RoleService extends BaseService<Role> implements IRoleService
 			}
 			else
 			{
-				condition.append(sort);
+				String sortStr = Util.str.toUnderlineCase(sort);
+				condition.append(sortStr);
 			}
 			condition.append(" ");
 			condition.append(direction);
