@@ -67,9 +67,9 @@ public interface PermissionRepository extends IBaseRepository<Permission, String
 	 * @date 2019-10-29 14:20:46 </p>
 	 * @param needToDeletePermissions </p>
 	 */
-	@Transactional
 	@Modifying
-	public void deleteByResourceDataIdIn(List<String> needToDeletePermissions);
+	@Query(value = "UPDATE ct_sys_permission SET del_flag = '0' WHERE resource_data_id IN :needToDeletePermissions ", nativeQuery = true)
+	public void deleteByResourceDataIdIn(@Param("needToDeletePermissions") List<String> needToDeletePermissions);
 
 	/**
 	 * 根据菜单Id删除杂七杂八的权限数据
@@ -79,7 +79,8 @@ public interface PermissionRepository extends IBaseRepository<Permission, String
 	 */
 	@Transactional
 	@Modifying
-	public void deleteByResourceDataIdContaining(String menuId);
+	@Query(value = "UPDATE ct_sys_permission SET del_flag = '0' WHERE resource_data_id LIKE CONCAT('%',:menuId,'%') ", nativeQuery = true)
+	public void deleteByResourceDataIdContaining(@Param("menuId")String menuId);
 
 	public List<Permission> findByResourceDataIdIn(List<String> needToDeletePermissions);
 

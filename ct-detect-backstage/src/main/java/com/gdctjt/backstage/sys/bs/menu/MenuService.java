@@ -80,8 +80,10 @@ public class MenuService extends BaseService<Menu> implements IMenuService
 		{
 			List<String> resourceDataIds = permissionRepository.findByDelFlagAndTypeAndRoleIdIn(delFlag,
 					Constant.authority.MODULE, roleIds);
+//			List<String> resourceDataIds = permissionRepository.findAll().stream().map(Permission::getResourceDataId).collect(Collectors.toList());
 			List<Menu> list = menuRepository.findByDelFlagAndTypeAndIdInAndParentIdsContainingOrderBySortOrderAsc(
 					delFlag, type, resourceDataIds, menu.getId());
+//			List<Menu> list = this.list().stream().filter(m -> StrUtil.equals(type,m.getType())).collect(Collectors.toList());
 			list.add(menu);
 			if (list.size() == 1)
 			{

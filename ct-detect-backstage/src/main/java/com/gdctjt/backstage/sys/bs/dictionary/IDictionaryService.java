@@ -5,6 +5,8 @@ import java.util.Map;
 
 import com.gdctjt.backstage.core.service.IBackService;
 import com.gdctjt.core.model.ZtreeEntity;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 /**
  * 数据字典Service接口.
@@ -182,4 +184,14 @@ public interface IDictionaryService extends IBackService<Dictionary>
 	 */
 	List<Dictionary> getMapByValues(List<String> values);
 
+	/**
+	 * 获取指定数据字典值的数据
+	 * @author houxiaohui
+	 * @date 2022/4/19 10:55
+	 * @param value	查询数据字典值
+	 * @param search	搜索词
+	 * @param pageable	分页信息
+	 * @return org.springframework.data.domain.Page<com.gdctjt.backstage.sys.bs.dictionary.Dictionary>
+	 */
+	Page<Dictionary> listJson(String value, String search, Pageable pageable);
 }
