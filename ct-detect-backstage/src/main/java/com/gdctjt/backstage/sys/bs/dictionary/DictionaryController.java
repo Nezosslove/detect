@@ -1,5 +1,9 @@
 package com.gdctjt.backstage.sys.bs.dictionary;
 
+import com.gdctjt.core.constants.Constant;
+import com.gdctjt.core.model.GridPageInfo;
+import com.gdctjt.core.model.RestPageResult;
+import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 
@@ -8,15 +12,16 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.data.domain.Page;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.core.model.RestResult;
+
+import javax.validation.constraints.NotBlank;
 
 /**
  * 数据字典controller
@@ -26,28 +31,33 @@ import com.gdctjt.core.model.RestResult;
 @RestController
 @RequestMapping("/sys/bs/dictionary")
 @Api(tags = {"数据字典信息模块"})
+@Validated
 public class DictionaryController extends BackController<Dictionary>
 {
 	@Autowired
 	private IDictionaryService dictionaryService;
 
-	@PostMapping(value = "getTree")
+	@GetMapping(value = "/getTree")
 	@ApiOperation(value = "获取数据字典树形信息.")
 	public RestResult<Map<String, Object>> getTree()
 	{
-		return RestResult.ok(dictionaryService.getTree());
+		return toOpExt(dictionaryService.getTree());
 	}
 
-	@PostMapping(value = "list")
+	@PostMapping(value = "/list")
 	@ApiOperation(value = "获取数据字典列表数据.")
-	public RestResult<Map<String, Object>> listJson(String value)
+	public RestPageResult listJson(@NotBlank String value, String search, GridPageInfo gridPageInfo)
 	{
-		Map<String, Object> map = new HashMap<String, Object>();
-		map.put("list", dictionaryService.findAllByValue(value));
-		return RestResult.ok(map);
+		if(Util.blank.isBlank(gridPageInfo.getSort()))
+		{
+			gridPageInfo.setSort("sortOrder");
+			gridPageInfo.setDirection(Constant.sortDirection.ASC);
+		}
+		Page<Dictionary> page = dictionaryService.listJson(value, search, buildPageRequest(gridPageInfo));
+		return toList(page);
 	}
 
-	@PostMapping(value = "save")
+	@PostMapping(value = "/save")
 	@ApiOperation(value = "保存或更新数据字典信息.")
 	public RestResult<Map<String, Object>> save(@RequestBody Dictionary dictionary) throws Exception
 	{
@@ -56,31 +66,35 @@ public class DictionaryController extends BackController<Dictionary>
 		map.put("treeNode", dictionary.toZtree());
 		if (dictionary.getType().equals("0"))
 		{
-			map.put("entity", dictionary);
+			return toOpExt(dictionary, map);
 		}
-		return RestResult.ok(map);
+		return toOpExt(map);
 	}
 
-	@PostMapping(value = "show")
+	@GetMapping(value = "/show")
 	@ApiOperation(value = "查看数据字典信息.")
-	public RestResult<Map<String, Object>> show(String id) throws Exception
+	public RestResult<Map<String, Object>> show(@NotBlank String id)
 	{
-		Map<String, Object> map = new HashMap<String, Object>();
-		map.put("entity", dictionaryService.getOne(id));
-		return RestResult.ok(map);
+		return toOp(dictionaryService.getOne(id));
 	}
 
-	@PostMapping(value = "edit")
-	@ApiOperation(value = "编辑数据字典信息.")
-	public RestResult<Map<String, Object>> edit(String id) throws Exception
+	@GetMapping(value = "/add")
+	@ApiOperation(value = "添加数据字典信息")
+	public RestResult<?> add(Dictionary dictionary)
 	{
-		Map<String, Object> map = new HashMap<String, Object>();
-		map.put("entity", dictionaryService.getOne(id));
-		return RestResult.ok(map);
+		dictionary.setParentIds(dictionary.getParentId());
+		return toOp(dictionary);
+	}
+
+	@GetMapping(value = "/edit")
+	@ApiOperation(value = "编辑数据字典信息.")
+	public RestResult<Map<String, Object>> edit(@NotBlank String id)
+	{
+		return toOp(dictionaryService.getOne(id));
 	}
 
 	@SuppressWarnings("static-access")
-	@PostMapping(value = "remove")
+	@PostMapping(value = "/remove")
 	@ApiOperation(value = "删除数据字典信息.")
 	public RestResult<String> remove(@RequestBody Map<String, Object> map)
 	{
@@ -102,40 +116,40 @@ public class DictionaryController extends BackController<Dictionary>
 		{
 			dictionaryService.removeDictionary(null, ids);
 		}
-		return RestResult.ok();
+		return toOpSuccess();
 	}
 
-	@PostMapping(value = "dragDrop")
+	@PostMapping(value = "/dragDrop")
 	@ApiOperation(value = "拖拽字典信息.")
 	public RestResult<String> dragDrop(String sourceId, String targetId, String moveType)
 	{
 		dragDropTreeTable(sourceId, targetId, moveType);
 		dictionaryService.refreshDataToRedis(sourceId);
-		return RestResult.ok();
+		return toOpSuccess();
 	}
 
-	@PostMapping(value = "validate/name")
+	@PostMapping(value = "/validate/name")
 	@ApiOperation(value = "验证目录节点名称唯一性.")
 	public RestResult<Boolean> validateName(String name, String id)
 	{
 		return RestResult.ok(dictionaryService.validateName(name,id));
 	}
 
-	@PostMapping(value = "validate/value")
+	@PostMapping(value = "/validate/value")
 	@ApiOperation(value = "验证目录节点编码唯一性.")
 	public RestResult<Boolean> validateValue(String value, String id)
 	{
 		return RestResult.ok(dictionaryService.validateValue(value,id));
 	}
 
-	@PostMapping(value = "validate/displayName")
+	@PostMapping(value = "/validate/displayName")
 	@ApiOperation(value = "验证显示值唯一性.")
 	public RestResult<Boolean> validateDisplayName(String displayName, String value, String id)
 	{
 		return RestResult.ok(dictionaryService.validateDisplayName(displayName,value,id));
 	}
 
-	@PostMapping(value = "validate/displayValue")
+	@PostMapping(value = "/validate/displayValue")
 	@ApiOperation(value = "验证隐藏值唯一性.")
 	public RestResult<Boolean> validateDisplayValue(String displayValue, String value, String id)
 	{
