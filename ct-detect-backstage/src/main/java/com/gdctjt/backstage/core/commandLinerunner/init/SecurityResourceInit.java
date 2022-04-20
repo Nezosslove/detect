@@ -80,7 +80,10 @@ public class SecurityResourceInit
 				Map.Entry<String, List<Object>> entry = iterator.next();
 				String key = Constant.authority.REDIS_USER_ROLE + entry.getKey();
 				redisUtil.del(key);
-				redisUtil.lSet(key, entry.getValue());
+				if(Util.blank.isNotBlank(entry.getValue()))
+				{
+					redisUtil.lSet(key, entry.getValue());
+				}
 			}
 			LOGGER.info("用户角色数据存储完毕");
 		}
