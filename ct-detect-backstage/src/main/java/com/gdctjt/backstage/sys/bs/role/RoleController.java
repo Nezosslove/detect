@@ -23,6 +23,7 @@ import javax.validation.constraints.NotNull;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Collectors;
 
 /**
@@ -125,9 +126,11 @@ public class RoleController extends BackController<Role>
 	{
 		List<String> userIds = userRoleService.findByRoleId(id).stream().map(UserRole::getUserId).collect(Collectors.toList());
 		List<User> users = userService.findByUserNameOrPhone(search);
+		AtomicLong sort = new AtomicLong(1L);
 		List<User> userList = users.stream().map(u ->
 		{
 			u.setPassword("");
+			u.setSortOrder(sort.getAndIncrement());
 			return u;
 		}).collect(Collectors.toList());
 		List<User> allUsers = userList.stream().filter(u -> !userIds.contains(u.getId())).collect(Collectors.toList());
