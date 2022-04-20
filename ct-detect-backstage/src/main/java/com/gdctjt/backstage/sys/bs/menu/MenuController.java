@@ -64,7 +64,7 @@ public class MenuController extends BackController<Menu>
 		{
 			menu = menuService.getOne(id);
 		}
-		map.put("dictionaryList", "operateBtn");
+		map.put("dictionary", "commonBtn");
 		return toOp(menu, map);
 	}
 
@@ -73,7 +73,7 @@ public class MenuController extends BackController<Menu>
 	public RestResult<Map<String, Object>> add()
 	{
 		Map<String, String> map = new HashMap<String, String>();
-		map.put("dictionaryList", "operateBtn");
+		map.put("dictionary", "commonBtn");
 		return toOp(new Menu(), map);
 	}
 
