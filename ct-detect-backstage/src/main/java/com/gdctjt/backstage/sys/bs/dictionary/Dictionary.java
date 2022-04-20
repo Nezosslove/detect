@@ -3,6 +3,7 @@ package com.gdctjt.backstage.sys.bs.dictionary;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
+import javax.validation.constraints.NotBlank;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
@@ -28,15 +29,19 @@ public class Dictionary extends BaseTreeEntity
 {
 	private static final long serialVersionUID = 4748415722130324331L;
 	@Column(name="name",columnDefinition=("varchar(60) COMMENT '节点名称.'"))
+	@NotBlank
 	private String name;
 
 	@Column(name="value",columnDefinition=("varchar(50) COMMENT '编码值.'"))
+	@NotBlank
 	private String value;
 
 	@Column(name="displayName",columnDefinition=("varchar(100) COMMENT '显示名称.'"))
+	@NotBlank
 	private String displayName;
 
 	@Column(name="displayValue",columnDefinition=("varchar(80) COMMENT '显示值.'"))
+	@NotBlank
 	private String displayValue;
 
 	@Column(name="effectiveFlag",columnDefinition=("varchar(1) COMMENT '有效标志.'"))
