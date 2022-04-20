@@ -37,11 +37,9 @@ public class Dictionary extends BaseTreeEntity
 	private String value;
 
 	@Column(name="displayName",columnDefinition=("varchar(100) COMMENT '显示名称.'"))
-	@NotBlank
 	private String displayName;
 
 	@Column(name="displayValue",columnDefinition=("varchar(80) COMMENT '显示值.'"))
-	@NotBlank
 	private String displayValue;
 
 	@Column(name="effectiveFlag",columnDefinition=("varchar(1) COMMENT '有效标志.'"))
