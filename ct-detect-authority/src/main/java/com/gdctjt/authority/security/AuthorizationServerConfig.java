@@ -108,7 +108,7 @@ public class AuthorizationServerConfig extends AuthorizationServerConfigurerAdap
 		BaseClientDetails browser = new BaseClientDetails();
 		browser.setClientId("browser");//浏览器端
 		browser.setAuthorizedGrantTypes(Arrays.asList("password","refresh_token","mobile"));//支持认证方式1、密码;2、刷新令牌;3、手机验证码
-		browser.setAccessTokenValiditySeconds(1800); // 30分钟 1800
+		browser.setAccessTokenValiditySeconds(3600); // 1小时 3600
 		browser.setRefreshTokenValiditySeconds(7200); // 二小时
 		browser.setClientSecret(PasswordEncoderFactories.createDelegatingPasswordEncoder().encode("browser"));
 		browser.setScope(Arrays.asList("browser"));
