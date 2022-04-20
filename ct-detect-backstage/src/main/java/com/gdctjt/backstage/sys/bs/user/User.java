@@ -92,6 +92,10 @@ public class User extends DetectEntity implements Cloneable
 	@Transient
 	private boolean isCheck;
 
+	@ApiModelProperty(value = "排序字段")
+	@Transient
+	private Long sortOrder;
+
 	/**
 	 * 是否启用
 	 */
