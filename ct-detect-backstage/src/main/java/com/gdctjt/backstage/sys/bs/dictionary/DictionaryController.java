@@ -64,10 +64,6 @@ public class DictionaryController extends BackController<Dictionary>
 		Map<String, Object> map = new HashMap<String, Object>();
 		dictionary = dictionaryService.save(dictionary);
 		map.put("treeNode", dictionary.toZtree());
-		if (dictionary.getType().equals("0"))
-		{
-			return toOpExt(dictionary, map);
-		}
 		return toOpExt(map);
 	}
 

@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import com.gdctjt.core.utils.TreeUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.scheduling.annotation.Async;
@@ -58,7 +59,7 @@ public class MenuService extends BaseService<Menu> implements IMenuService
 		menu.setName("菜单配置");
 		menu.setParentId("");
 		list.add(menu);
-		map.put("list", list);
+		map.put("list", TreeUtil.toTree(list));
 		return map;
 	}
 
