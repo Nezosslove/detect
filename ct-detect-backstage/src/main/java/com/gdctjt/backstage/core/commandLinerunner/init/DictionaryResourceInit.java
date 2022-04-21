@@ -317,7 +317,7 @@ public class DictionaryResourceInit
 					{ // 删除的是按钮 需要处理menu表 还需要处理permission表(涉及权限，异步处理)
 						try
 						{
-							//增加过滤，若为空将匹配所以数据导致误删
+							//增加过滤，若为空将匹配所有数据导致误删
 							menuService.clearBtn(e.getValue().stream().filter(d -> Util.blank.isNotBlank(d.getDisplayValue())).map(Dictionary::getDisplayValue)
 									.collect(Collectors.toList()));
 							this.refreshPermitBtn();
