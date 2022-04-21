@@ -12,11 +12,13 @@ import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.util.StringUtils;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.validation.constraints.NotBlank;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -30,6 +32,7 @@ import java.util.List;
 @RequiredArgsConstructor
 @RequestMapping("/sys/bs/mobile/appDeskShow")
 @Api(tags = { "app工作台首页保存模块" })
+@Validated
 public class AppDeskShowController extends BackController<AppDeskShow>
 {
 
@@ -40,7 +43,7 @@ public class AppDeskShowController extends BackController<AppDeskShow>
 	@PostMapping(value = "/save")
 	@ApiOperation(value = "保存或者更新app工作台信息")
 	@ApiImplicitParams({ @ApiImplicitParam(name = "codes", value = "codes", required = false, paramType = "query") })
-	public RestResult<?> save(@RequestParam("codes") String codes)
+	public RestResult<?> save(@NotBlank @RequestParam("codes") String codes)
 	{
 		String userId = getUserId();
 		//将该用户的所有数据硬删除
