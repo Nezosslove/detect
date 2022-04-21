@@ -20,8 +20,10 @@ import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.BeanUtils;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.constraints.NotBlank;
 import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -36,6 +38,7 @@ import java.util.stream.Stream;
 @RequestMapping("/sys/bs/mobile/appDesk")
 @RequiredArgsConstructor
 @Api(tags = { "app工作台模块" })
+@Validated
 public class AppDeskController extends BackController<AppDesk>
 {
 	private final IAppDeskService appDeskService;
@@ -55,9 +58,9 @@ public class AppDeskController extends BackController<AppDesk>
 		return toOpExt(map);
 	}
 
-	@PostMapping(value = "/add")
+	@GetMapping(value = "/add")
 	@ApiOperation(value = "添加app工作台信息")
-	public RestResult<?> add(@RequestBody AppDesk appDesk)
+	public RestResult<?> add()
 	{
 		Map<String, Object> map = new HashMap<>(4);
 		List<ZtreeEntity> users = this.userService.list().stream().map(User::toZtree).collect(Collectors.toList());
@@ -66,12 +69,12 @@ public class AppDeskController extends BackController<AppDesk>
 		map.put("roles", roles);
 		Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
 		fieldNameAndDictValueMap.put("appSystemType", "appSystemType");
-		return toAddEditExt(appDesk, fieldNameAndDictValueMap, map);
+		return toAddEditExt(new AppDesk(), fieldNameAndDictValueMap, map);
 	}
 
 	@GetMapping(value = "/edit")
 	@ApiOperation(value = "编辑app工作台信息.")
-	public RestResult<?> edit(@RequestParam("id")String id)
+	public RestResult<?> edit(@NotBlank @RequestParam("id")String id)
 	{
 		Map<String, Object> map = new HashMap<>(4);
 		List<ZtreeEntity> users = this.userService.list().stream().map(User::toZtree).collect(Collectors.toList());
@@ -153,8 +156,8 @@ public class AppDeskController extends BackController<AppDesk>
 	}
 
 	@ApiImplicitParam(name = "id", value = "主键id", paramType = "query")
-	@GetMapping(value = "/remove")
-	public RestResult remove(@RequestParam("id") String id)
+	@PostMapping(value = "/remove")
+	public RestResult remove(@NotBlank @RequestParam("id") String id)
 	{
 		List<AppDesk> appDesks = this.appDeskService.findByParentIdOrId(id);
 		List<String> idList = appDesks.parallelStream().map(BaseEntity::getId).collect(Collectors.toList());
@@ -177,7 +180,7 @@ public class AppDeskController extends BackController<AppDesk>
 
 	@GetMapping(value = "/getAppDeskPermission")
 	@ApiOperation(value = "获取app权限工作台")
-	public RestResult<Map<String, Object>> getAppDeskPermission(@RequestParam("appSystemType") String appSystemType)
+	public RestResult<Map<String, Object>> getAppDeskPermission(@NotBlank @RequestParam("appSystemType") String appSystemType)
 	{
 		if (Util.blank.isBlank(appSystemType))
 		{

@@ -44,7 +44,7 @@ public class DictionaryController extends BackController<Dictionary>
 		return toOpExt(dictionaryService.getTree());
 	}
 
-	@PostMapping(value = "/list")
+	@GetMapping(value = "/list")
 	@ApiOperation(value = "获取数据字典列表数据.")
 	public RestPageResult listJson(@NotBlank String value, String search, GridPageInfo gridPageInfo)
 	{
@@ -128,28 +128,28 @@ public class DictionaryController extends BackController<Dictionary>
 		return toOpSuccess();
 	}
 
-	@PostMapping(value = "/validate/name")
+	@GetMapping(value = "/validate/name")
 	@ApiOperation(value = "验证目录节点名称唯一性.")
 	public RestResult<Boolean> validateName(String name, String id)
 	{
 		return RestResult.ok(dictionaryService.validateName(name,id));
 	}
 
-	@PostMapping(value = "/validate/value")
+	@GetMapping(value = "/validate/value")
 	@ApiOperation(value = "验证目录节点编码唯一性.")
 	public RestResult<Boolean> validateValue(String value, String id)
 	{
 		return RestResult.ok(dictionaryService.validateValue(value,id));
 	}
 
-	@PostMapping(value = "/validate/displayName")
+	@GetMapping(value = "/validate/displayName")
 	@ApiOperation(value = "验证显示值唯一性.")
 	public RestResult<Boolean> validateDisplayName(String displayName, String value, String id)
 	{
 		return RestResult.ok(dictionaryService.validateDisplayName(displayName,value,id));
 	}
 
-	@PostMapping(value = "/validate/displayValue")
+	@GetMapping(value = "/validate/displayValue")
 	@ApiOperation(value = "验证隐藏值唯一性.")
 	public RestResult<Boolean> validateDisplayValue(String displayValue, String value, String id)
 	{
