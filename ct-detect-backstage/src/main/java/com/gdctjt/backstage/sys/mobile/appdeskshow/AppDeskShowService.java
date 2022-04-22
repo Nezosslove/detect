@@ -42,7 +42,7 @@ public class AppDeskShowService extends BaseService<AppDeskShow> implements IApp
 			names.add(desk.getName());
 		}
 		// 比较相同的Name
-		List<String> newNames = getXiangTong(getNameLists(userIds), names);
+		List<String> newNames = getEqualsStr(getNameLists(userIds), names);
 		// newNames去重
 		List<String> nameLists = newNames.parallelStream().distinct().collect(Collectors.toList());
 		List<AppDesk> appdesk = new ArrayList<>();
@@ -102,7 +102,7 @@ public class AppDeskShowService extends BaseService<AppDeskShow> implements IApp
 	 * @param listA showAppDesks 是的有 show = ‘0’
 	 * @param listB AppDesk 是否有权限
 	 */
-	private static List<String> getXiangTong(List<String> listA, List<String> listB)
+	private static List<String> getEqualsStr(List<String> listA, List<String> listB)
 	{
 		List<String> result = new ArrayList<>();
 		for (String string : listA)
