@@ -67,4 +67,14 @@ public interface IAppDeskShowService extends IService<AppDeskShow> {
      */
     void deleteByChildrenMenuIdIn(List<String> childerId);
 
+    /**
+     * 保存app工作台展示功能
+     * @author houxiaohui
+     * @date 2022/4/22 10:05
+     * @param userIdList
+     * @param appDesk
+     * @return void
+     */
+    void saveAll(List<String> userIdList, AppDesk appDesk);
+
 }

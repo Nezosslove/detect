@@ -14,6 +14,7 @@ import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.persistence.Transient;
+import javax.validation.constraints.NotBlank;
 import java.util.List;
 
 /**
@@ -35,14 +36,17 @@ public class AppDesk extends BaseTreeEntity
 
 	@Column(name = "name", columnDefinition = ("varchar(255) COMMENT '名称'"))
 	@ApiModelProperty(value = "名称")
+	@NotBlank
 	private String name;
 	
 	@Column(name = "code", columnDefinition = ("varchar(255) COMMENT '编码'"))
 	@ApiModelProperty(value = "编码")
+	@NotBlank
 	private String code;
 
 	@Column(name = "icon", columnDefinition = ("varchar(255) COMMENT '图标'"))
 	@ApiModelProperty(value = "图标")
+	@NotBlank
 	private String icon;
 	
 	@Column(name = "url", columnDefinition = ("varchar(500) COMMENT 'URL'"))
@@ -51,6 +55,7 @@ public class AppDesk extends BaseTreeEntity
 
 	@Column(name = "isShow", columnDefinition = ("text COMMENT '0代表默认展示，1代表不默认展示'"))
 	@ApiModelProperty(value = "0代表默认展示，1代表不默认展示")
+	@NotBlank
 	private String isShow;
 
 	@Column(name = "scopeType", columnDefinition = ("varchar(1) COMMENT '查看人范围类型：0-全部人，1-部分人'"))
@@ -59,7 +64,7 @@ public class AppDesk extends BaseTreeEntity
 
 	@Column(name = "roleIds", columnDefinition = ("text COMMENT '授权的角色id'"))
 	@ApiModelProperty(value="授权的角色ids")
-		private String roleIds;
+	private String roleIds;
 
 	@Column(name = "userIds", columnDefinition = ("text COMMENT '权限用户Ids'"))
 	@ApiModelProperty(value = "权限用户Ids")
@@ -67,6 +72,7 @@ public class AppDesk extends BaseTreeEntity
 
 	@Column(name = "appSystemType", columnDefinition = ("varchar(64) COMMENT '工作台系统类型: android, ios, mina'"))
 	@ApiModelProperty(value = "工作台系统类型: android, ios, mina")
+	@NotBlank
 	private String appSystemType;
 
 	@Transient

@@ -8,8 +8,8 @@ import com.gdctjt.backstage.sys.bs.user.IUserService;
 import com.gdctjt.backstage.sys.bs.user.User;
 import com.gdctjt.backstage.sys.bs.userrole.IUserRoleService;
 import com.gdctjt.backstage.sys.bs.userrole.UserRole;
-import com.gdctjt.backstage.sys.mobile.appdeskshow.AppDeskShow;
 import com.gdctjt.backstage.sys.mobile.appdeskshow.AppDeskShowService;
+import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.BaseEntity;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestResult;
@@ -17,10 +17,8 @@ import com.gdctjt.core.model.ZtreeEntity;
 import com.gdctjt.core.utils.TreeUtil;
 import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.BeanUtils;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -45,7 +43,7 @@ public class AppDeskController extends BackController<AppDesk>
 	private final IAppDeskService appDeskService;
 	private final IUserService userService;
 	private final IRoleService roleService;
-	private final IUserRoleService roleUserService;
+	private final IUserRoleService userRoleService;
 	private final AppDeskShowService appDeskShowService;
 
 
@@ -64,8 +62,8 @@ public class AppDeskController extends BackController<AppDesk>
 	public RestResult<?> add()
 	{
 		Map<String, Object> map = new HashMap<>(4);
-		List<ZtreeEntity> users = this.userService.list().stream().map(User::toZtree).collect(Collectors.toList());
-		List<ZtreeEntity> roles = this.roleService.list().stream().map(Role::toZtree).collect(Collectors.toList());
+		List<ZtreeEntity> users = this.userService.listByDelFlag(Constant.operate.YES).stream().map(User::toZtree).collect(Collectors.toList());
+		List<ZtreeEntity> roles = this.roleService.listByDelFlag(Constant.operate.YES).stream().map(Role::toZtree).collect(Collectors.toList());
 		map.put("users", users);
 		map.put("roles", roles);
 		Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
@@ -78,8 +76,8 @@ public class AppDeskController extends BackController<AppDesk>
 	public RestResult<?> edit(@NotBlank @RequestParam("id")String id)
 	{
 		Map<String, Object> map = new HashMap<>(4);
-		List<ZtreeEntity> users = this.userService.list().stream().map(User::toZtree).collect(Collectors.toList());
-		List<ZtreeEntity> roles = this.roleService.list().stream().map(Role::toZtree).collect(Collectors.toList());
+		List<ZtreeEntity> users = userService.listByDelFlag(Constant.operate.YES).stream().map(User::toZtree).collect(Collectors.toList());
+		List<ZtreeEntity> roles = roleService.listByDelFlag(Constant.operate.YES).stream().map(Role::toZtree).collect(Collectors.toList());
 		AppDesk appDesk = this.appDeskService.getOne(id);
 		map.put("users", users);
 		map.put("roles", roles);
@@ -90,78 +88,34 @@ public class AppDeskController extends BackController<AppDesk>
 
 	@PostMapping(value = "/save")
 	@ApiOperation(value = "保存或者更新app工作台信息")
-	public RestResult<?> save(@RequestBody AppDeskDTO appDesk)
+	public RestResult<?> save(@Validated @RequestBody AppDesk appDesk)
 	{
-		AppDesk desk = new AppDesk();
-		BeanUtils.copyProperties(appDesk, desk);
-		desk.setUserIds(appDesk.getUser());
-		desk = appDeskService.saveOrUpdate(desk);
-		List<String> userList;
-		List<String> roleUserId;
-		List<AppDeskShow> deskShowList = new ArrayList<>();
-		if (Util.blank.isNotBlank(desk.getUserIds()))
+		appDesk = appDeskService.saveOrUpdate(appDesk);
+		List<String> userIdList;
+		if (Util.blank.isNotBlank(appDesk.getUserIds()))
 		{
-			// userIds不为空时，先删除show表中该功能的所有旧数据，然后再新增该功能的新数据
-			userList = Arrays.asList(desk.getUserIds().split(","));
-			this.appDeskShowService.deleteByChildrenMenuIdIn(Collections.singletonList(desk.getId()));
-			for (String s : userList)
-			{
-				AppDeskShow deskShow = new AppDeskShow();
-				deskShow.setIsShow(desk.getIsShow());
-				deskShow.setUserIds(s);
-				deskShow.setChildrenMenuId(desk.getId());
-				deskShowList.add(deskShow);
-			}
-			this.appDeskShowService.batchUpdate(deskShowList);
+			userIdList = Arrays.asList(appDesk.getUserIds().split(","));
 		} 
-		else if (Util.blank.isNotBlank(desk.getRoleIds()))
+		else if (Util.blank.isNotBlank(appDesk.getRoleIds()))
 		{
-			// role不为空时，先删除show表中该功能的所有旧数据，然后再新增该功能的新数据
-			List<String> roleUserList = Arrays.asList(desk.getRoleIds().split(","));
-			roleUserId = (this.roleUserService.findByRoleIdIn(roleUserList)).parallelStream().map(UserRole::getUserId)
-					.collect(Collectors.toList());
-			this.appDeskShowService.deleteByChildrenMenuIdIn(Collections.singletonList(desk.getId()));
-			for (String s : roleUserId)
-			{
-				AppDeskShow deskShow = new AppDeskShow();
-				deskShow.setIsShow(desk.getIsShow());
-				deskShow.setUserIds(s);
-				deskShow.setChildrenMenuId(desk.getId());
-				deskShowList.add(deskShow);
-			}
-			this.appDeskShowService.batchUpdate(deskShowList);
+			List<String> roleIdList = Arrays.asList(appDesk.getRoleIds().split(","));
+			List<UserRole> userRoleList = userRoleService.findByRoleIdIn(roleIdList);
+			userIdList = userRoleList.stream().map(UserRole::getUserId).collect(Collectors.toList());
 		} else
 		{
-			// 所有人可见，先删除show表中该功能的所有旧数据，然后再新增该功能的新数据
-			List<String> userIdAll = this.userService.list().parallelStream().map(User::getId)
-					.collect(Collectors.toList());
-			this.appDeskShowService.deleteByChildrenMenuIdIn(Collections.singletonList(desk.getId()));
-			for (String s : userIdAll)
-			{
-				AppDeskShow deskShow = new AppDeskShow();
-				deskShow.setIsShow(desk.getIsShow());
-				deskShow.setUserIds(s);
-				deskShow.setChildrenMenuId(desk.getId());
-				deskShowList.add(deskShow);
-			}
-			this.appDeskShowService.batchUpdate(deskShowList);
+			List<User> userList = userService.listByDelFlag(Constant.operate.YES);
+			userIdList = userList.stream().map(User::getId).collect(Collectors.toList());
 		}
-		if (Util.blank.isNotBlank(desk))
-		{
-			return toOpSuccess();
-		}
-		else
-		{
-			return toOpFailure();
-		}
+		appDeskShowService.saveAll(userIdList, appDesk);
+		return toShow(appDesk);
 	}
 
-	@ApiImplicitParam(name = "id", value = "主键id", paramType = "query")
 	@PostMapping(value = "/remove")
-	public RestResult remove(@NotBlank @RequestParam("id") String id)
+	@ApiOperation(value = "删除工作台信息")
+	public RestResult remove(@NotBlank String id)
 	{
 		List<AppDesk> appDesks = this.appDeskService.findByParentIdOrId(id);
-		List<String> idList = appDesks.parallelStream().map(BaseEntity::getId).collect(Collectors.toList());
+		List<String> idList = appDesks.stream().map(BaseEntity::getId).collect(Collectors.toList());
 		this.appDeskShowService.deleteByChildrenMenuIdIn(idList);
 		boolean removeFlag = appDeskService.removeByIds(id);
 		return removeFlag ? toOpSuccess() : toOpFailure();
@@ -260,6 +214,20 @@ public class AppDeskController extends BackController<AppDesk>
 	public RestResult<?> dragDrop(@RequestBody ZtreeEntity ztreeEntity)
 	{
 		return RestResult.moveTreeNode(dragDropTree(ztreeEntity));
+	}
+
+	@GetMapping(value = "/validate/name")
+	@ApiOperation(value = "验证名称唯一性.")
+	public RestResult<Boolean> validateName(String id, @NotBlank String name)
+	{
+		return RestResult.ok(appDeskService.validateName(id, name));
+	}
+
+	@GetMapping(value = "/validate/code")
+	@ApiOperation(value = "验证编码唯一性.")
+	public RestResult<Boolean> validateCode(String id, @NotBlank String code)
+	{
+		return RestResult.ok(appDeskService.validateCode(id, code));
 	}
 
 	/**

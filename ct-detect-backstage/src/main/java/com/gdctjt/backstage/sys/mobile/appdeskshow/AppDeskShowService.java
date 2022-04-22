@@ -9,6 +9,7 @@ import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,8 +26,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class AppDeskShowService extends BaseService<AppDeskShow> implements IAppDeskShowService
 {
-
-	private final AppDeskShowRepository repository;
+	private final AppDeskShowRepository appDeskShowRepository;
 	private final IAppDeskService appDeskService;
 	private final AppDeskRepository appRepository;
 
@@ -56,36 +56,36 @@ public class AppDeskShowService extends BaseService<AppDeskShow> implements IApp
 	@Override
 	public AppDeskShow findByChildrenMenuIdAndUserIds(String childId, String userIds)
 	{
-		return this.repository.findByChildrenMenuIdAndUserIds(childId, userIds);
+		return this.appDeskShowRepository.findByChildrenMenuIdAndUserIds(childId, userIds);
 	}
 
 	@Override
 	public void delete(String childId, String userId)
 	{
-		AppDeskShow appDeskShow = this.repository.findByChildrenMenuIdAndUserIds(childId, userId);
+		AppDeskShow appDeskShow = this.appDeskShowRepository.findByChildrenMenuIdAndUserIds(childId, userId);
 		if (appDeskShow != null)
 		{
-			this.repository.delete(appDeskShow);
+			this.appDeskShowRepository.delete(appDeskShow);
 		}
 	}
 
 	@Override
 	public void delete(AppDeskShow appDeskShow)
 	{
-		this.repository.delete(appDeskShow);
+		this.appDeskShowRepository.delete(appDeskShow);
 	}
 
 	@Override
 	public void delete(String userId)
 	{
-		List<AppDeskShow> appDeskShows = this.repository.findByDelFlagAndUserIds(Constant.operate.YES, userId);
-		this.repository.deleteInBatch(appDeskShows);
+		List<AppDeskShow> appDeskShows = this.appDeskShowRepository.findByDelFlagAndUserIds(Constant.operate.YES, userId);
+		this.appDeskShowRepository.deleteInBatch(appDeskShows);
 	}
 
 	@Override
 	public void deleteByChildrenMenuIdIn(List<String> childerId)
 	{
-		this.repository.deleteBatch(childerId);
+		this.appDeskShowRepository.deleteBatch(childerId);
 	}
 
 	/**
@@ -93,7 +93,7 @@ public class AppDeskShowService extends BaseService<AppDeskShow> implements IApp
 	 */
 	public void save(AppDeskShow show)
 	{
-		this.repository.save(show);
+		this.appDeskShowRepository.save(show);
 
 	}
 
@@ -120,7 +120,7 @@ public class AppDeskShowService extends BaseService<AppDeskShow> implements IApp
 	 */
 	private List<String> getNameLists(String userIds)
 	{
-		List<AppDeskShow> appDeskShowLists = this.repository.findByIsShowAndUserIdsOrderBySortOrderAsc("0", userIds);
+		List<AppDeskShow> appDeskShowLists = this.appDeskShowRepository.findByIsShowAndUserIdsOrderBySortOrderAsc("0", userIds);
 		// 获取设置为默认展示的所有数据的Id
 		List<String> nameLists = new ArrayList<>();
 		List<AppDesk> appDesks = new ArrayList<>();
@@ -137,6 +137,26 @@ public class AppDeskShowService extends BaseService<AppDeskShow> implements IApp
 			nameLists.add(appDesk.getName());
 		}
 		return nameLists;
+	}
+
+	@Transactional
+	@Override
+	public void saveAll(List<String> userIdList, AppDesk appDesk)
+	{
+		// 先删除show表中该功能的所有旧数据，然后再新增该功能的新数据
+		List<String> childrenMenuIdList = new ArrayList<>();
+		childrenMenuIdList.add(appDesk.getId());
+		appDeskShowRepository.deleteBatch(childrenMenuIdList);
+		List<AppDeskShow> deskShowList = new ArrayList<>();
+		for (String userId : userIdList)
+		{
+			AppDeskShow deskShow = new AppDeskShow();
+			deskShow.setIsShow(appDesk.getIsShow());
+			deskShow.setUserIds(userId);
+			deskShow.setChildrenMenuId(appDesk.getId());
+			deskShowList.add(deskShow);
+		}
+		appDeskShowRepository.saveAll(deskShowList);
 	}
 
 }

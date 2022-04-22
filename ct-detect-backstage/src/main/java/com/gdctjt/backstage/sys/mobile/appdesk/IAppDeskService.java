@@ -116,4 +116,24 @@ public interface IAppDeskService extends IService<AppDesk> {
 	 * @return List<AppDesk>
 	 */
 	List<AppDesk> findByRoleIdLikeAndAppSystemType(String roleId, String appSystemType);
+
+	/**
+	 * 验证名称唯一
+	 * @author houxiaohui
+	 * @date 2022/4/22 10:46
+	 * @param id	id
+	 * @param name	名称
+	 * @return java.lang.Boolean
+	 */
+	Boolean validateName(String id, String name);
+
+	/**
+	 * 验证编号唯一
+	 * @author houxiaohui
+	 * @date 2022/4/22 10:46
+	 * @param id	id
+	 * @param code	编号
+	 * @return java.lang.Boolean
+	 */
+	Boolean validateCode(String id, String code);
 }
