@@ -3,6 +3,7 @@ package com.gdctjt.backstage.sys.mobile.appdeskshow;
 import com.gdctjt.core.repository.IBaseRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -50,8 +51,8 @@ public interface AppDeskShowRepository extends IBaseRepository<AppDeskShow,Strin
      * @return
      */
     @Modifying
-    @Query(value = "delete from sys_bs_app_desk_show  where children_menu_id in (?1) ", nativeQuery = true)
-    void deleteBatch(List<String> childerId);
+    @Query(value = "UPDATE sys_bs_app_desk_show SET del_flag = '1' WHERE children_menu_id IN :childerId ", nativeQuery = true)
+    void deleteBatch(@Param("childerId") List<String> childerId);
 
 
 

@@ -117,4 +117,16 @@ public class AppDeskService extends BaseService<AppDesk> implements IAppDeskServ
 		return page.getContent();
 	}
 
+	@Override
+	public Boolean validateName(String id, String name)
+	{
+		return this.validateUnique(id, "name", name);
+	}
+
+	@Override
+	public Boolean validateCode(String id, String code)
+	{
+		return this.validateUnique(id, "code", code);
+	}
+
 }
