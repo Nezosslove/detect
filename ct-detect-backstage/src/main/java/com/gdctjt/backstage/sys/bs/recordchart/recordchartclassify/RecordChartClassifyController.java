@@ -48,12 +48,12 @@ public class RecordChartClassifyController extends BackController<RecordChartCla
 	public RestResult<?> add(String parentId)
 	{
 	    String parentIds;
-	    int level;
+	    int grade;
 	    if(Util.blank.isBlank(parentId))
         {
             parentId = Constant.entity.ROOT;
             parentIds = Constant.entity.ROOT;
-            level = 1;
+            grade = 1;
         }
 	    else
         {
@@ -63,12 +63,12 @@ public class RecordChartClassifyController extends BackController<RecordChartCla
                 return toOpFailure("父节点错误");
             }
             parentIds = parentEntity.getParentIds() + "," + parentId;
-            level = 2;
+            grade = 2;
         }
 		RecordChartClassify recordChartClassify = new RecordChartClassify();
         recordChartClassify.setParentId(parentId);
         recordChartClassify.setParentIds(parentIds);
-        recordChartClassify.setLevel(level);
+        recordChartClassify.setGrade(grade);
 		return toAddEdit(recordChartClassify);
 	}
 
