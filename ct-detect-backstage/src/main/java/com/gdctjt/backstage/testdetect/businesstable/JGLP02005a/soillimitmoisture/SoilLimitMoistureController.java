@@ -24,7 +24,7 @@ import java.util.Map;
  */
 @Validated
 @RestController
-@RequestMapping("/soillimitmoisture")
+@RequestMapping("/businesstable/soillimitmoisture")
 @AllArgsConstructor
 @Api(value = "土的界限含水率试验检测表",tags = "土的界限含水率试验检测表")
 public class SoilLimitMoistureController extends BackController<SoilLimitMoisture>
@@ -64,7 +64,7 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 	 */
 	@GetMapping(value = "show")
 	@ApiOperation(value = "查看")
-	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "任务登记id", required = true)})
+	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
 	public RestResult show(@NotBlank String id)
 	{
 		return edit(id);
@@ -76,7 +76,7 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 	 */
 	@GetMapping(value = "edit")
 	@ApiOperation(value = "编辑")
-	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "任务登记id", required = true)})
+	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
 	public RestResult edit(@NotBlank String id)
 	{
 		SoilLimitMoisture soilLimitMoisture = soilLimitMoistureService.getOne(id);
@@ -95,7 +95,7 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 	 */
 	@PostMapping(value = "remove")
 	@ApiOperation(value = "删除")
-	@ApiImplicitParams({@ApiImplicitParam(name = "ids", value = "任务登记ids", required = true)})
+	@ApiImplicitParams({@ApiImplicitParam(name = "ids", value = "ids", required = true)})
 	public RestResult remove(@NotBlank String ids)
 	{
 		soilLimitMoistureService.removeByIds(ids);

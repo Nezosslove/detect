@@ -1,8 +1,11 @@
 package com.gdctjt.core.model;
 
 import com.fasterxml.jackson.core.JsonGenerator;
+import com.fasterxml.jackson.core.JsonToken;
+import com.fasterxml.jackson.core.type.WritableTypeId;
 import com.fasterxml.jackson.databind.JsonSerializer;
 import com.fasterxml.jackson.databind.SerializerProvider;
+import com.fasterxml.jackson.databind.jsontype.TypeSerializer;
 import com.gdctjt.core.utils.Util;
 
 import java.io.IOException;
@@ -31,4 +34,11 @@ import java.math.BigDecimal;
         }
     }
 
+      @Override
+      public void serializeWithType(BigDecimal value, JsonGenerator g, SerializerProvider provider, TypeSerializer typeSer) throws IOException
+      {
+          WritableTypeId typeIdDef = typeSer.writeTypePrefix(g, typeSer.typeId(value, JsonToken.VALUE_STRING));
+          serialize(value, g, provider);
+          typeSer.writeTypeSuffix(g, typeIdDef);
+      }
   }

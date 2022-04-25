@@ -1,21 +1,8 @@
 package com.gdctjt.backstage.core.controller;
 
-import java.lang.reflect.Field;
-import java.lang.reflect.ParameterizedType;
-import java.lang.reflect.Type;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.stream.Collectors;
-
-import javax.persistence.EntityManager;
-import javax.persistence.PersistenceContext;
-
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.collection.CollectionUtil;
+import cn.hutool.core.util.ObjectUtil;
 import com.gdctjt.backstage.core.entity.RevisePosition;
 import com.gdctjt.backstage.core.util.BaseUtils;
 import com.gdctjt.backstage.events.ReviseEvent;
@@ -23,13 +10,6 @@ import com.gdctjt.backstage.reviseconfig.fieldmetadata.FieldMetadata;
 import com.gdctjt.backstage.reviseconfig.fieldmetadata.IFieldMetadataService;
 import com.gdctjt.backstage.reviseconfig.reviserecord.IReviseRecordService;
 import com.gdctjt.backstage.reviseconfig.reviserecord.ReviseRecord;
-import com.gdctjt.core.service.IService;
-import lombok.extern.slf4j.Slf4j;
-import org.hibernate.proxy.HibernateProxy;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.ApplicationEventPublisher;
-import org.springframework.data.domain.Page;
-
 import com.gdctjt.backstage.sys.bs.dictionary.Dictionary;
 import com.gdctjt.backstage.sys.bs.dictionary.IDictionaryService;
 import com.gdctjt.core.annotation.Dict;
@@ -38,13 +18,23 @@ import com.gdctjt.core.controller.BaseController;
 import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.model.ZtreeEntity;
+import com.gdctjt.core.service.IService;
 import com.gdctjt.core.utils.Util;
 import com.gdctjt.redis.util.RedisDictionaryUtil;
 import com.gdctjt.redis.util.RedisUtil;
+import lombok.extern.slf4j.Slf4j;
+import org.hibernate.proxy.HibernateProxy;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.data.domain.Page;
 
-import cn.hutool.core.collection.CollectionUtil;
-import cn.hutool.core.util.ObjectUtil;
-import springfox.documentation.annotations.ApiIgnore;
+import javax.persistence.EntityManager;
+import javax.persistence.PersistenceContext;
+import java.lang.reflect.Field;
+import java.lang.reflect.ParameterizedType;
+import java.lang.reflect.Type;
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * ct-base模块的基础控制器.
@@ -1083,7 +1073,6 @@ public abstract class BackController<T> extends BaseController<T>
 	 * @return
 	 */
 	@SuppressWarnings("unchecked")
-	@ApiIgnore
 	public T revise(Object entity)
 	{
 		Object obj = null;
