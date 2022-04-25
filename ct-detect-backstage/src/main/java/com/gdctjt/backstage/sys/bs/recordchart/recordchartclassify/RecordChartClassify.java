@@ -44,8 +44,8 @@ public class RecordChartClassify extends BaseTreeEntity
 
 	@NotNull(message = "第几级不能为空")
 	@ApiModelProperty(value="第几级", required = true)
-	@Column(name = "level", columnDefinition = ("int COMMENT '第几级'"))
-	private Integer level;
+	@Column(name = "grade", columnDefinition = ("int COMMENT '第几级'"))
+	private Integer grade;
 
 	@Override
 	public ZtreeEntity toZtree()
@@ -56,7 +56,7 @@ public class RecordChartClassify extends BaseTreeEntity
 		ztree.setParentIds(getParentIds());
 		ztree.setText(getName());
 		ztree.setCode(getCode());
-		ztree.setSortOrder(getLevel().longValue());
+		ztree.setSortOrder(getGrade().longValue());
 		return ztree;
 	}
 }
