@@ -44,6 +44,7 @@ import com.gdctjt.redis.util.RedisUtil;
 
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.util.ObjectUtil;
+import springfox.documentation.annotations.ApiIgnore;
 
 /**
  * ct-base模块的基础控制器.
@@ -1082,6 +1083,7 @@ public abstract class BackController<T> extends BaseController<T>
 	 * @return
 	 */
 	@SuppressWarnings("unchecked")
+	@ApiIgnore
 	public T revise(Object entity)
 	{
 		Object obj = null;

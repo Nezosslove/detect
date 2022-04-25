@@ -62,7 +62,7 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 	 * @author zhangke
 	 * @date 2022/4/1 14:18
 	 */
-	@PostMapping(value = "show")
+	@GetMapping(value = "show")
 	@ApiOperation(value = "查看")
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "任务登记id", required = true)})
 	public RestResult show(@NotBlank String id)
@@ -74,7 +74,7 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 	 * @author zhangke
 	 * @date 2022/4/1 14:18
 	 */
-	@PostMapping(value = "edit")
+	@GetMapping(value = "edit")
 	@ApiOperation(value = "编辑")
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "任务登记id", required = true)})
 	public RestResult edit(@NotBlank String id)
