@@ -2,6 +2,7 @@ package com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig;
 
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.recordchart.recordchartclassify.IRecordChartClassifyService;
+import com.gdctjt.backstage.sys.bs.recordchart.recordchartclassify.RecordChartClassify;
 import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.tablecode.ITableCodeService;
 import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.tablecode.TableCode;
 import com.gdctjt.core.model.GridPageInfo;
@@ -15,11 +16,16 @@ import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
@@ -44,9 +50,72 @@ public class RecordChartConfigController extends BackController<RecordChartConfi
 			@ApiImplicitParam(name = "tableName", value = "表名称"),
 			@ApiImplicitParam(name = "tableNum", value = "表编号"),
 			@ApiImplicitParam(name = "classify", value = "所属分类ids")})
-	public RestPageResult listJson(String search, String tableName, String tableCode, String classify, GridPageInfo gridPageInfo)
+	public RestPageResult listJson(String search, String tableName, String tableNum, String classify, GridPageInfo gridPageInfo)
 	{
-		Page<RecordChartConfig> page = recordChartConfigService.listJson(search, tableName, tableCode, classify, buildPageRequest(gridPageInfo));
+		List<RecordChartConfig> searchList;
+		if(Util.blank.isBlank(tableName) && Util.blank.isBlank(classify) && Util.blank.isBlank(tableNum))
+		{
+			searchList = recordChartConfigService.fuzzySearchList(search);
+		}
+		else
+		{
+			searchList = recordChartConfigService.advancedSearchList(tableName, classify, tableNum);
+		}
+
+	    // 组装表编号
+		List<String> idList = searchList.stream().map(RecordChartConfig::getId).collect(Collectors.toList());
+		List<TableCode> tableCodeList = tableCodeService.findByRecordChartConfigIdList(idList);
+		// 获取tableCodeMap，若有高级搜索则筛选
+		Map<String, List<TableCode>> tableCodeMap = new HashMap<>();
+		for(TableCode tableCode1 : tableCodeList)
+		{
+			if(Util.blank.isBlank(tableNum)
+					|| (Util.blank.isNotBlank(tableCode1.getTableCode()) && tableCode1.getTableCode().contains(tableNum)))
+			{
+				if(!tableCodeMap.containsKey(tableCode1.getRecordChartConfigId()))
+				{
+					List<TableCode> nameList = new ArrayList<>();
+					nameList.add(tableCode1);
+					tableCodeMap.put(tableCode1.getRecordChartConfigId(), nameList);
+				}
+				else
+				{
+					tableCodeMap.get(tableCode1.getRecordChartConfigId()).add(tableCode1);
+				}
+			}
+		}
+		// 组装所属分类
+		List<RecordChartClassify> recordChartClassifyList = recordChartClassifyService.findAll();
+		Map<String, RecordChartClassify> recordChartClassifyMap = recordChartClassifyList.stream()
+				.collect(Collectors.toMap(RecordChartClassify::getId, RecordChartClassify->RecordChartClassify));
+
+		List<RecordChartConfig> recordChartConfigList = new ArrayList<>();
+		for(RecordChartConfig recordChartConfig : searchList)
+		{
+			if(tableCodeMap.containsKey(recordChartConfig.getId()))
+			{
+				recordChartConfig.setTableCodeNames(tableCodeMap.get(recordChartConfig.getId()).stream()
+						.map(TableCode::getTableCode)
+						.collect(Collectors.joining(" ")));
+				recordChartConfigList.add(recordChartConfig);
+			}
+			if(Util.blank.isNotBlank(recordChartConfig.getClassifyIds()))
+			{
+				List<String> classifyNameList = new ArrayList<>();
+				for(String id : recordChartConfig.getClassifyIds().split(","))
+				{
+					if(recordChartClassifyMap.containsKey(id))
+					{
+						RecordChartClassify recordChartClassify = recordChartClassifyMap.get(id);
+						String classifyName = recordChartClassify.getCode() + " " + recordChartClassify.getName();
+						classifyNameList.add(classifyName);
+					}
+				}
+				recordChartConfig.setClassifyNames(String.join("、", classifyNameList));
+			}
+		}
+
+		Page<RecordChartConfig> page = new PageImpl<>(recordChartConfigList, buildPageRequest(gridPageInfo), recordChartConfigList.size());
 		return toList(page);
 	}
 
@@ -94,17 +163,34 @@ public class RecordChartConfigController extends BackController<RecordChartConfi
 		return toAddEdit(recordChartConfig);
 	}
 
-	@PostMapping(value = "remove")
-	@ApiOperation(value = "删除")
+	@GetMapping(value = "show")
+	@ApiOperation(value = "查看")
 	@ApiImplicitParams({
 			@ApiImplicitParam(name = "id", value = "id", required = true)
 	})
-	public RestResult<?> remove(@NotBlank String id)
+	public RestResult<?> show(@NotBlank String id)
 	{
-		boolean remove = recordChartConfigService.removeByIds(id);
+		RecordChartConfig recordChartConfig = recordChartConfigService.getOne(id);
+		List<TableCode> tableCodeList = tableCodeService.findByRecordChartConfigId(id);
+		if(Util.blank.isNotBlank(tableCodeList))
+		{
+			List<String> tableCodeStrList = tableCodeList.stream().map(TableCode::getTableCode).collect(Collectors.toList());
+			recordChartConfig.setTableCodeList(tableCodeStrList);
+		}
+		return toShow(recordChartConfig);
+	}
+
+	@PostMapping(value = "remove")
+	@ApiOperation(value = "删除")
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "userIds", value = "userIds", required = true)
+	})
+	public RestResult<?> remove(@NotNull @RequestBody List<String> userIds)
+	{
+		boolean remove = recordChartConfigService.removeByIds(userIds);
 		if(remove)
 		{
-			tableCodeService.removeByRecordChartConfigId(id);
+			tableCodeService.removeByRecordChartConfigIdList(userIds);
 		}
 		return remove ? toOpSuccess() : toOpFailure();
 	}

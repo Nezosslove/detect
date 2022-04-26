@@ -15,14 +15,20 @@ import java.util.List;
 public interface IRecordChartConfigService extends IBackService<RecordChartConfig>
 {
     /**
-     * 列表
+     * 模糊查询列表
      * @author linjianhui
-     * @date 2022/4/18 14:35
-     * @param search 模糊查询
-     * @param tableName 表名称
-     * @param tableCode 表编号
-     * @param classify 所属分类
-     * @param pageable 分页
+     * @date 2022/4/26 10:35
+     * @param search 模糊搜索
      */
-    Page<RecordChartConfig> listJson(String search, String tableName, String tableCode, String classify, Pageable pageable);
+    List<RecordChartConfig> fuzzySearchList(String search);
+
+    /**
+     * 高级查询列表
+     * @author linjianhui
+     * @date 2022/4/26 10:35
+     * @param tableName tableName
+     * @param classifyId classifyId
+     * @param tableCode tableCode
+     */
+    List<RecordChartConfig> advancedSearchList(String tableName, String classifyId, String tableCode);
 }
