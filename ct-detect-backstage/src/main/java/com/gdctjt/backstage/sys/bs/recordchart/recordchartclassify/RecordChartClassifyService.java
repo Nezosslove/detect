@@ -23,8 +23,8 @@ public class RecordChartClassifyService extends BackService<RecordChartClassify>
     public List<ZtreeEntity> getTree()
     {
         List<ZtreeEntity> ztree = new ArrayList<>();
-        List<RecordChartClassify> firstGradeList = recordChartClassifyRepository.findByGrade(1);
-        List<RecordChartClassify> secondGradeList = recordChartClassifyRepository.findByGrade(2);
+        List<RecordChartClassify> firstGradeList = recordChartClassifyRepository.findByGrade(1L);
+        List<RecordChartClassify> secondGradeList = recordChartClassifyRepository.findByGrade(2L);
         firstGradeList = firstGradeList.stream().sorted(Comparator.comparing(RecordChartClassify::getCode)).collect(Collectors.toList());
         secondGradeList = secondGradeList.stream().sorted(Comparator.comparing(RecordChartClassify::getCode)).collect(Collectors.toList());
         Map<String, List<ZtreeEntity>> map = new HashMap<>();
@@ -51,5 +51,11 @@ public class RecordChartClassifyService extends BackService<RecordChartClassify>
             ztree.add(ztreeEntity);
         }
         return ztree;
+    }
+
+    @Override
+    public List<RecordChartClassify> findAll()
+    {
+        return recordChartClassifyRepository.findAll();
     }
 }

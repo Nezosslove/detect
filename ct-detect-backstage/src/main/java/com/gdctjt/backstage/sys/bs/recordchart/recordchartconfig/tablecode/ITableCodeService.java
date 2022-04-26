@@ -17,9 +17,9 @@ public interface ITableCodeService extends IBackService<TableCode>
      * 根据记录表配置id删除
      * @author linjianhui
      * @date 2022/4/19 14:19
-     * @param recordChartConfigId 记录表配置id
+     * @param recordChartConfigIdList 记录表配置idList
      */
-    void removeByRecordChartConfigId(String recordChartConfigId);
+    void removeByRecordChartConfigIdList(List<String> recordChartConfigIdList);
 
     /**
      * 根据记录表配置id获取
@@ -28,4 +28,12 @@ public interface ITableCodeService extends IBackService<TableCode>
      * @param recordChartConfigId 记录表配置id
      */
     List<TableCode> findByRecordChartConfigId(String recordChartConfigId);
+
+    /**
+     * 根据记录表配置idList获取
+     * @author linjianhui
+     * @date 2022/4/19 14:19
+     * @param recordChartConfigIdList 记录表配置idList
+     */
+    List<TableCode> findByRecordChartConfigIdList(List<String> recordChartConfigIdList);
 }

@@ -133,6 +133,11 @@ public class ZtreeEntity implements TreeInterface {
 	private List<ZtreeEntity> children;
 
 	/**
+	 * 层级
+	 */
+	private Long grade;
+
+	/**
 	 * 取得根节点.
 	 * @author liyuci
 	 * @date 2018-04-19 15:10:10

@@ -42,10 +42,10 @@ public class RecordChartClassify extends BaseTreeEntity
 	@Column(name = "code", columnDefinition = ("varchar(255) COMMENT '编号'"))
 	private String code;
 
-	@NotNull(message = "第几级不能为空")
-	@ApiModelProperty(value="第几级", required = true)
-	@Column(name = "grade", columnDefinition = ("int COMMENT '第几级'"))
-	private Integer grade;
+	@NotNull(message = "层级不能为空")
+	@ApiModelProperty(value="层级", required = true)
+	@Column(name = "grade", columnDefinition = ("bigint(20) COMMENT '层级'"))
+	private Long grade;
 
 	@Override
 	public ZtreeEntity toZtree()
@@ -56,7 +56,7 @@ public class RecordChartClassify extends BaseTreeEntity
 		ztree.setParentIds(getParentIds());
 		ztree.setText(getName());
 		ztree.setCode(getCode());
-		ztree.setSortOrder(getGrade().longValue());
+		ztree.setGrade(getGrade());
 		return ztree;
 	}
 }

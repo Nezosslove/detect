@@ -48,7 +48,7 @@ public class RecordChartClassifyController extends BackController<RecordChartCla
 	public RestResult<?> add(String parentId)
 	{
 	    String parentIds;
-	    int grade;
+	    long grade;
 	    if(Util.blank.isBlank(parentId))
         {
             parentId = Constant.entity.ROOT;
