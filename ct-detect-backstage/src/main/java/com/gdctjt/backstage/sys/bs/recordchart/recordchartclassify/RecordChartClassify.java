@@ -54,7 +54,7 @@ public class RecordChartClassify extends BaseTreeEntity
 		ztree.setId(getId());
 		ztree.setParentId(getParentId());
 		ztree.setParentIds(getParentIds());
-		ztree.setText(getName());
+		ztree.setText(getCode() + " " + getName());
 		ztree.setCode(getCode());
 		ztree.setGrade(getGrade());
 		return ztree;
