@@ -89,9 +89,9 @@ public class TaskRegisterController extends BackController<TaskRegister>
 	 * @author zhangke
 	 * @date 2022/4/1 14:18
 	 */
-	@PostMapping(value = "show")
+	@GetMapping(value = "show")
 	@ApiOperation(value = "查看")
-	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "任务登记id", required = true)})
+	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "任务登记id", required = true, paramType = "query")})
 	public RestResult show(@NotBlank String id)
 	{
 		return edit(id);
@@ -101,9 +101,9 @@ public class TaskRegisterController extends BackController<TaskRegister>
 	 * @author zhangke
 	 * @date 2022/4/1 14:18
 	 */
-	@PostMapping(value = "edit")
+	@GetMapping(value = "edit")
 	@ApiOperation(value = "编辑")
-	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "任务登记id", required = true)})
+	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "任务登记id", required = true, paramType = "query")})
 	public RestResult edit(@NotBlank String id)
 	{
 		TaskRegister taskRegister = taskRegisterService.getOne(id);
@@ -116,7 +116,7 @@ public class TaskRegisterController extends BackController<TaskRegister>
 	 */
 	@PostMapping(value = "remove")
 	@ApiOperation(value = "删除")
-	@ApiImplicitParams({@ApiImplicitParam(name = "ids", value = "任务登记ids", required = true)})
+	@ApiImplicitParams({@ApiImplicitParam(name = "ids", value = "任务登记ids", required = true, paramType = "query")})
 	public RestResult remove(@NotBlank String ids)
 	{
 		taskRegisterService.removeByIds(ids);
