@@ -28,7 +28,6 @@ public class AppDeskShowService extends BaseService<AppDeskShow> implements IApp
 {
 	private final AppDeskShowRepository appDeskShowRepository;
 	private final IAppDeskService appDeskService;
-	private final AppDeskRepository appRepository;
 
 	@Override
 	public List<AppDesk> findByIsShowAndUserIds(String userIds, List<String> roleUserList, Pageable pageable)
