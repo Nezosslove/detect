@@ -78,7 +78,7 @@ public class AppDeskController extends BackController<AppDesk>
 		Map<String, Object> map = new HashMap<>(4);
 		List<ZtreeEntity> users = userService.listByDelFlag(Constant.operate.YES).stream().map(User::toZtree).collect(Collectors.toList());
 		List<ZtreeEntity> roles = roleService.listByDelFlag(Constant.operate.YES).stream().map(Role::toZtree).collect(Collectors.toList());
-		AppDesk appDesk = this.appDeskService.getOne(id);
+		AppDesk appDesk = appDeskService.findById(id);
 		map.put("users", users);
 		map.put("roles", roles);
 		Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
