@@ -103,4 +103,14 @@ public interface AppDeskRepository extends IBaseRepository<AppDesk, String> {
 	@Query(value = "select * from sys_bs_app_desk where del_flag = '1' and app_system_type = :appSystemType" +
 			" and (role like concat('%', :roleId, '%') or scope_type = '0') order by sort_order asc ", nativeQuery = true)
 	List<AppDesk> findByRoleIdLikeAndAppSystemType(@Param("roleId") String roleId, @Param("appSystemType")String appSystemType);
+
+	/**
+	 * 查找指定Id对象
+	 * @author houxiaohui
+	 * @date 2022/4/28 11:59
+	 * @param id	id
+	 * @param delFlag	删除标识
+	 * @return com.gdctjt.backstage.sys.mobile.appdesk.AppDesk
+	 */
+	AppDesk findByIdAndDelFlag(String id, String delFlag);
 }

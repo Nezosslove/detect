@@ -129,4 +129,10 @@ public class AppDeskService extends BaseService<AppDesk> implements IAppDeskServ
 		return this.validateUnique(id, "code", code);
 	}
 
+	@Override
+	public AppDesk findById(String id)
+	{
+		return repository.findByIdAndDelFlag(id, Constant.operate.YES);
+	}
+
 }
