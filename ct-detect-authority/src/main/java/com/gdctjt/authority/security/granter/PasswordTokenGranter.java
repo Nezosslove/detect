@@ -55,12 +55,20 @@ public class PasswordTokenGranter extends AbstractTokenGranter {
 		String password = parameters.get("password");
 		// 防止下游密码泄露
 		parameters.remove("password");
+		String clientId = parameters.get("client_id");
 	    password = Util.rsa.decrypt(password);
 	    username = Util.rsa.decrypt(username);
 		Authentication userAuth = null;
-	    List<GrantedAuthority> authority = new ArrayList<GrantedAuthority>();
-	    authority.add(new SimpleGrantedAuthority(Util.uuid.get32UUID()));
-	    userAuth = new UsernamePwdAuthenticationToken(username, password,authority);
+		if("app".equals(clientId))
+		{
+			userAuth = new UsernamePwdAuthenticationToken(username, password);
+		}
+		else
+		{
+			List<GrantedAuthority> authority = new ArrayList<GrantedAuthority>();
+			authority.add(new SimpleGrantedAuthority(Util.uuid.get32UUID()));
+			userAuth = new UsernamePwdAuthenticationToken(username, password,authority);
+		}
 
 		((AbstractAuthenticationToken) userAuth).setDetails(parameters);
 		try {
