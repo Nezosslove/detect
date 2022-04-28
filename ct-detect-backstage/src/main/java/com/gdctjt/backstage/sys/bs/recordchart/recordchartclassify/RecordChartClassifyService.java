@@ -23,12 +23,12 @@ public class RecordChartClassifyService extends BackService<RecordChartClassify>
     public List<ZtreeEntity> getTree()
     {
         List<ZtreeEntity> ztree = new ArrayList<>();
-        List<RecordChartClassify> firstLevelList = recordChartClassifyRepository.findByLevel(1);
-        List<RecordChartClassify> secondLevelList = recordChartClassifyRepository.findByLevel(2);
-        firstLevelList = firstLevelList.stream().sorted(Comparator.comparing(RecordChartClassify::getCode)).collect(Collectors.toList());
-        secondLevelList = secondLevelList.stream().sorted(Comparator.comparing(RecordChartClassify::getCode)).collect(Collectors.toList());
+        List<RecordChartClassify> firstGradeList = recordChartClassifyRepository.findByGrade(1L);
+        List<RecordChartClassify> secondGradeList = recordChartClassifyRepository.findByGrade(2L);
+        firstGradeList = firstGradeList.stream().sorted(Comparator.comparing(RecordChartClassify::getCode)).collect(Collectors.toList());
+        secondGradeList = secondGradeList.stream().sorted(Comparator.comparing(RecordChartClassify::getCode)).collect(Collectors.toList());
         Map<String, List<ZtreeEntity>> map = new HashMap<>();
-        for(RecordChartClassify recordChartClassify : secondLevelList)
+        for(RecordChartClassify recordChartClassify : secondGradeList)
         {
             if(!map.containsKey(recordChartClassify.getParentId()))
             {
@@ -41,7 +41,7 @@ public class RecordChartClassifyService extends BackService<RecordChartClassify>
                 map.get(recordChartClassify.getParentId()).add(recordChartClassify.toZtree());
             }
         }
-        for(RecordChartClassify recordChartClassify : firstLevelList)
+        for(RecordChartClassify recordChartClassify : firstGradeList)
         {
             ZtreeEntity ztreeEntity = recordChartClassify.toZtree();
             if(map.containsKey(recordChartClassify.getId()))
@@ -51,5 +51,11 @@ public class RecordChartClassifyService extends BackService<RecordChartClassify>
             ztree.add(ztreeEntity);
         }
         return ztree;
+    }
+
+    @Override
+    public List<RecordChartClassify> findAll()
+    {
+        return recordChartClassifyRepository.findAll();
     }
 }

@@ -2,7 +2,6 @@ package com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.gdctjt.backstage.core.entity.BackEntity;
-import com.gdctjt.core.model.ZtreeEntity;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -45,12 +44,20 @@ public class RecordChartConfig extends BackEntity
 	@Column(columnDefinition = ("text COMMENT '所属分类ids'"))
 	private String classifyIds;
 
-	@NotBlank(message = "排序不能为空")
+	@NotNull(message = "排序不能为空")
 	@Column(columnDefinition = ("bigint(20) COMMENT '排序'"))
 	@ApiModelProperty(value="排序")
 	private Long sortOrder;
 
 	@Transient
-	@ApiModelProperty(value="表编号")
+	@ApiModelProperty(value="表编号idList")
 	private List<String> tableCodeList;
+
+	@Transient
+	@ApiModelProperty(value="表编号名称")
+	private String tableCodeNames;
+
+	@Transient
+	@ApiModelProperty(value="所属分类名称")
+	private String classifyNames;
 }

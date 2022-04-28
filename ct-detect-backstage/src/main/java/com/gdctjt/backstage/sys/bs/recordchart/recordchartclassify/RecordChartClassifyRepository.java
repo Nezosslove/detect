@@ -14,7 +14,7 @@ public interface RecordChartClassifyRepository extends IBaseRepository<RecordCha
      * 获取列表
      * @author linjianhui
      * @date 2022/4/15 11:19
-     * @param level level
+     * @param grade grade
      */
-    List<RecordChartClassify> findByLevel(Integer level);
+    List<RecordChartClassify> findByGrade(Long grade);
 }

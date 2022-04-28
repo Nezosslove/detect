@@ -14,9 +14,9 @@ public interface TableCodeRepository extends IBaseRepository<TableCode, String>
      * 根据记录表配置id删除
      * @author linjianhui
      * @date 2022/4/19 14:19
-     * @param recordChartConfigId 记录表配置id
+     * @param recordChartConfigIdList 记录表配置idList
      */
-    void removeByRecordChartConfigId(String recordChartConfigId);
+    void removeByRecordChartConfigIdIn(List<String> recordChartConfigIdList);
 
     /**
      * 根据记录表配置id获取
@@ -25,4 +25,12 @@ public interface TableCodeRepository extends IBaseRepository<TableCode, String>
      * @param recordChartConfigId 记录表配置id
      */
     List<TableCode> findByRecordChartConfigId(String recordChartConfigId);
+
+    /**
+     * 根据记录表配置idList获取
+     * @author linjianhui
+     * @date 2022/4/19 14:19
+     * @param recordChartConfigIdList 记录表配置idList
+     */
+    List<TableCode> findByRecordChartConfigIdIn(List<String> recordChartConfigIdList);
 }

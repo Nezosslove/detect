@@ -18,4 +18,11 @@ public interface IRecordChartClassifyService extends IBackService<RecordChartCla
      * @date 2022/4/14 16:01
      */
     List<ZtreeEntity> getTree();
+
+    /**
+     * 获列表
+     * @author linjianhui
+     * @date 2022/4/26 10:01
+     */
+    List<RecordChartClassify> findAll();
 }
