@@ -12,7 +12,7 @@ import javax.validation.constraints.NotBlank;
  */
 @Data
 @ApiModel(value = "更改密码VO")
-public class PasswordDTO
+public class ChangePasswordDTO
 {
     @NotBlank
     @ApiModelProperty(value = "原始密码")
