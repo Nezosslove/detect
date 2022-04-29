@@ -289,9 +289,9 @@ public class UserController extends BackController<User>
 
 	@PostMapping("/changePwd")
 	@ApiOperation(value="修改密码.")
-	public RestResult changePwd(@RequestBody @Validated PasswordDTO passwordDTO)
+	public RestResult changePwd(@RequestBody @Validated ChangePasswordDTO changePasswordDTO)
 	{
-		String inputOrignPassword = Util.rsa.decrypt(passwordDTO.getOriginPassword());
+		String inputOrignPassword = Util.rsa.decrypt(changePasswordDTO.getOriginPassword());
 		String userId = getUserId();
 		User user = this.userService.getOne(userId);
 		boolean flag = PasswordEncoderFactories.createDelegatingPasswordEncoder().matches(inputOrignPassword, user.getPassword());
@@ -299,7 +299,7 @@ public class UserController extends BackController<User>
 		{
 			return toOpFailure("输入原密码不正确");
 		}
-		String inputNewPassword = PasswordEncoderFactories.createDelegatingPasswordEncoder().encode(Util.rsa.decrypt(passwordDTO.getNewPassword()));
+		String inputNewPassword = PasswordEncoderFactories.createDelegatingPasswordEncoder().encode(Util.rsa.decrypt(changePasswordDTO.getNewPassword()));
 		userService.changePassword(userId, inputNewPassword);
 		return toOpSuccess();
 	}
