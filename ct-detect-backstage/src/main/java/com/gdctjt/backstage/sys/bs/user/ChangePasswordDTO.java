@@ -14,11 +14,11 @@ import javax.validation.constraints.NotBlank;
 @ApiModel(value = "更改密码VO")
 public class ChangePasswordDTO
 {
-    @NotBlank
     @ApiModelProperty(value = "原始密码")
+    @NotBlank
     String originPassword;
 
-    @NotBlank
     @ApiModelProperty(value = "新密码")
+    @NotBlank
     String newPassword;
 }
