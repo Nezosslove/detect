@@ -3,6 +3,7 @@ package com.gdctjt.backstage.sys.bs.recordchart.recordchartclassify;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.gdctjt.core.model.BaseTreeEntity;
 import com.gdctjt.core.model.ZtreeEntity;
+import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -54,8 +55,16 @@ public class RecordChartClassify extends BaseTreeEntity
 		ztree.setId(getId());
 		ztree.setParentId(getParentId());
 		ztree.setParentIds(getParentIds());
-		ztree.setText(getCode() + " " + getName());
-		ztree.setCode(getCode());
+		if(Util.blank.isNotBlank(getCode()))
+		{
+			ztree.setCode(getCode());
+			ztree.setText(getCode() + " " + getName());
+		}
+		else
+		{
+			ztree.setCode("");
+			ztree.setText(getName());
+		}
 		ztree.setGrade(getGrade());
 		return ztree;
 	}
