@@ -42,6 +42,7 @@ public class RecordChartConfigService extends BackService<RecordChartConfig> imp
     @Override
     public RecordChartConfig saveOrUpdate(RecordChartConfig recordChartConfig)
     {
+        RecordChartConfig save = recordChartConfigRepository.save(recordChartConfig);
         if(Util.blank.isNotBlank(recordChartConfig.getTableCodeList()))
         {
             List<TableCode> tableCodeList = new ArrayList<>();
@@ -49,12 +50,12 @@ public class RecordChartConfigService extends BackService<RecordChartConfig> imp
             {
                 TableCode tableCode = new TableCode();
                 tableCode.setTableCode(tableCodeStr);
-                tableCode.setRecordChartConfigId(recordChartConfig.getId());
+                tableCode.setRecordChartConfigId(save.getId());
                 tableCodeList.add(tableCode);
             }
-            tableCodeRepository.removeByRecordChartConfigIdIn(Collections.singletonList(recordChartConfig.getId()));
+            tableCodeRepository.removeByRecordChartConfigIdIn(Collections.singletonList(save.getId()));
             tableCodeRepository.saveAll(tableCodeList);
         }
-        return recordChartConfigRepository.save(recordChartConfig);
+        return save;
     }
 }
