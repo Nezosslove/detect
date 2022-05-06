@@ -1,4 +1,4 @@
-package com.gdctjt.backstage.testdetect.recordreview;
+package com.gdctjt.backstage.testdetect.testcheck;
 
 import cn.hutool.core.date.DateUtil;
 import com.gdctjt.backstage.core.constant.DetectConstant;
@@ -19,18 +19,18 @@ import javax.validation.constraints.NotBlank;
 import java.util.Date;
 
 /**
- * 记录与复核Controller
+ * app试验检测模块
  * @author zhangke
  * @date 2022/4/1 14:06
  */
 @Validated
 @RestController
-@RequestMapping("/recordreview")
+@RequestMapping("/testcheck")
 @AllArgsConstructor
-@Api(value = "记录与复核模块",tags = "记录与复核模块")
-public class RecordReviewController extends BackController<RecordReview>
+@Api(value = "app试验检测模块",tags = "app试验检测模块")
+public class TestCheckController extends BackController<TestCheck>
 {
-	private final IRecordReviewService recordReviewService;
+	private final ITestCheckService testCheckService;
 
 	/**
 	 * @author zhangke
@@ -48,7 +48,7 @@ public class RecordReviewController extends BackController<RecordReview>
 	public RestPageResult listJson(String search, String recordCode, String status, String tableName, String userNames,
 								   Date recordDateStart, Date recordDateEnd, GridPageInfo gridPageInfo )
 	{
-		Page<RecordReview> page = recordReviewService.listJson(search, recordCode, status, tableName, userNames, recordDateStart, recordDateEnd, buildPageRequest(gridPageInfo));
+		Page<TestCheck> page = testCheckService.listJson(search, recordCode, status, tableName, userNames, recordDateStart, recordDateEnd, buildPageRequest(gridPageInfo));
 		return toList(page);
 	}
 
@@ -60,9 +60,9 @@ public class RecordReviewController extends BackController<RecordReview>
 	@ApiOperation(value = "新增")
 	public RestResult add()
 	{
-		RecordReview recordReview = new RecordReview();
-		recordReview.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_DETECT);
-		return toAddEdit(recordReview);
+		TestCheck testCheck = new TestCheck();
+		testCheck.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_DETECT);
+		return toAddEdit(testCheck);
 	}
 
 	/**
@@ -71,11 +71,11 @@ public class RecordReviewController extends BackController<RecordReview>
 	 */
 	@PostMapping(value = "save")
 	@ApiOperation(value = "保存")
-	public RestResult save(@RequestBody RecordReview recordReview)
+	public RestResult save(@RequestBody TestCheck testCheck)
 	{
-		recordReview.setRecordDate(DateUtil.date());
-		recordReviewService.saveOrUpdate(recordReview);
-		return toAddEdit(recordReview);
+		testCheck.setRecordDate(DateUtil.date());
+		testCheckService.saveOrUpdate(testCheck);
+		return toAddEdit(testCheck);
 	}
 
 	/**
@@ -99,8 +99,8 @@ public class RecordReviewController extends BackController<RecordReview>
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "任务登记id", required = true)})
 	public RestResult edit(@NotBlank String id)
 	{
-		RecordReview recordReview = recordReviewService.getOne(id);
-		return toAddEdit(recordReview);
+		TestCheck testCheck = testCheckService.getOne(id);
+		return toAddEdit(testCheck);
 	}
 
 	/**
@@ -112,7 +112,7 @@ public class RecordReviewController extends BackController<RecordReview>
 	@ApiImplicitParams({@ApiImplicitParam(name = "ids", value = "任务登记ids", required = true)})
 	public RestResult remove(@NotBlank String ids)
 	{
-		recordReviewService.removeByIds(ids);
+		testCheckService.removeByIds(ids);
 		return toOpSuccess();
 	}
 }

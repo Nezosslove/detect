@@ -1,4 +1,4 @@
-package com.gdctjt.backstage.testdetect.recordreview;
+package com.gdctjt.backstage.testdetect.testcheck;
 
 import com.gdctjt.core.repository.IBaseRepository;
 
@@ -8,7 +8,7 @@ import java.util.List;
  * @author zhangke
  * @date 2022/4/1 14:26
  */
-public interface RecordReviewRepository extends IBaseRepository<RecordReview, String>
+public interface TestCheckReviewRepository extends IBaseRepository<TestCheck, String>
 {
 	/**
 	 * 获取列表
@@ -17,5 +17,5 @@ public interface RecordReviewRepository extends IBaseRepository<RecordReview, St
 	 * @param userId 检测人id
 	 * @return List<RecordReview>
 	 */
-	List<RecordReview> findByUserIdsLike(String userId);
+	List<TestCheck> findByUserIdsLike(String userId);
 }

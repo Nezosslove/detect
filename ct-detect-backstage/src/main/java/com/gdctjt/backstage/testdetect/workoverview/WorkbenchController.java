@@ -4,8 +4,8 @@ import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
-import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
-import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
+import com.gdctjt.backstage.testdetect.testcheck.ITestCheckService;
+import com.gdctjt.backstage.testdetect.testcheck.TestCheck;
 import com.gdctjt.core.model.RestResult;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -31,9 +31,9 @@ import java.util.stream.Collectors;
 @RequestMapping("/workoverview")
 @RequiredArgsConstructor
 @Slf4j
-public class WorkbenchController extends BackController<RecordReview>
+public class WorkbenchController extends BackController<TestCheck>
 {
-	private final IRecordReviewService recordReviewService;
+	private final ITestCheckService testCheckService;
 
 	/**
 	 * @author zhangke
@@ -50,16 +50,16 @@ public class WorkbenchController extends BackController<RecordReview>
 		Date monthEnd = DateUtil.endOfMonth(date);
 		String userId = getUserId();
 		PersonOverview personOverview = new PersonOverview();
-		List<RecordReview> recordReviews = recordReviewService.findByUserIdsLike(userId);
+		List<TestCheck> testChecks = testCheckService.findByUserIdsLike(userId);
 		// 未完成检测
-		List<RecordReview> notDetectList = recordReviews.stream().filter(review -> StrUtil.equals(DetectConstant.RECORD_REVIEW_STATUS_NOT_DETECT, review.getStatus())).collect(Collectors.toList());
+		List<TestCheck> notDetectList = testChecks.stream().filter(review -> StrUtil.equals(DetectConstant.RECORD_REVIEW_STATUS_NOT_DETECT, review.getStatus())).collect(Collectors.toList());
 		// 未完成复核
-		List<RecordReview> notReviewList = recordReviews.stream().filter(review -> StrUtil.equals(DetectConstant.RECORD_REVIEW_STATUS_NOT_REVIEW, review.getStatus())).collect(Collectors.toList());
+		List<TestCheck> notReviewList = testChecks.stream().filter(review -> StrUtil.equals(DetectConstant.RECORD_REVIEW_STATUS_NOT_REVIEW, review.getStatus())).collect(Collectors.toList());
 		// 本周已完成
-		List<RecordReview> weekList = recordReviews.stream().filter(review -> StrUtil.equals(DetectConstant.RECORD_REVIEW_STATUS_COMPLETE, review.getStatus())
+		List<TestCheck> weekList = testChecks.stream().filter(review -> StrUtil.equals(DetectConstant.RECORD_REVIEW_STATUS_COMPLETE, review.getStatus())
 				&& review.getRecordDate().after(weekBegin) && review.getRecordDate().before(weekEnd)).collect(Collectors.toList());
 		// 本月已完成
-		List<RecordReview> monthList = recordReviews.stream().filter(review -> StrUtil.equals(DetectConstant.RECORD_REVIEW_STATUS_COMPLETE, review.getStatus())
+		List<TestCheck> monthList = testChecks.stream().filter(review -> StrUtil.equals(DetectConstant.RECORD_REVIEW_STATUS_COMPLETE, review.getStatus())
 				&& review.getRecordDate().after(monthBegin) && review.getRecordDate().before(monthEnd)).collect(Collectors.toList());
 		// 给维度统计数量
 		personOverview.setNotDetectCount(notDetectList.size());
@@ -68,10 +68,10 @@ public class WorkbenchController extends BackController<RecordReview>
 		personOverview.setMonthCompleteCount(monthList.size());
 
 		// 未完成检测汇总
-		Map<String, List<RecordReview>> notDetectMap = notDetectList.stream().collect(Collectors.groupingBy(RecordReview::getProjectName,Collectors.toList()));
+		Map<String, List<TestCheck>> notDetectMap = notDetectList.stream().collect(Collectors.groupingBy(TestCheck::getProjectName,Collectors.toList()));
 		List<ProjectSummary> notDetectSummaryList = new ArrayList<>();
 		ProjectSummary projectSummary;
-		for(Map.Entry<String, List<RecordReview>> entry : notDetectMap.entrySet())
+		for(Map.Entry<String, List<TestCheck>> entry : notDetectMap.entrySet())
 		{
 			projectSummary = new ProjectSummary();
 			projectSummary.setProjectName(entry.getKey());
@@ -80,9 +80,9 @@ public class WorkbenchController extends BackController<RecordReview>
 			personOverview.setNotDetectSummaryList(notDetectSummaryList);
 		}
 		// 未完成复核汇总
-		Map<String, List<RecordReview>> notReviewMap = notReviewList.stream().collect(Collectors.groupingBy(RecordReview::getProjectName,Collectors.toList()));
+		Map<String, List<TestCheck>> notReviewMap = notReviewList.stream().collect(Collectors.groupingBy(TestCheck::getProjectName,Collectors.toList()));
 		List<ProjectSummary> notReviewSummaryList = new ArrayList<>();
-		for(Map.Entry<String, List<RecordReview>> entry : notReviewMap.entrySet())
+		for(Map.Entry<String, List<TestCheck>> entry : notReviewMap.entrySet())
 		{
 			projectSummary = new ProjectSummary();
 			projectSummary.setProjectName(entry.getKey());
@@ -91,9 +91,9 @@ public class WorkbenchController extends BackController<RecordReview>
 			personOverview.setNotReviewSummaryList(notReviewSummaryList);
 		}
 		// 本周已完成
-		Map<String, List<RecordReview>> weekMap = weekList.stream().collect(Collectors.groupingBy(RecordReview::getProjectName,Collectors.toList()));
+		Map<String, List<TestCheck>> weekMap = weekList.stream().collect(Collectors.groupingBy(TestCheck::getProjectName,Collectors.toList()));
 		List<ProjectSummary> weekSummaryList = new ArrayList<>();
-		for(Map.Entry<String, List<RecordReview>> entry : weekMap.entrySet())
+		for(Map.Entry<String, List<TestCheck>> entry : weekMap.entrySet())
 		{
 			projectSummary = new ProjectSummary();
 			projectSummary.setProjectName(entry.getKey());
@@ -102,9 +102,9 @@ public class WorkbenchController extends BackController<RecordReview>
 			personOverview.setWeekSummaryList(weekSummaryList);
 		}
 		// 本月已完成
-		Map<String, List<RecordReview>> monthMap = monthList.stream().collect(Collectors.groupingBy(RecordReview::getProjectName,Collectors.toList()));
+		Map<String, List<TestCheck>> monthMap = monthList.stream().collect(Collectors.groupingBy(TestCheck::getProjectName,Collectors.toList()));
 		List<ProjectSummary> monthSummaryList = new ArrayList<>();
-		for(Map.Entry<String, List<RecordReview>> entry : monthMap.entrySet())
+		for(Map.Entry<String, List<TestCheck>> entry : monthMap.entrySet())
 		{
 			projectSummary = new ProjectSummary();
 			projectSummary.setProjectName(entry.getKey());

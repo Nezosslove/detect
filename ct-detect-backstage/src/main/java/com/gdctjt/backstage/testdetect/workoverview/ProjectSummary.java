@@ -1,6 +1,6 @@
 package com.gdctjt.backstage.testdetect.workoverview;
 
-import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
+import com.gdctjt.backstage.testdetect.testcheck.TestCheck;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
@@ -21,7 +21,7 @@ public class ProjectSummary
 	private long summaryCount;
 
 	@ApiModelProperty(value = "记录与复核列表")
-	private List<RecordReview> recordReviewList;
+	private List<TestCheck> testCheckList;
 
 }
 
