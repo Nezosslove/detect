@@ -5,6 +5,7 @@ import com.gdctjt.backstage.sys.bs.recordchart.recordchartclassify.IRecordChartC
 import com.gdctjt.backstage.sys.bs.recordchart.recordchartclassify.RecordChartClassify;
 import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.tablecode.ITableCodeService;
 import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.tablecode.TableCode;
+import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
@@ -52,6 +53,11 @@ public class RecordChartConfigController extends BackController<RecordChartConfi
 			@ApiImplicitParam(name = "classify", value = "所属分类ids")})
 	public RestPageResult listJson(String search, String tableName, String tableNum, String classify, GridPageInfo gridPageInfo)
 	{
+		if(Util.blank.isBlank(gridPageInfo.getSort()))
+		{
+			gridPageInfo.setSort(Constant.field.FIELD_CREATEDATE);
+			gridPageInfo.setDirection(Constant.operate.DESC);
+		}
 		List<RecordChartConfig> searchList;
 		if(Util.blank.isBlank(tableName) && Util.blank.isBlank(classify) && Util.blank.isBlank(tableNum))
 		{
@@ -119,7 +125,11 @@ public class RecordChartConfigController extends BackController<RecordChartConfi
 			}
 		}
 
-		Page<RecordChartConfig> page = new PageImpl<>(recordChartConfigList, buildPageRequest(gridPageInfo), recordChartConfigList.size());
+		// 分页
+		List<RecordChartConfig> pageList = recordChartConfigList.stream()
+				.skip((gridPageInfo.getPageNum() - 1) * gridPageInfo.getPageSize()).limit(gridPageInfo.getPageSize()).
+				collect(Collectors.toList());
+		Page<RecordChartConfig> page = new PageImpl<>(pageList, buildPageRequest(gridPageInfo), recordChartConfigList.size());
 		return toList(page);
 	}
 
