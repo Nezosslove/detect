@@ -27,11 +27,11 @@ import java.util.Date;
 @Entity
 @Data
 @ApiModel
-@Table(name = "bs_record_review")
+@Table(name = "bs_test_check")
 @EqualsAndHashCode(callSuper = true)
 @JsonIgnoreProperties(value = {"hibernateLazyInitializer","handler"})
-@SQLDelete(sql = "update bs_record_review set del_flag= '0' where id=?")
-@SQLDeleteAll(sql = "update bs_record_review set del_flag= '0' where id=?")
+@SQLDelete(sql = "update bs_test_check set del_flag= '0' where id=?")
+@SQLDeleteAll(sql = "update bs_test_check set del_flag= '0' where id=?")
 @Where(clause = "del_flag='1' ")
 public class TestCheck extends BackEntity
 {
