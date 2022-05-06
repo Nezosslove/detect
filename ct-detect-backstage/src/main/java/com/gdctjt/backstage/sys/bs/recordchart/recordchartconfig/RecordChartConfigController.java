@@ -70,7 +70,8 @@ public class RecordChartConfigController extends BackController<RecordChartConfi
 		for(TableCode tableCode1 : tableCodeList)
 		{
 			if(Util.blank.isBlank(tableNum)
-					|| (Util.blank.isNotBlank(tableCode1.getTableCode()) && tableCode1.getTableCode().contains(tableNum)))
+					|| (Util.blank.isNotBlank(tableCode1.getTableCode()) && tableCode1.getTableCode().contains(tableNum))
+					|| (Util.blank.isNotBlank(tableCode1.getTableCode()) && tableCodeMap.containsKey(tableCode1.getRecordChartConfigId())))
 			{
 				if(!tableCodeMap.containsKey(tableCode1.getRecordChartConfigId()))
 				{
@@ -97,7 +98,6 @@ public class RecordChartConfigController extends BackController<RecordChartConfi
 				recordChartConfig.setTableCodeNames(tableCodeMap.get(recordChartConfig.getId()).stream()
 						.map(TableCode::getTableCode)
 						.collect(Collectors.joining(" ")));
-				recordChartConfigList.add(recordChartConfig);
 			}
 			if(Util.blank.isNotBlank(recordChartConfig.getClassifyIds()))
 			{
@@ -112,6 +112,10 @@ public class RecordChartConfigController extends BackController<RecordChartConfi
 					}
 				}
 				recordChartConfig.setClassifyNames(String.join("、", classifyNameList));
+			}
+			if(Util.blank.isBlank(tableNum) || tableCodeMap.containsKey(recordChartConfig.getId()))
+			{
+				recordChartConfigList.add(recordChartConfig);
 			}
 		}
 
