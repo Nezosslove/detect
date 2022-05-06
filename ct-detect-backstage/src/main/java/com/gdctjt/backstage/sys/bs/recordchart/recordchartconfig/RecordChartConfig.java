@@ -45,9 +45,9 @@ public class RecordChartConfig extends BackEntity
 	private String classifyIds;
 
 	@NotNull(message = "排序不能为空")
-	@Column(columnDefinition = ("bigint(20) COMMENT '排序'"))
+	@Column(columnDefinition = ("varchar(255) COMMENT '排序'"))
 	@ApiModelProperty(value="排序")
-	private Long sortOrder;
+	private String sortOrder;
 
 	@Transient
 	@ApiModelProperty(value="表编号idList")
