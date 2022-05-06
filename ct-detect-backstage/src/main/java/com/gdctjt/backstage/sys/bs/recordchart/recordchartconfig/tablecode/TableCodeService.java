@@ -18,14 +18,20 @@ public class TableCodeService extends BackService<TableCode> implements ITableCo
     private final TableCodeRepository tableCodeRepository;
 
     @Override
-    public void removeByRecordChartConfigId(String recordChartConfigId)
+    public void removeByRecordChartConfigIdList(List<String> recordChartConfigIdList)
     {
-        tableCodeRepository.removeByRecordChartConfigId(recordChartConfigId);
+        tableCodeRepository.removeByRecordChartConfigIdIn(recordChartConfigIdList);
     }
 
     @Override
     public List<TableCode> findByRecordChartConfigId(String recordChartConfigId)
     {
         return tableCodeRepository.findByRecordChartConfigId(recordChartConfigId);
+    }
+
+    @Override
+    public List<TableCode> findByRecordChartConfigIdList(List<String> recordChartConfigIdList)
+    {
+        return tableCodeRepository.findByRecordChartConfigIdIn(recordChartConfigIdList);
     }
 }

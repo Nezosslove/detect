@@ -3,6 +3,7 @@ package com.gdctjt.backstage.sys.bs.recordchart.recordchartclassify;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.gdctjt.core.model.BaseTreeEntity;
 import com.gdctjt.core.model.ZtreeEntity;
+import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -42,10 +43,10 @@ public class RecordChartClassify extends BaseTreeEntity
 	@Column(name = "code", columnDefinition = ("varchar(255) COMMENT '编号'"))
 	private String code;
 
-	@NotNull(message = "第几级不能为空")
-	@ApiModelProperty(value="第几级", required = true)
-	@Column(name = "level", columnDefinition = ("int COMMENT '第几级'"))
-	private Integer level;
+	@NotNull(message = "层级不能为空")
+	@ApiModelProperty(value="层级", required = true)
+	@Column(name = "grade", columnDefinition = ("bigint(20) COMMENT '层级'"))
+	private Long grade;
 
 	@Override
 	public ZtreeEntity toZtree()
@@ -54,9 +55,17 @@ public class RecordChartClassify extends BaseTreeEntity
 		ztree.setId(getId());
 		ztree.setParentId(getParentId());
 		ztree.setParentIds(getParentIds());
-		ztree.setText(getName());
-		ztree.setCode(getCode());
-		ztree.setSortOrder(getLevel().longValue());
+		if(Util.blank.isNotBlank(getCode()))
+		{
+			ztree.setCode(getCode());
+			ztree.setText(getCode() + " " + getName());
+		}
+		else
+		{
+			ztree.setCode("");
+			ztree.setText(getName());
+		}
+		ztree.setGrade(getGrade());
 		return ztree;
 	}
 }

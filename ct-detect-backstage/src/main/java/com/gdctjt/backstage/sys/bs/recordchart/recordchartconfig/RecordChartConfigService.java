@@ -24,23 +24,19 @@ public class RecordChartConfigService extends BackService<RecordChartConfig> imp
     private final TableCodeRepository tableCodeRepository;
 
     @Override
-    public Page<RecordChartConfig> listJson(String search, String tableName, String tableCode, String classify, Pageable pageable)
+    public List<RecordChartConfig> fuzzySearchList(String search)
     {
-        StringBuilder condition = new StringBuilder();
-        if (Util.blank.isNotBlank(tableName))
-        {
-            condition.append("tableName like '%").append(tableName.trim()).append("%' and ");
-        }
-        if (Util.blank.isNotBlank(tableCode))
-        {
-            condition.append("tableCode like '%").append(tableCode.trim()).append("%' and ");
-        }
-        if (Util.blank.isNotBlank(classify))
-        {
-            List<String> list = Util.str.split(classify, ',');
-            condition.append("classify in ('").append(Util.str.join("','", list)).append("') and ");
-        }
-        return fuzzySearch(search, pageable, condition.toString(), null, null);
+        search = Util.blank.isBlank(search) ? "" : search;
+        return recordChartConfigRepository.fuzzySearchList(search);
+    }
+
+    @Override
+    public List<RecordChartConfig> advancedSearchList(String tableName, String classifyId, String tableCode)
+    {
+        tableName = Util.blank.isBlank(tableName) ? "" : tableName;
+        classifyId = Util.blank.isBlank(classifyId) ? "" : classifyId;
+        tableCode = Util.blank.isBlank(tableCode) ? "" : tableCode;
+        return recordChartConfigRepository.advancedSearchList(tableName, classifyId, tableCode);
     }
 
     @Override
@@ -56,7 +52,7 @@ public class RecordChartConfigService extends BackService<RecordChartConfig> imp
                 tableCode.setRecordChartConfigId(recordChartConfig.getId());
                 tableCodeList.add(tableCode);
             }
-            tableCodeRepository.removeByRecordChartConfigId(recordChartConfig.getId());
+            tableCodeRepository.removeByRecordChartConfigIdIn(Collections.singletonList(recordChartConfig.getId()));
             tableCodeRepository.saveAll(tableCodeList);
         }
         return recordChartConfigRepository.save(recordChartConfig);

@@ -136,4 +136,13 @@ public interface IAppDeskService extends IService<AppDesk> {
 	 * @return java.lang.Boolean
 	 */
 	Boolean validateCode(String id, String code);
+
+	/**
+	 * 查找指定Id对象
+	 * @author houxiaohui
+	 * @date 2022/4/28 12:00
+	 * @param id	id
+	 * @return com.gdctjt.backstage.sys.mobile.appdesk.AppDesk
+	 */
+	AppDesk findById(String id);
 }

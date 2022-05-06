@@ -2,7 +2,7 @@ package com.gdctjt.backstage.sys.mobile.appdeskshow;
 
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.mobile.appdesk.AppDesk;
-import com.gdctjt.backstage.sys.mobile.appdesk.AppDeskService;
+import com.gdctjt.backstage.sys.mobile.appdesk.IAppDeskService;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
@@ -36,9 +36,9 @@ import java.util.List;
 public class AppDeskShowController extends BackController<AppDeskShow>
 {
 
-	private final AppDeskShowService appDeskShowService;
+	private final IAppDeskShowService appDeskShowService;
 
-	private final AppDeskService appDeskService;
+	private final IAppDeskService appDeskService;
 
 	@PostMapping(value = "/save")
 	@ApiOperation(value = "保存或者更新app工作台信息")
