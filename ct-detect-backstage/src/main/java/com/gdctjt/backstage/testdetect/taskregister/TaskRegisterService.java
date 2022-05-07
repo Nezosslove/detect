@@ -4,12 +4,14 @@ import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.core.utils.CollectionUtil;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * app任务登记接口
@@ -34,11 +36,17 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
 		{
 			condition.append("trustDept like '%").append(trustDept.trim()).append("%' and ");
 		}
-
 		if (StrUtil.isNotBlank(deptIds))
 		{
+			String deptCondition = "";
 			List<String> list = StrUtil.split(deptIds, ',');
-			condition.append("deptId in ('").append(StrUtil.join("','", list)).append("') and ");
+			list = list.stream().distinct().collect(Collectors.toList());
+			condition.append("(");
+			for (String deptId : list) {
+				deptCondition += "deptIds like '%" + deptId.trim() + "%' or ";
+			}
+			String substring = deptCondition.substring(0, deptCondition.length() - 3);
+			condition.append(substring).append(") and ");
 		}
 		if (ObjectUtil.isNotNull(trustDateStart))
 		{

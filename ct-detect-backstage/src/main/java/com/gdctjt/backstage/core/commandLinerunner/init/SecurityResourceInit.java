@@ -1,20 +1,19 @@
 package com.gdctjt.backstage.core.commandLinerunner.init;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
+import cn.hutool.core.util.ReUtil;
+import com.gdctjt.core.annotation.Ignore;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
+import org.springframework.core.annotation.AnnotationUtils;
 import org.springframework.stereotype.Component;
 
-import com.gdctjt.backstage.sys.bs.dictionary.IDictionaryService;
 import com.gdctjt.backstage.sys.bs.menu.IMenuService;
 import com.gdctjt.backstage.sys.bs.menu.Menu;
 import com.gdctjt.backstage.sys.bs.permission.IPermissionService;
@@ -30,6 +29,10 @@ import com.gdctjt.core.enums.MenuType;
 import com.gdctjt.core.model.MenuData;
 import com.gdctjt.core.utils.Util;
 import com.gdctjt.redis.util.RedisUtil;
+import org.springframework.web.context.WebApplicationContext;
+import org.springframework.web.method.HandlerMethod;
+import org.springframework.web.servlet.mvc.method.RequestMappingInfo;
+import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping;
 
 @Component
 public class SecurityResourceInit
@@ -43,8 +46,7 @@ public class SecurityResourceInit
 	@Lazy
 	private IUserService userService;
 	@Autowired
-	@Lazy
-	private IDictionaryService dictionaryService;
+	private WebApplicationContext applicationContext;
 	@Autowired
 	@Lazy
 	private IPermissionService permissionService;
@@ -55,6 +57,8 @@ public class SecurityResourceInit
 	@Lazy
 	private IRoleService roleService;
 	private static final Logger LOGGER = LoggerFactory.getLogger(SecurityResourceInit.class);
+
+	private static final Pattern PATTERN = Pattern.compile("\\{(.*?)\\}");
 
 	/**
 	 * 将用户角色数据存储到redis中
@@ -392,6 +396,30 @@ public class SecurityResourceInit
 	public void removeRolePermit(String id)
 	{
 		redisUtil.del(Constant.authority.REDIS_ROLE_PERMIT + id);
+	}
+
+
+	public void storeIgnorePermissions() {
+		List<Object> ignoreUrls = new ArrayList<>();
+		RequestMappingHandlerMapping mapping = applicationContext.getBean(RequestMappingHandlerMapping.class);
+		Map<RequestMappingInfo, HandlerMethod> map = mapping.getHandlerMethods();
+		map.keySet().forEach(info -> {
+			HandlerMethod handlerMethod = map.get(info);
+			//方法上的进行处理
+			Ignore method = AnnotationUtils.findAnnotation(handlerMethod.getMethod(), Ignore.class);
+			Optional.ofNullable(method).ifPresent(inner ->
+					info.getPatternsCondition().getPatterns()
+							.forEach(url ->  ignoreUrls.add(ReUtil.replaceAll(url, PATTERN, "*")))
+			);
+			//类上的处理
+			Ignore controller = AnnotationUtils.findAnnotation(handlerMethod.getBeanType(), Ignore.class);
+			Optional.ofNullable(controller).ifPresent(inner ->
+					info.getPatternsCondition().getPatterns()
+							.forEach(url -> ignoreUrls.add(ReUtil.replaceAll(url, PATTERN, "*")))
+			);
+		});
+		redisUtil.del(Constant.authority.PUBLIC_IGNORE_PERMISSION);
+		redisUtil.lSet(Constant.authority.PUBLIC_IGNORE_PERMISSION, ignoreUrls);
 	}
 
 }

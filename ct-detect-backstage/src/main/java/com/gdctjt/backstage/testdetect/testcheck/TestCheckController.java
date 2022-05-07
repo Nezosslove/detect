@@ -1,8 +1,14 @@
 package com.gdctjt.backstage.testdetect.testcheck;
 
 import cn.hutool.core.date.DateUtil;
+import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.sys.bs.dept.Dept;
+import com.gdctjt.backstage.sys.bs.deptauthority.IDeptAuthorityService;
+import com.gdctjt.backstage.testdetect.taskregister.TaskRegister;
+import com.gdctjt.backstage.testdetect.taskregister.TaskRegisterService;
+import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
@@ -17,6 +23,9 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * app试验检测模块
@@ -31,6 +40,9 @@ import java.util.Date;
 public class TestCheckController extends BackController<TestCheck>
 {
 	private final ITestCheckService testCheckService;
+	private final TaskRegisterService taskRegisterService;
+	private final IDeptAuthorityService deptAuthorityService;
+
 
 	/**
 	 * @author zhangke
@@ -49,6 +61,23 @@ public class TestCheckController extends BackController<TestCheck>
 								   Date recordDateStart, Date recordDateEnd, GridPageInfo gridPageInfo )
 	{
 		Page<TestCheck> page = testCheckService.listJson(search, recordCode, status, tableName, userNames, recordDateStart, recordDateEnd, buildPageRequest(gridPageInfo));
+		return toList(page);
+	}
+
+	/**
+	 * @author zhangke
+	 * @date 2022/4/1 14:17
+	 */
+	@Ignore
+	@GetMapping(value = "taskList")
+	@ApiOperation(value = "任务登记列表")
+	@ApiImplicitParams({@ApiImplicitParam(name = "search", value = "模糊查询")})
+	public RestPageResult taskList(String search, GridPageInfo gridPageInfo)
+	{
+		List<String> deptIds = getDeptIds();
+		List<String> deptIdList = deptAuthorityService.findByParentDeptIdIn(deptIds);
+		String deptId = StrUtil.join(StrUtil.COMMA, deptIdList);
+		Page<TaskRegister> page = taskRegisterService.listJson(search, null, null, deptId, null, null, null, buildPageRequest(gridPageInfo));
 		return toList(page);
 	}
 

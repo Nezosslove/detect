@@ -4,6 +4,8 @@ import cn.hutool.core.date.DateUtil;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.dept.Dept;
 import com.gdctjt.backstage.sys.bs.dept.IDeptService;
+import com.gdctjt.backstage.sys.bs.deptauthority.IDeptAuthorityService;
+import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
@@ -36,6 +38,7 @@ public class TaskRegisterController extends BackController<TaskRegister>
 {
 	private final ITaskRegisterService taskRegisterService;
 	private final IDeptService deptService;
+	private final IDeptAuthorityService deptAuthorityService;
 
 	/**
 	 * @author zhangke
@@ -54,8 +57,9 @@ public class TaskRegisterController extends BackController<TaskRegister>
 								   Date trustDateStart, Date trustDateEnd, String createBy, GridPageInfo gridPageInfo )
 	{
 		Page<TaskRegister> page = taskRegisterService.listJson(search, projectName, trustDept, deptIds, trustDateStart, trustDateEnd, createBy, buildPageRequest(gridPageInfo));
-		List<Dept> deptList = deptService.listDept();
 		Map<String, Object> extMap = new HashMap<>();
+		List<String> deptIdList = deptAuthorityService.findByParentDeptIdIn(getDeptIds());
+		List<Dept> deptList = deptService.findByDeptIdIn(deptIdList);
 		extMap.put("deptList", deptList);
 		return toListExt(page, extMap);
 	}

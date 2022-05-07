@@ -12,6 +12,10 @@ import com.gdctjt.backstage.reviseconfig.reviserecord.IReviseRecordService;
 import com.gdctjt.backstage.reviseconfig.reviserecord.ReviseRecord;
 import com.gdctjt.backstage.sys.bs.dictionary.Dictionary;
 import com.gdctjt.backstage.sys.bs.dictionary.IDictionaryService;
+import com.gdctjt.backstage.sys.bs.user.IUserService;
+import com.gdctjt.backstage.sys.bs.user.User;
+import com.gdctjt.backstage.sys.bs.userdept.IUserDeptService;
+import com.gdctjt.backstage.sys.bs.userdept.UserDept;
 import com.gdctjt.core.annotation.Dict;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.controller.BaseController;
@@ -57,6 +61,8 @@ public abstract class BackController<T> extends BaseController<T>
 	private IFieldMetadataService fieldMetadataService;
 	@Autowired
 	private IReviseRecordService reviseRecordService;
+	@Autowired
+	private IUserDeptService userDeptService;
 	@Autowired
 	private ApplicationEventPublisher applicationEventPublisher;
 	
@@ -1258,5 +1264,14 @@ public abstract class BackController<T> extends BaseController<T>
 
 	// ---------------------痕迹处理End-----------------------
 
-
+	/**
+	 * 获取单位ids
+	 * @author zhangke
+	 * @date 2022/5/6 16:07
+	 */
+	public List<String> getDeptIds()
+	{
+		String userId = getUserId();
+		return userDeptService.findByUserId(userId).stream().map(UserDept::getDeptId).collect(Collectors.toList());
+	}
 }

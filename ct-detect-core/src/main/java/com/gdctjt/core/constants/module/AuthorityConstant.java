@@ -31,6 +31,10 @@ public class AuthorityConstant {
 	 */
 	public final String PUBLIC_RESOURCES = "publicResources";
 	/**
+	 * 不需要权限
+	 */
+	public final String PUBLIC_IGNORE_PERMISSION = "ignorePermission";
+	/**
 	 * 无需登录即可访问的资源(用于com.gdctjt.gateway.filter.AllowFilter)
 	 */
 	public final String PERMIT_ALL_URL = "permitAllResources";
