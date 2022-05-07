@@ -8,7 +8,9 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.*;
 
 /**
@@ -392,9 +394,19 @@ public class ReflectUtil {
 		try
 		{
 			value = getValue(obj, fieldName);
-			if(Util.blank.isNotBlank(value))
+			if(Util.blank.isNotBlank(value) && value instanceof LocalDateTime)
 			{
 				result = (LocalDateTime)value;
+			}
+			else if(Util.blank.isNotBlank(value) && value instanceof LocalDate)
+			{
+				LocalDate localDate = (LocalDate)value;
+				result = localDate.atStartOfDay();
+			}
+			else if(Util.blank.isNotBlank(value) && value instanceof Date)
+			{
+				Date date = (Date)value;
+				result = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 			}
 		}
 		catch(Exception e)

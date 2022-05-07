@@ -1,4 +1,4 @@
-package com.gdctjt.backstage.testdetect.recordreview;
+package com.gdctjt.backstage.testdetect.testcheck;
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -20,20 +20,20 @@ import javax.persistence.Transient;
 import java.util.Date;
 
 /**
- * 记录与复核实体
+ * app试验检测实体
  * @author zhangke
  * @date 2022/4/1 14:08
  */
 @Entity
 @Data
 @ApiModel
-@Table(name = "bs_record_review")
+@Table(name = "bs_test_check")
 @EqualsAndHashCode(callSuper = true)
 @JsonIgnoreProperties(value = {"hibernateLazyInitializer","handler"})
-@SQLDelete(sql = "update bs_record_review set del_flag= '0' where id=?")
-@SQLDeleteAll(sql = "update bs_record_review set del_flag= '0' where id=?")
+@SQLDelete(sql = "update bs_test_check set del_flag= '0' where id=?")
+@SQLDeleteAll(sql = "update bs_test_check set del_flag= '0' where id=?")
 @Where(clause = "del_flag='1' ")
-public class RecordReview extends BackEntity
+public class TestCheck extends BackEntity
 {
 
 	@ApiModelProperty(value="任务登记id")

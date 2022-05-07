@@ -36,23 +36,23 @@ public class TaskRegister extends BackEntity
 
 	@JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
 	@JSONField(format="yyyy-MM-dd")
-	@Column(name = "trustDate", columnDefinition = ("datetime COMMENT '委托日期'"))
+	@Column(columnDefinition = ("datetime COMMENT '委托日期'"))
 	@ApiModelProperty(value="委托日期")
 	public Date trustDate;
 
 	@ApiModelProperty(value="工程名称")
-	@Column(name = "projectName", columnDefinition = ("varchar(255) COMMENT '工程名称'"))
+	@Column(columnDefinition = ("varchar(255) COMMENT '工程名称'"))
 	private String projectName;
 
 	@ApiModelProperty(value="委托单位")
-	@Column(name = "trustDept", columnDefinition = ("varchar(255) COMMENT '委托单位'"))
+	@Column(columnDefinition = ("varchar(255) COMMENT '委托单位'"))
 	private String trustDept;
 
 	@ApiModelProperty(value = "所属机构id")
-	@Column(name = "deptId", columnDefinition = ("varchar(64) COMMENT '所属机构id'"))
-	private String deptId;
+	@Column(columnDefinition = ("text COMMENT '所属机构id'"))
+	private String deptIds;
 
 	@ApiModelProperty(value = "所属机构名称")
-	@Column(name = "deptName", columnDefinition = ("varchar(255) COMMENT '所属机构名称'"))
-	private String deptName;
+	@Column(columnDefinition = ("text COMMENT '所属机构名称'"))
+	private String deptNames;
 }
