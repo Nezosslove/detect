@@ -6,6 +6,7 @@ import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
 import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
+import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.model.RestResult;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -39,6 +40,7 @@ public class WorkbenchController extends BackController<RecordReview>
 	 * @author zhangke
 	 * @date 2022/3/19 11:41
 	 */
+	@Ignore
 	@GetMapping(value = "getPersonStatistics")
 	@ApiOperation(value = "我的工作概览")
 	public RestResult getPersonStatistics()
