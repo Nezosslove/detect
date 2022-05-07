@@ -1,4 +1,4 @@
-package com.gdctjt.backstage.testdetect.testcheck;
+package com.gdctjt.backstage.testdetect.recordreview;
 
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ObjectUtil;
@@ -13,19 +13,19 @@ import java.util.Date;
 import java.util.List;
 
 /**
- * app试验检测实体
- * @author zhangke 
+ * 记录与复核接口
+ * @author zhangke
  * @date 2022/4/1 14:09
  */
 @Service
 @RequiredArgsConstructor
-public class TestCheckService extends BackService<TestCheck> implements ITestCheckService
+public class RecordReviewService extends BackService<RecordReview> implements IRecordReviewService
 {
 
-	private final TestCheckReviewRepository testCheckReviewRepository;
+	private final RecordReviewRepository recordReviewRepository;
 	@Override
-	public Page<TestCheck> listJson(String search, String recordCode, String status, String tableName, String userNames,
-									Date recordDateStart, Date recordDateEnd, Pageable pageable)
+	public Page<RecordReview> listJson(String search, String recordCode, String status, String tableName, String userNames,
+									   Date recordDateStart, Date recordDateEnd, Pageable pageable)
 	{
 		StringBuilder condition = new StringBuilder();
 		if (StrUtil.isNotBlank(recordCode))
@@ -57,8 +57,8 @@ public class TestCheckService extends BackService<TestCheck> implements ITestChe
 	}
 
 	@Override
-	public List<TestCheck> findByUserIdsLike(String userId)
+	public List<RecordReview> findByUserIdsLike(String userId)
 	{
-		return testCheckReviewRepository.findByUserIdsLike(userId);
+		return recordReviewRepository.findByUserIdsLike(userId);
 	}
 }

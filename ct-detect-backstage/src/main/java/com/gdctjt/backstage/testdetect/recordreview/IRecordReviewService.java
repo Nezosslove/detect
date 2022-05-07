@@ -1,4 +1,4 @@
-package com.gdctjt.backstage.testdetect.testcheck;
+package com.gdctjt.backstage.testdetect.recordreview;
 
 import com.gdctjt.backstage.core.service.IBackService;
 import org.springframework.data.domain.Page;
@@ -8,11 +8,11 @@ import java.util.Date;
 import java.util.List;
 
 /**
- * app试验检测实体
- * @author zhangke 
+ * 记录与复核接口
+ * @author zhangke
  * @date 2022/4/1 14:09
  */
-public interface ITestCheckService extends IBackService<TestCheck>
+public interface IRecordReviewService extends IBackService<RecordReview>
 {
 
 	/**
@@ -29,8 +29,8 @@ public interface ITestCheckService extends IBackService<TestCheck>
 	 * @param pageable 分页
 	 * @return Page<TaskRegister>
 	 */
-	Page<TestCheck> listJson(String search, String recordCode, String status, String tableName, String userNames,
-							 Date recordDateStart, Date recordDateEnd, Pageable pageable);
+	Page<RecordReview> listJson(String search, String recordCode, String status, String tableName, String userNames,
+								Date recordDateStart, Date recordDateEnd, Pageable pageable);
 
 	/**
 	 * 获取列表
@@ -39,5 +39,5 @@ public interface ITestCheckService extends IBackService<TestCheck>
 	 * @param userId 检测人id
 	 * @return List<RecordReview>
 	 */
-	List<TestCheck> findByUserIdsLike(String userId);
+	List<RecordReview> findByUserIdsLike(String userId);
 }
