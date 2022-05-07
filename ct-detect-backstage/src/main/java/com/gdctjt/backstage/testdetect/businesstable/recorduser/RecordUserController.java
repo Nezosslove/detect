@@ -1,0 +1,44 @@
+package com.gdctjt.backstage.testdetect.businesstable.recorduser;
+
+import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.testdetect.businesstable.JGLP02005a.soillimitmoisture.SoilLimitMoisture;
+import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
+import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
+import com.gdctjt.core.annotation.Ignore;
+import com.gdctjt.core.model.RestResult;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+/**
+ * 记录人
+ * @author zhangke
+ * @date 2022/3/17 14:18
+ */
+@Api(value = "记录人模块",tags = "记录人模块")
+@RestController
+@RequestMapping("/reorduser")
+@RequiredArgsConstructor
+@Slf4j
+public class RecordUserController extends BackController<ReviewUser>
+{
+
+	/**
+	 * @author zhangke
+	 * @date 2022/4/1 14:17
+	 */
+	@Ignore
+	@PostMapping(value = "saveRecordUser")
+	@ApiOperation(value = "保存记录人签名")
+	public RestResult saveRecordUser(@Validated @RequestBody RecordUser recordUser)
+	{
+		revise(recordUser);
+		return toAddEdit(recordUser);
+	}
+}

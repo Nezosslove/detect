@@ -18,6 +18,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
+import javax.validation.constraints.NotBlank;
 import java.util.Date;
 
 /**
@@ -37,15 +38,12 @@ import java.util.Date;
 @TableMetadataAnno(code = "RecordUser", name = "记录人签名表")
 public class RecordUser extends BackEntity
 {
-
-	@ApiModelProperty(value="类名")
-	@Column(columnDefinition = ("varchar(255) COMMENT '类名'"))
-	private String className;
-
+	@NotBlank
 	@ApiModelProperty(value="业务数据id")
 	@Column(columnDefinition = ("varchar(64) COMMENT '业务数据id'"))
 	private String busKey;
 
+	@NotBlank
 	@ApiModelProperty(value="用户id")
 	@Column(columnDefinition = ("varchar(255) COMMENT '用户id'"))
 	private String userId;
@@ -54,10 +52,12 @@ public class RecordUser extends BackEntity
 	@Column(columnDefinition = ("varchar(255) COMMENT '用户名称'"))
 	private String userName;
 
+	@NotBlank
 	@ApiModelProperty(value = "当前位置")
 	@Column(columnDefinition = ("varchar(500)  COMMENT '当前位置'"))
 	private String currentPlace;
 
+	@NotBlank
 	@ApiModelProperty(value="签名sessionId")
 	@Column(columnDefinition = ("varchar(64) COMMENT '签名sessionId'"))
 	private String signSessionId;
@@ -66,6 +66,7 @@ public class RecordUser extends BackEntity
 	@Column(columnDefinition = ("varchar(200) COMMENT '记录签名url'"))
 	private String signUrl;
 
+	@NotBlank
 	@ApiModelProperty(value = "自拍照sessionId")
 	@Column(columnDefinition = ("varchar(64) COMMENT '自拍照sessionId'"))
 	private String imgSessionId;
@@ -78,7 +79,7 @@ public class RecordUser extends BackEntity
 	@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", locale = "zh", timezone = "GMT+8")
 	@JSONField(format="yyyy-MM-dd HH:mm:ss")
 	@DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-	@Column(name = "updateDate", columnDefinition = ("datetime COMMENT '更新日期.'"))
-	public Date updateDate;
+	@Column(name = "modifyDate", columnDefinition = ("datetime COMMENT '修改时间'"))
+	public Date modifyDate;
 
 }
