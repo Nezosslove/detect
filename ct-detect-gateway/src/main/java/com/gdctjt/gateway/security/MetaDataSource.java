@@ -33,20 +33,23 @@ public class MetaDataSource{
 		String originUrl = request.getURI().getPath();
 		String url = originUrl.substring(1);
 		url = url.substring(url.indexOf("/"));
-		boolean isPublicURI = isPublicURI(url);
+		boolean isPublicURI = isPublicURI(Constant.authority.PUBLIC_RESOURCES, url);
 		if(isPublicURI)
 		{
-			collection.add("public");//公有链接，无需鉴权
+			//公有链接，无需鉴权
+			collection.add("public");
 			return collection;
 		}
-	    List<String> roles = new ArrayList<String>();
-	    roles = getRoles(url);
+		boolean ignorePermission = isPublicURI(Constant.authority.PUBLIC_IGNORE_PERMISSION, url);
+		if(ignorePermission)
+		{
+			collection.add("public");
+			return collection;
+		}
+		List<String> roles = getRoles(url);
 	    if(Util.blank.isNotBlank(roles))
 	    {
-	    	for(String role : roles)
-			{
-	        	collection.add(role);
-			}
+			collection.addAll(roles);
 	    }
 	    else
 	    {
@@ -62,10 +65,10 @@ public class MetaDataSource{
 	 * @param url
 	 * @return </p>
 	 */
-	private boolean isPublicURI(String url)
+	private boolean isPublicURI(String key, String url)
 	{
 		String commonurl = "";
-		List<Object> list = redisUtil.lGet(Constant.authority.PUBLIC_RESOURCES,0,-1);
+		List<Object> list = redisUtil.lGet(key,0,-1);
 		AntPathMatcher matcher = new AntPathMatcher();//使用ant进行路径匹配
 		for(Object object : list)
 		{
@@ -96,5 +99,4 @@ public class MetaDataSource{
 		}
 		return list;
 	}
-
 }

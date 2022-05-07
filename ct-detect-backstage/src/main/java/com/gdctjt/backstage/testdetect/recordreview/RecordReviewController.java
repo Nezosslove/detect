@@ -1,10 +1,9 @@
-package com.gdctjt.backstage.testdetect.testcheck;
+package com.gdctjt.backstage.testdetect.recordreview;
 
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
-import com.gdctjt.backstage.sys.bs.dept.Dept;
 import com.gdctjt.backstage.sys.bs.deptauthority.IDeptAuthorityService;
 import com.gdctjt.backstage.testdetect.taskregister.TaskRegister;
 import com.gdctjt.backstage.testdetect.taskregister.TaskRegisterService;
@@ -23,26 +22,23 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
- * app试验检测模块
+ * 记录与复核Controller
  * @author zhangke
  * @date 2022/4/1 14:06
  */
 @Validated
 @RestController
-@RequestMapping("/testcheck")
+@RequestMapping("/recordreview")
 @AllArgsConstructor
-@Api(value = "app试验检测模块",tags = "app试验检测模块")
-public class TestCheckController extends BackController<TestCheck>
+@Api(value = "记录与复核模块",tags = "记录与复核模块")
+public class RecordReviewController extends BackController<RecordReview>
 {
-	private final ITestCheckService testCheckService;
+	private final IRecordReviewService recordReviewService;
 	private final TaskRegisterService taskRegisterService;
 	private final IDeptAuthorityService deptAuthorityService;
-
 
 	/**
 	 * @author zhangke
@@ -60,24 +56,7 @@ public class TestCheckController extends BackController<TestCheck>
 	public RestPageResult listJson(String search, String recordCode, String status, String tableName, String userNames,
 								   Date recordDateStart, Date recordDateEnd, GridPageInfo gridPageInfo )
 	{
-		Page<TestCheck> page = testCheckService.listJson(search, recordCode, status, tableName, userNames, recordDateStart, recordDateEnd, buildPageRequest(gridPageInfo));
-		return toList(page);
-	}
-
-	/**
-	 * @author zhangke
-	 * @date 2022/4/1 14:17
-	 */
-	@Ignore
-	@GetMapping(value = "taskList")
-	@ApiOperation(value = "任务登记列表")
-	@ApiImplicitParams({@ApiImplicitParam(name = "search", value = "模糊查询")})
-	public RestPageResult taskList(String search, GridPageInfo gridPageInfo)
-	{
-		List<String> deptIds = getDeptIds();
-		List<String> deptIdList = deptAuthorityService.findByParentDeptIdIn(deptIds);
-		String deptId = StrUtil.join(StrUtil.COMMA, deptIdList);
-		Page<TaskRegister> page = taskRegisterService.listJson(search, null, null, deptId, null, null, null, buildPageRequest(gridPageInfo));
+		Page<RecordReview> page = recordReviewService.listJson(search, recordCode, status, tableName, userNames, recordDateStart, recordDateEnd, buildPageRequest(gridPageInfo));
 		return toList(page);
 	}
 
@@ -89,9 +68,9 @@ public class TestCheckController extends BackController<TestCheck>
 	@ApiOperation(value = "新增")
 	public RestResult add()
 	{
-		TestCheck testCheck = new TestCheck();
-		testCheck.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_DETECT);
-		return toAddEdit(testCheck);
+		RecordReview recordReview = new RecordReview();
+		recordReview.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_DETECT);
+		return toAddEdit(recordReview);
 	}
 
 	/**
@@ -100,11 +79,11 @@ public class TestCheckController extends BackController<TestCheck>
 	 */
 	@PostMapping(value = "save")
 	@ApiOperation(value = "保存")
-	public RestResult save(@RequestBody TestCheck testCheck)
+	public RestResult save(@RequestBody RecordReview recordReview)
 	{
-		testCheck.setRecordDate(DateUtil.date());
-		testCheckService.saveOrUpdate(testCheck);
-		return toAddEdit(testCheck);
+		recordReview.setRecordDate(DateUtil.date());
+		recordReviewService.saveOrUpdate(recordReview);
+		return toAddEdit(recordReview);
 	}
 
 	/**
@@ -128,8 +107,8 @@ public class TestCheckController extends BackController<TestCheck>
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "任务登记id", required = true)})
 	public RestResult edit(@NotBlank String id)
 	{
-		TestCheck testCheck = testCheckService.getOne(id);
-		return toAddEdit(testCheck);
+		RecordReview recordReview = recordReviewService.getOne(id);
+		return toAddEdit(recordReview);
 	}
 
 	/**
@@ -141,7 +120,25 @@ public class TestCheckController extends BackController<TestCheck>
 	@ApiImplicitParams({@ApiImplicitParam(name = "ids", value = "任务登记ids", required = true)})
 	public RestResult remove(@NotBlank String ids)
 	{
-		testCheckService.removeByIds(ids);
+		recordReviewService.removeByIds(ids);
 		return toOpSuccess();
+	}
+
+
+	/**
+	 * @author zhangke
+	 * @date 2022/4/1 14:17
+	 */
+	@Ignore
+	@GetMapping(value = "taskList")
+	@ApiOperation(value = "任务登记列表")
+	@ApiImplicitParams({@ApiImplicitParam(name = "search", value = "模糊查询")})
+	public RestPageResult taskList(String search, GridPageInfo gridPageInfo)
+	{
+		List<String> deptIds = getDeptIds();
+		List<String> deptIdList = deptAuthorityService.findByParentDeptIdIn(deptIds);
+		String deptId = StrUtil.join(StrUtil.COMMA, deptIdList);
+		Page<TaskRegister> page = taskRegisterService.listJson(search, null, null, deptId, null, null, null, buildPageRequest(gridPageInfo));
+		return toList(page);
 	}
 }

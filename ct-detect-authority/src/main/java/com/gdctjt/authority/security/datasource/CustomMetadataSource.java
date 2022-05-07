@@ -52,11 +52,6 @@ public class CustomMetadataSource implements FilterInvocationSecurityMetadataSou
 			 co.add(new SecurityConfig(Constant.authority.PUBLIC_RESOURCES));
 			 return co;
 		 }
-		 if(ignorePermission(url))//不用鉴权
-		 {
-			 co.add(new SecurityConfig(Constant.authority.PUBLIC_RESOURCES));
-			 return co;
-		 }
 		 Map<Object, Object> map = redisUtil.hmget(Constant.authority.REDIS_PERMISSION_ROLE+url);
 		 if(map.isEmpty())
 		 {
@@ -104,28 +99,6 @@ public class CustomMetadataSource implements FilterInvocationSecurityMetadataSou
 		}
 		return false;
 	}
-	/**
-	 * 验证是否为不需要权限的
-	 * @author chenguang </p>
-	 * @date 2019-10-25 10:38:26 </p>
-	 * @param url
-	 * @return </p>
-	 */
-	private boolean ignorePermission(String url)
-	{
-		List<Object> list = redisUtil.lGet(Constant.authority.PUBLIC_IGNORE_PERMISSION, 0, -1); // start 0 end -1 表示取所有值
-		AntPathMatcher matcher = new AntPathMatcher();//使用ant进行路径匹配
-		for(Object object : list)
-		{
-			String commonurl = (String) object;
-			if(matcher.match(commonurl, url))
-			{
-				return true;
-			}
-		}
-		return false;
-	}
-
 	public void setPermitAll_URI(List<String> permitAll_URI) {
 		this.permitAll_URI = permitAll_URI;
 	}
