@@ -147,7 +147,7 @@ public class UserController extends BackController<User>
 		//部门信息
 		extMap.putAll(deptService.getTree(deptInfoMap.get("deptId")));
 		//角色信息
-		extMap.put("roleList", roleService.listRole());
+		extMap.put("roleList", roleService.getAllRoleByNameAsc());
 		return toShowExt(user, fieldNameAndDictValueMap, extMap);
 	}
 
@@ -174,7 +174,7 @@ public class UserController extends BackController<User>
 		//部门信息
 		extMap.putAll(deptService.getTree(deptInfoMap.get("deptId")));
 		//角色信息
-		extMap.put("roleList", roleService.listRole());
+		extMap.put("roleList", roleService.getAllRoleByNameAsc());
 		return toAddEditExt(user, fieldNameAndDictValueMap, extMap);
 	}
 
@@ -188,7 +188,7 @@ public class UserController extends BackController<User>
 		//部门信息
 		extMap.putAll(deptService.getTree(null));
 		//角色信息
-		extMap.put("roleList", roleService.listRole());
+		extMap.put("roleList", roleService.getAllRoleByNameAsc());
 		User user = new User();
 		user.setPassword("ca123456");
 		return toAddEditExt(user, fieldNameAndDictValueMap, extMap);
