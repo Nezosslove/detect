@@ -75,20 +75,15 @@ public class RecordChartConfigController extends BackController<RecordChartConfi
 		Map<String, List<TableCode>> tableCodeMap = new HashMap<>();
 		for(TableCode tableCode1 : tableCodeList)
 		{
-			if(Util.blank.isBlank(tableNum)
-					|| (Util.blank.isNotBlank(tableCode1.getTableCode()) && tableCode1.getTableCode().contains(tableNum))
-					|| (Util.blank.isNotBlank(tableCode1.getTableCode()) && tableCodeMap.containsKey(tableCode1.getRecordChartConfigId())))
+			if(!tableCodeMap.containsKey(tableCode1.getRecordChartConfigId()))
 			{
-				if(!tableCodeMap.containsKey(tableCode1.getRecordChartConfigId()))
-				{
-					List<TableCode> nameList = new ArrayList<>();
-					nameList.add(tableCode1);
-					tableCodeMap.put(tableCode1.getRecordChartConfigId(), nameList);
-				}
-				else
-				{
-					tableCodeMap.get(tableCode1.getRecordChartConfigId()).add(tableCode1);
-				}
+				List<TableCode> nameList = new ArrayList<>();
+				nameList.add(tableCode1);
+				tableCodeMap.put(tableCode1.getRecordChartConfigId(), nameList);
+			}
+			else
+			{
+				tableCodeMap.get(tableCode1.getRecordChartConfigId()).add(tableCode1);
 			}
 		}
 		// 组装所属分类
@@ -119,10 +114,8 @@ public class RecordChartConfigController extends BackController<RecordChartConfi
 				}
 				recordChartConfig.setClassifyNames(String.join("、", classifyNameList));
 			}
-			if(Util.blank.isBlank(tableNum) || tableCodeMap.containsKey(recordChartConfig.getId()))
-			{
-				recordChartConfigList.add(recordChartConfig);
-			}
+
+			recordChartConfigList.add(recordChartConfig);
 		}
 
 		// 分页
