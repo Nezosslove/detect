@@ -89,6 +89,6 @@ public interface RoleRepository extends IBaseRepository<Role, String>
 	 * @param delFlag
 	 * @return java.util.List<com.gdctjt.backstage.sys.bs.role.Role>
 	 */
-	@Query(value = "SELECT * FROM ct_sys_role WHERE del_flag = '1' ORDER BY CONVERT(`name` USING GBK) ", nativeQuery = true)
-	List<Role> findByDelFlagOrderByNameAsc(String delFlag);
+	@Query(value = "SELECT * FROM ct_sys_role WHERE del_flag = :delFlag ORDER BY CONVERT(`name` USING GBK) ", nativeQuery = true)
+	List<Role> findByDelFlagOrderByNameAsc(@Param("delFlag") String delFlag);
 }
