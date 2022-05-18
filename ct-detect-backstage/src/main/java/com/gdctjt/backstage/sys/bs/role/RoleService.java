@@ -105,6 +105,12 @@ public class RoleService extends BaseService<Role> implements IRoleService
 	}
 
 	@Override
+	public List<Role> getAllRoleByNameAsc()
+	{
+		return roleRepository.findByDelFlagOrderByNameAsc(Constant.operate.YES);
+	}
+
+	@Override
 	public Page<Role> listJson(String search, String name, String createBy, String sort, String direction, Pageable pageable)
 	{
 		List<String> sqls = generateSQL(search, name, createBy, sort, direction);
