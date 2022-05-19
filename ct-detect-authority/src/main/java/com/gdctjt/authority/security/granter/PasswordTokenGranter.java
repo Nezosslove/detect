@@ -1,10 +1,8 @@
 package com.gdctjt.authority.security.granter;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-
+import com.gdctjt.authority.security.authenticationtoken.UsernamePwdAuthenticationToken;
+import com.gdctjt.core.enums.RestCode;
+import com.gdctjt.core.utils.Util;
 import org.springframework.security.authentication.AbstractAuthenticationToken;
 import org.springframework.security.authentication.AccountStatusException;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -13,17 +11,14 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.common.exceptions.InvalidGrantException;
-import org.springframework.security.oauth2.provider.ClientDetails;
-import org.springframework.security.oauth2.provider.ClientDetailsService;
-import org.springframework.security.oauth2.provider.OAuth2Authentication;
-import org.springframework.security.oauth2.provider.OAuth2Request;
-import org.springframework.security.oauth2.provider.OAuth2RequestFactory;
-import org.springframework.security.oauth2.provider.TokenRequest;
+import org.springframework.security.oauth2.provider.*;
 import org.springframework.security.oauth2.provider.token.AbstractTokenGranter;
 import org.springframework.security.oauth2.provider.token.AuthorizationServerTokenServices;
 
-import com.gdctjt.authority.security.authenticationtoken.UsernamePwdAuthenticationToken;
-import com.gdctjt.core.utils.Util;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * 传统账号密码tokenGranter
@@ -53,6 +48,10 @@ public class PasswordTokenGranter extends AbstractTokenGranter {
 		Map<String, String> parameters = new LinkedHashMap<String, String>(tokenRequest.getRequestParameters());
 		String username = parameters.get("username");
 		String password = parameters.get("password");
+		if(Util.blank.isBlank(username) || Util.blank.isBlank(password))
+		{
+			throw new InvalidGrantException(RestCode.WRONG_PASSWORD.getMessage());
+		}
 		// 防止下游密码泄露
 		parameters.remove("password");
 		String clientId = parameters.get("client_id");
