@@ -12,15 +12,16 @@ import java.util.List;
  */
 public interface RecordChartConfigRepository extends IBaseRepository<RecordChartConfig, String>
 {
-    @Query(value = "select * from ct_sys_record_chart_config where del_flag = '1' and table_name like concat('%',:search,'%') or id in" +
-            " (select record_chart_config_id from ct_sys_record_chart_config_table_code where table_code like concat('%',:search,'%'))" +
+    @Query(value = "select * from ct_sys_record_chart_config where del_flag = '1'" +
+            " and (table_name like concat('%',:search,'%')" +
+            " or (:search = '' or id in (select record_chart_config_id from ct_sys_record_chart_config_table_code where table_code like concat('%',:search,'%'))))" +
             " order by create_date desc", nativeQuery = true)
     List<RecordChartConfig> fuzzySearchList(@Param("search")String search);
 
     @Query(value = "select * from ct_sys_record_chart_config where del_flag = '1'" +
             " and table_name like concat('%',:tableName,'%')" +
-            " and classify_ids like concat('%',:classifyId,'%') and id in" +
-            " (select record_chart_config_id from ct_sys_record_chart_config_table_code where table_code like concat('%',:tableCode,'%'))" +
+            " and classify_ids like concat('%',:classifyId,'%')" +
+            " and (:tableCode = '' or id in (select record_chart_config_id from ct_sys_record_chart_config_table_code where table_code like concat('%',:tableCode,'%')))" +
             " order by create_date desc", nativeQuery = true)
     List<RecordChartConfig> advancedSearchList(@Param("tableName")String tableName, @Param("classifyId")String classifyId, @Param("tableCode")String tableCode);
 }
