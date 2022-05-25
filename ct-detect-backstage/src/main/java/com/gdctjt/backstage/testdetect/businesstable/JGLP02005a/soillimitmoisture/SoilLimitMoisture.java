@@ -817,7 +817,7 @@ public class SoilLimitMoisture extends BackEntity
 	@ApiModelProperty(value="检测人姓名")
 	@Column(columnDefinition = ("varchar(1000) COMMENT '检测人姓名'"))
 	private String detectUserNames;
-	@ApiModelProperty(value="检测签名url")
+	@ApiModelProperty(value="检测人ids")
 	@Column(columnDefinition = ("varchar(1000) COMMENT '检测人ids'"))
 	private String detectUserIds;
 

@@ -1,5 +1,7 @@
 package com.gdctjt.core.service;
 
+import cn.hutool.core.collection.CollectionUtil;
+import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.gdctjt.core.annotation.SearchField;
@@ -30,6 +32,7 @@ import java.lang.reflect.ParameterizedType;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * 通用service
@@ -1306,6 +1309,56 @@ public class BaseService<T> implements IService<T>
 			log.error(e.getMessage());
 		}
 		return null;
+	}
+
+	@Override
+	public List<String> getRecommend(String fieldName, String search)
+	{
+		List<String> list = new ArrayList<>();
+		EntityManager em = entityManagerFactory.createEntityManager();
+		try
+		{
+			Class<? super T> clazz = getClazz();
+			String className = clazz.getSimpleName();
+			// 判断查询的类是否包含有字段
+			boolean isIncludeField = Util.reflect.isExistField(clazz, fieldName);
+			if (isIncludeField && StrUtil.isNotBlank(search))
+			{
+				Query query = em.createQuery("select " + fieldName + " from " + className + " where delFlag = :delFlag  and " + fieldName + " like :search");
+				query.setParameter(Constant.field.FIELD_DELFLAG, Constant.operate.YES);
+				query.setParameter("search", search);
+				list = query.getResultList();
+			}
+			else if (isIncludeField && StrUtil.isBlank(search))
+			{
+				Query query = em.createQuery("select " + fieldName + " from " + className + " where delFlag = :delFlag");
+				query.setParameter(Constant.field.FIELD_DELFLAG, Constant.operate.YES);
+				list = query.getResultList();
+			}
+		}
+		catch(Exception e)
+		{
+			e.printStackTrace();
+		}
+		finally
+		{
+			if(Util.blank.isNotBlank(em))
+			{
+				em.close();
+			}
+		}
+		return list.stream().distinct().filter(StrUtil::isNotBlank).collect(Collectors.toList());
+	}
+
+	@Override
+	public List<String> getRecommend(List<String> fieldNames, String search)
+	{
+		List<String> list = new ArrayList<>();
+		for (String fieldName : fieldNames) {
+			List<String> recommend = getRecommend(fieldName, search);
+			list.addAll(recommend);
+		}
+		return list;
 	}
 
 }

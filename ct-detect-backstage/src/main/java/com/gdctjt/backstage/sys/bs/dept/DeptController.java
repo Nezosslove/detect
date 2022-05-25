@@ -7,6 +7,7 @@ import com.gdctjt.core.model.ZtreeEntity;
 import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import jdk.nashorn.internal.ir.annotations.Ignore;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -33,12 +34,12 @@ public class DeptController extends BackController<Dept>
 	@Autowired
 	private IUserDeptService userDeptService;
 
+	@Ignore
     @PostMapping(value = "/getTree")
 	@ApiOperation(value = "获取部门树.")
 	public RestResult<Map<String, Object>> getTree()
 	{
 		Map<String, Object> map = this.deptService.getTree(null);
-		toAddEdit(map);
     	return RestResult.ok(map);
 	}
 

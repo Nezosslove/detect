@@ -14,6 +14,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import javax.validation.constraints.NotBlank;
 import java.util.Map;
 
@@ -52,7 +53,7 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 	 */
 	@PostMapping(value = "save")
 	@ApiOperation(value = "保存")
-	public RestResult save(@RequestBody SoilLimitMoisture soilLimitMoisture)
+	public RestResult save(@Validated @RequestBody SoilLimitMoisture soilLimitMoisture)
 	{
 		revise(soilLimitMoisture);
 		return toAddEdit(soilLimitMoisture);
@@ -64,7 +65,7 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 	 */
 	@GetMapping(value = "show")
 	@ApiOperation(value = "查看")
-	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
+	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true, paramType = "query")})
 	public RestResult show(@NotBlank String id)
 	{
 		return edit(id);
@@ -76,7 +77,7 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 	 */
 	@GetMapping(value = "edit")
 	@ApiOperation(value = "编辑")
-	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
+	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true, paramType = "query")})
 	public RestResult edit(@NotBlank String id)
 	{
 		SoilLimitMoisture soilLimitMoisture = soilLimitMoistureService.getOne(id);
@@ -95,36 +96,10 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 	 */
 	@PostMapping(value = "remove")
 	@ApiOperation(value = "删除")
-	@ApiImplicitParams({@ApiImplicitParam(name = "ids", value = "ids", required = true)})
+	@ApiImplicitParams({@ApiImplicitParam(name = "ids", value = "ids", required = true, paramType = "query")})
 	public RestResult remove(@NotBlank String ids)
 	{
 		soilLimitMoistureService.removeByIds(ids);
 		return toOpSuccess();
-	}
-
-	/**
-	 * @author zhangke
-	 * @date 2022/4/1 14:17
-	 */
-	@PostMapping(value = "saveRecordUser")
-	@ApiOperation(value = "保存记录人签名")
-	public RestResult saveRecordUser(@RequestBody RecordUser recordUser)
-	{
-		recordUser.setClassName(SoilLimitMoisture.class.getSimpleName());
-		revise(recordUser);
-		return toAddEdit(recordUser);
-	}
-
-	/**
-	 * @author zhangke
-	 * @date 2022/4/1 14:17
-	 */
-	@PostMapping(value = "saveReviewUser")
-	@ApiOperation(value = "保存复核人签名")
-	public RestResult saveReviewUser(@RequestBody ReviewUser reviewUser)
-	{
-		reviewUser.setClassName(SoilLimitMoisture.class.getSimpleName());
-		revise(reviewUser);
-		return toAddEdit(reviewUser);
 	}
 }
