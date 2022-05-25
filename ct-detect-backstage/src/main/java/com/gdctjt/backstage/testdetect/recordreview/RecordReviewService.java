@@ -24,10 +24,14 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 
 	private final RecordReviewRepository recordReviewRepository;
 	@Override
-	public Page<RecordReview> listJson(String search, String recordCode, String status, String tableName, String userNames,
+	public Page<RecordReview> listJson(String search, String taskRegisterId, String recordCode, String status, String tableName, String userNames,
 									   Date recordDateStart, Date recordDateEnd, Pageable pageable)
 	{
 		StringBuilder condition = new StringBuilder();
+		if (StrUtil.isNotBlank(taskRegisterId))
+		{
+			condition.append("taskRegisterId = '").append(taskRegisterId.trim()).append("' and ");
+		}
 		if (StrUtil.isNotBlank(recordCode))
 		{
 			condition.append("recordCode like '%").append(recordCode.trim()).append("%' and ");
