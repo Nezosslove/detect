@@ -5,6 +5,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 import java.util.Date;
+import java.util.List;
 
 /**
  * app任务登记接口
@@ -42,4 +43,13 @@ public interface ITaskRegisterService  extends IBackService<TaskRegister>
 	 * @return Page<TaskRegister>
 	 */
 	Page<TaskRegister> listJson(String projectName, String trustDept, Date trustDate, Pageable pageable);
+
+	/**
+	 * 获取列表
+	 * @author zhangke
+	 * @param ids ids
+	 * @date 2022/5/25 10:16
+	 * @return List<TaskRegister>
+	 */
+	List<TaskRegister> findByIds(List<String> ids);
 }

@@ -6,6 +6,8 @@ import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
 import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
+import com.gdctjt.backstage.testdetect.taskregister.ITaskRegisterService;
+import com.gdctjt.backstage.testdetect.taskregister.TaskRegister;
 import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.model.RestResult;
 import io.swagger.annotations.Api;
@@ -33,6 +35,7 @@ import java.util.stream.Collectors;
 public class WorkbenchController extends BackController<RecordReview>
 {
 	private final IRecordReviewService recordReviewService;
+	private final ITaskRegisterService taskRegisterService;
 
 	/**
 	 * @author zhangke
@@ -50,6 +53,9 @@ public class WorkbenchController extends BackController<RecordReview>
 		Date monthEnd = DateUtil.endOfMonth(date);
 		String userId = getUserId();
 		List<RecordReview> recordReviews = recordReviewService.findByUserIdsLike(userId);
+		List<String> ids = recordReviews.stream().map(RecordReview::getTaskRegisterId).collect(Collectors.toList());
+		Map<String, String> projectNameMap = taskRegisterService.findByIds(ids).stream().collect(Collectors.toMap(TaskRegister::getId, TaskRegister::getProjectName));
+		recordReviews.forEach(record->record.setProjectName(projectNameMap.getOrDefault(record.getTaskRegisterId(), "")));
 		// 未完成检测
 		List<RecordReview> notDetectList = recordReviews.stream().filter(review -> StrUtil.equals(DetectConstant.RECORD_REVIEW_STATUS_NOT_DETECT, review.getStatus())).collect(Collectors.toList());
 		// 未完成复核
@@ -68,11 +74,11 @@ public class WorkbenchController extends BackController<RecordReview>
 
 		List<ProjectSummary> summaryList = new ArrayList<>();
 		ProjectSummary projectSummary;
+
 		if(StrUtil.isBlank(status) || StrUtil.equals(status, "未完成检测"))
 		{
 			// 未完成检测汇总
 			Map<String, List<RecordReview>> notDetectMap = notDetectList.stream().collect(Collectors.groupingBy(RecordReview::getProjectName,Collectors.toList()));
-
 			for(Map.Entry<String, List<RecordReview>> entry : notDetectMap.entrySet())
 			{
 				projectSummary = new ProjectSummary();
