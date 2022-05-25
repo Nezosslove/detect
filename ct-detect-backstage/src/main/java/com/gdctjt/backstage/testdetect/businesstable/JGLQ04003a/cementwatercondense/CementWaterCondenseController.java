@@ -79,12 +79,12 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 	public RestResult edit(@NotBlank String id)
 	{
 		CementWaterCondense cementWaterCondense = cementWaterCondenseService.getOne(id);
-		RecordUser recordUser = recordService.getByBusKey(id);
-		ReviewUser reviewUser = reviewService.getByBusKey(id);
-		cementWaterCondense.setRecordUser(recordUser);
-		cementWaterCondense.setReviewUser(reviewUser);
 		// 获取修订信息
 		Map<String, Object> extMap = getEditShowReviseMap(id);
+		RecordUser recordUser = recordService.getByBusKey(id);
+		ReviewUser reviewUser = reviewService.getByBusKey(id);
+		extMap.put("recordUser", recordUser);
+		extMap.put("reviewUser", reviewUser);
 		return toAddEditExt(cementWaterCondense, extMap);
 	}
 

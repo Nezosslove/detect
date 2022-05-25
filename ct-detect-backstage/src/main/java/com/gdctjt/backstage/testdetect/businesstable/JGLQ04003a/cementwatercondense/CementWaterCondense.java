@@ -456,13 +456,11 @@ public class CementWaterCondense extends BackEntity
 	@ApiModelProperty(value="初凝时间")
 	@Column(columnDefinition = ("varchar(50) COMMENT '初凝时间'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"凝结时间(min)"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
 	private String startCondenseDate;
 
 	@ApiModelProperty(value="终凝时间")
 	@Column(columnDefinition = ("varchar(50) COMMENT '终凝时间'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"终凝时间(min)"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
 	private String endCondenseDate;
 
 	@ApiModelProperty(value="记录日期")
@@ -475,17 +473,9 @@ public class CementWaterCondense extends BackEntity
 	@ApiModelProperty(value="检测人姓名")
 	@Column(columnDefinition = ("varchar(1000) COMMENT '检测人姓名'"))
 	private String detectUserNames;
-	@ApiModelProperty(value="检测签名url")
+	@ApiModelProperty(value="检测人ids")
 	@Column(columnDefinition = ("varchar(1000) COMMENT '检测人ids'"))
 	private String detectUserIds;
-
-	@Transient
-	@ApiModelProperty(value="记录签名实体")
-	private RecordUser recordUser;
-	@Transient
-	@ApiModelProperty(value="复核签名实体")
-	private ReviewUser reviewUser;
-
 }
 
 

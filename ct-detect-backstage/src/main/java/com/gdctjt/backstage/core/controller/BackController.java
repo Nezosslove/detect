@@ -49,8 +49,6 @@ import java.util.stream.Collectors;
 @Slf4j
 public abstract class BackController<T> extends BaseController<T>
 {
-	@PersistenceContext
-	private EntityManager entityManager;
 	@Autowired
 	public RedisDictionaryUtil redisDictionaryUtil;
 	@Autowired
@@ -65,7 +63,7 @@ public abstract class BackController<T> extends BaseController<T>
 	private IUserDeptService userDeptService;
 	@Autowired
 	private ApplicationEventPublisher applicationEventPublisher;
-	
+
 	/**
 	 *
 	 * @author yekuncai
@@ -88,7 +86,7 @@ public abstract class BackController<T> extends BaseController<T>
 			}
 		}
 	}
-	
+
 	/**
 	 * 返回新增编辑数据.
 	 * @author liyuci
@@ -101,7 +99,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getAddEditShowMap(entity, false, null, null);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 返回新增编辑数据.
 	 * @author liyuci
@@ -115,7 +113,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getAddEditShowMap(entity, false, fieldNameAndDictValueMap, null);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 返回新增编辑数据.
 	 * @author liyuci
@@ -129,7 +127,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getAddEditShowMap(entity, false, null, extMap);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 返回新增编辑数据.
 	 * @author liyuci
@@ -157,7 +155,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getListMap(list, null, null);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 返回列表数据.
 	 * @author liyuci
@@ -171,13 +169,13 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getAddEditShowMap(list, false, fieldNameAndDictValueMap, null);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 返回列表数据.
 	 * @author liyuci
 	 * @date 2022-03-10 12:48:32
 	 * @param list			（可选）List实体列表，默认为Controller的泛型类.
-	 * @param extMap			
+	 * @param extMap
 	 * @return
 	 */
 	public RestResult<Map<String, Object>> toListExt(List<?> list, Map<String, Object> extMap)
@@ -185,7 +183,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getListMap(list, null, extMap);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 返回列表数据.
 	 * @author liyuci
@@ -200,7 +198,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getListMap(list, fieldNameAndDictValueMap, extMap);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 返回分页数据.
 	 * @author liyuci
@@ -218,7 +216,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return RestPageResult.ok(page);
 	}
-	
+
 	/**
 	 * 返回分页数据.
 	 * @author liyuci
@@ -237,7 +235,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return RestPageResult.ok(page);
 	}
-	
+
 	/**
 	 * 返回分页数据.
 	 * @author liyuci
@@ -256,7 +254,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return RestPageResult.ok(page);
 	}
-	
+
 	/**
 	 * 返回分页数据.
 	 * @author liyuci
@@ -276,7 +274,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return RestPageResult.ok(page);
 	}
-	
+
 	/**
 	 * 返回分页数据.
 	 * @author liyuci
@@ -295,7 +293,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return RestPageResult.ok(page);
 	}
-	
+
 	/**
 	 * 返回分页数据.
 	 * @author liyuci
@@ -315,7 +313,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return RestPageResult.ok(page);
 	}
-	
+
 	/**
 	 * 返回分页数据.
 	 * @author liyuci
@@ -336,7 +334,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return RestPageResult.ok(page);
 	}
-	
+
 	/**
 	 * 返回查看数据.
 	 * @author liyuci
@@ -349,7 +347,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getAddEditShowMap(entity, true, null, null);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 返回查看数据.
 	 * @author liyuci
@@ -363,7 +361,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getAddEditShowMap(entity, true, fieldNameAndDictValueMap, null);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 返回查看数据.
 	 * @author liyuci
@@ -377,7 +375,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getAddEditShowMap(entity, true, null, extMap);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 返回查看数据.
 	 * @author liyuci
@@ -392,7 +390,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getAddEditShowMap(entity, true, fieldNameAndDictValueMap, extMap);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 操作成功.
 	 * @author liyuci
@@ -403,7 +401,7 @@ public abstract class BackController<T> extends BaseController<T>
 	{
 		return RestResult.ok();
 	}
-	
+
 	/**
 	 * 操作成功.
 	 * @author liyuci
@@ -419,7 +417,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return RestResult.ok(msg);
 	}
-	
+
 	/**
 	 * 操作失败.
 	 * @author liyuci
@@ -430,7 +428,7 @@ public abstract class BackController<T> extends BaseController<T>
 	{
 		return RestResult.failure();
 	}
-	
+
 	/**
 	 * 操作失败.
 	 * @author liyuci
@@ -446,7 +444,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return RestResult.failure(msg);
 	}
-	
+
 	/**
 	 * 操作成功/失败.
 	 * @author liyuci
@@ -462,7 +460,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return toOpFailure();
 	}
-	
+
 	/**
 	 * 操作成功/失败.
 	 * @author liyuci
@@ -479,7 +477,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return toOpFailure(msg);
 	}
-	
+
 	/**
 	 * 操作返回数据.
 	 * @author liyuci
@@ -492,7 +490,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getOpMap(entity, false, null, null);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 操作返回数据.
 	 * @author liyuci
@@ -506,7 +504,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getOpMap(entity, false, fieldNameAndDictValueMap, null);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 操作返回数据.
 	 * @author liyuci
@@ -519,7 +517,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getOpMap(entity, true, null, null);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 操作返回数据.
 	 * @author liyuci
@@ -533,7 +531,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getOpMap(entity, false, null, extMap);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 操作返回数据.
 	 * @author liyuci
@@ -548,7 +546,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getOpMap(entity, false, fieldNameAndDictValueMap, extMap);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 操作返回数据.
 	 * @author liyuci
@@ -562,7 +560,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getOpMap(entity, true, null, extMap);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 操作返回数据.
 	 * @author liyuci
@@ -579,7 +577,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 操作返回数据.
 	 * @author liyuci
@@ -602,7 +600,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 返回树形信息.
 	 * @author liyuci
@@ -663,7 +661,7 @@ public abstract class BackController<T> extends BaseController<T>
 
 	/**
 	 * 增改查操作对应的数据字典和扩展信息封装成Map.
-	 * 
+	 *
 	 * @author liyuci
 	 * @date 2022-03-03 13:43:12
 	 * @param entity
@@ -714,7 +712,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return map;
 	}
-	
+
 	/**
 	 * 获取类或者代理类的Class
 	 * @author leiyunhong
@@ -745,7 +743,7 @@ public abstract class BackController<T> extends BaseController<T>
 
 	/**
 	 * 其它操作对应的数据字典和扩展信息封装成Map.
-	 * 
+	 *
 	 * @author liyuci
 	 * @date 2022-03-04 08:48:32
 	 * @param entity
@@ -812,7 +810,7 @@ public abstract class BackController<T> extends BaseController<T>
 
 	/**
 	 * 获取相关的扩展数据信息.
-	 * 
+	 *
 	 * @author liyuci
 	 * @date 2022-03-02 16:33:29
 	 * @param page
@@ -844,7 +842,7 @@ public abstract class BackController<T> extends BaseController<T>
 
 	/**
 	 * 获取数据对应的泛型信息.
-	 * 
+	 *
 	 * @author liyuci
 	 * @date 2022-03-02 14:26:29
 	 * @param page
@@ -878,7 +876,7 @@ public abstract class BackController<T> extends BaseController<T>
 
 	/**
 	 * 获取相关的数据字典信息.
-	 * 
+	 *
 	 * @author liyuci
 	 * @date 2022-03-02 14:40:58
 	 * @param entityClass
@@ -905,7 +903,7 @@ public abstract class BackController<T> extends BaseController<T>
 
 	/**
 	 * 获取字段名称与数据字典列表的对应信息.
-	 * 
+	 *
 	 * @author liyuci
 	 * @date 2022-03-02 15:01:50
 	 * @param fieldNameAndDictValueMap
@@ -945,7 +943,7 @@ public abstract class BackController<T> extends BaseController<T>
 
 	/**
 	 * 获取所有的相关的数据字典信息.
-	 * 
+	 *
 	 * @author liyuci
 	 * @date 2022-03-03 08:17:13
 	 * @param valueSet

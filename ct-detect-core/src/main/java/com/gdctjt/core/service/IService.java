@@ -248,4 +248,24 @@ public interface IService<T> {
 	 */
 	String getParentIds(String id);
 
+	/**
+	 * 获取推荐信息
+	 * @author zhangke
+	 * @date 2022/5/10 10:58
+	 * @param fieldName 推荐字段名称
+	 * @param search 搜索值
+	 * @return List<String>
+	 */
+	List<String> getRecommend(String fieldName, String search);
+
+	/**
+	 * 获取推荐信息
+	 * @author zhangke
+	 * @date 2022/5/10 10:58
+	 * @param fieldNames 推荐字段名称
+	 * @param search 搜索值
+	 * @return List<String>
+	 */
+	List<String> getRecommend(List<String> fieldNames, String search);
+
 }
