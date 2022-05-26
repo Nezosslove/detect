@@ -1,5 +1,6 @@
 package com.gdctjt.backstage.sys.mobile.appdesk;
 
+import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.constant.AppSystemTypeEnum;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.role.IRoleService;
@@ -18,6 +19,7 @@ import com.gdctjt.core.utils.TreeUtil;
 import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import jdk.nashorn.internal.ir.annotations.Ignore;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -90,7 +92,13 @@ public class AppDeskController extends BackController<AppDesk>
 	@ApiOperation(value = "保存或者更新app工作台信息")
 	public RestResult<?> save(@Validated @RequestBody AppDesk appDesk)
 	{
+		setParentIds(appDesk);
 		appDesk = appDeskService.saveOrUpdate(appDesk);
+		if(StrUtil.isBlank(appDesk.getParentId()))
+		{
+			appDesk.setParentId(Constant.entity.ROOT);
+			appDesk.setParentIds(Constant.entity.ROOT);
+		}
 		List<String> userIdList;
 		if (Util.blank.isNotBlank(appDesk.getUserIds()))
 		{
@@ -127,12 +135,12 @@ public class AppDeskController extends BackController<AppDesk>
 	{
 		List<String> roleUserList = getUserRoles();
 		Map<String, Object> map = new HashMap<>();
-		List<AppDesk> list = this.appDeskShowService.findByIsShowAndUserIds(getUserId(), roleUserList,
-				buildPageRequest(pageInfo));
+		List<AppDesk> list = this.appDeskShowService.findByIsShowAndUserIds(getUserId(),roleUserList,buildPageRequest(pageInfo));
 		map.put("list", list);
 		return toOpExt(map);
 	}
 
+	@Ignore
 	@GetMapping(value = "/getAppDeskPermission")
 	@ApiOperation(value = "获取app权限工作台")
 	public RestResult<Map<String, Object>> getAppDeskPermission(@NotBlank @RequestParam("appSystemType") String appSystemType)

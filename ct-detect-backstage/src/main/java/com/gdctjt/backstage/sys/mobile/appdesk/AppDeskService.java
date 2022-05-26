@@ -110,7 +110,7 @@ public class AppDeskService extends BaseService<AppDesk> implements IAppDeskServ
 		String deptScope = "";
 		for(String entity : roleUserList)
 		{
-			roleScope.append(" or role like '%").append(entity).append("%'");
+			roleScope.append(" or role_ids like '%").append(entity).append("%'");
 		}
 		condition = "((user_ids like " + userScope + roleScope + deptScope + " or scope_type = '0' ) and del_flag = '1' and parent_id !='root' ) and ";
 		Page<AppDesk> page= this.fuzzySearch("" , pageable , condition , null , null);
