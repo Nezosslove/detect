@@ -3,6 +3,8 @@ package com.gdctjt.backstage.testdetect.workoverview;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import javax.persistence.Column;
+
 
 /**
  * @author zhangke
@@ -11,6 +13,9 @@ import lombok.Data;
 @Data
 public class ProjectSummary
 {
+	@ApiModelProperty(value="任务登记id")
+	private String taskRegisterId;
+
 	@ApiModelProperty(value = "工程项目名称")
 	private String projectName;
 

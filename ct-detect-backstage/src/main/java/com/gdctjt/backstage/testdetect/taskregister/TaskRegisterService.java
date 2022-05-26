@@ -5,6 +5,8 @@ import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.service.BackService;
 import com.gdctjt.core.utils.CollectionUtil;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -19,8 +21,12 @@ import java.util.stream.Collectors;
  * @date 2022/4/1 14:09
  */
 @Service
+@Slf4j
+@RequiredArgsConstructor
 public class TaskRegisterService extends BackService<TaskRegister> implements ITaskRegisterService
 {
+
+	private final TaskRegisterRepository taskRegisterRepository;
 
 	@Override
 	public Page<TaskRegister> listJson(String search, String projectName, String trustDept, String deptIds,
@@ -82,5 +88,11 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
 			condition.append("DATE_FORMAT(trustDate,'%Y-%m-%d') = '").append(DateUtil.format(trustDate, "yyyy-MM-dd")).append("' and ");
 		}
 		return fuzzySearch("", pageable, condition.toString(), null, null);
+	}
+
+	@Override
+	public List<TaskRegister> findByIds(List<String> ids)
+	{
+		return taskRegisterRepository.findByIds(ids);
 	}
 }

@@ -1,31 +1,29 @@
 package com.gdctjt.core.controller;
 
-import java.net.URLDecoder;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-
+import cn.hutool.core.util.StrUtil;
+import com.gdctjt.core.constants.Constant;
+import com.gdctjt.core.model.*;
+import com.gdctjt.core.propertyeditors.DateEditor;
+import com.gdctjt.core.propertyeditors.DoubleEditor;
+import com.gdctjt.core.service.IService;
+import com.gdctjt.core.utils.Util;
+import com.google.gson.Gson;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.domain.Sort.Direction;
-
-import com.gdctjt.core.constants.Constant;
-import com.gdctjt.core.model.BaseSortEntity;
-import com.gdctjt.core.model.BaseTreeEntity;
-import com.gdctjt.core.model.GridPageInfo;
-import com.gdctjt.core.model.RestResult;
-import com.gdctjt.core.model.ZtreeEntity;
-import com.gdctjt.core.service.IService;
-import com.gdctjt.core.utils.Util;
-import com.google.gson.Gson;
-
-import cn.hutool.core.util.StrUtil;
-import lombok.extern.slf4j.Slf4j;
+import org.springframework.web.bind.WebDataBinder;
+import org.springframework.web.bind.annotation.InitBinder;
 
 import javax.servlet.http.HttpServletRequest;
+import java.net.URLDecoder;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
 
 @Slf4j
 public class BaseController<T>
@@ -33,6 +31,13 @@ public class BaseController<T>
 
 	@Autowired
 	public IService<T> service;
+
+	@InitBinder
+	protected void initBinder(WebDataBinder binder)
+	{
+		binder.registerCustomEditor(Date.class, new DateEditor());
+		binder.registerCustomEditor(Double.class, new DoubleEditor());
+	}
 
 	protected List<String> getListId(String ids)
 	{

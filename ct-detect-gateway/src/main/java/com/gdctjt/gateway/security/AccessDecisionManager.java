@@ -98,13 +98,13 @@ public class AccessDecisionManager{
 	 */
 	private void storeUserData(HttpHeaders headers, ServerWebExchange  exchange, String userId, List<String> userRoles , String userName,String originalName)
 	{
-		exchange.getAttributes().put("userRole", userRoles);
+		exchange.getAttributes().put("userRoles", userRoles);
 		exchange.getAttributes().put("userId", userId);
 		String token = ((String) exchange.getAttributes().get(Constant.gateway.TOKEN)).split(" ")[1];
 		try {
 			headers.set("token", token);
 			headers.set("userId", userId);
-			headers.set("userRole", new Gson().toJson(userRoles));
+			headers.set("userRoles", new Gson().toJson(userRoles));
 			headers.set("originalName",URLEncoder.encode(originalName,"UTF-8"));
 			headers.set("userName", URLEncoder.encode(userName,"UTF-8"));
 		} catch (Exception  e) {

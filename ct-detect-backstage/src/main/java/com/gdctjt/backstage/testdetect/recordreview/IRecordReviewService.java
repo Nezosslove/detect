@@ -20,6 +20,7 @@ public interface IRecordReviewService extends IBackService<RecordReview>
 	 * @author zhangke
 	 * @date 2022/4/1 14:35
 	 * @param search 模糊查询
+	 * @param taskRegisterId 任务登记id
 	 * @param recordCode 记录编号
 	 * @param status 状态
 	 * @param tableName 表名称
@@ -29,7 +30,7 @@ public interface IRecordReviewService extends IBackService<RecordReview>
 	 * @param pageable 分页
 	 * @return Page<TaskRegister>
 	 */
-	Page<RecordReview> listJson(String search, String recordCode, String status, String tableName, String userNames,
+	Page<RecordReview> listJson(String search, String taskRegisterId, String recordCode, String status, String tableName, String userNames,
 								Date recordDateStart, Date recordDateEnd, Pageable pageable);
 
 	/**

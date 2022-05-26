@@ -46,17 +46,18 @@ public class RecordReviewController extends BackController<RecordReview>
 	 */
 	@GetMapping(value = "listJson")
 	@ApiOperation(value = "列表")
-	@ApiImplicitParams({@ApiImplicitParam(name = "search", value = "模糊查询", required = true),
-			@ApiImplicitParam(name = "recordCode", value = "记录编号", required = true),
-			@ApiImplicitParam(name = "status", value = "状态", required = true),
-			@ApiImplicitParam(name = "tableName", value = "表名称", required = true),
-			@ApiImplicitParam(name = "userNames", value = "检测人", required = true),
-			@ApiImplicitParam(name = "recordDateStart", value = "记录日期-起", required = true),
-			@ApiImplicitParam(name = "recordDateEnd", value = "记录日期-止", required = true)})
-	public RestPageResult listJson(String search, String recordCode, String status, String tableName, String userNames,
+	@ApiImplicitParams({@ApiImplicitParam(name = "search", value = "模糊查询"),
+			@ApiImplicitParam(name = "taskRegisterId", value = "任务登记id"),
+			@ApiImplicitParam(name = "recordCode", value = "记录编号"),
+			@ApiImplicitParam(name = "status", value = "状态"),
+			@ApiImplicitParam(name = "tableName", value = "表名称"),
+			@ApiImplicitParam(name = "userNames", value = "检测人"),
+			@ApiImplicitParam(name = "recordDateStart", value = "记录日期-起"),
+			@ApiImplicitParam(name = "recordDateEnd", value = "记录日期-止")})
+	public RestPageResult listJson(String search, String taskRegisterId, String recordCode, String status, String tableName, String userNames,
 								   Date recordDateStart, Date recordDateEnd, GridPageInfo gridPageInfo )
 	{
-		Page<RecordReview> page = recordReviewService.listJson(search, recordCode, status, tableName, userNames, recordDateStart, recordDateEnd, buildPageRequest(gridPageInfo));
+		Page<RecordReview> page = recordReviewService.listJson(search, taskRegisterId, recordCode, status, tableName, userNames, recordDateStart, recordDateEnd, buildPageRequest(gridPageInfo));
 		return toList(page);
 	}
 
