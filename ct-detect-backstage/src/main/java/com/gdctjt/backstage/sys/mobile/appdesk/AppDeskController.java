@@ -148,9 +148,6 @@ public class AppDeskController extends BackController<AppDesk>
 		if (Util.blank.isBlank(appSystemType))
 		{
 			appSystemType = AppSystemTypeEnum.ANDROID.getValue();
-		} else if (appSystemType.equals(AppSystemTypeEnum.IOS.getValue()))
-		{
-			appSystemType = AppSystemTypeEnum.ANDROID.getValue();
 		}
 		String userId = this.getUserId();
 		List<String> roleUserList = getUserRoles();

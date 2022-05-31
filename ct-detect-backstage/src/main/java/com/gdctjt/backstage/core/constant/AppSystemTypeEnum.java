@@ -8,7 +8,7 @@ package com.gdctjt.backstage.core.constant;
 public enum AppSystemTypeEnum
 {
 
-    ANDROID("android","app" ),
+    ANDROID("android","安卓" ),
     IOS("ios","苹果"),
     MINA("mina","小程序");
 
