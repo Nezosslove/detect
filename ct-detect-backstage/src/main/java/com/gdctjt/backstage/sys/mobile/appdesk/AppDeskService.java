@@ -51,7 +51,7 @@ public class AppDeskService extends BaseService<AppDesk> implements IAppDeskServ
 		String deptScope = "";
 		for(String entity : roleUserList)
 		{
-			roleScope += " or role like '%" + entity + "%'";
+			roleScope += " or roleIds like '%" + entity + "%'";
 		}
 		condition = "((user_ids like " + userScope + roleScope + deptScope + " or scope_type = '0' ) and del_flag = '1') and ";
 		if(Util.blank.isNotBlank(appSystemType))
