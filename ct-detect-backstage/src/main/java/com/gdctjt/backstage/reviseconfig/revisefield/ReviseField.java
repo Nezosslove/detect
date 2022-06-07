@@ -22,8 +22,10 @@ public class ReviseField extends DetectEntity
 
 	@Column(name="fieldNames", columnDefinition=("text COMMENT '字段名称.'"))
   	private String fieldNames;
+
 	@Column(name="objId", columnDefinition=("varchar(64) COMMENT '业务id.'"))
   	private String objId;
+
 	@Column(name="type", columnDefinition=("varchar(200) COMMENT '业务类型/类名.'"))
   	private String type;               
 	
