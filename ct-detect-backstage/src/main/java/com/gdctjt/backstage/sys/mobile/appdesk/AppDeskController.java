@@ -21,6 +21,9 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import jdk.nashorn.internal.ir.annotations.Ignore;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -131,13 +134,12 @@ public class AppDeskController extends BackController<AppDesk>
 
 	@GetMapping(value = "/getAppDeskShow")
 	@ApiOperation(value = "获取app权限默认工作台")
-	public RestResult<Map<String, Object>> getAppDeskShow(GridPageInfo pageInfo)
+	public RestResult<Map<String, Object>> getAppDeskShow()
 	{
+		Pageable pageable = PageRequest.of(0, 100, Sort.by(Sort.Direction.ASC, Constant.field.FIELD_CREATEDATE));
 		List<String> roleUserList = getUserRoles();
-		Map<String, Object> map = new HashMap<>();
-		List<AppDesk> list = this.appDeskShowService.findByIsShowAndUserIds(getUserId(),roleUserList,buildPageRequest(pageInfo));
-		map.put("list", list);
-		return toOpExt(map);
+		List<AppDesk> list = this.appDeskShowService.findByIsShowAndUserIds(getUserId(),roleUserList, pageable);
+		return toList(list);
 	}
 
 	@Ignore
@@ -151,12 +153,9 @@ public class AppDeskController extends BackController<AppDesk>
 		}
 		String userId = this.getUserId();
 		List<String> roleUserList = getUserRoles();
-		GridPageInfo pageInfo = new GridPageInfo();
-		pageInfo.setPageSize(100);
-		pageInfo.setPageNum(1);
+		Pageable pageable = PageRequest.of(0, 100, Sort.by(Sort.Direction.ASC, Constant.field.FIELD_CREATEDATE));
 		// list为获取到当前用户有权限的数据
-		List<AppDesk> list = this.appDeskService.search(userId, roleUserList, appSystemType,
-				buildPageRequest(pageInfo));
+		List<AppDesk> list = this.appDeskService.search(userId, roleUserList, appSystemType,pageable);
 		List<AppDesk> parent = new ArrayList<>();
 		// 如果子权限有父权限没有的权限，将子权限赋值给父权限
 		// ids存储获取到本人有权限的数据的id
@@ -209,9 +208,7 @@ public class AppDeskController extends BackController<AppDesk>
 			List<AppDesk> listChildAppMenu = getListChildrenAppMenu(rootAppMenu.getId(), list);
 			rootAppMenu.setChildrenMenu(listChildAppMenu);
 		}
-		Map<String, Object> map = new HashMap<>();
-		map.put("list", parent);
-		return toOpExt(map);
+		return toList(parent);
 	}
 
 	@PostMapping(value = "/dragDrop")
