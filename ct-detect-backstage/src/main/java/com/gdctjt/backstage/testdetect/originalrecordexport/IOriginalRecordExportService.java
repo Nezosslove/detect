@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.testdetect.originalrecordexport;
 
 import com.gdctjt.backstage.core.service.IBackService;
+import com.gdctjt.backstage.testdetect.taskregister.TaskRegister;
 
 /**
  * 原始记录导出接口
@@ -17,4 +18,12 @@ public interface IOriginalRecordExportService extends IBackService<OriginalRecor
 	 * @return OriginalRecordExport
 	 */
 	OriginalRecordExport getByTaskRegisterId(String taskRegisterId);
+
+	/**
+	 * 根据任务登记同步保存
+	 * @author linjianhui
+	 * @date 2022/6/9 15:03
+	 * @param taskRegister 任务登记实体
+	 */
+	OriginalRecordExport saveByTaskRegister(TaskRegister taskRegister);
 }
