@@ -23,7 +23,7 @@ import java.util.Date;
  */
 @Validated
 @RestController
-@RequestMapping("/originalrecordexport")
+@RequestMapping("/testdetect/originalrecordexport")
 @AllArgsConstructor
 @Api(value = "原始记录导出模块",tags = "原始记录导出模块")
 public class OriginalRecordExportController extends BackController<OriginalRecordExport>
@@ -51,7 +51,7 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 	 */
 	@GetMapping(value = "add")
 	@ApiOperation(value = "新增")
-	public RestResult add()
+	public RestResult<?> add()
 	{
 		OriginalRecordExport export = new OriginalRecordExport();
 		return toAddEdit(export);
@@ -63,7 +63,7 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 	 */
 	@PostMapping(value = "save")
 	@ApiOperation(value = "保存")
-	public RestResult save(@RequestBody OriginalRecordExport export)
+	public RestResult<?> save(@RequestBody OriginalRecordExport export)
 	{
 		return toAddEdit(originalRecordExportService.saveOrUpdate(export));
 	}
@@ -72,10 +72,10 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 	 * @author zhangke
 	 * @date 2022/4/1 14:18
 	 */
-	@PostMapping(value = "show")
+	@GetMapping(value = "show")
 	@ApiOperation(value = "查看")
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
-	public RestResult show(@NotBlank String id)
+	public RestResult<?> show(@NotBlank String id)
 	{
 		return edit(id);
 	}
@@ -84,12 +84,12 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 	 * @author zhangke
 	 * @date 2022/4/1 14:18
 	 */
-	@PostMapping(value = "edit")
+	@GetMapping(value = "edit")
 	@ApiOperation(value = "编辑")
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
-	public RestResult edit(@NotBlank String id)
+	public RestResult<?> edit(@NotBlank String id)
 	{
-		return toAddEdit(originalRecordExportService.getByTaskRegisterId(id));
+		return toAddEdit(originalRecordExportService.getOne(id));
 	}
 
 	/**
@@ -99,7 +99,7 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 	@PostMapping(value = "export")
 	@ApiOperation(value = "导出")
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
-	public RestResult export(@NotBlank String id)
+	public RestResult<?> export(@NotBlank String id)
 	{
 
 		return null;

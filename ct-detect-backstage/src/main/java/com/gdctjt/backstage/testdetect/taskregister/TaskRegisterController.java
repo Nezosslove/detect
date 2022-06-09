@@ -5,7 +5,7 @@ import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.dept.Dept;
 import com.gdctjt.backstage.sys.bs.dept.IDeptService;
 import com.gdctjt.backstage.sys.bs.deptauthority.IDeptAuthorityService;
-import com.gdctjt.core.annotation.Ignore;
+import com.gdctjt.backstage.testdetect.originalrecordexport.IOriginalRecordExportService;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
@@ -39,6 +39,7 @@ public class TaskRegisterController extends BackController<TaskRegister>
 	private final ITaskRegisterService taskRegisterService;
 	private final IDeptService deptService;
 	private final IDeptAuthorityService deptAuthorityService;
+	private final IOriginalRecordExportService originalRecordExportService;
 
 	/**
 	 * @author zhangke
@@ -86,6 +87,8 @@ public class TaskRegisterController extends BackController<TaskRegister>
 	public RestResult save(@RequestBody TaskRegister register)
 	{
 		TaskRegister taskRegister = taskRegisterService.saveOrUpdate(register);
+		// 同步保存至原始记录导出模块
+		originalRecordExportService.saveByTaskRegister(register);
 		return toAddEdit(taskRegister);
 	}
 
