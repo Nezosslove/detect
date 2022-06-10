@@ -4,6 +4,7 @@ import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.gdctjt.backstage.core.entity.BackEntity;
+import com.gdctjt.core.annotation.SearchField;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -15,6 +16,7 @@ import org.hibernate.annotations.Where;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 import java.util.Date;
 
 /**
@@ -48,11 +50,12 @@ public class TaskRegister extends BackEntity
 	@Column(columnDefinition = ("varchar(255) COMMENT '委托单位'"))
 	private String trustDept;
 
-	@ApiModelProperty(value = "所属机构id")
-	@Column(columnDefinition = ("text COMMENT '所属机构id'"))
+	@ApiModelProperty(value = "所属机构ids")
+	@Transient
 	private String deptIds;
 
 	@ApiModelProperty(value = "所属机构名称")
-	@Column(columnDefinition = ("text COMMENT '所属机构名称'"))
+	@Transient
+	@SearchField(mappingField = "id", tableName = "TaskRegisterDept", searchField = "deptName", resultField = "taskRegisterId")
 	private String deptNames;
 }
