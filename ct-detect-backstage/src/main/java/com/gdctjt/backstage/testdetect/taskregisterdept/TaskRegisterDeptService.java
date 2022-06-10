@@ -66,6 +66,7 @@ public class TaskRegisterDeptService extends BackService<TaskRegisterDept> imple
     public Map<String, List<TaskRegisterDept>> getTaskRegisterIdEntityList(List<String> taskRegisterIdList)
     {
         List<TaskRegisterDept> taskRegisterDeptList = taskRegisterDeptRepository.findByTaskRegisterIdIn(taskRegisterIdList);
+        //任务Id分组
         Map<String, List<TaskRegisterDept>> map = taskRegisterDeptList.stream().collect(Collectors.groupingBy(TaskRegisterDept::getTaskRegisterId));
         return map;
     }
