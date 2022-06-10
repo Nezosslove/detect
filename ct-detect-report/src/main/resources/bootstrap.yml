@@ -1,0 +1,19 @@
+server:
+  port: 39030 #服务端口
+spring:
+  application:  
+    name: ct-detect-report #指定服务名
+  main:
+    allow-bean-definition-overriding: true
+  cloud:
+    nacos:
+      discovery:
+        server-addr: nacos-headless.nacos.svc.cluster.local:8848
+        namespace: detect
+      config:
+        server-addr: ${spring.cloud.nacos.discovery.server-addr}
+        namespace: detect
+        file-extension: yml
+        shared-dataids: application-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
+  profiles:
+    active: dev
