@@ -1,6 +1,5 @@
 package com.gdctjt.backstage.testdetect.workoverview;
 
-import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
@@ -10,8 +9,8 @@ import com.gdctjt.backstage.testdetect.taskregister.ITaskRegisterService;
 import com.gdctjt.backstage.testdetect.taskregister.TaskRegister;
 import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.model.RestResult;
+import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiModelProperty;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -46,11 +45,11 @@ public class WorkbenchController extends BackController<RecordReview>
 	@ApiOperation(value = "我的工作概览-统计")
 	public RestResult getPersonStatistics(String status)
 	{
-		Date date = DateUtil.date();
-		Date weekBegin = DateUtil.beginOfWeek(date);
-		Date weekEnd = DateUtil.endOfWeek(date);
-		Date monthBegin = DateUtil.beginOfMonth(date);
-		Date monthEnd = DateUtil.endOfMonth(date);
+		Date date = Util.date.date();
+		Date weekBegin = Util.date.beginOfWeek(date);
+		Date weekEnd = Util.date.endOfWeek(date);
+		Date monthBegin = Util.date.beginOfMonth(date);
+		Date monthEnd = Util.date.endOfMonth(date);
 		String userId = getUserId();
 		List<RecordReview> recordReviews = recordReviewService.findByUserIdsLike(userId);
 		List<String> ids = recordReviews.stream().map(RecordReview::getTaskRegisterId).collect(Collectors.toList());
@@ -72,7 +71,6 @@ public class WorkbenchController extends BackController<RecordReview>
 		map.put("monthCompleteCount", monthList.size());
 
 		List<ProjectSummary> summaryList = new ArrayList<>();
-		ProjectSummary projectSummary;
 
 		if(StrUtil.isBlank(status) || StrUtil.equals(status, "未完成检测"))
 		{
@@ -80,7 +78,7 @@ public class WorkbenchController extends BackController<RecordReview>
 			Map<String, List<RecordReview>> notDetectMap = notDetectList.stream().collect(Collectors.groupingBy(RecordReview::getTaskRegisterId,Collectors.toList()));
 			for(Map.Entry<String, List<RecordReview>> entry : notDetectMap.entrySet())
 			{
-				projectSummary = new ProjectSummary();
+				ProjectSummary projectSummary = new ProjectSummary();
 				projectSummary.setTaskRegisterId(entry.getKey());
 				projectSummary.setProjectName(projectNameMap.getOrDefault(entry.getKey(), ""));
 				projectSummary.setStatus("未完成检测");
@@ -94,7 +92,7 @@ public class WorkbenchController extends BackController<RecordReview>
 			Map<String, List<RecordReview>> notReviewMap = notReviewList.stream().collect(Collectors.groupingBy(RecordReview::getTaskRegisterId,Collectors.toList()));;
 			for(Map.Entry<String, List<RecordReview>> entry : notReviewMap.entrySet())
 			{
-				projectSummary = new ProjectSummary();
+				ProjectSummary projectSummary = new ProjectSummary();
 				projectSummary.setTaskRegisterId(entry.getKey());
 				projectSummary.setProjectName(projectNameMap.getOrDefault(entry.getKey(), ""));
 				projectSummary.setSummaryCount(entry.getValue().size());
@@ -108,11 +106,13 @@ public class WorkbenchController extends BackController<RecordReview>
 			Map<String, List<RecordReview>> weekMap = weekList.stream().collect(Collectors.groupingBy(RecordReview::getTaskRegisterId,Collectors.toList()));
 			for(Map.Entry<String, List<RecordReview>> entry : weekMap.entrySet())
 			{
-				projectSummary = new ProjectSummary();
+				ProjectSummary projectSummary = new ProjectSummary();
 				projectSummary.setTaskRegisterId(entry.getKey());
 				projectSummary.setProjectName(projectNameMap.getOrDefault(entry.getKey(), ""));
 				projectSummary.setSummaryCount(entry.getValue().size());
 				projectSummary.setStatus("本周已完成");
+				projectSummary.setRecordDateStart(weekBegin);
+				projectSummary.setRecordDateEnd(weekEnd);
 				summaryList.add(projectSummary);
 			}
 		}
@@ -122,11 +122,13 @@ public class WorkbenchController extends BackController<RecordReview>
 			Map<String, List<RecordReview>> monthMap = monthList.stream().collect(Collectors.groupingBy(RecordReview::getTaskRegisterId,Collectors.toList()));
 			for(Map.Entry<String, List<RecordReview>> entry : monthMap.entrySet())
 			{
-				projectSummary = new ProjectSummary();
+				ProjectSummary projectSummary = new ProjectSummary();
 				projectSummary.setTaskRegisterId(entry.getKey());
 				projectSummary.setProjectName(projectNameMap.getOrDefault(entry.getKey(), ""));
 				projectSummary.setSummaryCount(entry.getValue().size());
 				projectSummary.setStatus("本月已完成");
+				projectSummary.setRecordDateStart(monthBegin);
+				projectSummary.setRecordDateEnd(monthEnd);
 				summaryList.add(projectSummary);
 			}
 		}
