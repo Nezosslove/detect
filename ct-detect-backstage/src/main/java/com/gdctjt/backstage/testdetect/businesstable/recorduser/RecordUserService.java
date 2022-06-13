@@ -1,7 +1,6 @@
 package com.gdctjt.backstage.testdetect.businesstable.recorduser;
 
 import com.gdctjt.backstage.core.service.BackService;
-import com.gdctjt.backstage.testdetect.businesstable.JGLP02005a.soillimitmoisture.ISoilLimitMoistureService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
