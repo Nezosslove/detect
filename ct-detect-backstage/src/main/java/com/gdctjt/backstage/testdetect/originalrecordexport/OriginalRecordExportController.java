@@ -40,7 +40,7 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 	@ApiImplicitParams({@ApiImplicitParam(name = "projectName", value = "工程名称", required = true),
 			@ApiImplicitParam(name = "trustDept", value = "委托单位", required = true),
 			@ApiImplicitParam(name = "trustDate", value = "委托日期", required = true)})
-	public RestPageResult listJson(String projectName, String trustDept, Date trustDate, GridPageInfo gridPageInfo)
+	public RestPageResult listJson(String projectName, String trustDept, String trustDate, GridPageInfo gridPageInfo)
 	{
 		return toList(taskRegisterService.listJson(projectName, trustDept, trustDate, buildPageRequest(gridPageInfo)));
 	}
