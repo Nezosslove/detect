@@ -3,7 +3,7 @@ package com.gdctjt.backstage.testdetect.workoverview;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
-import javax.persistence.Column;
+import java.util.Date;
 
 
 /**
@@ -24,5 +24,11 @@ public class ProjectSummary
 
 	@ApiModelProperty(value = "状态")
 	private String status;
+
+	@ApiModelProperty(value = "记录日期-起")
+	private Date recordDateStart;
+
+	@ApiModelProperty(value = "记录日期-止")
+	private Date recordDateEnd;
 }
 

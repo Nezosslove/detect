@@ -1,4 +1,4 @@
-package com.gdctjt.backstage.testdetect.businesstable.JGLP02005a.soillimitmoisture;
+package com.gdctjt.backstage.testdetect.businesstable.JGLQ01005a.soillimitmoisture;
 
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordService;
@@ -14,7 +14,6 @@ import lombok.AllArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import javax.validation.Valid;
 import javax.validation.constraints.NotBlank;
 import java.util.Map;
 
@@ -101,5 +100,19 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 	{
 		soilLimitMoistureService.removeByIds(ids);
 		return toOpSuccess();
+	}
+
+	/**
+	 * 自动推荐
+	 * @author zhangke
+	 * @date 2021/5/29 9:47
+	 */
+	@GetMapping("/recommend")
+	@ApiOperation(value = "自动推荐")
+	@ApiImplicitParams({@ApiImplicitParam(name = "fieldName", value = "字段名称", paramType ="query"),
+			@ApiImplicitParam(name = "search", value = "搜索值", paramType ="query")})
+	public RestResult recommend(@NotBlank String fieldName, String search)
+	{
+		return toList(soilLimitMoistureService.getRecommend(fieldName,search));
 	}
 }

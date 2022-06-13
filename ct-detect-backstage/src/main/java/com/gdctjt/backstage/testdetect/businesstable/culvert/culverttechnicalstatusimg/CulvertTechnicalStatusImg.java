@@ -2,13 +2,10 @@ package com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalst
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.gdctjt.backstage.core.entity.BackEntity;
 import com.gdctjt.core.annotation.FieldMetadataAnno;
-import com.gdctjt.core.annotation.SearchField;
 import com.gdctjt.core.annotation.TableMetadataAnno;
-import com.gdctjt.core.model.BigDecimalSerializer;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -22,8 +19,6 @@ import org.hibernate.validator.constraints.Range;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
-import javax.persistence.Transient;
-import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -36,13 +31,24 @@ import java.util.Date;
 @ApiModel
 @Table(name = "bs_tb_culvert_technical_status_img")
 @EqualsAndHashCode(callSuper = true)
-@JsonIgnoreProperties(value = {"hibernateLazyInitializer","handler"})
+@JsonInclude
 @SQLDelete(sql = "update bs_tb_culvert_technical_status_img set del_flag= '0' where id=?")
 @SQLDeleteAll(sql = "update bs_tb_culvert_technical_status_img set del_flag= '0' where id=?")
 @Where(clause = "del_flag='1' ")
 @TableMetadataAnno(code = "CulvertTechnicalStatus", name = "涵洞技术状况试验检测记录表")
 public class CulvertTechnicalStatusImg extends BackEntity
 {
+	@Range(min = 1)
+	@ApiModelProperty(value="第几页")
+	@Column(columnDefinition = ("integer(2) COMMENT '第几页'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"第几页"})
+	private Integer pageNo;
+
+	@Range(min = 1)
+	@ApiModelProperty(value="总页数")
+	@Column(columnDefinition = ("integer(2) COMMENT '总页数'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"总页数"})
+	private Integer totalPage;
 
 	@ApiModelProperty(value="检测单位")
 	@Column(columnDefinition = ("varchar(255) COMMENT '检测单位'"))
@@ -58,12 +64,6 @@ public class CulvertTechnicalStatusImg extends BackEntity
 	@Column(columnDefinition = ("varchar(64) COMMENT '任务登记id'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"任务登记id"})
 	private String taskRegisterId;
-
-	@Transient
-	@SearchField(mappingField = "taskRegisterId", tableName = "TaskRegister", searchField = "projectName" , serviceName = "ct-detect-backstage")
-	@ApiModelProperty(value="工程名称")
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"工程名称"})
-	private String projectName;
 
 	@ApiModelProperty(value="涵洞名称")
 	@Length(max = 50)
@@ -221,6 +221,21 @@ public class CulvertTechnicalStatusImg extends BackEntity
 	@Column(columnDefinition = ("varchar(255) COMMENT '示意图4'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"示意图"})
 	private String imgSessionId4;
+
+    @ApiModelProperty(value="记录日期")
+	@JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
+	@JSONField(format="yyyy-MM-dd")
+	@Column(columnDefinition = ("datetime COMMENT '记录日期'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"日期"})
+	private Date recordDate;
+
+	@ApiModelProperty(value="检测人姓名")
+	@Column(columnDefinition = ("varchar(1000) COMMENT '检测人姓名'"))
+	private String detectUserNames;
+
+	@ApiModelProperty(value="检测人ids")
+	@Column(columnDefinition = ("varchar(1000) COMMENT '检测人ids'"))
+	private String detectUserIds;
 
 }
 

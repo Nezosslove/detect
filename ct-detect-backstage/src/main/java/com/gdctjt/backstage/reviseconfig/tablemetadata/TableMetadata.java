@@ -22,10 +22,13 @@ public class TableMetadata extends DetectEntity
 {
 	@Column(name="code", columnDefinition=("varchar(200) COMMENT '检测记录表编号.'"))
   	private String code;
+
 	@Column(name="name", columnDefinition=("varchar(200) COMMENT '检测记录表名称  .'"))
   	private String name;
+
 	@Column(name="type", columnDefinition=("varchar(200) COMMENT '业务类型/类名.'"))
   	private String type;
+
 	@Column(name="appName", columnDefinition=("varchar(200) COMMENT '系统名称.'"))
 	private String appName;
 	

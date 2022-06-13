@@ -25,16 +25,22 @@ public class FieldMetadata extends DetectEntity
 {
 	@Column(name="fieldName", columnDefinition=("varchar(200) COMMENT '字段名称.'"))
 	private String fieldName;
+
 	@Column(name="fieldKey", columnDefinition=("varchar(200) COMMENT '字段标识Key.'"))
-	private String fieldKey;              
+	private String fieldKey;
+
 	@Column(name="fieldValue", columnDefinition=("varchar(200) COMMENT '字段标识Value.'"))
 	private String fieldValue;
+
 	@Column(name="type", columnDefinition=("varchar(200) COMMENT '业务类型/类名.'"))
 	private String type;
+
 	@Column(name="typeFieldName", columnDefinition=("varchar(200) COMMENT '业务类型.字段名称.'"))
 	private String typeFieldName;
+
 	@Column(name="defaultValue", columnDefinition=("varchar(200) COMMENT '字段的默认值.'"))
 	private String defaultValue;
+
 	@Column(name = "sortOrder", columnDefinition = ("bigint(20) COMMENT '排序'"))
 	@ApiModelProperty(value="排序.")
 	private Long sortOrder;

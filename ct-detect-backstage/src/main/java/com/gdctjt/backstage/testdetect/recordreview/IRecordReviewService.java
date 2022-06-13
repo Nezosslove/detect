@@ -1,14 +1,14 @@
 package com.gdctjt.backstage.testdetect.recordreview;
 
 import com.gdctjt.backstage.core.service.IBackService;
+import com.gdctjt.core.model.ZtreeEntity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
-import java.util.Date;
 import java.util.List;
 
 /**
- * 记录与复核接口
+ * 试验检测接口
  * @author zhangke
  * @date 2022/4/1 14:09
  */
@@ -31,7 +31,7 @@ public interface IRecordReviewService extends IBackService<RecordReview>
 	 * @return Page<TaskRegister>
 	 */
 	Page<RecordReview> listJson(String search, String taskRegisterId, String recordCode, String status, String tableName, String userNames,
-								Date recordDateStart, Date recordDateEnd, Pageable pageable);
+								String recordDateStart, String recordDateEnd, Pageable pageable);
 
 	/**
 	 * 获取列表
@@ -41,4 +41,12 @@ public interface IRecordReviewService extends IBackService<RecordReview>
 	 * @return List<RecordReview>
 	 */
 	List<RecordReview> findByUserIdsLike(String userId);
+
+	/**
+	 * 获取记录表配置树
+	 * @author houxiaohui
+	 * @date 2022/6/8 9:48
+	 * @return java.util.List<com.gdctjt.core.model.ZtreeEntity>
+	 */
+	List<ZtreeEntity> getTree();
 }

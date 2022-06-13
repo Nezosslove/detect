@@ -31,7 +31,7 @@ import javax.persistence.Table;
 public class TableCode extends BaseEntity
 {
 	@ApiModelProperty(value="表编号")
-	@Column(columnDefinition = ("varchar(255) COMMENT '表编号'"))
+	@Column(columnDefinition = ("varchar(10) COMMENT '表编号'"))
 	private String tableCode;
 
 	@ApiModelProperty(value="记录表配置id")

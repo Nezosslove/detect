@@ -2,6 +2,7 @@ package com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.gdctjt.backstage.core.entity.BackEntity;
+import com.gdctjt.core.model.ZtreeEntity;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -45,9 +46,14 @@ public class RecordChartConfig extends BackEntity
 	private String classifyIds;
 
 	@NotNull(message = "排序不能为空")
-	@Column(columnDefinition = ("varchar(255) COMMENT '排序'"))
+	@Column(columnDefinition = ("varchar(10) COMMENT '排序'"))
 	@ApiModelProperty(value="排序")
 	private String sortOrder;
+
+	//前端据此进行跳转到对应的表
+	@Column(columnDefinition = ("varchar(255) COMMENT '模板'"))
+	@ApiModelProperty(value="模板")
+	private String template;
 
 	@Transient
 	@ApiModelProperty(value="表编号idList")
@@ -60,4 +66,12 @@ public class RecordChartConfig extends BackEntity
 	@Transient
 	@ApiModelProperty(value="所属分类名称")
 	private String classifyNames;
+
+	public ZtreeEntity toZtree()
+	{
+		ZtreeEntity ztree = new ZtreeEntity();
+		ztree.setId(getId());
+		ztree.setCode(getTemplate());
+		return ztree;
+	}
 }

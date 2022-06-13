@@ -2,11 +2,9 @@ package com.gdctjt.backstage.testdetect.businesstable.JGLQ04003a.cementwatercond
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.gdctjt.backstage.core.entity.BackEntity;
-import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
-import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
 import com.gdctjt.core.annotation.FieldMetadataAnno;
 import com.gdctjt.core.annotation.SearchField;
 import com.gdctjt.core.annotation.TableMetadataAnno;
@@ -25,7 +23,6 @@ import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.persistence.Transient;
-import javax.validation.constraints.Max;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -39,13 +36,28 @@ import java.util.Date;
 @ApiModel
 @Table(name = "bs_tb_cement_water_condense")
 @EqualsAndHashCode(callSuper = true)
-@JsonIgnoreProperties(value = {"hibernateLazyInitializer","handler"})
+@JsonInclude
 @SQLDelete(sql = "update bs_tb_cement_water_condense set del_flag= '0' where id=?")
 @SQLDeleteAll(sql = "update bs_tb_cement_water_condense set del_flag= '0' where id=?")
 @Where(clause = "del_flag='1' ")
 @TableMetadataAnno(code = "JGLQ01005a_CementWaterCondense", name = "水泥标准稠度用水量、凝结时间试验检测记录表")
 public class CementWaterCondense extends BackEntity
 {
+	@Range(min = 1)
+	@ApiModelProperty(value="第几页")
+	@Column(columnDefinition = ("integer(2) COMMENT '第几页'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"第几页"})
+	private Integer pageNo;
+
+	@Range(min = 1)
+	@ApiModelProperty(value="总页数")
+	@Column(columnDefinition = ("integer(2) COMMENT '总页数'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"总页数"})
+	private Integer totalPage;
+
+	@ApiModelProperty(value="表编号")
+	@Transient
+	private String tableCodes;
 
 	@ApiModelProperty(value="检测单位")
 	@Column(columnDefinition = ("varchar(255) COMMENT '检测单位'"))
@@ -92,23 +104,33 @@ public class CementWaterCondense extends BackEntity
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"试验日期"})
 	public String testDate;
 
-	@ApiModelProperty(value="试验条件")
+	@ApiModelProperty(value="试验条件温度")
 	@Length(max = 50)
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"试验条件"})
-	@Column(columnDefinition = ("varchar(255) COMMENT '试验条件'"))
-	public String testCondition;
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"试验条件温度"})
+	@Column(columnDefinition = ("varchar(64) COMMENT '试验条件温度'"))
+	public String testConditionTemperature;
+
+	@ApiModelProperty(value="试验条件湿度")
+	@Length(max = 50)
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"试验条件湿度"})
+	@Column(columnDefinition = ("varchar(64) COMMENT '试验条件湿度'"))
+	public String testConditionHumidity;
 
 	@ApiModelProperty(value="检测依据")
-	@Length(max = 50)
 	@Column(columnDefinition = ("varchar(255) COMMENT '检测依据'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"检测依据"})
-	private String detectBasis = "JTG 3430-2020";
+	private String detectBasis = "GB/T 1346-2011";
 
 	@ApiModelProperty(value="判定依据")
 	@Length(max = 50)
 	@Column(columnDefinition = ("varchar(255) COMMENT '判定依据'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"判定依据"})
 	private String judgeBasis;
+
+	@ApiModelProperty(value="主要仪器设备名称编号")
+	@Column(columnDefinition = ("varchar(255) COMMENT '主要仪器设备名称编号'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"主要仪器设备名称编号"})
+	private String equipmentNo = "CG02-002;CG18-001;CG18-002;CG12-001;CF42-001;CD30-002";
 
 	@Range(min = 0)
 	@ApiModelProperty(value="标准法-调整水量法-加水量1列")
@@ -263,6 +285,12 @@ public class CementWaterCondense extends BackEntity
 	@Column(columnDefinition = ("datetime COMMENT '开始加水时间'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"开始加水时间"})
 	private Date addWaterDate;
+
+	@ApiModelProperty(value="凝结时间（hh:min）第1列")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第1列'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第1列"})
+	@JsonSerialize(using = BigDecimalSerializer.class)
+	private String condenseDate1;
 
 	@Range(min = 0)
 	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第1列")
@@ -473,6 +501,7 @@ public class CementWaterCondense extends BackEntity
 	@ApiModelProperty(value="检测人姓名")
 	@Column(columnDefinition = ("varchar(1000) COMMENT '检测人姓名'"))
 	private String detectUserNames;
+
 	@ApiModelProperty(value="检测人ids")
 	@Column(columnDefinition = ("varchar(1000) COMMENT '检测人ids'"))
 	private String detectUserIds;

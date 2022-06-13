@@ -43,8 +43,8 @@ public class CulvertTechnicalStatusImgController extends BackController<CulvertT
 	public RestResult add()
 	{
 		// 处理默认值信息
-		CulvertTechnicalStatusImg culvertTechnicalStatus = getDefaultValueEntity();
-		return toAddEdit(culvertTechnicalStatus);
+		CulvertTechnicalStatusImg culvertTechnicalStatusImg = getDefaultValueEntity();
+		return toAddEdit(culvertTechnicalStatusImg);
 	}
 
 	/**
@@ -53,10 +53,10 @@ public class CulvertTechnicalStatusImgController extends BackController<CulvertT
 	 */
 	@PostMapping(value = "save")
 	@ApiOperation(value = "保存")
-	public RestResult save(@RequestBody CulvertTechnicalStatus culvertTechnicalStatus)
+	public RestResult save(@RequestBody CulvertTechnicalStatusImg culvertTechnicalStatusImg)
 	{
-		revise(culvertTechnicalStatus);
-		return toAddEdit(culvertTechnicalStatus);
+		revise(culvertTechnicalStatusImg);
+		return toAddEdit(culvertTechnicalStatusImg);
 	}
 
 	/**
