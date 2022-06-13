@@ -1,9 +1,8 @@
-package com.gdctjt.backstage.testdetect.businesstable.JGLP02005a.soillimitmoisture;
+package com.gdctjt.backstage.testdetect.businesstable.JGLQ01005a.soillimitmoisture;
 
 import com.gdctjt.backstage.core.service.BackService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 /**
  * JGLP02005a土的界限含水率试验检测表（液塑限联合测定仪法）

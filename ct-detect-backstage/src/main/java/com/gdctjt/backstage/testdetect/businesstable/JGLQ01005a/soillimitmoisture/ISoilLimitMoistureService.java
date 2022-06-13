@@ -1,4 +1,4 @@
-package com.gdctjt.backstage.testdetect.businesstable.JGLP02005a.soillimitmoisture;
+package com.gdctjt.backstage.testdetect.businesstable.JGLQ01005a.soillimitmoisture;
 
 import com.gdctjt.backstage.core.service.IBackService;
 
