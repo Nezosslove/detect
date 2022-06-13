@@ -3,6 +3,7 @@ package com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalst
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.gdctjt.backstage.core.entity.BackEntity;
 import com.gdctjt.core.annotation.FieldMetadataAnno;
@@ -36,13 +37,24 @@ import java.util.Date;
 @ApiModel
 @Table(name = "bs_tb_culvert_technical_status")
 @EqualsAndHashCode(callSuper = true)
-@JsonIgnoreProperties(value = {"hibernateLazyInitializer","handler"})
+@JsonInclude
 @SQLDelete(sql = "update bs_tb_culvert_technical_status set del_flag= '0' where id=?")
 @SQLDeleteAll(sql = "update bs_tb_culvert_technical_status set del_flag= '0' where id=?")
 @Where(clause = "del_flag='1' ")
 @TableMetadataAnno(code = "CulvertTechnicalStatus", name = "涵洞技术状况试验检测记录表")
 public class CulvertTechnicalStatus extends BackEntity
 {
+	@Range(min = 1)
+	@ApiModelProperty(value="第几页")
+	@Column(columnDefinition = ("integer(2) COMMENT '第几页'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"第几页"})
+	private Integer pageNo;
+
+	@Range(min = 1)
+	@ApiModelProperty(value="总页数")
+	@Column(columnDefinition = ("integer(2) COMMENT '总页数'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"总页数"})
+	private Integer totalPage;
 
 	@ApiModelProperty(value="检测单位")
 	@Column(columnDefinition = ("varchar(255) COMMENT '检测单位'"))
@@ -71,10 +83,10 @@ public class CulvertTechnicalStatus extends BackEntity
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"涵洞名称"})
 	private String culvertName;
 
-	@ApiModelProperty(value="线路名称")
+	@ApiModelProperty(value="路线名称")
 	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '线路名称'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"线路名称"})
+	@Column(columnDefinition = ("varchar(50) COMMENT '路线名称'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"路线名称"})
 	private String lineName;
 
 	@ApiModelProperty(value="委托/任务编号")
@@ -114,494 +126,6 @@ public class CulvertTechnicalStatus extends BackEntity
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"涵洞类型"})
 	private String culvertType;
 
-	@Range(min = 0)
-	@ApiModelProperty(value="标准法-调整水量法-加水量1列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-加水量第1列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>加水量（g）", "第1列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal standardChangeAddWater1;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="标准法-调整水量法-加水量2列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-加水量第2列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>加水量（g）", "第2列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal standardChangeAddWater2;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="标准法-调整水量法-加水量3列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-加水量第3列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>加水量（g）", "第3列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal standardChangeAddWater3;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="标准法-调整水量法-试杆下沉距底板深度1列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-试杆下沉距底板深度1列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>试杆下沉距底板深度(mm）", "第1列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal standardChangeDepth1;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="标准法-调整水量法-试杆下沉距底板深度2列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-试杆下沉距底板深度2列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>试杆下沉距底板深度(mm）", "第2列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal standardChangeDepth2;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="标准法-调整水量法-试杆下沉距底板深度3列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-试杆下沉距底板深度3列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>试杆下沉距底板深度(mm）", "第3列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal standardChangeDepth3;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="标准法-调整水量法-标准稠度用水量1列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-标准稠度用水量1列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>标准稠度用水量（%）", "第1列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal standardChangeUseWater1;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="标准法-调整水量法-标准稠度用水量2列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-标准稠度用水量2列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>标准稠度用水量（%）", "第2列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal standardChangeUseWater2;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="标准法-调整水量法-标准稠度用水量3列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-标准稠度用水量3列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>标准稠度用水量（%）", "第3列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal standardChangeUseWater3;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="代用法-不变水量法-加水量1列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-不变水量法-加水量1列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>不变水量法>加水量（g）", "第1列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal replaceFixAddWater1;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="代用法-不变水量法-试锥下沉深度1列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-不变水量法-试锥下沉深度1列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>不变水量法>试锥下沉深度（mm）", "第1列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal replaceFixDepth1;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="代用法-不变水量法-标准稠度用水量1列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-不变水量法-标准稠度用水量1列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>不变水量法>标准稠度用水量（%）", "第1列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal replaceFixUserWater1;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="代用法-调整水量法-加水量1列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-加水量第1列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>加水量（g）", "第1列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal replaceChangeAddWater1;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="代用法-调整水量法-加水量2列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-加水量第2列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>加水量（g）", "第2列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal replaceChangeAddWater2;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="代用法-调整水量法-加水量3列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-加水量第3列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>加水量（g）", "第3列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal replaceChangeAddWater3;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="代用法-调整水量法-试锥下沉深度1列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-试锥下沉深度1列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>试锥下沉深度(mm）", "第1列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal replaceChangeDepth1;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="代用法-调整水量法-试锥下沉深度2列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-试锥下沉深度2列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>试锥下沉深度(mm）", "第2列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal replaceChangeDepth2;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="代用法-调整水量法-试锥下沉深度3列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-试锥下沉深度3列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>试锥下沉深度(mm）", "第3列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal replaceChangeDepth3;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="代用法-调整水量法-标准稠度用水量1列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-标准稠度用水量1列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>标准稠度用水量（%）", "第1列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal replaceChangeUseWater1;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="代用法-调整水量法-标准稠度用水量2列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-标准稠度用水量2列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>标准稠度用水量（%）", "第2列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal replaceChangeUseWater2;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="代用法-调整水量法-标准稠度用水量3列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-标准稠度用水量3列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>标准稠度用水量（%）", "第3列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal replaceChangeUseWater3;
-
-	@ApiModelProperty(value="开始加水时间")
-	@JsonFormat(pattern = "yyyy-MM-dd HH:mm", locale = "zh", timezone = "GMT+8")
-	@JSONField(format="yyyy-MM-dd HH:mm")
-	@Column(columnDefinition = ("datetime COMMENT '开始加水时间'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"开始加水时间"})
-	private Date addWaterDate;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第1列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第1列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第1列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal condenseSinkDepth1;
-
-	@ApiModelProperty(value="凝结时间（hh:min）第2列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第2列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第2列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private String condenseDate2;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第2列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第2列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第2列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal condenseSinkDepth2;
-
-	@ApiModelProperty(value="凝结时间（hh:min）第3列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第3列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第3列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private String condenseDate3;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第3列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第3列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第3列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal condenseSinkDepth3;
-
-	@ApiModelProperty(value="凝结时间（hh:min）第4列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第4列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第4列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private String condenseDate4;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第4列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第4列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第4列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal condenseSinkDepth4;
-
-	@ApiModelProperty(value="凝结时间（hh:min）第5列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第5列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第5列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private String condenseDate5;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第5列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第5列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第5列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal condenseSinkDepth5;
-
-	@ApiModelProperty(value="凝结时间（hh:min）第6列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第6列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第6列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private String condenseDate6;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第6列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第6列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第6列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal condenseSinkDepth6;
-
-	@ApiModelProperty(value="凝结时间（hh:min）第7列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第7列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第7列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private String condenseDate7;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第7列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第7列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第7列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal condenseSinkDepth7;
-
-	@ApiModelProperty(value="凝结时间（hh:min）第8列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第8列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第8列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private String condenseDate8;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第8列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第8列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第8列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal condenseSinkDepth8;
-
-	@ApiModelProperty(value="凝结时间（hh:min）第9列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第9列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第9列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private String condenseDate9;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第9列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第9列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第9列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal condenseSinkDepth9;
-
-	@ApiModelProperty(value="凝结时间（hh:min）第10列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第10列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第10列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private String condenseDate10;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第10列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第10列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第10列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal condenseSinkDepth10;
-
-	@ApiModelProperty(value="凝结时间（hh:min）第11列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第11列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第11列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private String condenseDate11;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第11列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第11列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第11列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal condenseSinkDepth11;
-
-	@ApiModelProperty(value="凝结时间（hh:min）第12列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第12列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第12列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private String condenseDate12;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第12列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第12列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第12列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal condenseSinkDepth12;
-
-	@ApiModelProperty(value="凝结时间（hh:min）第13列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第13列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第13列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private String condenseDate13;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第13列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第13列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第13列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal condenseSinkDepth13;
-
-	@ApiModelProperty(value="凝结时间（hh:min）第14列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第14列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第14列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private String condenseDate14;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第14列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第14列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第14列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal condenseSinkDepth14;
-
-	@ApiModelProperty(value="凝结时间（hh:min）第15列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第15列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第15列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private String condenseDate15;
-
-	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第15列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第15列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第15列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal condenseSinkDepth15;
-
-	@ApiModelProperty(value="初凝时间")
-	@Column(columnDefinition = ("varchar(50) COMMENT '初凝时间'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"凝结时间(min)"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private String startCondenseDate;
-
-	@ApiModelProperty(value="终凝时间")
-	@Column(columnDefinition = ("varchar(50) COMMENT '终凝时间'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"终凝时间(min)"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private String endCondenseDate;
-
-	@ApiModelProperty(value="记录日期")
-	@JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
-	@JSONField(format="yyyy-MM-dd")
-	@Column(columnDefinition = ("datetime COMMENT '记录日期'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"日期"})
-	private Date recordDate;
-
-	@ApiModelProperty(value="检测人姓名")
-	@Column(columnDefinition = ("varchar(1000) COMMENT '检测人姓名'"))
-	private String detectUserNames;
-	@ApiModelProperty(value="检测人ids")
-	@Column(columnDefinition = ("varchar(1000) COMMENT '检测人ids'"))
-	private String detectUserIds;
-
-	@ApiModelProperty(value="面积第1列")
-	@Range(min = 0)
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第1列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第1列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal areaRow1;
-
-	@ApiModelProperty(value="面积第2列")
-	@Range(min = 0)
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第2列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第2列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal areaRow2;
-
-	@ApiModelProperty(value="面积第3列")
-	@Range(min = 0)
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第3列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第3列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal areaRow3;
-
-	@ApiModelProperty(value="面积第4列")
-	@Range(min = 0)
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第4列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第4列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal areaRow4;
-
-	@ApiModelProperty(value="面积第5列")
-	@Range(min = 0)
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第5列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第5列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal areaRow5;
-
-	@ApiModelProperty(value="面积第6列")
-	@Range(min = 0)
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第6列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第6列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal areaRow6;
-
-	@ApiModelProperty(value="面积第7列")
-	@Range(min = 0)
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第7列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第7列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal areaRow7;
-
-	@ApiModelProperty(value="面积第8列")
-	@Range(min = 0)
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第8列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第8列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal areaRow8;
-
-	@ApiModelProperty(value="面积第9列")
-	@Range(min = 0)
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第9列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第9列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal areaRow9;
-
-	@ApiModelProperty(value="面积第10列")
-	@Range(min = 0)
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第10列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第10列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal areaRow10;
-
-	@ApiModelProperty(value="面积第11列")
-	@Range(min = 0)
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第11列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第11列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal areaRow11;
-
-	@ApiModelProperty(value="面积第12列")
-	@Range(min = 0)
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第12列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第12列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal areaRow12;
-
-	@ApiModelProperty(value="面积第13列")
-	@Range(min = 0)
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第13列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第13列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal areaRow13;
-
-	@ApiModelProperty(value="面积第14列")
-	@Range(min = 0)
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第14列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第14列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal areaRow14;
-
-	@ApiModelProperty(value="面积第15列")
-	@Range(min = 0)
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第15列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第15列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal areaRow15;
-
-	@ApiModelProperty(value="面积第16列")
-	@Range(min = 0)
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第16列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第16列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal areaRow16;
-
-	@ApiModelProperty(value="面积第17列")
-	@Range(min = 0)
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第17列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第17列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
-	private BigDecimal areaRow17;
-	
 	@ApiModelProperty(value="构件编号第1列")
 	@Length(max = 50)
 	@Column(columnDefinition = ("varchar(50) COMMENT '构件编号第1列'"))
@@ -806,311 +330,430 @@ public class CulvertTechnicalStatus extends BackEntity
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件名称第17列"})
 	private String componentNameRow17;
 
-	@ApiModelProperty(value="病害数量第1列")
+	@ApiModelProperty(value="位置第1列")
 	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '病害数量第1列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第1列"})
-	private String diseaseNumRow1;
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第1列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第1列"})
+	private String positionRow1;
 
-	@ApiModelProperty(value="病害数量第2列")
+	@ApiModelProperty(value="位置第2列")
 	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '病害数量第2列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第2列"})
-	private String diseaseNumRow2;
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第2列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第2列"})
+	private String positionRow2;
 
-	@ApiModelProperty(value="病害数量第3列")
+	@ApiModelProperty(value="位置第3列")
 	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '病害数量第3列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第3列"})
-	private String diseaseNumRow3;
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第3列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第3列"})
+	private String positionRow3;
 
-	@ApiModelProperty(value="病害数量第4列")
+	@ApiModelProperty(value="位置第4列")
 	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '病害数量第4列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第4列"})
-	private String diseaseNumRow4;
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第4列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第4列"})
+	private String positionRow4;
 
-	@ApiModelProperty(value="病害数量第5列")
+	@ApiModelProperty(value="位置第5列")
 	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '病害数量第5列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第5列"})
-	private String diseaseNumRow5;
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第5列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第5列"})
+	private String positionRow5;
 
-	@ApiModelProperty(value="病害数量第6列")
+	@ApiModelProperty(value="位置第6列")
 	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '病害数量第6列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第6列"})
-	private String diseaseNumRow6;
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第6列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第6列"})
+	private String positionRow6;
 
-	@ApiModelProperty(value="病害数量第7列")
+	@ApiModelProperty(value="位置第7列")
 	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '病害数量第7列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第7列"})
-	private String diseaseNumRow7;
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第7列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第7列"})
+	private String positionRow7;
 
-	@ApiModelProperty(value="病害数量第8列")
+	@ApiModelProperty(value="位置第8列")
 	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '病害数量第8列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第8列"})
-	private String diseaseNumRow8;
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第8列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第8列"})
+	private String positionRow8;
 
-	@ApiModelProperty(value="病害数量第9列")
+	@ApiModelProperty(value="位置第9列")
 	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '病害数量第9列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第9列"})
-	private String diseaseNumRow9;
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第9列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第9列"})
+	private String positionRow9;
 
-	@ApiModelProperty(value="病害数量第10列")
+	@ApiModelProperty(value="位置第10列")
 	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '病害数量第10列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第10列"})
-	private String diseaseNumRow10;
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第10列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第10列"})
+	private String positionRow10;
 
-	@ApiModelProperty(value="病害数量第11列")
+	@ApiModelProperty(value="位置第11列")
 	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '病害数量第11列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第11列"})
-	private String diseaseNumRow11;
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第11列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第11列"})
+	private String positionRow11;
 
-	@ApiModelProperty(value="病害数量第12列")
+	@ApiModelProperty(value="位置第12列")
 	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '病害数量第12列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第12列"})
-	private String diseaseNumRow12;
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第12列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第12列"})
+	private String positionRow12;
 
-	@ApiModelProperty(value="病害数量第13列")
+	@ApiModelProperty(value="位置第13列")
 	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '病害数量第13列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第13列"})
-	private String diseaseNumRow13;
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第13列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第13列"})
+	private String positionRow13;
 
-	@ApiModelProperty(value="病害数量第14列")
+	@ApiModelProperty(value="位置第14列")
 	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '病害数量第14列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第14列"})
-	private String diseaseNumRow14;
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第14列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第14列"})
+	private String positionRow14;
 
-	@ApiModelProperty(value="病害数量第15列")
+	@ApiModelProperty(value="位置第15列")
 	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '病害数量第15列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第15列"})
-	private String diseaseNumRow15;
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第15列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第15列"})
+	private String positionRow15;
 
-	@ApiModelProperty(value="病害数量第16列")
+	@ApiModelProperty(value="位置第16列")
 	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '病害数量第16列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第16列"})
-	private String diseaseNumRow16;
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第16列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第16列"})
+	private String positionRow16;
 
-	@ApiModelProperty(value="病害数量第17列")
+	@ApiModelProperty(value="位置第17列")
 	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '病害数量第17列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第17列"})
-	private String diseaseNumRow17;
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第17列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第17列"})
+	private String positionRow17;
 
 	@ApiModelProperty(value="病害类型第1列")
-	@Length(max = 50)
+	@Length(max = 20)
 	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第1列'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第1列"})
 	private String diseaseTypeRow1;
 
 	@ApiModelProperty(value="病害类型第2列")
-	@Length(max = 50)
+	@Length(max = 20)
 	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第2列'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第2列"})
 	private String diseaseTypeRow2;
 
 	@ApiModelProperty(value="病害类型第3列")
-	@Length(max = 50)
+	@Length(max = 20)
 	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第3列'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第3列"})
 	private String diseaseTypeRow3;
 
 	@ApiModelProperty(value="病害类型第4列")
-	@Length(max = 50)
+	@Length(max = 20)
 	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第4列'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第4列"})
 	private String diseaseTypeRow4;
 
 	@ApiModelProperty(value="病害类型第5列")
-	@Length(max = 50)
+	@Length(max = 20)
 	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第5列'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第5列"})
 	private String diseaseTypeRow5;
 
 	@ApiModelProperty(value="病害类型第6列")
-	@Length(max = 50)
+	@Length(max = 20)
 	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第6列'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第6列"})
 	private String diseaseTypeRow6;
 
 	@ApiModelProperty(value="病害类型第7列")
-	@Length(max = 50)
+	@Length(max = 20)
 	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第7列'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第7列"})
 	private String diseaseTypeRow7;
 
 	@ApiModelProperty(value="病害类型第8列")
-	@Length(max = 50)
+	@Length(max = 20)
 	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第8列'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第8列"})
 	private String diseaseTypeRow8;
 
 	@ApiModelProperty(value="病害类型第9列")
-	@Length(max = 50)
+	@Length(max = 20)
 	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第9列'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第9列"})
 	private String diseaseTypeRow9;
 
 	@ApiModelProperty(value="病害类型第10列")
-	@Length(max = 50)
+	@Length(max = 20)
 	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第10列'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第10列"})
 	private String diseaseTypeRow10;
 
 	@ApiModelProperty(value="病害类型第11列")
-	@Length(max = 50)
+	@Length(max = 20)
 	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第11列'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第11列"})
 	private String diseaseTypeRow11;
 
 	@ApiModelProperty(value="病害类型第12列")
-	@Length(max = 50)
+	@Length(max = 20)
 	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第12列'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第12列"})
 	private String diseaseTypeRow12;
 
 	@ApiModelProperty(value="病害类型第13列")
-	@Length(max = 50)
+	@Length(max = 20)
 	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第13列'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第13列"})
 	private String diseaseTypeRow13;
 
 	@ApiModelProperty(value="病害类型第14列")
-	@Length(max = 50)
+	@Length(max = 20)
 	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第14列'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第14列"})
 	private String diseaseTypeRow14;
 
 	@ApiModelProperty(value="病害类型第15列")
-	@Length(max = 50)
+	@Length(max = 20)
 	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第15列'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第15列"})
 	private String diseaseTypeRow15;
 
 	@ApiModelProperty(value="病害类型第16列")
-	@Length(max = 50)
+	@Length(max = 20)
 	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第16列'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第16列"})
 	private String diseaseTypeRow16;
 
 	@ApiModelProperty(value="病害类型第17列")
-	@Length(max = 50)
+	@Length(max = 20)
 	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第17列'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第17列"})
 	private String diseaseTypeRow17;
 
-	@ApiModelProperty(value="图片编号第1列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第1列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第1列"})
-	private String imgCodeRow1;
+	@ApiModelProperty(value="病害数量第1列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '病害数量第1列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第1列"})
+	private BigDecimal diseaseNumRow1;
 
-	@ApiModelProperty(value="图片编号第2列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第2列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第2列"})
-	private String imgCodeRow2;
+	@ApiModelProperty(value="病害数量第2列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '病害数量第2列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第2列"})
+	private BigDecimal diseaseNumRow2;
 
-	@ApiModelProperty(value="图片编号第3列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第3列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第3列"})
-	private String imgCodeRow3;
+	@ApiModelProperty(value="病害数量第3列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '病害数量第3列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第3列"})
+	private BigDecimal diseaseNumRow3;
 
-	@ApiModelProperty(value="图片编号第4列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第4列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第4列"})
-	private String imgCodeRow4;
+	@ApiModelProperty(value="病害数量第4列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '病害数量第4列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第4列"})
+	private BigDecimal diseaseNumRow4;
 
-	@ApiModelProperty(value="图片编号第5列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第5列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第5列"})
-	private String imgCodeRow5;
+	@ApiModelProperty(value="病害数量第5列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '病害数量第5列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第5列"})
+	private BigDecimal diseaseNumRow5;
 
-	@ApiModelProperty(value="图片编号第6列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第6列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第6列"})
-	private String imgCodeRow6;
+	@ApiModelProperty(value="病害数量第6列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '病害数量第6列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第6列"})
+	private BigDecimal diseaseNumRow6;
 
-	@ApiModelProperty(value="图片编号第7列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第7列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第7列"})
-	private String imgCodeRow7;
+	@ApiModelProperty(value="病害数量第7列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '病害数量第7列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第7列"})
+	private BigDecimal diseaseNumRow7;
 
-	@ApiModelProperty(value="图片编号第8列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第8列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第8列"})
-	private String imgCodeRow8;
+	@ApiModelProperty(value="病害数量第8列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '病害数量第8列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第8列"})
+	private BigDecimal diseaseNumRow8;
 
-	@ApiModelProperty(value="图片编号第9列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第9列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第9列"})
-	private String imgCodeRow9;
+	@ApiModelProperty(value="病害数量第9列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '病害数量第9列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第9列"})
+	private BigDecimal diseaseNumRow9;
 
-	@ApiModelProperty(value="图片编号第10列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第10列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第10列"})
-	private String imgCodeRow10;
+	@ApiModelProperty(value="病害数量第10列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '病害数量第10列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第10列"})
+	private BigDecimal diseaseNumRow10;
 
-	@ApiModelProperty(value="图片编号第11列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第11列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第11列"})
-	private String imgCodeRow11;
+	@ApiModelProperty(value="病害数量第11列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '病害数量第11列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第11列"})
+	private BigDecimal diseaseNumRow11;
 
-	@ApiModelProperty(value="图片编号第12列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第12列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第12列"})
-	private String imgCodeRow12;
+	@ApiModelProperty(value="病害数量第12列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '病害数量第12列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第12列"})
+	private BigDecimal diseaseNumRow12;
 
-	@ApiModelProperty(value="图片编号第13列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第13列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第13列"})
-	private String imgCodeRow13;
+	@ApiModelProperty(value="病害数量第13列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '病害数量第13列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第13列"})
+	private BigDecimal diseaseNumRow13;
 
-	@ApiModelProperty(value="图片编号第14列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第14列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第14列"})
-	private String imgCodeRow14;
+	@ApiModelProperty(value="病害数量第14列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '病害数量第14列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第14列"})
+	private BigDecimal diseaseNumRow14;
 
-	@ApiModelProperty(value="图片编号第15列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第15列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第15列"})
-	private String imgCodeRow15;
+	@ApiModelProperty(value="病害数量第15列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '病害数量第15列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第15列"})
+	private BigDecimal diseaseNumRow15;
 
-	@ApiModelProperty(value="图片编号第16列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第16列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第16列"})
-	private String imgCodeRow16;
+	@ApiModelProperty(value="病害数量第16列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '病害数量第16列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第16列"})
+	private BigDecimal diseaseNumRow16;
 
-	@ApiModelProperty(value="图片编号第17列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第17列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第17列"})
-	private String imgCodeRow17;
+	@ApiModelProperty(value="病害数量第17列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '病害数量第17列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害数量第17列"})
+	private BigDecimal diseaseNumRow17;
+
+	@ApiModelProperty(value="面积第1列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第1列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第1列"})
+	@JsonSerialize(using = BigDecimalSerializer.class)
+	private BigDecimal areaRow1;
+
+	@ApiModelProperty(value="面积第2列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第2列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第2列"})
+	@JsonSerialize(using = BigDecimalSerializer.class)
+	private BigDecimal areaRow2;
+
+	@ApiModelProperty(value="面积第3列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第3列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第3列"})
+	@JsonSerialize(using = BigDecimalSerializer.class)
+	private BigDecimal areaRow3;
+
+	@ApiModelProperty(value="面积第4列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第4列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第4列"})
+	@JsonSerialize(using = BigDecimalSerializer.class)
+	private BigDecimal areaRow4;
+
+	@ApiModelProperty(value="面积第5列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第5列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第5列"})
+	@JsonSerialize(using = BigDecimalSerializer.class)
+	private BigDecimal areaRow5;
+
+	@ApiModelProperty(value="面积第6列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第6列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第6列"})
+	@JsonSerialize(using = BigDecimalSerializer.class)
+	private BigDecimal areaRow6;
+
+	@ApiModelProperty(value="面积第7列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第7列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第7列"})
+	@JsonSerialize(using = BigDecimalSerializer.class)
+	private BigDecimal areaRow7;
+
+	@ApiModelProperty(value="面积第8列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第8列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第8列"})
+	@JsonSerialize(using = BigDecimalSerializer.class)
+	private BigDecimal areaRow8;
+
+	@ApiModelProperty(value="面积第9列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第9列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第9列"})
+	@JsonSerialize(using = BigDecimalSerializer.class)
+	private BigDecimal areaRow9;
+
+	@ApiModelProperty(value="面积第10列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第10列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第10列"})
+	@JsonSerialize(using = BigDecimalSerializer.class)
+	private BigDecimal areaRow10;
+
+	@ApiModelProperty(value="面积第11列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第11列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第11列"})
+	@JsonSerialize(using = BigDecimalSerializer.class)
+	private BigDecimal areaRow11;
+
+	@ApiModelProperty(value="面积第12列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第12列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第12列"})
+	@JsonSerialize(using = BigDecimalSerializer.class)
+	private BigDecimal areaRow12;
+
+	@ApiModelProperty(value="面积第13列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第13列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第13列"})
+	@JsonSerialize(using = BigDecimalSerializer.class)
+	private BigDecimal areaRow13;
+
+	@ApiModelProperty(value="面积第14列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第14列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第14列"})
+	@JsonSerialize(using = BigDecimalSerializer.class)
+	private BigDecimal areaRow14;
+
+	@ApiModelProperty(value="面积第15列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第15列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第15列"})
+	@JsonSerialize(using = BigDecimalSerializer.class)
+	private BigDecimal areaRow15;
+
+	@ApiModelProperty(value="面积第16列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第16列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第16列"})
+	@JsonSerialize(using = BigDecimalSerializer.class)
+	private BigDecimal areaRow16;
+
+	@ApiModelProperty(value="面积第17列")
+	@Range(min = 0)
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '面积第17列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"面积第17列"})
+	@JsonSerialize(using = BigDecimalSerializer.class)
+	private BigDecimal areaRow17;
 
 	@ApiModelProperty(value="长度第1列")
 	@Range(min = 0)
@@ -1231,211 +874,6 @@ public class CulvertTechnicalStatus extends BackEntity
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal lengthRow17;
 
-
-	@ApiModelProperty(value="照片编号第1列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第1列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第1列"})
-	private String photoCodeRow1;
-
-	@ApiModelProperty(value="照片编号第2列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第2列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第2列"})
-	private String photoCodeRow2;
-
-	@ApiModelProperty(value="照片编号第3列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第3列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第3列"})
-	private String photoCodeRow3;
-
-	@ApiModelProperty(value="照片编号第4列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第4列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第4列"})
-	private String photoCodeRow4;
-
-	@ApiModelProperty(value="照片编号第5列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第5列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第5列"})
-	private String photoCodeRow5;
-
-	@ApiModelProperty(value="照片编号第6列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第6列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第6列"})
-	private String photoCodeRow6;
-
-	@ApiModelProperty(value="照片编号第7列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第7列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第7列"})
-	private String photoCodeRow7;
-
-	@ApiModelProperty(value="照片编号第8列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第8列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第8列"})
-	private String photoCodeRow8;
-
-	@ApiModelProperty(value="照片编号第9列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第9列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第9列"})
-	private String photoCodeRow9;
-
-	@ApiModelProperty(value="照片编号第10列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第10列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第10列"})
-	private String photoCodeRow10;
-
-	@ApiModelProperty(value="照片编号第11列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第11列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第11列"})
-	private String photoCodeRow11;
-
-	@ApiModelProperty(value="照片编号第12列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第12列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第12列"})
-	private String photoCodeRow12;
-
-	@ApiModelProperty(value="照片编号第13列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第13列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第13列"})
-	private String photoCodeRow13;
-
-	@ApiModelProperty(value="照片编号第14列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第14列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第14列"})
-	private String photoCodeRow14;
-
-	@ApiModelProperty(value="照片编号第15列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第15列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第15列"})
-	private String photoCodeRow15;
-
-	@ApiModelProperty(value="照片编号第16列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第16列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第16列"})
-	private String photoCodeRow16;
-
-	@ApiModelProperty(value="照片编号第17列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第17列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第17列"})
-	private String photoCodeRow17;
-
-	@ApiModelProperty(value="位置第1列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '位置第1列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第1列"})
-	private String positionRow1;
-
-	@ApiModelProperty(value="位置第2列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '位置第2列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第2列"})
-	private String positionRow2;
-
-	@ApiModelProperty(value="位置第3列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '位置第3列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第3列"})
-	private String positionRow3;
-
-	@ApiModelProperty(value="位置第4列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '位置第4列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第4列"})
-	private String positionRow4;
-
-	@ApiModelProperty(value="位置第5列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '位置第5列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第5列"})
-	private String positionRow5;
-
-	@ApiModelProperty(value="位置第6列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '位置第6列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第6列"})
-	private String positionRow6;
-
-	@ApiModelProperty(value="位置第7列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '位置第7列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第7列"})
-	private String positionRow7;
-
-	@ApiModelProperty(value="位置第8列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '位置第8列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第8列"})
-	private String positionRow8;
-
-	@ApiModelProperty(value="位置第9列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '位置第9列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第9列"})
-	private String positionRow9;
-
-	@ApiModelProperty(value="位置第10列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '位置第10列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第10列"})
-	private String positionRow10;
-
-	@ApiModelProperty(value="位置第11列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '位置第11列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第11列"})
-	private String positionRow11;
-
-	@ApiModelProperty(value="位置第12列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '位置第12列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第12列"})
-	private String positionRow12;
-
-	@ApiModelProperty(value="位置第13列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '位置第13列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第13列"})
-	private String positionRow13;
-
-	@ApiModelProperty(value="位置第14列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '位置第14列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第14列"})
-	private String positionRow14;
-
-	@ApiModelProperty(value="位置第15列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '位置第15列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第15列"})
-	private String positionRow15;
-
-	@ApiModelProperty(value="位置第16列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '位置第16列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第16列"})
-	private String positionRow16;
-
-	@ApiModelProperty(value="位置第17列")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(50) COMMENT '位置第17列'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第17列"})
-	private String positionRow17;
-
 	@ApiModelProperty(value="宽度第1列")
 	@Range(min = 0)
 	@Column(columnDefinition = ("decimal(6,2) COMMENT '宽度第1列'"))
@@ -1554,6 +992,225 @@ public class CulvertTechnicalStatus extends BackEntity
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"宽度第17列"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal widthRow17;
+
+	@ApiModelProperty(value="照片编号第1列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第1列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第1列"})
+	private String photoCodeRow1;
+
+	@ApiModelProperty(value="照片编号第2列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第2列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第2列"})
+	private String photoCodeRow2;
+
+	@ApiModelProperty(value="照片编号第3列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第3列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第3列"})
+	private String photoCodeRow3;
+
+	@ApiModelProperty(value="照片编号第4列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第4列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第4列"})
+	private String photoCodeRow4;
+
+	@ApiModelProperty(value="照片编号第5列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第5列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第5列"})
+	private String photoCodeRow5;
+
+	@ApiModelProperty(value="照片编号第6列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第6列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第6列"})
+	private String photoCodeRow6;
+
+	@ApiModelProperty(value="照片编号第7列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第7列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第7列"})
+	private String photoCodeRow7;
+
+	@ApiModelProperty(value="照片编号第8列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第8列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第8列"})
+	private String photoCodeRow8;
+
+	@ApiModelProperty(value="照片编号第9列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第9列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第9列"})
+	private String photoCodeRow9;
+
+	@ApiModelProperty(value="照片编号第10列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第10列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第10列"})
+	private String photoCodeRow10;
+
+	@ApiModelProperty(value="照片编号第11列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第11列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第11列"})
+	private String photoCodeRow11;
+
+	@ApiModelProperty(value="照片编号第12列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第12列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第12列"})
+	private String photoCodeRow12;
+
+	@ApiModelProperty(value="照片编号第13列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第13列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第13列"})
+	private String photoCodeRow13;
+
+	@ApiModelProperty(value="照片编号第14列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第14列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第14列"})
+	private String photoCodeRow14;
+
+	@ApiModelProperty(value="照片编号第15列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第15列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第15列"})
+	private String photoCodeRow15;
+
+	@ApiModelProperty(value="照片编号第16列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第16列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第16列"})
+	private String photoCodeRow16;
+
+	@ApiModelProperty(value="照片编号第17列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第17列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第17列"})
+	private String photoCodeRow17;
+
+	@ApiModelProperty(value="图片编号第1列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第1列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第1列"})
+	private String imgCodeRow1;
+
+	@ApiModelProperty(value="图片编号第2列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第2列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第2列"})
+	private String imgCodeRow2;
+
+	@ApiModelProperty(value="图片编号第3列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第3列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第3列"})
+	private String imgCodeRow3;
+
+	@ApiModelProperty(value="图片编号第4列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第4列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第4列"})
+	private String imgCodeRow4;
+
+	@ApiModelProperty(value="图片编号第5列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第5列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第5列"})
+	private String imgCodeRow5;
+
+	@ApiModelProperty(value="图片编号第6列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第6列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第6列"})
+	private String imgCodeRow6;
+
+	@ApiModelProperty(value="图片编号第7列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第7列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第7列"})
+	private String imgCodeRow7;
+
+	@ApiModelProperty(value="图片编号第8列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第8列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第8列"})
+	private String imgCodeRow8;
+
+	@ApiModelProperty(value="图片编号第9列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第9列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第9列"})
+	private String imgCodeRow9;
+
+	@ApiModelProperty(value="图片编号第10列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第10列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第10列"})
+	private String imgCodeRow10;
+
+	@ApiModelProperty(value="图片编号第11列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第11列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第11列"})
+	private String imgCodeRow11;
+
+	@ApiModelProperty(value="图片编号第12列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第12列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第12列"})
+	private String imgCodeRow12;
+
+	@ApiModelProperty(value="图片编号第13列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第13列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第13列"})
+	private String imgCodeRow13;
+
+	@ApiModelProperty(value="图片编号第14列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第14列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第14列"})
+	private String imgCodeRow14;
+
+	@ApiModelProperty(value="图片编号第15列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第15列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第15列"})
+	private String imgCodeRow15;
+
+	@ApiModelProperty(value="图片编号第16列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第16列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第16列"})
+	private String imgCodeRow16;
+
+	@ApiModelProperty(value="图片编号第17列")
+	@Length(max = 20)
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第17列'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第17列"})
+	private String imgCodeRow17;
+
+	@ApiModelProperty(value="检测人姓名")
+	@Column(columnDefinition = ("varchar(1000) COMMENT '检测人姓名'"))
+	private String detectUserNames;
+
+	@ApiModelProperty(value="检测人ids")
+	@Column(columnDefinition = ("varchar(1000) COMMENT '检测人ids'"))
+	private String detectUserIds;
+
+	@ApiModelProperty(value="记录日期")
+	@JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
+	@JSONField(format="yyyy-MM-dd")
+	@Column(columnDefinition = ("datetime COMMENT '记录日期'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"日期"})
+	private Date recordDate;
 }
 
 
