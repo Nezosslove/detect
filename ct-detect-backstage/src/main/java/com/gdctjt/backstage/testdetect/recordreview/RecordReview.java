@@ -17,10 +17,11 @@ import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.persistence.Transient;
+import javax.validation.constraints.NotNull;
 import java.util.Date;
 
 /**
- * 记录与复核实体
+ * 试验检测实体
  * @author zhangke
  * @date 2022/4/1 14:08
  */
@@ -41,13 +42,8 @@ public class RecordReview extends BackEntity
 	private String taskRegisterId;
 
 	@Transient
-	@SearchField(mappingField = "taskRegisterId", tableName = "TaskRegister", searchField = "projectName" , serviceName = "ct-detect-backstage")
 	@ApiModelProperty(value="工程名称")
 	private String projectName;
-
-	@ApiModelProperty(value="表类别id")
-	@Column(columnDefinition = ("varchar(64) COMMENT '表类别id'"))
-	private String tableCategoryId;
 
 	@ApiModelProperty(value="记录编号")
 	@Column(columnDefinition = ("varchar(255) COMMENT '记录编号'"))
@@ -57,12 +53,21 @@ public class RecordReview extends BackEntity
 	@JSONField(format="yyyy-MM-dd")
 	@Column(columnDefinition = ("datetime COMMENT '记录日期'"))
 	@ApiModelProperty(value="记录日期")
-	public Date recordDate;
+	private Date recordDate;
+
+	@ApiModelProperty(value="记录表配置id")
+	@Column(columnDefinition = ("varchar(64) COMMENT '记录表配置id'"))
+	private String recordChartConfigId;
 
 	@ApiModelProperty(value="表名称")
 	@Column(columnDefinition = ("varchar(500) COMMENT '表名称'"))
 	private String tableName;
 
+	//前端据此进行跳转到对应的表
+	@NotNull(message = "模板不能为空")
+	@Column(columnDefinition = ("varchar(255) COMMENT '模板'"))
+	@ApiModelProperty(value="模板")
+	private String template;
 
 	@ApiModelProperty(value = "检测人")
 	@Column(columnDefinition = ("text COMMENT '检测人'"))
@@ -73,6 +78,10 @@ public class RecordReview extends BackEntity
 	private String userIds;
 
 	@ApiModelProperty(value = "状态")
-	@Column(columnDefinition = ("varchar(255) COMMENT '状态'"))
+	@Column(columnDefinition = ("varchar(64) COMMENT '状态'"))
 	private String status;
+
+	@ApiModelProperty(value = "创建人用户Id")
+	@Column(columnDefinition = ("varchar(64) COMMENT '创建人用户'"))
+	private String createUserId;
 }
