@@ -15,6 +15,7 @@
 	    <module>ct-detect-redis</module>
 	    <module>ct-detect-authority</module>
 	    <module>ct-detect-feign</module>
+	    <module>ct-detect-report</module>
   </modules>
 
 	<properties>
