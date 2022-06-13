@@ -1,5 +1,6 @@
 package com.gdctjt.core.utils;
 
+import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.StrUtil;
 
 /**
@@ -13,6 +14,9 @@ public class Util {
 
 	//hutool字符串工具类
 	public static StrUtil str = new StrUtil();
+
+	//hutool日期工具类
+	public static DateUtil date = new DateUtil();
 
 	public static UuidUtil uuid = new UuidUtil();
 
