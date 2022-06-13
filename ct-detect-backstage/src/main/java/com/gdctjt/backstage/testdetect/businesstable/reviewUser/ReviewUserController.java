@@ -1,7 +1,6 @@
 package com.gdctjt.backstage.testdetect.businesstable.reviewUser;
 
 import com.gdctjt.backstage.core.controller.BackController;
-import com.gdctjt.backstage.testdetect.businesstable.JGLP02005a.soillimitmoisture.SoilLimitMoisture;
 import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.model.RestResult;
 import io.swagger.annotations.Api;
