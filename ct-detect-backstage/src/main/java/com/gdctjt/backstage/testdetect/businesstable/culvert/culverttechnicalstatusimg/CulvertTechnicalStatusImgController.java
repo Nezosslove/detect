@@ -1,10 +1,9 @@
 package com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatusimg;
 
 import com.gdctjt.backstage.core.controller.BackController;
-import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus.CulvertTechnicalStatus;
-import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordService;
+import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
-import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewService;
+import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
 import com.gdctjt.core.model.RestResult;
 import io.swagger.annotations.Api;
@@ -31,8 +30,8 @@ import java.util.Map;
 public class CulvertTechnicalStatusImgController extends BackController<CulvertTechnicalStatusImg>
 {
 	private final ICulvertTechnicalStatusImgService culvertTechnicalStatusImgService;
-	private final IRecordService recordService;
-	private final IReviewService reviewService;
+	private final IRecordUserService recordService;
+	private final IReviewUserService reviewService;
 
 	/**
 	 * @author zhangke

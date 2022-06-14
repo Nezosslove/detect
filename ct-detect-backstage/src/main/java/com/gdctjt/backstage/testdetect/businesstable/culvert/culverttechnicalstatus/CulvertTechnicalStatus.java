@@ -44,6 +44,10 @@ import java.util.Date;
 @TableMetadataAnno(code = "CulvertTechnicalStatus", name = "涵洞技术状况试验检测记录表")
 public class CulvertTechnicalStatus extends BackEntity
 {
+	@ApiModelProperty(value="试验检测实体id")
+	@Column(columnDefinition = ("varchar(64) COMMENT '试验检测实体id'"))
+	private String recordReviewId;
+
 	@Range(min = 1)
 	@ApiModelProperty(value="第几页")
 	@Column(columnDefinition = ("integer(2) COMMENT '第几页'"))
@@ -65,17 +69,6 @@ public class CulvertTechnicalStatus extends BackEntity
 	@Column(columnDefinition = ("varchar(100) COMMENT '记录编号'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"记录编号"})
 	private String recordCode;
-
-	@ApiModelProperty(value="任务登记id")
-	@Column(columnDefinition = ("varchar(64) COMMENT '任务登记id'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"任务登记id"})
-	private String taskRegisterId;
-
-	@Transient
-	@SearchField(mappingField = "taskRegisterId", tableName = "TaskRegister", searchField = "projectName" , serviceName = "ct-detect-backstage")
-	@ApiModelProperty(value="工程名称")
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"工程名称"})
-	private String projectName;
 
 	@ApiModelProperty(value="涵洞名称")
 	@Length(max = 50)

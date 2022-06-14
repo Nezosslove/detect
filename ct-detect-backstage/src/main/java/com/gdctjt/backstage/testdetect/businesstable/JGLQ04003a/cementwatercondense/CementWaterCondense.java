@@ -43,6 +43,10 @@ import java.util.Date;
 @TableMetadataAnno(code = "JGLQ01005a_CementWaterCondense", name = "水泥标准稠度用水量、凝结时间试验检测记录表")
 public class CementWaterCondense extends BackEntity
 {
+	@ApiModelProperty(value="试验检测实体id")
+	@Column(columnDefinition = ("varchar(64) COMMENT '试验检测实体id'"))
+	private String recordReviewId;
+
 	@Range(min = 1)
 	@ApiModelProperty(value="第几页")
 	@Column(columnDefinition = ("integer(2) COMMENT '第几页'"))
@@ -71,12 +75,10 @@ public class CementWaterCondense extends BackEntity
 
 	@ApiModelProperty(value="任务登记id")
 	@Column(columnDefinition = ("varchar(64) COMMENT '任务登记id'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"任务登记id"})
 	private String taskRegisterId;
 
-	@Transient
-	@SearchField(mappingField = "taskRegisterId", tableName = "TaskRegister", searchField = "projectName" , serviceName = "ct-detect-backstage")
 	@ApiModelProperty(value="工程名称")
+	@Column(columnDefinition = ("varchar(255) COMMENT '工程名称'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"工程名称"})
 	private String projectName;
 
