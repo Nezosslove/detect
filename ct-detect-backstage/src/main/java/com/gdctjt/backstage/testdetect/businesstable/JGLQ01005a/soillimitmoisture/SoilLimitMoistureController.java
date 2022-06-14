@@ -1,9 +1,9 @@
 package com.gdctjt.backstage.testdetect.businesstable.JGLQ01005a.soillimitmoisture;
 
 import com.gdctjt.backstage.core.controller.BackController;
-import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordService;
+import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
-import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewService;
+import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
 import com.gdctjt.core.model.RestResult;
 import io.swagger.annotations.Api;
@@ -30,13 +30,9 @@ import java.util.Map;
 public class SoilLimitMoistureController extends BackController<SoilLimitMoisture>
 {
 	private final ISoilLimitMoistureService soilLimitMoistureService;
-	private final IRecordService recordService;
-	private final IReviewService reviewService;
+	private final IRecordUserService recordService;
+	private final IReviewUserService reviewService;
 
-	/**
-	 * @author zhangke
-	 * @date 2022/4/1 14:17
-	 */
 	@GetMapping(value = "add")
 	@ApiOperation(value = "新增")
 	public RestResult add()
@@ -46,10 +42,6 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 		return toAddEdit(soilLimitMoisture);
 	}
 
-	/**
-	 * @author zhangke
-	 * @date 2022/4/1 14:17
-	 */
 	@PostMapping(value = "save")
 	@ApiOperation(value = "保存")
 	public RestResult save(@Validated @RequestBody SoilLimitMoisture soilLimitMoisture)
@@ -58,10 +50,6 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 		return toAddEdit(soilLimitMoisture);
 	}
 
-	/**
-	 * @author zhangke
-	 * @date 2022/4/1 14:18
-	 */
 	@GetMapping(value = "show")
 	@ApiOperation(value = "查看")
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true, paramType = "query")})
@@ -70,10 +58,6 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 		return edit(id);
 	}
 
-	/**
-	 * @author zhangke
-	 * @date 2022/4/1 14:18
-	 */
 	@GetMapping(value = "edit")
 	@ApiOperation(value = "编辑")
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true, paramType = "query")})
@@ -89,10 +73,6 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 		return toAddEditExt(soilLimitMoisture, extMap);
 	}
 
-	/**
-	 * @author zhangke
-	 * @date 2022/4/1 14:18
-	 */
 	@PostMapping(value = "remove")
 	@ApiOperation(value = "删除")
 	@ApiImplicitParams({@ApiImplicitParam(name = "ids", value = "ids", required = true, paramType = "query")})
@@ -102,11 +82,6 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 		return toOpSuccess();
 	}
 
-	/**
-	 * 自动推荐
-	 * @author zhangke
-	 * @date 2021/5/29 9:47
-	 */
 	@GetMapping("/recommend")
 	@ApiOperation(value = "自动推荐")
 	@ApiImplicitParams({@ApiImplicitParam(name = "fieldName", value = "字段名称", paramType ="query"),
