@@ -1,5 +1,7 @@
 package com.gdctjt.backstage.testdetect.workoverview;
 
+import com.alibaba.fastjson.annotation.JSONField;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
@@ -25,9 +27,13 @@ public class ProjectSummary
 	@ApiModelProperty(value = "状态")
 	private String status;
 
+	@JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
+	@JSONField(format="yyyy-MM-dd")
 	@ApiModelProperty(value = "记录日期-起")
 	private Date recordDateStart;
 
+	@JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
+	@JSONField(format="yyyy-MM-dd")
 	@ApiModelProperty(value = "记录日期-止")
 	private Date recordDateEnd;
 }

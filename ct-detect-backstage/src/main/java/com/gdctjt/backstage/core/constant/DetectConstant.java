@@ -19,7 +19,15 @@ public interface DetectConstant
 	 */
 	String RECORD_REVIEW_STATUS_COMPLETE = "已完成";
 	/**
-	 * 记录与复核状态：已完成
+	 * 记录与复核状态：已作废
 	 */
-	String RECORD_REVIEW_STATUS_CANCEL = "已完成";
+	String RECORD_REVIEW_STATUS_CANCEL = "已作废";
+	/**
+	 * 记录与复核状态：本周已完成
+	 */
+	String RECORD_REVIEW_STATUS_WEEK_COMPLETE = "本周已完成";
+	/**
+	 * 记录与复核状态：本月已完成
+	 */
+	String RECORD_REVIEW_STATUS_MONTH_COMPLETE = "本月已完成";
 }

@@ -1,9 +1,9 @@
 package com.gdctjt.backstage.testdetect.businesstable.JGLQ04003a.cementwatercondense;
 
 import com.gdctjt.backstage.core.controller.BackController;
-import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordService;
+import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
-import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewService;
+import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
 import com.gdctjt.core.model.RestResult;
 import io.swagger.annotations.Api;
@@ -29,8 +29,8 @@ import java.util.Map;
 @Api(value = "水泥标准稠度用水量、凝结时间试验检测记录表", tags = "水泥标准稠度用水量、凝结时间试验检测记录表")
 public class CementWaterCondenseController extends BackController<CementWaterCondense> {
 	private final ICementWaterCondenseService cementWaterCondenseService;
-	private final IRecordService recordService;
-	private final IReviewService reviewService;
+	private final IRecordUserService recordService;
+	private final IReviewUserService reviewService;
 
 	/**
 	 * @author zhangke
@@ -88,16 +88,4 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 		return toAddEditExt(cementWaterCondense, extMap);
 	}
 
-	/**
-	 * @author zhangke
-	 * @date 2022/4/1 14:18
-	 */
-	@PostMapping(value = "remove")
-	@ApiOperation(value = "删除")
-	@ApiImplicitParams({@ApiImplicitParam(name = "ids", value = "ids", required = true)})
-	public RestResult remove(@NotBlank String ids)
-	{
-		cementWaterCondenseService.removeByIds(ids);
-		return toOpSuccess();
-	}
 }

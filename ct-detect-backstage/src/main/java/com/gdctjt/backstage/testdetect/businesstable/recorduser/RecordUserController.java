@@ -1,7 +1,9 @@
 package com.gdctjt.backstage.testdetect.businesstable.recorduser;
 
+import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
+import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
 import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.model.RestResult;
 import io.swagger.annotations.Api;
@@ -26,16 +28,15 @@ import org.springframework.web.bind.annotation.RestController;
 @Slf4j
 public class RecordUserController extends BackController<ReviewUser>
 {
+	private final IRecordReviewService recordReviewService;
 
-	/**
-	 * @author zhangke
-	 * @date 2022/4/1 14:17
-	 */
 	@Ignore
 	@PostMapping(value = "saveRecordUser")
 	@ApiOperation(value = "保存记录人签名")
 	public RestResult saveRecordUser(@Validated @RequestBody RecordUser recordUser)
 	{
+		recordReviewService.updateRecordReviewStatus(recordUser.getRecordReviewId(), DetectConstant.RECORD_REVIEW_STATUS_NOT_REVIEW);
+		recordUser.setModifier(getOriginalUserName());
 		revise(recordUser);
 		return toAddEdit(recordUser);
 	}

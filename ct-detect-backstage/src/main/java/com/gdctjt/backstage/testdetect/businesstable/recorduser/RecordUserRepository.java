@@ -18,4 +18,13 @@ public interface RecordUserRepository extends IBaseRepository<RecordUser, String
 	 * @return RecordUser
 	 */
 	RecordUser findTopByBusKey(String busKey);
+
+	/**
+	 * 获取签名信息
+	 * @author houxiaohui
+	 * @date 2022/6/13 15:59
+	 * @param recordReviewId 试验检测Id
+	 * @return com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser
+	 */
+	RecordUser findTopByRecordReviewId(String recordReviewId);
 }

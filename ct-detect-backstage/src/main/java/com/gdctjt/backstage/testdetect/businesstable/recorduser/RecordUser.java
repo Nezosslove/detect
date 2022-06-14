@@ -39,9 +39,13 @@ import java.util.Date;
 public class RecordUser extends BackEntity
 {
 	@NotBlank
-	@ApiModelProperty(value="业务数据id")
+	@ApiModelProperty(value="业务数据id，即各表保存后的Id")
 	@Column(columnDefinition = ("varchar(64) COMMENT '业务数据id'"))
 	private String busKey;
+
+	@ApiModelProperty(value="试验检测实体id")
+	@Column(columnDefinition = ("varchar(64) COMMENT '试验检测实体id'"))
+	private String recordReviewId;
 
 	@NotBlank
 	@ApiModelProperty(value="用户id")
@@ -75,7 +79,12 @@ public class RecordUser extends BackEntity
 	@Column(columnDefinition = ("varchar(255) COMMENT '自拍照url'"))
 	private String imgUrl;
 
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"记录人"})
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"修改人"})
+	@ApiModelProperty(value = "修改人")
+	@Column(columnDefinition = ("varchar(255) COMMENT '修改人'"))
+	private String modifier;
+
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"修改时间"})
 	@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", locale = "zh", timezone = "GMT+8")
 	@JSONField(format="yyyy-MM-dd HH:mm:ss")
 	@DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")

@@ -2,9 +2,9 @@ package com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalst
 
 import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.controller.BackController;
-import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordService;
+import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
-import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewService;
+import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
 import com.gdctjt.core.model.RestResult;
 import io.swagger.annotations.Api;
@@ -19,7 +19,6 @@ import javax.validation.constraints.NotBlank;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 /**
  * 涵洞技术状况试验检测记录表 Controller
@@ -33,8 +32,8 @@ import java.util.stream.Collectors;
 @Api(value = "涵洞技术状况试验检测记录表", tags = "涵洞技术状况试验检测记录表")
 public class CulvertTechnicalStatusController extends BackController<CulvertTechnicalStatus> {
 	private final ICulvertTechnicalStatusService culvertTechnicalStatusService;
-	private final IRecordService recordService;
-	private final IReviewService reviewService;
+	private final IRecordUserService recordService;
+	private final IReviewUserService reviewService;
 
 	/**
 	 * @author zhangke

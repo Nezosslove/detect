@@ -34,6 +34,21 @@ public interface IRecordReviewService extends IBackService<RecordReview>
 								String recordDateStart, String recordDateEnd, Pageable pageable);
 
 	/**
+	 * 列表
+	 * @author houxiaohui
+	 * @date 2022/6/13 16:44
+	 * @param taskRegisterId	任务登记id
+	 * @param status	状态
+	 * @param userId	用户Id
+	 * @param recordDateStart	记录日期起
+	 * @param recordDateEnd	记录日期止
+	 * @param pageable	分页
+	 * @return org.springframework.data.domain.Page<com.gdctjt.backstage.testdetect.recordreview.RecordReview>
+	 */
+	Page<RecordReview> getListJson(String taskRegisterId, String status, String userId,
+								   String recordDateStart, String recordDateEnd, Pageable pageable);
+
+	/**
 	 * 获取列表
 	 * @author zhangke
 	 * @date 2022/4/7 11:19
@@ -48,5 +63,15 @@ public interface IRecordReviewService extends IBackService<RecordReview>
 	 * @date 2022/6/8 9:48
 	 * @return java.util.List<com.gdctjt.core.model.ZtreeEntity>
 	 */
-	List<ZtreeEntity> getTree();
+	List<ZtreeEntity> getTree(String createUserId);
+
+	/**
+	 * 更新试验检测状态
+	 * @author houxiaohui
+	 * @date 2022/6/13 14:14
+	 * @param id	id
+	 * @param status 状态
+	 * @return void
+	 */
+	void updateRecordReviewStatus(String id, String status);
 }
