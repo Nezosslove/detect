@@ -2,6 +2,7 @@ package com.gdctjt.backstage.sys.bs.recordchart.recordchartclassify;
 
 import com.gdctjt.backstage.core.service.BackService;
 import com.gdctjt.core.model.ZtreeEntity;
+import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -25,8 +26,12 @@ public class RecordChartClassifyService extends BackService<RecordChartClassify>
         List<ZtreeEntity> ztree = new ArrayList<>();
         List<RecordChartClassify> firstGradeList = recordChartClassifyRepository.findByGrade(1L);
         List<RecordChartClassify> secondGradeList = recordChartClassifyRepository.findByGrade(2L);
-        firstGradeList = firstGradeList.stream().sorted(Comparator.comparing(RecordChartClassify::getCode, Comparator.nullsLast(String::compareTo))).collect(Collectors.toList());
-        secondGradeList = secondGradeList.stream().sorted(Comparator.comparing(RecordChartClassify::getCode, Comparator.nullsLast(String::compareTo))).collect(Collectors.toList());
+        List<RecordChartClassify> tmpList = new ArrayList<>(firstGradeList);
+        firstGradeList = tmpList.stream().filter(item -> Util.blank.isNotBlank(item.getCode())).sorted(Comparator.comparing(RecordChartClassify::getCode)).collect(Collectors.toList());
+        firstGradeList.addAll(tmpList.stream().filter(item -> Util.blank.isBlank(item.getCode())).collect(Collectors.toList()));
+        tmpList = new ArrayList<>(secondGradeList);
+        secondGradeList = tmpList.stream().filter(item -> Util.blank.isNotBlank(item.getCode())).sorted(Comparator.comparing(RecordChartClassify::getCode)).collect(Collectors.toList());
+        secondGradeList.addAll(tmpList.stream().filter(item -> Util.blank.isBlank(item.getCode())).collect(Collectors.toList()));
         Map<String, List<ZtreeEntity>> map = new HashMap<>();
         for(RecordChartClassify recordChartClassify : secondGradeList)
         {
