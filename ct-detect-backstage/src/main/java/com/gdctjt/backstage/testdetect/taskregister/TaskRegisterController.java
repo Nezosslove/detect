@@ -70,8 +70,7 @@ public class TaskRegisterController extends BackController<TaskRegister>
 		TaskRegister taskRegister = new TaskRegister();
 		taskRegister.setTrustDate(Util.date.date());
 		//机构数据
-		Map<String, Object> extMap = new HashMap<>();
-		extMap.putAll(deptService.getTree(null));
+		Map<String, Object> extMap = new HashMap<>(deptService.getTree(null));
 		return toAddEditExt(taskRegister, extMap);
 	}
 
