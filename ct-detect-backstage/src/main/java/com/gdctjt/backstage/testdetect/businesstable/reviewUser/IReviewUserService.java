@@ -7,7 +7,7 @@ import com.gdctjt.backstage.core.service.IBackService;
  * @author zhangke 
  * @date 2022/4/1 14:09
  */
-public interface IReviewService extends IBackService<ReviewUser>
+public interface IReviewUserService extends IBackService<ReviewUser>
 {
 
 	/**
@@ -18,4 +18,13 @@ public interface IReviewService extends IBackService<ReviewUser>
 	 * @return RecordUser
 	 */
 	ReviewUser getByBusKey(String busKey);
+
+	/**
+	 * 获取签名信息
+	 * @author houxiaohui
+	 * @date 2022/6/13 15:55
+	 * @param recordReviewId	试验检测Id
+	 * @return com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser
+	 */
+	ReviewUser getByRecordReviewId(String recordReviewId);
 }

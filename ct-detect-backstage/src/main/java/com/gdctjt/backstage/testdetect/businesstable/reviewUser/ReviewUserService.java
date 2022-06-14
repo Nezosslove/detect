@@ -10,12 +10,19 @@ import org.springframework.stereotype.Service;
  */
 @Service
 @RequiredArgsConstructor
-public class ReviewUserService extends BackService<ReviewUser> implements IReviewService
+public class ReviewUserService extends BackService<ReviewUser> implements IReviewUserService
 {
 	private final ReviewUserRepository reviewUserRepository;
+
 	@Override
 	public ReviewUser getByBusKey(String busKey)
 	{
 		return reviewUserRepository.findTopByBusKey(busKey);
+	}
+
+	@Override
+	public ReviewUser getByRecordReviewId(String recordReviewId)
+	{
+		return reviewUserRepository.findTopByRecordReviewId(recordReviewId);
 	}
 }
