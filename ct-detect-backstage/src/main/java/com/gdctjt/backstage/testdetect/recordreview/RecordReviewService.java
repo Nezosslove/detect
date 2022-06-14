@@ -12,6 +12,7 @@ import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.ZtreeEntity;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -65,14 +66,44 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		//查询条件：记录日期-起
 		if (Util.blank.isNotBlank(recordDateStart))
 		{
-			condition.append("recordDate >= '").append(recordDateStart).append("' and ");
+			String start = recordDateStart + " 00:00:00";
+			condition.append("recordDate >= '").append(start).append("' and ");
 		}
 		//查询条件：记录日期-止
 		if (Util.blank.isNotBlank(recordDateEnd))
 		{
-			condition.append("recordDate <= '").append(recordDateEnd).append("' and ");
+			String end = recordDateEnd + " 23:59:59";
+			condition.append("recordDate <= '").append(end).append("' and ");
 		}
 		return fuzzySearch(search, pageable, condition.toString(), null, null);
+	}
+
+	@Override
+	public Page<RecordReview> getListJson(String taskRegisterId, String status, String userId,
+									   String recordDateStart, String recordDateEnd, Pageable pageable)
+	{
+		StringBuilder condition = new StringBuilder();
+		//只显示指定任务登记（工程名称）的试验检测数据
+		condition.append("taskRegisterId = '").append(taskRegisterId.trim()).append("' and ");
+		condition.append("userIds like '%").append(userId.trim()).append("%' and ");
+		//查询条件：状态
+		if (Util.blank.isNotBlank(status))
+		{
+			condition.append("status = '").append(status).append("' and ");
+		}
+		//查询条件：记录日期-起
+		if (Util.blank.isNotBlank(recordDateStart))
+		{
+			String start = recordDateStart + " 00:00:00";
+			condition.append("recordDate >= '").append(start).append("' and ");
+		}
+		//查询条件：记录日期-止
+		if (Util.blank.isNotBlank(recordDateEnd))
+		{
+			String end = recordDateEnd + " 23:59:59";
+			condition.append("recordDate <= '").append(end).append("' and ");
+		}
+		return fuzzySearch("", pageable, condition.toString(), null, null);
 	}
 
 	@Override
@@ -82,7 +113,7 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 	}
 
 	@Override
-	public List<ZtreeEntity> getTree()
+	public List<ZtreeEntity> getTree(String createUserId)
 	{
 		//firstGradeList -> secondGradeList -> recordChartConfig -> TableCode
 		List<ZtreeEntity> ztree = new ArrayList<>();
@@ -91,31 +122,43 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		//获取第二层记录表分类数据
 		List<RecordChartClassify> secondGradeList = recordChartClassifyRepository.findByGrade(2L);
 		//按编码排序
-		firstGradeList = firstGradeList.stream().sorted(Comparator.comparing(RecordChartClassify::getCode, Comparator.nullsLast(String::compareTo))).collect(Collectors.toList());
-		secondGradeList = secondGradeList.stream().sorted(Comparator.comparing(RecordChartClassify::getCode, Comparator.nullsLast(String::compareTo))).collect(Collectors.toList());
-		//获取全部记录表配置实体数据
+		List<RecordChartClassify> tmpList = new ArrayList<>(firstGradeList);
+		//firstGradeList
+		firstGradeList = tmpList.stream().filter(item -> Util.blank.isNotBlank(item.getCode())).sorted(Comparator.comparing(RecordChartClassify::getCode)).collect(Collectors.toList());
+		firstGradeList.addAll(tmpList.stream().filter(item -> Util.blank.isBlank(item.getCode())).collect(Collectors.toList()));
+		//secondGradeList
+		tmpList = new ArrayList<>(secondGradeList);
+		secondGradeList = tmpList.stream().filter(item -> Util.blank.isNotBlank(item.getCode())).sorted(Comparator.comparing(RecordChartClassify::getCode)).collect(Collectors.toList());
+		secondGradeList.addAll(tmpList.stream().filter(item -> Util.blank.isBlank(item.getCode())).collect(Collectors.toList()));
+		//获取全部记录表配置实体数据（recordChartConfig）
 		List<RecordChartConfig> recordChartConfigList = recordChartConfigService.listByDelFlag(Constant.operate.YES);
 		//记录表配置实体Id数据
 		List<String> recordChartConfigIdList = recordChartConfigList.stream().map(RecordChartConfig::getId).collect(Collectors.toList());
-		//获取表编号数据
+		//获取表编号数据(TableCode)
 		List<TableCode> tableCodeList = tableCodeRepository.findByRecordChartConfigIdIn(recordChartConfigIdList);
 		//获取记录表配置实体Id和对应表编号数据列表数据
 		Map<String, List<TableCode>> configIdTableCodeListMap = tableCodeList.stream().collect(Collectors.groupingBy(TableCode::getRecordChartConfigId));
-		//获取第二层记录表分类数据Id和对应记录表配置实体列表数据
+		//获取第二层（secondGradeList）记录表分类数据Id和对应记录表配置实体列表数据
 		Map<String, List<RecordChartConfig>> classifyIdEntityListMap = getClassifyIdEntityListMap(recordChartConfigList);
-		//第一层记录表分类Id和对应的第二层记录表分类数据列表
+		//第一层（firstGradeList）记录表分类Id和对应的第二层记录表分类数据列表
 		Map<String, List<ZtreeEntity>> secondGradeMap = new HashMap<>();
+		//记录表配置ZtreeEntity列表
+		List<ZtreeEntity> recordChartConfigZtreeEntityList = new ArrayList<>();
 		for(RecordChartClassify recordChartClassify : secondGradeList)
 		{
-			//第二层记录表分类数据Id对应记录表配置实体列表
+			//第二层记录表分类数据Id对应第三层记录表配置实体列表
 			List<RecordChartConfig> chartConfigList = classifyIdEntityListMap.get(recordChartClassify.getId());
+			//第二层记录表分类数据
 			ZtreeEntity ztreeEntity = recordChartClassify.toZtree();
 			if(Util.blank.isNotBlank(chartConfigList))
 			{
+				//设置第二层记录表分类数据子数据
 				List<ZtreeEntity> secondRecordChartClassifyChildrenList = getSecondRecordChartClassifyChildren(recordChartClassify, chartConfigList,
 						configIdTableCodeListMap);
+				recordChartConfigZtreeEntityList.addAll(secondRecordChartClassifyChildrenList);
 				ztreeEntity.setChildren(secondRecordChartClassifyChildrenList);
 			}
+			//形成第一层记录表分类数据对应的第二层记录表分类数据
 			if(!secondGradeMap.containsKey(recordChartClassify.getParentId()))
 			{
 				List<ZtreeEntity> ztreeEntityList = new ArrayList<>();
@@ -127,6 +170,9 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 				secondGradeMap.get(recordChartClassify.getParentId()).add(ztreeEntity);
 			}
 		}
+		//常用表数据
+		ZtreeEntity commonlyUsedZtreeEntity = generateCommonlyUsedTableZtreeEntity(createUserId, recordChartConfigZtreeEntityList);
+		ztree.add(commonlyUsedZtreeEntity);
 		//设置第一层记录表分类数据的Children（即对应的第二层记录表分类数据列表）
 		for(RecordChartClassify recordChartClassify : firstGradeList)
 		{
@@ -140,12 +186,13 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		return ztree;
 	}
 
-	//获取第二层记录表分类数据Id和对应记录表配置实体列表数据
+	//获取第二层记录表分类数据Id和对应第三层记录表配置实体列表数据(输入第三层记录表配置列表)
 	private Map<String, List<RecordChartConfig>> getClassifyIdEntityListMap(List<RecordChartConfig> recordChartConfigList)
 	{
 		Map<String, List<RecordChartConfig>> classifyIdEntityListMap = new HashMap<>();
 		for(RecordChartConfig recordChartConfig : recordChartConfigList)
 		{
+			//第三层记录表配置所对应的第二层记录表分类数据Ids
 			String classifyIds = recordChartConfig.getClassifyIds();
 			String[] classifyIdArr = classifyIds.split(Util.str.COMMA);
 			for(String classifyId : classifyIdArr)
@@ -165,13 +212,16 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		return classifyIdEntityListMap;
 	}
 
+	//获取第二层记录表分类数据的子数据（第三层记录表配置实体）
 	private List<ZtreeEntity> getSecondRecordChartClassifyChildren(RecordChartClassify recordChartClassify, List<RecordChartConfig> recordChartConfigList,
 																   Map<String, List<TableCode>> configIdTableCodeListMap)
 	{
 		List<ZtreeEntity> ztreeEntityList = new ArrayList<>();
+		//第三层记录表配置实体列表
 		for(RecordChartConfig recordChartConfig : recordChartConfigList)
 		{
 			ZtreeEntity ztreeEntity = recordChartConfig.toZtree();
+			//获取对应表编码
 			List<TableCode> tableCodeList = configIdTableCodeListMap.get(recordChartConfig.getId());
 			String codes = "";
 			if(Util.blank.isNotBlank(tableCodeList))
@@ -194,17 +244,36 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		return ztreeEntityList;
 	}
 
-	private ZtreeEntity generateCommonlyUsedTableZtreeEntity(String createUserId)
+	//获取第三层记录表配置实体Id和对应ZtreeEntity的Map
+	private Map<String, ZtreeEntity> getRecordChartConfigIdZtreeEntityMap(List<ZtreeEntity> recordChartConfigZtreeEntityList)
 	{
+		Map<String, ZtreeEntity> map = new HashMap<>();
+		//重复只取最先放入
+		for(ZtreeEntity ztreeEntity : recordChartConfigZtreeEntityList)
+		{
+			map.putIfAbsent(ztreeEntity.getId(), ztreeEntity);
+		}
+		return map;
+	}
+
+	//获取常用表的ZtreeEntity数据（每个用户不一样）
+	private ZtreeEntity generateCommonlyUsedTableZtreeEntity(String createUserId, List<ZtreeEntity> recordChartConfigZtreeEntityList)
+	{
+		//获取用户创建的试验检测数据倒序排列
 		List<RecordReview> recordReviewList = recordReviewRepository.findByCreateUserIdOrderByUpdateDateDesc(createUserId);
+		//常用表按使用时间：记录表配置Id
 		Set<String> timeCommonlyUsedSet = new LinkedHashSet<>();
-		Map<String, Integer> countCommonlyUsedMap = new LinkedHashMap<>();
-		Map<String, RecordReview> recordChartConfigIdEntityMap = new HashMap<>();
+		//常用表按使用次数：记录表配置Id和使用次数Map
+		Map<String, Integer> countCommonlyUsedMap = new HashMap<>();
+		//第三层记录表配置实体Id和对应ZtreeEntity的Map
+		Map<String, ZtreeEntity> chartConfigIdZtreeEntityMap = getRecordChartConfigIdZtreeEntityMap(recordChartConfigZtreeEntityList);
+		//统计数据
 		for(RecordReview recordReview : recordReviewList)
 		{
 			String recordChartConfigId = recordReview.getRecordChartConfigId();
+			//常用表按使用时间
 			timeCommonlyUsedSet.add(recordChartConfigId);
-			recordChartConfigIdEntityMap.put(recordChartConfigId, recordReview);
+			//常用表按使用次数
 			if(!countCommonlyUsedMap.containsKey(recordChartConfigId))
 			{
 				countCommonlyUsedMap.put(recordChartConfigId, 0);
@@ -231,6 +300,13 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		timeTwoGradeZtreeEntity.setParentId(oneGradeZtreeEntity.getId());
 		timeTwoGradeZtreeEntity.setParentIds(oneGradeZtreeEntity.getParentIds() + "," + oneGradeZtreeEntity.getId());
 		timeTwoGradeZtreeEntity.setGrade(2L);
+		if(Util.blank.isNotBlank(recordReviewList))
+		{
+			//获取子节点数据
+			List<ZtreeEntity> timeTwoGradeZtreeEntityChildren = generateTimeTwoGradeZtreeEntityChildren(timeTwoGradeZtreeEntity, timeCommonlyUsedSet,
+					chartConfigIdZtreeEntityMap);
+			timeTwoGradeZtreeEntity.setChildren(timeTwoGradeZtreeEntityChildren);
+		}
 
 		//第二层节点：按使用次数
 		ZtreeEntity countTwoGradeZtreeEntity = new ZtreeEntity();
@@ -239,13 +315,65 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		countTwoGradeZtreeEntity.setParentId(oneGradeZtreeEntity.getId());
 		countTwoGradeZtreeEntity.setParentIds(oneGradeZtreeEntity.getParentIds() + "," + oneGradeZtreeEntity.getId());
 		countTwoGradeZtreeEntity.setGrade(2L);
+		if(Util.blank.isNotBlank(recordReviewList))
+		{
+			//获取子节点数据
+			List<ZtreeEntity> countTwoGradeZtreeEntityChildren = generateCountTwoGradeZtreeEntityChildren(countTwoGradeZtreeEntity, countCommonlyUsedMap,
+					chartConfigIdZtreeEntityMap);
+			countTwoGradeZtreeEntity.setChildren(countTwoGradeZtreeEntityChildren);
+		}
 
-		//设置第一层子节点（即第二层）
+		//设置第一层的子节点（即第二层）
 		List<ZtreeEntity> oneGradeChildrenList = new ArrayList<>();
 		oneGradeChildrenList.add(timeTwoGradeZtreeEntity);
 		oneGradeChildrenList.add(countTwoGradeZtreeEntity);
 		oneGradeZtreeEntity.setChildren(oneGradeChildrenList);
 
 		return oneGradeZtreeEntity;
+	}
+
+	//生成常用表按时间顺序的子节点
+	private List<ZtreeEntity> generateTimeTwoGradeZtreeEntityChildren(ZtreeEntity timeTwoGradeZtreeEntity, Set<String> timeCommonlyUsedSet,
+																	  Map<String, ZtreeEntity> chartConfigIdZtreeEntityMap)
+	{
+		List<ZtreeEntity> childrenList = new ArrayList<>();
+		for(String recordChartConfigId : timeCommonlyUsedSet)
+		{
+			ZtreeEntity ztreeEntity = new ZtreeEntity();
+			//获取对应第三层记录表配置ZtreeEntity
+			ZtreeEntity z = chartConfigIdZtreeEntityMap.get(recordChartConfigId);
+			BeanUtils.copyProperties(z, ztreeEntity, "parentId", "parentIds");
+			ztreeEntity.setParentId(timeTwoGradeZtreeEntity.getId());
+			ztreeEntity.setParentIds(timeTwoGradeZtreeEntity.getParentIds() + "," + timeTwoGradeZtreeEntity.getId());
+			childrenList.add(ztreeEntity);
+		}
+		return childrenList;
+	}
+
+	//生成常用表按使用次数顺序的子节点
+	private List<ZtreeEntity> generateCountTwoGradeZtreeEntityChildren(ZtreeEntity countTwoGradeZtreeEntity, Map<String, Integer> countCommonlyUsedMap,
+																	   Map<String, ZtreeEntity> chartConfigIdZtreeEntityMap)
+	{
+		//map按次数排序
+		List<Map.Entry<String,Integer>> list = new ArrayList<>(countCommonlyUsedMap.entrySet());
+		list.sort((o1, o2) -> o2.getValue() - o1.getValue());
+		List<ZtreeEntity> childrenList = new ArrayList<>();
+		for(Map.Entry<String,Integer> entry : list)
+		{
+			ZtreeEntity ztreeEntity = new ZtreeEntity();
+			//获取对应第三层记录表配置ZtreeEntity
+			ZtreeEntity z = chartConfigIdZtreeEntityMap.get(entry.getKey());
+			BeanUtils.copyProperties(z, ztreeEntity, "parentId", "parentIds");
+			ztreeEntity.setParentId(countTwoGradeZtreeEntity.getId());
+			ztreeEntity.setParentIds(countTwoGradeZtreeEntity.getParentIds() + "," + countTwoGradeZtreeEntity.getId());
+			childrenList.add(ztreeEntity);
+		}
+		return childrenList;
+	}
+
+	@Override
+	public void updateRecordReviewStatus(String id, String status)
+	{
+		recordReviewRepository.updateStatusById(id, status, Constant.operate.YES);
 	}
 }

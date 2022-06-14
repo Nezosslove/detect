@@ -1,6 +1,9 @@
 package com.gdctjt.backstage.testdetect.recordreview;
 
 import com.gdctjt.core.repository.IBaseRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -29,4 +32,16 @@ public interface RecordReviewRepository extends IBaseRepository<RecordReview, St
 	 * @return java.util.List<com.gdctjt.backstage.testdetect.recordreview.RecordReview>
 	 */
 	List<RecordReview> findByCreateUserIdOrderByUpdateDateDesc(String createUserId);
+
+	/**
+	 * 设置试验检测的状态
+	 * @author houxiaohui
+	 * @date 2022/6/13 14:11
+	 * @param id	id
+	 * @param status 状态
+	 * @return void
+	 */
+	@Modifying
+	@Query(value = "UPDATE bs_record_review SET `status` = :status WHERE id = :id AND del_flag = :delFlag ", nativeQuery = true)
+	void updateStatusById(@Param("id") String id, @Param("status") String status, @Param("delFlag") String delFlag);
 }
