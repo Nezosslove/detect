@@ -2,6 +2,7 @@ package com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalst
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.gdctjt.backstage.core.entity.BackEntity;
 import com.gdctjt.core.annotation.FieldMetadataAnno;
@@ -32,6 +33,7 @@ import java.util.Date;
 @Table(name = "bs_tb_culvert_technical_status_img")
 @EqualsAndHashCode(callSuper = true)
 @JsonInclude
+@JsonIgnoreProperties(value = { "hibernateLazyInitializer", "handler" })
 @SQLDelete(sql = "update bs_tb_culvert_technical_status_img set del_flag= '0' where id=?")
 @SQLDeleteAll(sql = "update bs_tb_culvert_technical_status_img set del_flag= '0' where id=?")
 @Where(clause = "del_flag='1' ")
