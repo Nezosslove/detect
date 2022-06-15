@@ -2,6 +2,7 @@ package com.gdctjt.backstage.testdetect.businesstable.JGLQ01005a.soillimitmoistu
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.gdctjt.backstage.core.entity.BackEntity;
@@ -38,10 +39,11 @@ import java.util.Date;
 @Table(name = "bs_tb_soil_limit_moisture")
 @EqualsAndHashCode(callSuper = true)
 @JsonInclude
+@JsonIgnoreProperties(value = { "hibernateLazyInitializer", "handler" })
 @SQLDelete(sql = "update bs_tb_soil_limit_moisture set del_flag= '0' where id=?")
 @SQLDeleteAll(sql = "update bs_tb_soil_limit_moisture set del_flag= '0' where id=?")
 @Where(clause = "del_flag='1' ")
-@TableMetadataAnno(code = "JGLQ01005a_SoilLimitMoisture", name = "土的界限含水率试验检测记录表(液塑限联合测定仪法)")
+@TableMetadataAnno(code = "JGLQ01005a", name = "土的界限含水率试验检测记录表(液塑限联合测定仪法)")
 public class SoilLimitMoisture extends BackEntity
 {
 	@ApiModelProperty(value="试验检测实体id")
@@ -110,8 +112,8 @@ public class SoilLimitMoisture extends BackEntity
 
 	@ApiModelProperty(value="检测依据")
 	@Column(columnDefinition = ("varchar(255) COMMENT '检测依据'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"检测依据"})
-	private String detectBasis = "JTG 3430-2020";
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"检测依据"}, defaultValue = "JTG 3430-2020")
+	private String detectBasis;
 
 	@ApiModelProperty(value="判定依据")
 	@Column(columnDefinition = ("varchar(255) COMMENT '判定依据'"))
@@ -120,67 +122,67 @@ public class SoilLimitMoisture extends BackEntity
 
 	@ApiModelProperty(value="主要仪器编号")
 	@Column(columnDefinition = ("varchar(255) COMMENT '主要仪器编号'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"主要仪器编号"})
-	private String equipmentNo = "CB08-001、CB18-002、CF43-001";
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"主要仪器编号"}, defaultValue = "CB08-001、CB18-002、CF43-001")
+	private String equipmentNo;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="入土深度(nm)：第一次试验h1_1")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(nm)：第一次试验h1_1'"))
+	@ApiModelProperty(value="入土深度(mn)：第一次试验h1_1")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(mn)：第一次试验h1_1'"))
 	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"入土深度h1", "第1列"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal deepH1First1;
 
-	@ApiModelProperty(value="入土深度(nm)：第一次试验h1_2")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(nm)：第一次试验h1_2'"))
+	@ApiModelProperty(value="入土深度(mn)：第一次试验h1_2")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(mn)：第一次试验h1_2'"))
 	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"入土深度h1", "第2列"})
 	@Range(min = 0)
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal deepH1First2;
 
-	@ApiModelProperty(value="入土深度(nm)：第一次试验h1_3")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(nm)：第一次试验h1_3'"))
+	@ApiModelProperty(value="入土深度(mn)：第一次试验h1_3")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(mn)：第一次试验h1_3'"))
 	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"入土深度h1", "第3列"})
 	@Range(min = 0)
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal deepH1First3;
 
-	@ApiModelProperty(value="入土深度(nm)：第一次试验h2_1")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(nm)：第一次试验h2_1'"))
+	@ApiModelProperty(value="入土深度(mn)：第一次试验h2_1")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(mn)：第一次试验h2_1'"))
 	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"入土深度h2", "第1列"})
 	@Range(min = 0)
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal deepH2First1;
 
-	@ApiModelProperty(value="入土深度(nm)：第一次试验h2_2")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(nm)：第一次试验h2_2'"))
+	@ApiModelProperty(value="入土深度(mn)：第一次试验h2_2")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(mn)：第一次试验h2_2'"))
 	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"入土深度h2", "第2列"})
 	@Range(min = 0)
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal deepH2First2;
 
-	@ApiModelProperty(value="入土深度(nm)：第一次试验h2_3")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(nm)：第一次试验h2_3'"))
+	@ApiModelProperty(value="入土深度(mn)：第一次试验h2_3")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(mn)：第一次试验h2_3'"))
 	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"入土深度h2", "第3列"})
 	@Range(min = 0)
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal deepH2First3;
 
-	@ApiModelProperty(value="入土深度(nm)：第一次试验平均值h1_h2_1")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(nm)：第一次试验平均值h1_h2_1'"))
+	@ApiModelProperty(value="入土深度(mn)：第一次试验平均值h1_h2_1")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(mn)：第一次试验平均值h1_h2_1'"))
 	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"入土深度平均值", "第1列"})
 	@Range(min = 0)
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal deepAvgFirst1;
 
-	@ApiModelProperty(value="入土深度(nm)：第一次试验平均值h1_h2_2")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(nm)：第一次试验平均值h1_h2_2'"))
+	@ApiModelProperty(value="入土深度(mn)：第一次试验平均值h1_h2_2")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(mn)：第一次试验平均值h1_h2_2'"))
 	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"入土深度平均值", "第2列"})
 	@Range(min = 0)
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal deepAvgFirst2;
 
-	@ApiModelProperty(value="入土深度(nm)：第一次试验平均值h1_h2_3")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(nm)：第一次试验平均值h1_h2_3'"))
+	@ApiModelProperty(value="入土深度(mn)：第一次试验平均值h1_h2_3")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(mn)：第一次试验平均值h1_h2_3'"))
 	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"入土深度平均值", "第3列"})
 	@Range(min = 0)
 	@JsonSerialize(using = BigDecimalSerializer.class)
@@ -505,69 +507,69 @@ public class SoilLimitMoisture extends BackEntity
 
 	@ApiModelProperty(value="结果处理：第一次试验塑性指数(%)")
 	@Column(columnDefinition = ("decimal(6,2) COMMENT '含水率(%)：第一次试验塑性指数(%)'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"验塑性指数", "第1列"})
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"塑性指数", "第1列"})
 	@Range(min = 0)
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal plasticIndexLimitFirst;
 
-	@ApiModelProperty(value="入土深度(nm)：第二次试验h1_1")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(nm)：第二次试验h1_1'"))
+	@ApiModelProperty(value="入土深度(mn)：第二次试验h1_1")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(mn)：第二次试验h1_1'"))
 	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"入土深度h1", "第4列"})
 	@Range(min = 0)
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal deepH1Second1;
 
-	@ApiModelProperty(value="入土深度(nm)：第二次试验h1_2")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(nm)：第二次试验h1_2'"))
+	@ApiModelProperty(value="入土深度(mn)：第二次试验h1_2")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(mn)：第二次试验h1_2'"))
 	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"入土深度h1", "第5列"})
 	@Range(min = 0)
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal deepH1Second2;
 
-	@ApiModelProperty(value="入土深度(nm)：第二次试验h1_3")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(nm)：第二次试验h1_3'"))
+	@ApiModelProperty(value="入土深度(mn)：第二次试验h1_3")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(mn)：第二次试验h1_3'"))
 	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"入土深度h1", "第6列"})
 	@Range(min = 0)
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal deepH1Second3;
 
-	@ApiModelProperty(value="入土深度(nm)：第二次试验h2_1")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(nm)：第二次试验h2_1'"))
+	@ApiModelProperty(value="入土深度(mn)：第二次试验h2_1")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(mn)：第二次试验h2_1'"))
 	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"入土深度h2", "第4列"})
 	@Range(min = 0)
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal deepH2Second1;
 
-	@ApiModelProperty(value="入土深度(nm)：第二次试验h2_2")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(nm)：第二次试验h2_2'"))
+	@ApiModelProperty(value="入土深度(mn)：第二次试验h2_2")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(mn)：第二次试验h2_2'"))
 	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"入土深度h2", "第5列"})
 	@Range(min = 0)
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal deepH2Second2;
 
-	@ApiModelProperty(value="入土深度(nm)：第二次试验h2_3")
+	@ApiModelProperty(value="入土深度(mn)：第二次试验h2_3")
 	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"入土深度h2", "第6列"})
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(nm)：第二次试验h2_3'"))
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(mn)：第二次试验h2_3'"))
 	@Range(min = 0)
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal deepH2Second3;
 
-	@ApiModelProperty(value="入土深度(nm)：第二次试验平均值h1_h2_1")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(nm)：第二次试验平均值h1_h2_1'"))
+	@ApiModelProperty(value="入土深度(mn)：第二次试验平均值h1_h2_1")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(mn)：第二次试验平均值h1_h2_1'"))
 	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"入土深度平均值", "第4列"})
 	@Range(min = 0)
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal deepAvgSecond1;
 
-	@ApiModelProperty(value="入土深度(nm)：第二次试验平均值h1_h2_2")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(nm)：第二次试验平均值h1_h2_2'"))
+	@ApiModelProperty(value="入土深度(mn)：第二次试验平均值h1_h2_2")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(mn)：第二次试验平均值h1_h2_2'"))
 	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"入土深度平均值", "第5列"})
 	@Range(min = 0)
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal deepAvgSecond2;
 
-	@ApiModelProperty(value="入土深度(nm)：第二次试验平均值h1_h2_3")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(nm)：第二次试验平均值h1_h2_3'"))
+	@ApiModelProperty(value="入土深度(mn)：第二次试验平均值h1_h2_3")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '入土深度(mn)：第二次试验平均值h1_h2_3'"))
 	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"入土深度平均值", "第6列"})
 	@Range(min = 0)
 	@JsonSerialize(using = BigDecimalSerializer.class)
@@ -780,30 +782,35 @@ public class SoilLimitMoisture extends BackEntity
 
 	@ApiModelProperty(value="含水率(%)：第二次试验干土质量(g)2")
 	@Column(columnDefinition = ("decimal(6,2) COMMENT '含水率(%)：第二次试验干土质量(g)2'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"干土质量", "第8列"})
 	@Range(min = 0)
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal soilQualitySecond2;
 
 	@ApiModelProperty(value="含水率(%)：第二次试验干土质量(g)3")
 	@Column(columnDefinition = ("decimal(6,2) COMMENT '含水率(%)：第二次试验干土质量(g)3'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"干土质量", "第9列"})
 	@Range(min = 0)
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal soilQualitySecond3;
 
 	@ApiModelProperty(value="含水率(%)：第二次试验干土质量(g)4")
 	@Column(columnDefinition = ("decimal(6,2) COMMENT '含水率(%)：第二次试验干土质量(g)4'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"干土质量", "第10列"})
 	@Range(min = 0)
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal soilQualitySecond4;
 
 	@ApiModelProperty(value="含水率(%)：第二次试验干土质量(g)5")
 	@Column(columnDefinition = ("decimal(6,2) COMMENT '含水率(%)：第二次试验干土质量(g)5'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"干土质量", "第11列"})
 	@Range(min = 0)
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal soilQualitySecond5;
 
 	@ApiModelProperty(value="含水率(%)：第二次试验干土质量(g)6")
 	@Column(columnDefinition = ("decimal(6,2) COMMENT '含水率(%)：第二次试验干土质量(g)6'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"干土质量", "第12列"})
 	@Range(min = 0)
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal soilQualitySecond6;
@@ -894,6 +901,7 @@ public class SoilLimitMoisture extends BackEntity
 
 	@ApiModelProperty(value="备注")
 	@Column(columnDefinition = ("varchar(255) COMMENT '备注'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"备注"})
 	private String memo;
 
 	@JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
@@ -909,15 +917,6 @@ public class SoilLimitMoisture extends BackEntity
 	@ApiModelProperty(value="检测人ids")
 	@Column(columnDefinition = ("varchar(1000) COMMENT '检测人ids'"))
 	private String detectUserIds;
-
-	@Transient
-	@ApiModelProperty(value="记录签名实体")
-	private RecordUser recordUser;
-
-	@Transient
-	@ApiModelProperty(value="复核签名实体")
-	private ReviewUser reviewUser;
-
 }
 
 

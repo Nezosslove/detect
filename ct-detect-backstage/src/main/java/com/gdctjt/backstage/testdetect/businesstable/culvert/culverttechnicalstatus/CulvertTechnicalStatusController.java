@@ -35,10 +35,6 @@ public class CulvertTechnicalStatusController extends BackController<CulvertTech
 	private final IRecordUserService recordService;
 	private final IReviewUserService reviewService;
 
-	/**
-	 * @author zhangke
-	 * @date 2022/4/1 14:17
-	 */
 	@GetMapping(value = "add")
 	@ApiOperation(value = "新增")
 	public RestResult add()
@@ -48,38 +44,28 @@ public class CulvertTechnicalStatusController extends BackController<CulvertTech
 		return toAddEdit(culvertTechnicalStatus);
 	}
 
-	/**
-	 * @author zhangke
-	 * @date 2022/4/1 14:17
-	 */
 	@PostMapping(value = "save")
 	@ApiOperation(value = "保存")
-	public RestResult save(@RequestBody CulvertTechnicalStatus culvertTechnicalStatus)
+	public RestResult save(@Validated @RequestBody CulvertTechnicalStatus culvertTechnicalStatus)
 	{
 		revise(culvertTechnicalStatus);
-		return toAddEdit(culvertTechnicalStatus);
+		// 获取修订信息
+		Map<String, Object> extMap = getEditShowReviseMap(culvertTechnicalStatus.getId());
+		return toAddEditExt(culvertTechnicalStatus, extMap);
 	}
 
-	/**
-	 * @author zhangke
-	 * @date 2022/4/1 14:18
-	 */
 	@GetMapping(value = "show")
 	@ApiOperation(value = "查看")
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
-	public RestResult show(@NotBlank String id)
+	public RestResult show(@NotBlank @RequestParam(value = "id") String id)
 	{
 		return edit(id);
 	}
 
-	/**
-	 * @author zhangke
-	 * @date 2022/4/1 14:18
-	 */
 	@GetMapping(value = "edit")
 	@ApiOperation(value = "编辑")
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
-	public RestResult edit(@NotBlank String id)
+	public RestResult edit(@NotBlank @RequestParam(value = "id") String id)
 	{
 		CulvertTechnicalStatus culvertTechnicalStatus = culvertTechnicalStatusService.getOne(id);
 		// 获取修订信息
@@ -91,10 +77,6 @@ public class CulvertTechnicalStatusController extends BackController<CulvertTech
 		return toAddEditExt(culvertTechnicalStatus, extMap);
 	}
 
-	/**
-	 * @author zhangke
-	 * @date 2022/4/1 14:18
-	 */
 	@PostMapping(value = "remove")
 	@ApiOperation(value = "删除")
 	@ApiImplicitParams({@ApiImplicitParam(name = "ids", value = "ids", required = true)})
@@ -104,11 +86,6 @@ public class CulvertTechnicalStatusController extends BackController<CulvertTech
 		return toOpSuccess();
 	}
 
-	/**
-	 * 自动推荐
-	 * @author zhangke
-	 * @date 2021/5/29 9:47
-	 */
 	@GetMapping("/recommend")
 	@ApiOperation(value = "自动推荐")
 	@ApiImplicitParams({@ApiImplicitParam(name = "fieldName", value = "字段名称", paramType ="query"),
@@ -116,17 +93,18 @@ public class CulvertTechnicalStatusController extends BackController<CulvertTech
 	public RestResult recommend(@NotBlank String fieldName, String search)
 	{
 
-		if(StrUtil.startWith(fieldName, "widthRow") || StrUtil.startWith(fieldName, "positionRow") || StrUtil.startWith(fieldName, "photoCodeRow") ||
-				StrUtil.startWith(fieldName, "lengthRow") || StrUtil.startWith(fieldName, "imgCodeRow") || StrUtil.startWith(fieldName, "diseaseTypeRow") ||
-				StrUtil.startWith(fieldName, "diseaseNumRow") || StrUtil.startWith(fieldName, "componentNameRow") || StrUtil.startWith(fieldName, "componentCodeRow") ||
-				StrUtil.startWith(fieldName, "areaRow"))
+		if(StrUtil.startWith(fieldName, "boxNumber"))
 		{
 			List<String> fileNames = new ArrayList<>();
+			//去除字段中的数字
 			String filed = fieldName.replaceAll("[\\d]+", "");
-		  	for (int i = 1;  i <= 17; i++) {
-				fileNames.add(filed + i);
+			String filed1 = filed + "First";
+			String filed2 = filed + "Second";
+			for (int i = 1;  i <= 17; i++) {
+				fileNames.add(filed1 + i);
+				fileNames.add(filed2 + i);
 		  	}
-			return toList(culvertTechnicalStatusService.getRecommend(fileNames, search));
+//			return toList(culvertTechnicalStatusService.getRecommend(fileNames, search));
 		}
 		return toList(culvertTechnicalStatusService.getRecommend(fieldName, search));
 	}

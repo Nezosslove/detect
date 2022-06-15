@@ -38,6 +38,7 @@ import java.util.Date;
 @Table(name = "bs_tb_culvert_technical_status")
 @EqualsAndHashCode(callSuper = true)
 @JsonInclude
+@JsonIgnoreProperties(value = { "hibernateLazyInitializer", "handler" })
 @SQLDelete(sql = "update bs_tb_culvert_technical_status set del_flag= '0' where id=?")
 @SQLDeleteAll(sql = "update bs_tb_culvert_technical_status set del_flag= '0' where id=?")
 @Where(clause = "del_flag='1' ")

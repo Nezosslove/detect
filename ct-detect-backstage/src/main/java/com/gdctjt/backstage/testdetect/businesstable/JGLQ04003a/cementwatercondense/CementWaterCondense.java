@@ -2,11 +2,11 @@ package com.gdctjt.backstage.testdetect.businesstable.JGLQ04003a.cementwatercond
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.gdctjt.backstage.core.entity.BackEntity;
 import com.gdctjt.core.annotation.FieldMetadataAnno;
-import com.gdctjt.core.annotation.SearchField;
 import com.gdctjt.core.annotation.TableMetadataAnno;
 import com.gdctjt.core.model.BigDecimalSerializer;
 import io.swagger.annotations.ApiModel;
@@ -37,6 +37,7 @@ import java.util.Date;
 @Table(name = "bs_tb_cement_water_condense")
 @EqualsAndHashCode(callSuper = true)
 @JsonInclude
+@JsonIgnoreProperties(value = { "hibernateLazyInitializer", "handler" })
 @SQLDelete(sql = "update bs_tb_cement_water_condense set del_flag= '0' where id=?")
 @SQLDeleteAll(sql = "update bs_tb_cement_water_condense set del_flag= '0' where id=?")
 @Where(clause = "del_flag='1' ")
@@ -120,8 +121,8 @@ public class CementWaterCondense extends BackEntity
 
 	@ApiModelProperty(value="检测依据")
 	@Column(columnDefinition = ("varchar(255) COMMENT '检测依据'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"检测依据"})
-	private String detectBasis = "GB/T 1346-2011";
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"检测依据"}, defaultValue = "GB/T 1346-2011")
+	private String detectBasis;
 
 	@ApiModelProperty(value="判定依据")
 	@Length(max = 50)
@@ -131,153 +132,153 @@ public class CementWaterCondense extends BackEntity
 
 	@ApiModelProperty(value="主要仪器设备名称编号")
 	@Column(columnDefinition = ("varchar(255) COMMENT '主要仪器设备名称编号'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"主要仪器设备名称编号"})
-	private String equipmentNo = "CG02-002;CG18-001;CG18-002;CG12-001;CF42-001;CD30-002";
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"主要仪器设备名称编号"}, defaultValue = "CG02-002;CG18-001;CG18-002;CG12-001;CF42-001;CD30-002")
+	private String equipmentNo;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="标准法-调整水量法-加水量1列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-加水量第1列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>加水量（g）", "第1列"})
+	@ApiModelProperty(value="标准法-调整水量法-加水量第1行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-加水量第1行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>加水量（g）", "第1行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal standardChangeAddWater1;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="标准法-调整水量法-加水量2列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-加水量第2列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>加水量（g）", "第2列"})
+	@ApiModelProperty(value="标准法-调整水量法-加水量第2行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-加水量第2行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>加水量（g）", "第2行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal standardChangeAddWater2;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="标准法-调整水量法-加水量3列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-加水量第3列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>加水量（g）", "第3列"})
+	@ApiModelProperty(value="标准法-调整水量法-加水量第3行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-加水量第3行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>加水量（g）", "第3行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal standardChangeAddWater3;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="标准法-调整水量法-试杆下沉距底板深度1列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-试杆下沉距底板深度1列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>试杆下沉距底板深度(mm）", "第1列"})
+	@ApiModelProperty(value="标准法-调整水量法-试杆下沉距底板深度第1行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-试杆下沉距底板深度第1行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>试杆下沉距底板深度(mm）", "第1行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal standardChangeDepth1;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="标准法-调整水量法-试杆下沉距底板深度2列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-试杆下沉距底板深度2列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>试杆下沉距底板深度(mm）", "第2列"})
+	@ApiModelProperty(value="标准法-调整水量法-试杆下沉距底板深度第2行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-试杆下沉距底板深度第2行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>试杆下沉距底板深度(mm）", "第2行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal standardChangeDepth2;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="标准法-调整水量法-试杆下沉距底板深度3列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-试杆下沉距底板深度3列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>试杆下沉距底板深度(mm）", "第3列"})
+	@ApiModelProperty(value="标准法-调整水量法-试杆下沉距底板深度第3行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-试杆下沉距底板深度第3行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>试杆下沉距底板深度(mm）", "第3行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal standardChangeDepth3;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="标准法-调整水量法-标准稠度用水量1列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-标准稠度用水量1列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>标准稠度用水量（%）", "第1列"})
+	@ApiModelProperty(value="标准法-调整水量法-标准稠度用水量第1行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-标准稠度用水量第1行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>标准稠度用水量（%）", "第1行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal standardChangeUseWater1;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="标准法-调整水量法-标准稠度用水量2列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-标准稠度用水量2列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>标准稠度用水量（%）", "第2列"})
+	@ApiModelProperty(value="标准法-调整水量法-标准稠度用水量第2行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-标准稠度用水量第2行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>标准稠度用水量（%）", "第2行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal standardChangeUseWater2;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="标准法-调整水量法-标准稠度用水量3列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-标准稠度用水量3列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>标准稠度用水量（%）", "第3列"})
+	@ApiModelProperty(value="标准法-调整水量法-标准稠度用水量第3行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '标准法-调整水量法-标准稠度用水量第3行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"标准法>调整水量法>标准稠度用水量（%）", "第3行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal standardChangeUseWater3;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="代用法-不变水量法-加水量1列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-不变水量法-加水量1列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>不变水量法>加水量（g）", "第1列"})
+	@ApiModelProperty(value="代用法-不变水量法-加水量第1行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-不变水量法-加水量第1行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>不变水量法>加水量（g）", "第1行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal replaceFixAddWater1;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="代用法-不变水量法-试锥下沉深度1列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-不变水量法-试锥下沉深度1列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>不变水量法>试锥下沉深度（mm）", "第1列"})
+	@ApiModelProperty(value="代用法-不变水量法-试锥下沉深度第1行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-不变水量法-试锥下沉深度第1行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>不变水量法>试锥下沉深度（mm）", "第1行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal replaceFixDepth1;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="代用法-不变水量法-标准稠度用水量1列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-不变水量法-标准稠度用水量1列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>不变水量法>标准稠度用水量（%）", "第1列"})
+	@ApiModelProperty(value="代用法-不变水量法-标准稠度用水量第1行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-不变水量法-标准稠度用水量第1行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>不变水量法>标准稠度用水量（%）", "第1行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal replaceFixUserWater1;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="代用法-调整水量法-加水量1列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-加水量第1列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>加水量（g）", "第1列"})
+	@ApiModelProperty(value="代用法-调整水量法-加水量第1行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-加水量第第1行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>加水量（g）", "第1行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal replaceChangeAddWater1;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="代用法-调整水量法-加水量2列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-加水量第2列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>加水量（g）", "第2列"})
+	@ApiModelProperty(value="代用法-调整水量法-加水量第2行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-加水量第2行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>加水量（g）", "第2行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal replaceChangeAddWater2;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="代用法-调整水量法-加水量3列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-加水量第3列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>加水量（g）", "第3列"})
+	@ApiModelProperty(value="代用法-调整水量法-加水量第3行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-加水量第3行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>加水量（g）", "第3行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal replaceChangeAddWater3;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="代用法-调整水量法-试锥下沉深度1列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-试锥下沉深度1列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>试锥下沉深度(mm）", "第1列"})
+	@ApiModelProperty(value="代用法-调整水量法-试锥下沉深度第1行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-试锥下沉深度第1行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>试锥下沉深度(mm）", "第1行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal replaceChangeDepth1;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="代用法-调整水量法-试锥下沉深度2列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-试锥下沉深度2列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>试锥下沉深度(mm）", "第2列"})
+	@ApiModelProperty(value="代用法-调整水量法-试锥下沉深度第2行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-试锥下沉深度第2行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>试锥下沉深度(mm）", "第2行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal replaceChangeDepth2;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="代用法-调整水量法-试锥下沉深度3列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-试锥下沉深度3列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>试锥下沉深度(mm）", "第3列"})
+	@ApiModelProperty(value="代用法-调整水量法-试锥下沉深度第3行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-试锥下沉深度第3行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>试锥下沉深度(mm）", "第3行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal replaceChangeDepth3;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="代用法-调整水量法-标准稠度用水量1列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-标准稠度用水量1列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>标准稠度用水量（%）", "第1列"})
+	@ApiModelProperty(value="代用法-调整水量法-标准稠度用水量第1行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-标准稠度用水量第1行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>标准稠度用水量（%）", "第1行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal replaceChangeUseWater1;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="代用法-调整水量法-标准稠度用水量2列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-标准稠度用水量2列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>标准稠度用水量（%）", "第2列"})
+	@ApiModelProperty(value="代用法-调整水量法-标准稠度用水量第2行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-标准稠度用水量第2行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>标准稠度用水量（%）", "第2行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal replaceChangeUseWater2;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="代用法-调整水量法-标准稠度用水量3列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-标准稠度用水量3列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>标准稠度用水量（%）", "第3列"})
+	@ApiModelProperty(value="代用法-调整水量法-标准稠度用水量第3行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '代用法-调整水量法-标准稠度用水量第3行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"代用法>调整水量法>标准稠度用水量（%）", "第3行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal replaceChangeUseWater3;
 
@@ -288,209 +289,211 @@ public class CementWaterCondense extends BackEntity
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"开始加水时间"})
 	private Date addWaterDate;
 
-	@ApiModelProperty(value="凝结时间（hh:min）第1列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第1列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第1列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
+	@ApiModelProperty(value="凝结时间（hh:min）第1行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第1行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第1行"})
+	@Length(max = 10)
 	private String condenseDate1;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第1列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第1列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第1列"})
+	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第1行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第1行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第1行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth1;
 
-	@ApiModelProperty(value="凝结时间（hh:min）第2列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第2列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第2列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
+	@ApiModelProperty(value="凝结时间（hh:min）第2行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第2行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第2行"})
+	@Length(max = 10)
 	private String condenseDate2;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第2列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第2列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第2列"})
+	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第2行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第2行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第2行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth2;
 
-	@ApiModelProperty(value="凝结时间（hh:min）第3列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第3列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第3列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
+	@ApiModelProperty(value="凝结时间（hh:min）第3行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第3行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第3行"})
+	@Length(max = 10)
 	private String condenseDate3;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第3列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第3列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第3列"})
+	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第3行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第3行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第3行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth3;
 
-	@ApiModelProperty(value="凝结时间（hh:min）第4列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第4列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第4列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
+	@ApiModelProperty(value="凝结时间（hh:min）第4行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第4行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第4行"})
+	@Length(max = 10)
 	private String condenseDate4;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第4列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第4列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第4列"})
+	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第4行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第4行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第4行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth4;
 
-	@ApiModelProperty(value="凝结时间（hh:min）第5列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第5列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第5列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
+	@ApiModelProperty(value="凝结时间（hh:min）第5行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第5行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第5行"})
+	@Length(max = 10)
 	private String condenseDate5;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第5列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第5列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第5列"})
+	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第5行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第5行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第5行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth5;
 
-	@ApiModelProperty(value="凝结时间（hh:min）第6列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第6列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第6列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
+	@ApiModelProperty(value="凝结时间（hh:min）第6行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第6行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第6行"})
+	@Length(max = 10)
 	private String condenseDate6;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第6列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第6列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第6列"})
+	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第6行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第6行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第6行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth6;
 
-	@ApiModelProperty(value="凝结时间（hh:min）第7列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第7列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第7列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
+	@ApiModelProperty(value="凝结时间（hh:min）第7行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第7行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第7行"})
+	@Length(max = 10)
 	private String condenseDate7;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第7列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第7列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第7列"})
+	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第7行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第7行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第7行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth7;
 
-	@ApiModelProperty(value="凝结时间（hh:min）第8列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第8列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第8列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
+	@ApiModelProperty(value="凝结时间（hh:min）第8行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第8行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第8行"})
+	@Length(max = 10)
 	private String condenseDate8;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第8列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第8列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第8列"})
+	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第8行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第8行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第8行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth8;
 
-	@ApiModelProperty(value="凝结时间（hh:min）第9列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第9列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第9列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
+	@ApiModelProperty(value="凝结时间（hh:min）第9行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第9行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第9行"})
+	@Length(max = 10)
 	private String condenseDate9;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第9列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第9列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第9列"})
+	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第9行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第9行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第9行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth9;
 
-	@ApiModelProperty(value="凝结时间（hh:min）第10列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第10列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第10列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
+	@ApiModelProperty(value="凝结时间（hh:min）第10行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第10行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第10行"})
+	@Length(max = 10)
 	private String condenseDate10;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第10列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第10列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第10列"})
+	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第10行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第10行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第10行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth10;
 
-	@ApiModelProperty(value="凝结时间（hh:min）第11列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第11列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第11列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
+	@ApiModelProperty(value="凝结时间（hh:min）第11行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第11行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第11行"})
+	@Length(max = 10)
 	private String condenseDate11;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第11列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第11列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第11列"})
+	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第11行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第11行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第11行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth11;
 
-	@ApiModelProperty(value="凝结时间（hh:min）第12列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第12列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第12列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
+	@ApiModelProperty(value="凝结时间（hh:min）第12行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第12行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第12行"})
+	@Length(max = 10)
 	private String condenseDate12;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第12列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第12列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第12列"})
+	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第12行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第12行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第12行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth12;
 
-	@ApiModelProperty(value="凝结时间（hh:min）第13列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第13列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第13列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
+	@ApiModelProperty(value="凝结时间（hh:min）第13行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第13行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第13行"})
+	@Length(max = 10)
 	private String condenseDate13;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第13列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第13列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第13列"})
+	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第13行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第13行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第13行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth13;
 
-	@ApiModelProperty(value="凝结时间（hh:min）第14列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第14列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第14列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
+	@ApiModelProperty(value="凝结时间（hh:min）第14行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第14行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第14行"})
+	@Length(max = 10)
 	private String condenseDate14;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第14列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第14列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第14列"})
+	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第14行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第14行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第14行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth14;
 
-	@ApiModelProperty(value="凝结时间（hh:min）第15列")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第15列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第15列"})
-	@JsonSerialize(using = BigDecimalSerializer.class)
+	@ApiModelProperty(value="凝结时间（hh:min）第15行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第15行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第15行"})
+	@Length(max = 10)
 	private String condenseDate15;
 
 	@Range(min = 0)
-	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第15列")
-	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第15列'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第15列"})
+	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第15行")
+	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第15行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第15行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth15;
 
 	@ApiModelProperty(value="初凝时间")
 	@Column(columnDefinition = ("varchar(50) COMMENT '初凝时间'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"凝结时间(min)"})
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"初凝时间"})
+	@Length(max = 10)
 	private String startCondenseDate;
 
 	@ApiModelProperty(value="终凝时间")
 	@Column(columnDefinition = ("varchar(50) COMMENT '终凝时间'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"终凝时间(min)"})
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"终凝时间"})
+	@Length(max = 10)
 	private String endCondenseDate;
 
 	@ApiModelProperty(value="记录日期")
