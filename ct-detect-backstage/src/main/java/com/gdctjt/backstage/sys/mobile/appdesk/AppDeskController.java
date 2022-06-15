@@ -54,7 +54,7 @@ public class AppDeskController extends BackController<AppDesk>
 
 	@GetMapping(value = "/getTree")
 	@ApiOperation(value = "获取app工作台")
-	public RestResult<?> getAppDeskTree(@RequestParam(value = "appSystemType", defaultValue = "android") String appSystemType)
+	public RestResult<?> getAppDeskTree(@RequestParam(value = "appSystemType") String appSystemType)
 	{
 		List<ZtreeEntity> tree = this.appDeskService.findAppDeskZtree(appSystemType);
 		Map<String, Object> map = new HashMap<>();

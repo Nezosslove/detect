@@ -30,7 +30,15 @@ public class AppDeskService extends BaseService<AppDesk> implements IAppDeskServ
 	public List<ZtreeEntity> findAppDeskZtree(String appSystemType) {
 		List<ZtreeEntity> listZtreeEntity = new ArrayList<>();
 		listZtreeEntity.add(StrUtil.equals(appSystemType, AppSystemTypeEnum.MINA.getValue()) ? ZtreeEntity.getRoot("小程序工作台管理") : ZtreeEntity.getRoot("App工作台管理"));
-		List<AppDesk> appDesks = this.repository.findByAppSystemType(appSystemType);
+		List<AppDesk> appDesks;
+		if(Util.blank.isBlank(appSystemType))
+		{
+			appDesks = repository.findAll();
+		}
+		else
+		{
+			appDesks = this.repository.findByAppSystemType(appSystemType);
+		}
 		for (AppDesk appDesk : appDesks) {
 			ZtreeEntity ztree = appDesk.toZtree();
 			listZtreeEntity.add(ztree);
