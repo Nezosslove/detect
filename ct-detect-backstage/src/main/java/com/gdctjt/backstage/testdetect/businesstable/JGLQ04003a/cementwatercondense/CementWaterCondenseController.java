@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.testdetect.businesstable.JGLQ04003a.cementwatercondense;
 
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
@@ -31,11 +32,8 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 	private final ICementWaterCondenseService cementWaterCondenseService;
 	private final IRecordUserService recordService;
 	private final IReviewUserService reviewService;
+	private final IRecordReviewTableService recordReviewTableService;
 
-	/**
-	 * @author zhangke
-	 * @date 2022/4/1 14:17
-	 */
 	@GetMapping(value = "add")
 	@ApiOperation(value = "新增")
 	public RestResult add()
@@ -45,38 +43,31 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 		return toAddEdit(cementWaterCondense);
 	}
 
-	/**
-	 * @author zhangke
-	 * @date 2022/4/1 14:17
-	 */
 	@PostMapping(value = "save")
 	@ApiOperation(value = "保存")
-	public RestResult save(@RequestBody CementWaterCondense cementWaterCondense)
+	public RestResult save(@Validated @RequestBody CementWaterCondense cementWaterCondense)
 	{
 		revise(cementWaterCondense);
-		return toAddEdit(cementWaterCondense);
+		//保存中间表数据
+		recordReviewTableService.save(cementWaterCondense.getRecordReviewId(), cementWaterCondense.getId(), CementWaterCondense.class.getSimpleName());
+		// 获取修订信息
+		Map<String, Object> extMap = getEditShowReviseMap(cementWaterCondense.getId());
+		return toAddEditExt(cementWaterCondense, extMap);
 	}
 
-	/**
-	 * @author zhangke
-	 * @date 2022/4/1 14:18
-	 */
 	@GetMapping(value = "show")
 	@ApiOperation(value = "查看")
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
-	public RestResult show(@NotBlank String id)
+	public RestResult show(@NotBlank @RequestParam(value = "id") String id)
 	{
 		return edit(id);
 	}
 
-	/**
-	 * @author zhangke
-	 * @date 2022/4/1 14:18
-	 */
+
 	@GetMapping(value = "edit")
 	@ApiOperation(value = "编辑")
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
-	public RestResult edit(@NotBlank String id)
+	public RestResult edit(@NotBlank @RequestParam(value = "id") String id)
 	{
 		CementWaterCondense cementWaterCondense = cementWaterCondenseService.getOne(id);
 		// 获取修订信息
@@ -88,4 +79,12 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 		return toAddEditExt(cementWaterCondense, extMap);
 	}
 
+	@GetMapping("/recommend")
+	@ApiOperation(value = "自动推荐")
+	@ApiImplicitParams({@ApiImplicitParam(name = "fieldName", value = "字段名称", paramType ="query"),
+			@ApiImplicitParam(name = "search", value = "搜索值", paramType ="query")})
+	public RestResult recommend(@NotBlank String fieldName, String search)
+	{
+		return toList(cementWaterCondenseService.getRecommend(fieldName,search));
+	}
 }
