@@ -13,5 +13,9 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class SoilLimitMoistureService extends BackService<SoilLimitMoisture> implements ISoilLimitMoistureService
 {
-
+//    @Override
+//    public String generateRecommendSql(String fieldName, String search)
+//    {
+//
+//    }
 }
