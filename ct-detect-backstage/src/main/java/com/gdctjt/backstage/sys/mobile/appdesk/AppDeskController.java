@@ -145,17 +145,13 @@ public class AppDeskController extends BackController<AppDesk>
 	@Ignore
 	@GetMapping(value = "/getAppDeskPermission")
 	@ApiOperation(value = "获取app权限工作台")
-	public RestResult<Map<String, Object>> getAppDeskPermission(@NotBlank @RequestParam("appSystemType") String appSystemType)
+	public RestResult<Map<String, Object>> getAppDeskPermission(@NotBlank @RequestParam(value = "appSystemType", defaultValue = "app") String appSystemType)
 	{
-		if (Util.blank.isBlank(appSystemType))
-		{
-			appSystemType = AppSystemTypeEnum.ANDROID.getValue();
-		}
 		String userId = this.getUserId();
 		List<String> roleUserList = getUserRoles();
 		Pageable pageable = PageRequest.of(0, 100, Sort.by(Sort.Direction.ASC, Constant.field.FIELD_CREATEDATE));
 		// list为获取到当前用户有权限的数据
-		List<AppDesk> list = this.appDeskService.search(userId, roleUserList, appSystemType,pageable);
+		List<AppDesk> list = this.appDeskService.search(userId, roleUserList, appSystemType, pageable);
 		List<AppDesk> parent = new ArrayList<>();
 		// 如果子权限有父权限没有的权限，将子权限赋值给父权限
 		// ids存储获取到本人有权限的数据的id
