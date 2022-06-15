@@ -145,7 +145,7 @@ public class AppDeskController extends BackController<AppDesk>
 	@Ignore
 	@GetMapping(value = "/getAppDeskPermission")
 	@ApiOperation(value = "获取app权限工作台")
-	public RestResult<Map<String, Object>> getAppDeskPermission(@NotBlank @RequestParam(value = "appSystemType", defaultValue = "app") String appSystemType)
+	public RestResult<Map<String, Object>> getAppDeskPermission(@RequestParam(value = "appSystemType", defaultValue = "app") String appSystemType)
 	{
 		String userId = this.getUserId();
 		List<String> roleUserList = getUserRoles();
