@@ -36,7 +36,7 @@ public class CommonController extends BackController<ReviseRecord>
 	@ApiImplicitParams({@ApiImplicitParam(name = "clazzName", value = "类名", required = true),
 			@ApiImplicitParam(name = "id", value = "记录id", required = true),
 			@ApiImplicitParam(name = "fieldName", value = "字段名", required = true)})
-	public RestResult getRevise(String clazzName,String id,String fieldName)
+	public RestResult getRevise(String clazzName, String id, String fieldName)
 	{
 		Map<String, Object> extMap = super.getReviseMap(clazzName, id, fieldName);
 		return toOpExt(extMap);

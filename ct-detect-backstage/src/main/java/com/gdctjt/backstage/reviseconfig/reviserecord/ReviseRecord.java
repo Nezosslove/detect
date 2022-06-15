@@ -1,5 +1,7 @@
 package com.gdctjt.backstage.reviseconfig.reviserecord;
 
+import com.alibaba.fastjson.annotation.JSONField;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.gdctjt.backstage.core.entity.DetectEntity;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -33,6 +35,8 @@ public class ReviseRecord extends DetectEntity
 	@Column(name="type", columnDefinition=("varchar(200) COMMENT '业务类型/类名.'"))
 	private String type;
 
+	@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", locale = "zh", timezone = "GMT+8")
+	@JSONField(format="yyyy-MM-dd HH:mm:ss")
 	@Column(name = "reviseDate", columnDefinition = ("datetime COMMENT '修订日期'"), nullable = false)
 	private LocalDateTime reviseDate;
 
