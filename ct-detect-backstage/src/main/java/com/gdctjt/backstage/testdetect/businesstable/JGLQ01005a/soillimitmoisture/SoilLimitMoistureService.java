@@ -1,8 +1,12 @@
 package com.gdctjt.backstage.testdetect.businesstable.JGLQ01005a.soillimitmoisture;
 
 import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * JGLP02005a土的界限含水率试验检测表（液塑限联合测定仪法）
@@ -13,9 +17,24 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class SoilLimitMoistureService extends BackService<SoilLimitMoisture> implements ISoilLimitMoistureService
 {
-//    @Override
-//    public String generateRecommendSql(String fieldName, String search)
-//    {
-//
-//    }
+    //获取盒号所有字段名称
+    @Override
+    public List<String> generateFieldNameList(String fieldName)
+    {
+        List<String> fieldNameList = new ArrayList<>();
+        String filed1 = "boxNumberFirst";
+        String filed2 = "boxNumberSecond";
+        for (int i = 1;  i <= 6; i++)
+        {
+            fieldNameList.add(filed1 + i);
+            fieldNameList.add(filed2 + i);
+        }
+        return fieldNameList;
+    }
+
+    @Override
+    public boolean checkFieldName(String fieldName)
+    {
+        return Util.str.startWith(fieldName, "boxNumber");
+    }
 }
