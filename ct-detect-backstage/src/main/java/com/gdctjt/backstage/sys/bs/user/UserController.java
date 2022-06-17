@@ -8,6 +8,7 @@ import com.gdctjt.backstage.sys.bs.role.IRoleService;
 import com.gdctjt.backstage.sys.bs.userdept.IUserDeptService;
 import com.gdctjt.backstage.sys.bs.userdept.UserDept;
 import com.gdctjt.backstage.sys.bs.userrole.IUserRoleService;
+import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
@@ -287,6 +288,7 @@ public class UserController extends BackController<User>
 		return RestResult.ok(map);
 	}
 
+	@Ignore
 	@PostMapping("/changePwd")
 	@ApiOperation(value="修改密码.")
 	public RestResult changePwd(@RequestBody @Validated ChangePasswordDTO changePasswordDTO)
