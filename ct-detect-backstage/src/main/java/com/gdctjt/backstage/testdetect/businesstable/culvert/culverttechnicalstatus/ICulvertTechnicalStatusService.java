@@ -9,5 +9,4 @@ import com.gdctjt.backstage.core.service.IBackService;
  */
 public interface ICulvertTechnicalStatusService extends IBackService<CulvertTechnicalStatus>
 {
-
 }
