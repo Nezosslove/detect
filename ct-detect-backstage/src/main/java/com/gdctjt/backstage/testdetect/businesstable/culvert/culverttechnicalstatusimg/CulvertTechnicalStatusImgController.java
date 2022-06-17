@@ -1,10 +1,11 @@
 package com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatusimg;
 
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
-import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
+import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
-import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
+import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUserVO;
 import com.gdctjt.core.model.RestResult;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
@@ -15,6 +16,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -32,6 +34,7 @@ public class CulvertTechnicalStatusImgController extends BackController<CulvertT
 	private final ICulvertTechnicalStatusImgService culvertTechnicalStatusImgService;
 	private final IRecordUserService recordService;
 	private final IReviewUserService reviewService;
+	private final IRecordReviewTableService recordReviewTableService;
 
 	@GetMapping(value = "add")
 	@ApiOperation(value = "新增")
@@ -39,7 +42,12 @@ public class CulvertTechnicalStatusImgController extends BackController<CulvertT
 	{
 		// 处理默认值信息
 		CulvertTechnicalStatusImg culvertTechnicalStatusImg = getDefaultValueEntity();
-		return toAddEdit(culvertTechnicalStatusImg);
+		Map<String, Object> extMap = new HashMap<>();
+		RecordUserVO recordUserVO = recordService.getDefaultData();
+		ReviewUserVO reviewUserVO = reviewService.getDefaultData();
+		extMap.put("recordUserVO", recordUserVO);
+		extMap.put("reviewUserVO", reviewUserVO);
+		return toAddEditExt(culvertTechnicalStatusImg, extMap);
 	}
 
 	@PostMapping(value = "save")
@@ -47,8 +55,14 @@ public class CulvertTechnicalStatusImgController extends BackController<CulvertT
 	public RestResult save(@Validated @RequestBody CulvertTechnicalStatusImg culvertTechnicalStatusImg)
 	{
 		revise(culvertTechnicalStatusImg);
+		//保存中间表数据
+		recordReviewTableService.save(culvertTechnicalStatusImg.getRecordReviewId(), culvertTechnicalStatusImg.getId(), CulvertTechnicalStatusImg.class.getSimpleName());
 		// 获取修订信息
 		Map<String, Object> extMap = getEditShowReviseMap(culvertTechnicalStatusImg.getId());
+		RecordUserVO recordUserVO = recordService.getByBusKey(culvertTechnicalStatusImg.getId());
+		ReviewUserVO reviewUserVO = reviewService.getByBusKey(culvertTechnicalStatusImg.getId());
+		extMap.put("recordUserVO", recordUserVO);
+		extMap.put("reviewUserVO", reviewUserVO);
 		return toAddEditExt(culvertTechnicalStatusImg, extMap);
 	}
 
@@ -65,13 +79,13 @@ public class CulvertTechnicalStatusImgController extends BackController<CulvertT
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
 	public RestResult edit(@NotBlank @RequestParam(value = "id") String id)
 	{
-		CulvertTechnicalStatusImg culvertTechnicalStatus = culvertTechnicalStatusImgService.getOne(id);
+		CulvertTechnicalStatusImg culvertTechnicalStatusImg = culvertTechnicalStatusImgService.getOne(id);
 		// 获取修订信息
 		Map<String, Object> extMap = getEditShowReviseMap(id);
-		RecordUser recordUser = recordService.getByBusKey(id);
-		ReviewUser reviewUser = reviewService.getByBusKey(id);
-		extMap.put("recordUser", recordUser);
-		extMap.put("reviewUser", reviewUser);
-		return toAddEditExt(culvertTechnicalStatus, extMap);
+		RecordUserVO recordUserVO = recordService.getByBusKey(id);
+		ReviewUserVO reviewUserVO = reviewService.getByBusKey(id);
+		extMap.put("recordUserVO", recordUserVO);
+		extMap.put("reviewUserVO", reviewUserVO);
+		return toAddEditExt(culvertTechnicalStatusImg, extMap);
 	}
 }

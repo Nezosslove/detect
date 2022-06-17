@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.testdetect.businesstable.reviewUser;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.gdctjt.backstage.core.entity.BackEntity;
 import com.gdctjt.core.annotation.FieldMetadataAnno;
 import com.gdctjt.core.annotation.TableMetadataAnno;
@@ -28,6 +29,7 @@ import javax.validation.constraints.NotBlank;
 @Table(name = "bs_review_user")
 @EqualsAndHashCode(callSuper = true)
 @JsonIgnoreProperties(value = {"hibernateLazyInitializer","handler"})
+@JsonInclude
 @SQLDelete(sql = "update bs_review_user set del_flag= '0' where id=?")
 @SQLDeleteAll(sql = "update bs_review_user set del_flag= '0' where id=?")
 @Where(clause = "del_flag='1' ")
@@ -81,4 +83,7 @@ public class ReviewUser extends BackEntity
 	@Column(columnDefinition = ("varchar(255) COMMENT '自拍照url'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"自拍照url"})
 	private String imgUrl;
+
+	//类型
+	public static final String TYPE = "ReviewUser";
 }

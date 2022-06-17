@@ -147,6 +147,8 @@ public class AppDeskController extends BackController<AppDesk>
 	@ApiOperation(value = "获取app权限工作台")
 	public RestResult<Map<String, Object>> getAppDeskPermission(@RequestParam(value = "appSystemType", defaultValue = "app") String appSystemType)
 	{
+		//固定为app，防止安卓传入参数
+		appSystemType = AppSystemTypeEnum.APP.getValue();
 		String userId = this.getUserId();
 		List<String> roleUserList = getUserRoles();
 		Pageable pageable = PageRequest.of(0, 100, Sort.by(Sort.Direction.ASC, Constant.field.FIELD_CREATEDATE));

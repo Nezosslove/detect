@@ -1,8 +1,13 @@
 package com.gdctjt.backstage.testdetect.businesstable.reviewUser;
 
 import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.backstage.reviseconfig.reviserecord.IReviseRecordService;
+import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * @author zhangke 
@@ -13,16 +18,39 @@ import org.springframework.stereotype.Service;
 public class ReviewUserService extends BackService<ReviewUser> implements IReviewUserService
 {
 	private final ReviewUserRepository reviewUserRepository;
+	private final IReviseRecordService reviseRecordService;
 
 	@Override
-	public ReviewUser getByBusKey(String busKey)
+	public ReviewUserVO getByBusKey(String busKey)
 	{
-		return reviewUserRepository.findTopByBusKey(busKey);
+		ReviewUserVO reviewUserVO = new ReviewUserVO();
+		ReviewUser reviewUser = reviewUserRepository.findTopByBusKey(busKey);
+		if(Util.blank.isBlank(reviewUser))
+		{
+			reviewUser = new ReviewUser();
+		}
+		reviewUserVO.setReviewUser(reviewUser);
+		List<String> reviseFieldNames = new ArrayList<>();
+		if(Util.blank.isNotBlank(reviewUser.getId()))
+		{
+			reviseFieldNames = reviseRecordService.listFieldName(ReviewUser.class.getSimpleName(), reviewUser.getId());
+		}
+		reviewUserVO.setReviseFieldNames(reviseFieldNames);
+		return reviewUserVO;
 	}
 
 	@Override
 	public ReviewUser getByRecordReviewId(String recordReviewId)
 	{
 		return reviewUserRepository.findTopByRecordReviewId(recordReviewId);
+	}
+
+	@Override
+	public ReviewUserVO getDefaultData()
+	{
+		ReviewUserVO reviewUserVO = new ReviewUserVO();
+		reviewUserVO.setReviewUser(new ReviewUser());
+		reviewUserVO.setReviseFieldNames(new ArrayList<>());
+		return reviewUserVO;
 	}
 }

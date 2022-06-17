@@ -1205,6 +1205,9 @@ public class CulvertTechnicalStatus extends BackEntity
 	@Column(columnDefinition = ("datetime COMMENT '记录日期'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"日期"})
 	private Date recordDate;
+
+	@Transient
+	private String type = "CulvertTechnicalStatus";
 }
 
 

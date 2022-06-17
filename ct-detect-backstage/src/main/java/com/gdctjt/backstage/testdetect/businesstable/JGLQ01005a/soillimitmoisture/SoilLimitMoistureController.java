@@ -1,10 +1,11 @@
 package com.gdctjt.backstage.testdetect.businesstable.JGLQ01005a.soillimitmoisture;
 
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
-import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
+import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
-import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
+import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUserVO;
 import com.gdctjt.core.model.RestResult;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
@@ -15,6 +16,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -32,6 +34,7 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 	private final ISoilLimitMoistureService soilLimitMoistureService;
 	private final IRecordUserService recordService;
 	private final IReviewUserService reviewService;
+	private final IRecordReviewTableService recordReviewTableService;
 
 	@GetMapping(value = "add")
 	@ApiOperation(value = "新增")
@@ -39,7 +42,12 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 	{
 		// 处理默认值信息
 		SoilLimitMoisture soilLimitMoisture = getDefaultValueEntity();
-		return toAddEdit(soilLimitMoisture);
+		Map<String, Object> extMap = new HashMap<>();
+		RecordUserVO recordUserVO = recordService.getDefaultData();
+		ReviewUserVO reviewUserVO = reviewService.getDefaultData();
+		extMap.put("recordUserVO", recordUserVO);
+		extMap.put("reviewUserVO", reviewUserVO);
+		return toAddEditExt(soilLimitMoisture, extMap);
 	}
 
 	@PostMapping(value = "save")
@@ -47,8 +55,14 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 	public RestResult save(@Validated @RequestBody SoilLimitMoisture soilLimitMoisture)
 	{
 		revise(soilLimitMoisture);
+		//保存中间表数据
+		recordReviewTableService.save(soilLimitMoisture.getRecordReviewId(), soilLimitMoisture.getId(), SoilLimitMoisture.class.getSimpleName());
 		// 获取修订信息
 		Map<String, Object> extMap = getEditShowReviseMap(soilLimitMoisture.getId());
+		RecordUserVO recordUserVO = recordService.getByBusKey(soilLimitMoisture.getId());
+		ReviewUserVO reviewUserVO = reviewService.getByBusKey(soilLimitMoisture.getId());
+		extMap.put("recordUserVO", recordUserVO);
+		extMap.put("reviewUserVO", reviewUserVO);
 		return toAddEditExt(soilLimitMoisture, extMap);
 	}
 
@@ -66,12 +80,12 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 	public RestResult edit(@NotBlank @RequestParam(value = "id") String id)
 	{
 		SoilLimitMoisture soilLimitMoisture = soilLimitMoistureService.getOne(id);
-		RecordUser recordUser = recordService.getByBusKey(id);
-		ReviewUser reviewUser = reviewService.getByBusKey(id);
 		// 获取修订信息
 		Map<String, Object> extMap = getEditShowReviseMap(id);
-		extMap.put("recordUser", recordUser);
-		extMap.put("reviewUser", reviewUser);
+		RecordUserVO recordUserVO = recordService.getByBusKey(id);
+		ReviewUserVO reviewUserVO = reviewService.getByBusKey(id);
+		extMap.put("recordUserVO", recordUserVO);
+		extMap.put("reviewUserVO", reviewUserVO);
 		return toAddEditExt(soilLimitMoisture, extMap);
 	}
 }
