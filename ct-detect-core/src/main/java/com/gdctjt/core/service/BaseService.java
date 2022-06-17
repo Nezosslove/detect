@@ -1322,17 +1322,11 @@ public class BaseService<T> implements IService<T>
 			String className = clazz.getSimpleName();
 			// 判断查询的类是否包含有字段
 			boolean isIncludeField = Util.reflect.isExistField(clazz, fieldName);
-			if (isIncludeField && StrUtil.isNotBlank(search))
+			if (isIncludeField)
 			{
-				Query query = em.createQuery("select " + fieldName + " from " + className + " where delFlag = :delFlag  and " + fieldName + " like :search");
+				Query query = em.createQuery("select distinct " + fieldName + " from " + className + " where delFlag = :delFlag  and " + fieldName + " like :search");
 				query.setParameter(Constant.field.FIELD_DELFLAG, Constant.operate.YES);
-				query.setParameter("search", search);
-				list = query.getResultList();
-			}
-			else if (isIncludeField && StrUtil.isBlank(search))
-			{
-				Query query = em.createQuery("select " + fieldName + " from " + className + " where delFlag = :delFlag");
-				query.setParameter(Constant.field.FIELD_DELFLAG, Constant.operate.YES);
+				query.setParameter("search", "%" + search + "%");
 				list = query.getResultList();
 			}
 		}
@@ -1347,7 +1341,7 @@ public class BaseService<T> implements IService<T>
 				em.close();
 			}
 		}
-		return list.stream().distinct().filter(StrUtil::isNotBlank).collect(Collectors.toList());
+		return list;
 	}
 
 	@Override
@@ -1361,4 +1355,60 @@ public class BaseService<T> implements IService<T>
 		return list;
 	}
 
+	@Override
+	public List<String> recommend(String fieldName, String search)
+	{
+		//检查是否为前缀字段（子类覆盖）
+		if(checkFieldName(fieldName))
+		{
+			return recommendList(fieldName, search);
+		}
+		return getRecommend(fieldName, search);
+	}
+
+	@Override
+	public boolean checkFieldName(String fieldName)
+	{
+		//子类不实现，默认为false(调用单字段推荐方法)
+		return false;
+	}
+
+	@Override
+	public List<String> generateFieldNameList(String fieldName)
+	{
+		//空实现避免所有implements IService类报错
+		return new ArrayList<>();
+	}
+
+	@Override
+	public List<String> recommendList(String fieldName, String search)
+	{
+		//tableName从类的Table注释获取
+		Class<? super T> clazz = getClazz();
+		String tableName = clazz.getAnnotation(Table.class).name();
+		//调用相应子类覆盖的方法
+		List<String> fieldNameList = generateFieldNameList(fieldName);
+		StringBuilder stringBuilder = new StringBuilder();
+		//形成SQL(因JPA不支持UNION，只能使用原生sql)
+		//SELECT DISTINCT fieldStr FROM tableName WHERE del_flag = '1' AND fieldStr LIKE '%search%' UNION ...
+		for(String field : fieldNameList)
+		{
+			//字段名驼峰改为下划线
+			String fieldStr = Util.str.toUnderlineCase(field);
+			stringBuilder.append("SELECT DISTINCT ");
+			stringBuilder.append(fieldStr);
+			stringBuilder.append(" FROM ");
+			stringBuilder.append(tableName);
+			stringBuilder.append(" WHERE del_flag = '1' AND ");
+			stringBuilder.append(fieldStr);
+			stringBuilder.append(" LIKE '%");
+			stringBuilder.append(search);
+			stringBuilder.append("%'");
+			stringBuilder.append(" UNION ");
+		}
+		String sql = stringBuilder.toString();
+		//去除最后的" UNION "7个字符
+		String sqlStr = sql.substring(0, sql.length() - 7);
+		return (List<String>) executeSqlForList(sqlStr);
+	}
 }
