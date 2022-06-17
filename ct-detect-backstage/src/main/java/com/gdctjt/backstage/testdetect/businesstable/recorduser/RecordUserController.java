@@ -16,14 +16,16 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Date;
+
 /**
  * 记录人
  * @author zhangke
  * @date 2022/3/17 14:18
  */
-@Api(value = "记录人模块",tags = "记录人模块")
+@Api(value = "业务-记录人模块",tags = "业务-记录人模块")
 @RestController
-@RequestMapping("/reorduser")
+@RequestMapping("/recorduser")
 @RequiredArgsConstructor
 @Slf4j
 public class RecordUserController extends BackController<ReviewUser>
@@ -36,7 +38,6 @@ public class RecordUserController extends BackController<ReviewUser>
 	public RestResult saveRecordUser(@Validated @RequestBody RecordUser recordUser)
 	{
 		recordReviewService.updateRecordReviewStatus(recordUser.getRecordReviewId(), DetectConstant.RECORD_REVIEW_STATUS_NOT_REVIEW);
-		recordUser.setModifier(getOriginalUserName());
 		revise(recordUser);
 		return toAddEdit(recordUser);
 	}

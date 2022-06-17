@@ -50,45 +50,39 @@ public class RecordUser extends BackEntity
 	@NotBlank
 	@ApiModelProperty(value="用户id")
 	@Column(columnDefinition = ("varchar(255) COMMENT '用户id'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"用户id"})
 	private String userId;
 
 	@ApiModelProperty(value="用户名称")
 	@Column(columnDefinition = ("varchar(255) COMMENT '用户名称'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"用户名称"})
 	private String userName;
 
 	@NotBlank
 	@ApiModelProperty(value = "当前位置")
 	@Column(columnDefinition = ("varchar(500)  COMMENT '当前位置'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"当前位置"})
 	private String currentPlace;
 
 	@NotBlank
 	@ApiModelProperty(value="签名sessionId")
 	@Column(columnDefinition = ("varchar(64) COMMENT '签名sessionId'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"签名sessionId"})
 	private String signSessionId;
 
 	@ApiModelProperty(value="记录签名url")
 	@Column(columnDefinition = ("varchar(200) COMMENT '记录签名url'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"记录签名url"})
 	private String signUrl;
 
 	@NotBlank
 	@ApiModelProperty(value = "自拍照sessionId")
 	@Column(columnDefinition = ("varchar(64) COMMENT '自拍照sessionId'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"自拍照sessionId"})
 	private String imgSessionId;
 
 	@ApiModelProperty(value = "自拍照url")
 	@Column(columnDefinition = ("varchar(255) COMMENT '自拍照url'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"自拍照url"})
 	private String imgUrl;
-
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"修改人"})
-	@ApiModelProperty(value = "修改人")
-	@Column(columnDefinition = ("varchar(255) COMMENT '修改人'"))
-	private String modifier;
-
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"修改时间"})
-	@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", locale = "zh", timezone = "GMT+8")
-	@JSONField(format="yyyy-MM-dd HH:mm:ss")
-	@DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-	@Column(name = "modifyDate", columnDefinition = ("datetime COMMENT '修改时间'"))
-	public Date modifyDate;
-
 }
