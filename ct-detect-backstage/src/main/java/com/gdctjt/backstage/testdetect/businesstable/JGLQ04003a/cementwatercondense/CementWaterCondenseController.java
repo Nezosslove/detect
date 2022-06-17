@@ -27,7 +27,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/businesstable/cementwatercondense")
 @AllArgsConstructor
-@Api(value = "水泥标准稠度用水量、凝结时间试验检测记录表", tags = "水泥标准稠度用水量、凝结时间试验检测记录表")
+@Api(value = "业务-水泥标准稠度用水量、凝结时间试验检测记录表", tags = "业务-水泥标准稠度用水量、凝结时间试验检测记录表")
 public class CementWaterCondenseController extends BackController<CementWaterCondense> {
 	private final ICementWaterCondenseService cementWaterCondenseService;
 	private final IRecordUserService recordService;
@@ -77,14 +77,5 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 		extMap.put("recordUser", recordUser);
 		extMap.put("reviewUser", reviewUser);
 		return toAddEditExt(cementWaterCondense, extMap);
-	}
-
-	@GetMapping("/recommend")
-	@ApiOperation(value = "自动推荐")
-	@ApiImplicitParams({@ApiImplicitParam(name = "fieldName", value = "字段名称", paramType ="query"),
-			@ApiImplicitParam(name = "search", value = "搜索值", paramType ="query")})
-	public RestResult recommend(@NotBlank String fieldName, String search)
-	{
-		return toList(cementWaterCondenseService.getRecommend(fieldName,search));
 	}
 }
