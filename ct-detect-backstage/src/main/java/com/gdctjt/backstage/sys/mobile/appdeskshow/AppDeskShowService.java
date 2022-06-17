@@ -32,8 +32,24 @@ public class AppDeskShowService extends BaseService<AppDeskShow> implements IApp
 	@Override
 	public List<AppDesk> findByIsShowAndUserIds(String userIds, List<String> roleUserList, Pageable pageable)
 	{
-		// 获取当前用户所拥有的权限数据
-		return this.appDeskService.searchNoParentId(userIds, roleUserList, pageable);
+		// 获取当前用户所拥有的parentId不为'root'的权限数据
+		List<AppDesk> lists = this.appDeskService.searchNoParentId(userIds, roleUserList, pageable);
+		//获取当前用户所拥有的parentId不为'root'的权限数据的name属性值
+		List<String> names = new ArrayList<>();
+		for (AppDesk desk : lists)
+		{
+			names.add(desk.getName());
+		}
+		// 比较相同的Name
+		List<String> newNames = getEqualsStr(getNameLists(userIds), names);
+		// newNames去重
+		List<String> nameLists = newNames.parallelStream().distinct().collect(Collectors.toList());
+		List<AppDesk> appdesk = new ArrayList<>();
+		for (String name : nameLists)
+		{
+			appdesk.add(this.appDeskService.findByName(name));
+		}
+		return appdesk;
 	}
 
 	@Override
