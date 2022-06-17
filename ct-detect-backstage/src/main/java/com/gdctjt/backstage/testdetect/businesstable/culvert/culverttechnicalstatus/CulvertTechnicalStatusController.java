@@ -1,6 +1,5 @@
 package com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus;
 
-import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
@@ -16,8 +15,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 
 /**
@@ -29,7 +26,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/businesstable/culverttechnicalstatus")
 @AllArgsConstructor
-@Api(value = "涵洞技术状况试验检测记录表", tags = "涵洞技术状况试验检测记录表")
+@Api(value = "业务-涵洞技术状况试验检测记录表", tags = "业务-涵洞技术状况试验检测记录表")
 public class CulvertTechnicalStatusController extends BackController<CulvertTechnicalStatus> {
 	private final ICulvertTechnicalStatusService culvertTechnicalStatusService;
 	private final IRecordUserService recordService;
@@ -75,37 +72,5 @@ public class CulvertTechnicalStatusController extends BackController<CulvertTech
 		extMap.put("recordUser", recordUser);
 		extMap.put("reviewUser", reviewUser);
 		return toAddEditExt(culvertTechnicalStatus, extMap);
-	}
-
-	@PostMapping(value = "remove")
-	@ApiOperation(value = "删除")
-	@ApiImplicitParams({@ApiImplicitParam(name = "ids", value = "ids", required = true)})
-	public RestResult remove(@NotBlank String ids)
-	{
-		culvertTechnicalStatusService.removeByIds(ids);
-		return toOpSuccess();
-	}
-
-	@GetMapping("/recommend")
-	@ApiOperation(value = "自动推荐")
-	@ApiImplicitParams({@ApiImplicitParam(name = "fieldName", value = "字段名称", paramType ="query"),
-			@ApiImplicitParam(name = "search", value = "搜索值", paramType ="query")})
-	public RestResult recommend(@NotBlank String fieldName, String search)
-	{
-
-		if(StrUtil.startWith(fieldName, "boxNumber"))
-		{
-			List<String> fileNames = new ArrayList<>();
-			//去除字段中的数字
-			String filed = fieldName.replaceAll("[\\d]+", "");
-			String filed1 = filed + "First";
-			String filed2 = filed + "Second";
-			for (int i = 1;  i <= 17; i++) {
-				fileNames.add(filed1 + i);
-				fileNames.add(filed2 + i);
-		  	}
-//			return toList(culvertTechnicalStatusService.getRecommend(fileNames, search));
-		}
-		return toList(culvertTechnicalStatusService.getRecommend(fieldName, search));
 	}
 }

@@ -1,13 +1,11 @@
 package com.gdctjt.backstage.testdetect.businesstable.JGLQ01005a.soillimitmoisture;
 
-import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
 import com.gdctjt.core.model.RestResult;
-import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -17,8 +15,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 
 /**
@@ -30,7 +26,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/businesstable/soillimitmoisture")
 @AllArgsConstructor
-@Api(value = "土的界限含水率试验检测表",tags = "土的界限含水率试验检测表")
+@Api(value = "业务-土的界限含水率试验检测表",tags = "业务-土的界限含水率试验检测表")
 public class SoilLimitMoistureController extends BackController<SoilLimitMoisture>
 {
 	private final ISoilLimitMoistureService soilLimitMoistureService;
@@ -77,34 +73,5 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 		extMap.put("recordUser", recordUser);
 		extMap.put("reviewUser", reviewUser);
 		return toAddEditExt(soilLimitMoisture, extMap);
-	}
-
-	@PostMapping(value = "remove")
-	@ApiOperation(value = "删除")
-	@ApiImplicitParams({@ApiImplicitParam(name = "ids", value = "ids", required = true, paramType = "query")})
-	public RestResult remove(@NotBlank @RequestParam(value = "ids") String ids)
-	{
-		soilLimitMoistureService.removeByIds(ids);
-		return toOpSuccess();
-	}
-
-	@GetMapping("/recommend")
-	@ApiOperation(value = "自动推荐")
-	@ApiImplicitParams({@ApiImplicitParam(name = "fieldName", value = "字段名称", paramType ="query"),
-			@ApiImplicitParam(name = "search", value = "搜索值", paramType ="query")})
-	public RestResult recommend(@NotBlank String fieldName, String search)
-	{
-		if(Util.str.startWith(fieldName, "boxNumber"))
-		{
-			List<String> fileNames = new ArrayList<>();
-			String filed1 = "boxNumberFirst";
-//			String filed2 = "boxNumberSecond";
-			for (int i = 1;  i <= 6; i++) {
-				fileNames.add(filed1 + i);
-//				fileNames.add(filed2 + i);
-			}
-			return toList(soilLimitMoistureService.getRecommend(fileNames, search));
-		}
-		return toList(soilLimitMoistureService.getRecommend(fieldName,search));
 	}
 }

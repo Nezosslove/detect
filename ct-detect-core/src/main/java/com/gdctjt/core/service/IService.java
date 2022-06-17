@@ -268,4 +268,41 @@ public interface IService<T> {
 	 */
 	List<String> getRecommend(List<String> fieldNames, String search);
 
+	/**
+	 * 获取前缀相同的所有字段列表（用于实现模板模式，子类需覆盖）
+	 * @author houxiaohui
+	 * @date 2022/6/16 9:19
+	 * @param fieldName	字段名
+	 * @return java.util.List<java.lang.String>
+	 */
+	List<String> generateFieldNameList(String fieldName);
+
+	/**
+	 * 获取指定表的前缀相同字段的值集合（模板模式）
+	 * @author houxiaohui
+	 * @date 2022/6/16 9:21
+	 * @param fieldName	字段名
+	 * @param search	待查询词
+	 * @return java.util.List<java.lang.String>
+	 */
+	List<String> recommendList(String fieldName, String search);
+
+	/**
+	 * 自动推荐入口(模板)
+	 * @author houxiaohui
+	 * @date 2022/6/16 13:43
+	 * @param fieldName	字段名
+	 * @param search	待查询词
+	 * @return java.util.List<java.lang.String>
+	 */
+	List<String> recommend(String fieldName, String search);
+
+	/**
+	 * 各个业务表检查是否为特殊处理的前缀字段（有需特殊处理的前缀字段,子类要覆盖）
+	 * @author houxiaohui
+	 * @date 2022/6/16 13:43
+	 * @param fieldName 字段名
+	 * @return boolean
+	 */
+	boolean checkFieldName(String fieldName);
 }

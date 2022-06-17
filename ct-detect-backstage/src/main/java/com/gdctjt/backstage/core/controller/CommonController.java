@@ -2,16 +2,21 @@ package com.gdctjt.backstage.core.controller;
 
 import com.gdctjt.backstage.reviseconfig.reviserecord.ReviseRecord;
 import com.gdctjt.core.model.RestResult;
+import com.gdctjt.core.service.BaseService;
+import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import lombok.AllArgsConstructor;
+import org.springframework.context.ApplicationContext;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.validation.constraints.NotBlank;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -25,7 +30,7 @@ import java.util.Map;
 @Api(value = "公共模块",tags = "公共模块")
 public class CommonController extends BackController<ReviseRecord>
 {
-
+	private final ApplicationContext applicationContext;
 	/**
 	 * 获取修订记录信息
 	 * @author zhangke
@@ -40,5 +45,20 @@ public class CommonController extends BackController<ReviseRecord>
 	{
 		Map<String, Object> extMap = super.getReviseMap(clazzName, id, fieldName);
 		return toOpExt(extMap);
+	}
+
+	@GetMapping("/recommend")
+	@ApiOperation(value = "自动推荐")
+	@ApiImplicitParams({@ApiImplicitParam(name = "type", value = "类型", paramType ="query"),
+			@ApiImplicitParam(name = "fieldName", value = "字段名称", paramType ="query"),
+			@ApiImplicitParam(name = "search", value = "搜索值", paramType ="query")})
+	public RestResult recommend(@NotBlank String type, @NotBlank String fieldName, String search)
+	{
+		//改为首字母小写
+		String beanName = Util.str.lowerFirst(type + "Service");
+		//获取Bean(工厂方法)
+		BaseService baseService = (BaseService) applicationContext.getBean(beanName);
+		//调用推荐方法
+		return toList(baseService.recommend(fieldName, search));
 	}
 }

@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
  * @author zhangke
  * @date 2022/3/17 14:18
  */
-@Api(value = "复核人模块",tags = "复核人模块")
+@Api(value = "业务-复核人模块",tags = "业务-复核人模块")
 @RestController
 @RequestMapping("/reviewuser")
 @RequiredArgsConstructor
@@ -35,7 +35,6 @@ public class ReviewUserController extends BackController<ReviewUser>
 	public RestResult saveReviewUser(@Validated @RequestBody ReviewUser reviewUser)
 	{
 		recordReviewService.updateRecordReviewStatus(reviewUser.getRecordReviewId(), DetectConstant.RECORD_REVIEW_STATUS_COMPLETE);
-		reviewUser.setModifier(getOriginalUserName());
 		revise(reviewUser);
 		return toAddEdit(reviewUser);
 	}

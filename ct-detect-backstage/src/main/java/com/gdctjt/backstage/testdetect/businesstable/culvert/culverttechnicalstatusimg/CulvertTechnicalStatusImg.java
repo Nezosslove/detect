@@ -118,7 +118,7 @@ public class CulvertTechnicalStatusImg extends BackEntity
 	@ApiModelProperty(value="图片编号1")
 	@Length(max = 20)
 	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号1'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型"})
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号"})
 	private String imgCode1;
 
 	@ApiModelProperty(value="病害记录页码1")
@@ -142,7 +142,7 @@ public class CulvertTechnicalStatusImg extends BackEntity
 	@ApiModelProperty(value="图片编号2")
 	@Length(max = 20)
 	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号2'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型"})
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号"})
 	private String imgCode2;
 
 	@ApiModelProperty(value="病害记录页码2")
@@ -166,7 +166,7 @@ public class CulvertTechnicalStatusImg extends BackEntity
 	@ApiModelProperty(value="图片编号3")
 	@Length(max = 20)
 	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号3'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型"})
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号"})
 	private String imgCode3;
 
 	@ApiModelProperty(value="病害记录页码3")
@@ -190,7 +190,7 @@ public class CulvertTechnicalStatusImg extends BackEntity
 	@ApiModelProperty(value="图片编号4")
 	@Length(max = 20)
 	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号4'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型"})
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号"})
 	private String imgCode4;
 
 	@ApiModelProperty(value="病害记录页码4")
