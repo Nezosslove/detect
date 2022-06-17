@@ -10,6 +10,7 @@ public enum AppSystemTypeEnum
 
     ANDROID("android","安卓" ),
     IOS("ios","苹果"),
+    APP("app","app"),
     MINA("mina","小程序");
 
 

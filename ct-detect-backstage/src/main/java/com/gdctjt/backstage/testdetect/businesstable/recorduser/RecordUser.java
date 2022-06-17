@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.testdetect.businesstable.recorduser;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.gdctjt.backstage.core.entity.BackEntity;
 import com.gdctjt.core.annotation.FieldMetadataAnno;
 import com.gdctjt.core.annotation.TableMetadataAnno;
@@ -27,6 +28,7 @@ import javax.validation.constraints.NotBlank;
 @ApiModel
 @Table(name = "bs_record_user")
 @EqualsAndHashCode(callSuper = true)
+@JsonInclude
 @JsonIgnoreProperties(value = {"hibernateLazyInitializer","handler"})
 @SQLDelete(sql = "update bs_record_user set del_flag= '0' where id=?")
 @SQLDeleteAll(sql = "update bs_record_user set del_flag= '0' where id=?")
@@ -81,4 +83,7 @@ public class RecordUser extends BackEntity
 	@Column(columnDefinition = ("varchar(255) COMMENT '自拍照url'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"自拍照url"})
 	private String imgUrl;
+
+	//类型
+	public static final String TYPE = "RecordUser";
 }

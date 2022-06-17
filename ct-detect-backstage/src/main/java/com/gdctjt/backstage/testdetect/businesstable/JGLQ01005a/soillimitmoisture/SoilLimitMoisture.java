@@ -917,6 +917,9 @@ public class SoilLimitMoisture extends BackEntity
 	@ApiModelProperty(value="检测人ids")
 	@Column(columnDefinition = ("varchar(1000) COMMENT '检测人ids'"))
 	private String detectUserIds;
+
+	@Transient
+	private String type = "SoilLimitMoisture";
 }
 
 

@@ -20,6 +20,7 @@ import org.hibernate.validator.constraints.Range;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 import java.util.Date;
 
 /**
@@ -238,6 +239,8 @@ public class CulvertTechnicalStatusImg extends BackEntity
 	@Column(columnDefinition = ("varchar(1000) COMMENT '检测人ids'"))
 	private String detectUserIds;
 
+	@Transient
+	private String type = "CulvertTechnicalStatusImg";
 }
 
 

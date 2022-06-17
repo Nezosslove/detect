@@ -17,7 +17,7 @@ public interface IReviewUserService extends IBackService<ReviewUser>
 	 * @param busKey 业务id
 	 * @return RecordUser
 	 */
-	ReviewUser getByBusKey(String busKey);
+	ReviewUserVO getByBusKey(String busKey);
 
 	/**
 	 * 获取签名信息
@@ -27,4 +27,12 @@ public interface IReviewUserService extends IBackService<ReviewUser>
 	 * @return com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser
 	 */
 	ReviewUser getByRecordReviewId(String recordReviewId);
+
+	/**
+	 * 获取空数据（用于前端不报错）
+	 * @author houxiaohui
+	 * @date 2022/6/17 13:40
+	 * @return com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUserVO
+	 */
+	ReviewUserVO getDefaultData();
 }
