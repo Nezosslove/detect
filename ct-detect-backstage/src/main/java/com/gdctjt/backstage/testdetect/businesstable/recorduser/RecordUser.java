@@ -1,7 +1,5 @@
 package com.gdctjt.backstage.testdetect.businesstable.recorduser;
 
-import com.alibaba.fastjson.annotation.JSONField;
-import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.gdctjt.backstage.core.entity.BackEntity;
 import com.gdctjt.core.annotation.FieldMetadataAnno;
@@ -13,13 +11,11 @@ import lombok.EqualsAndHashCode;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.SQLDeleteAll;
 import org.hibernate.annotations.Where;
-import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.validation.constraints.NotBlank;
-import java.util.Date;
 
 /**
  * 记录人员签名实体
