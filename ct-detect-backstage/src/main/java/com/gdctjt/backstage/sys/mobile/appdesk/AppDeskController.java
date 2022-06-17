@@ -132,6 +132,7 @@ public class AppDeskController extends BackController<AppDesk>
 		return removeFlag ? toOpSuccess() : toOpFailure();
 	}
 
+	@Ignore
 	@GetMapping(value = "/getAppDeskShow")
 	@ApiOperation(value = "获取app权限默认工作台")
 	public RestResult<Map<String, Object>> getAppDeskShow()
