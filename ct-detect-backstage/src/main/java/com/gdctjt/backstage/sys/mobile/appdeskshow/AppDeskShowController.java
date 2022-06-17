@@ -3,6 +3,7 @@ package com.gdctjt.backstage.sys.mobile.appdeskshow;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.mobile.appdesk.AppDesk;
 import com.gdctjt.backstage.sys.mobile.appdesk.IAppDeskService;
+import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
@@ -41,6 +42,7 @@ public class AppDeskShowController extends BackController<AppDeskShow>
 	private final IAppDeskService appDeskService;
 
 	@PostMapping(value = "/save")
+	@Ignore
 	@ApiOperation(value = "保存或者更新app工作台信息")
 	@ApiImplicitParams({ @ApiImplicitParam(name = "codes", value = "codes", required = false, paramType = "query") })
 	public RestResult<?> save(@NotBlank @RequestParam("codes") String codes)
