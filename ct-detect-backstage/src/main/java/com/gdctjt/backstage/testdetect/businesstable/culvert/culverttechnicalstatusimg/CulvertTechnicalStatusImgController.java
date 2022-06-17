@@ -26,7 +26,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/businesstable/culverttechnicalstatusimg")
 @AllArgsConstructor
-@Api(value = "涵洞技术状况试验检测记录表（附图）", tags = "涵洞技术状况试验检测记录表（附图）")
+@Api(value = "业务-涵洞技术状况试验检测记录表（附图）", tags = "业务-涵洞技术状况试验检测记录表（附图）")
 public class CulvertTechnicalStatusImgController extends BackController<CulvertTechnicalStatusImg>
 {
 	private final ICulvertTechnicalStatusImgService culvertTechnicalStatusImgService;
@@ -73,23 +73,5 @@ public class CulvertTechnicalStatusImgController extends BackController<CulvertT
 		extMap.put("recordUser", recordUser);
 		extMap.put("reviewUser", reviewUser);
 		return toAddEditExt(culvertTechnicalStatus, extMap);
-	}
-
-	@PostMapping(value = "remove")
-	@ApiOperation(value = "删除")
-	@ApiImplicitParams({@ApiImplicitParam(name = "ids", value = "ids", required = true)})
-	public RestResult remove(@NotBlank String ids)
-	{
-		culvertTechnicalStatusImgService.removeByIds(ids);
-		return toOpSuccess();
-	}
-
-	@GetMapping("/recommend")
-	@ApiOperation(value = "自动推荐")
-	@ApiImplicitParams({@ApiImplicitParam(name = "fieldName", value = "字段名称", paramType ="query"),
-			@ApiImplicitParam(name = "search", value = "搜索值", paramType ="query")})
-	public RestResult recommend(@NotBlank String fieldName, String search)
-	{
-		return toList(culvertTechnicalStatusImgService.getRecommend(fieldName,search));
 	}
 }
