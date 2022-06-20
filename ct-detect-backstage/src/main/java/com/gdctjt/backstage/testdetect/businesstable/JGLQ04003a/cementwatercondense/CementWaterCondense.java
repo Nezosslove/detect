@@ -41,7 +41,7 @@ import java.util.Date;
 @SQLDelete(sql = "update bs_tb_cement_water_condense set del_flag= '0' where id=?")
 @SQLDeleteAll(sql = "update bs_tb_cement_water_condense set del_flag= '0' where id=?")
 @Where(clause = "del_flag='1' ")
-@TableMetadataAnno(code = "JGLQ01005a_CementWaterCondense", name = "水泥标准稠度用水量、凝结时间试验检测记录表")
+@TableMetadataAnno(code = "JGLQ04003a", name = "水泥标准稠度用水量、凝结时间试验检测记录表")
 public class CementWaterCondense extends BackEntity
 {
 	@ApiModelProperty(value="试验检测实体id")
