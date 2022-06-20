@@ -100,12 +100,12 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
 		//查询条件：委托日期-开始
 		if (Util.blank.isNotBlank(trustDateStart))
 		{
-			condition.append("trustDate <= '").append(trustDateStart).append("' and ");
+			condition.append("trustDate >= '").append(trustDateStart + " 00:00:00").append("' and ");
 		}
 		//查询条件：委托日期-结束
 		if (Util.blank.isNotBlank(trustDateEnd))
 		{
-			condition.append("trustDate >= '").append(trustDateEnd).append("' and ");
+			condition.append("trustDate <= '").append(trustDateEnd+ " 23:59:59").append("' and ");
 		}
 		//查询条件：所属机构（会与用户能看到的部门的任务登记取交集）
 		if (Util.blank.isNotBlank(searchDeptIds))

@@ -270,6 +270,7 @@ public class UserController extends BackController<User>
 		return RestResult.ok(StringUtils.join(userRoleCodes, ","));
 	}
 
+	@Ignore
 	@PostMapping(value = "getUserTree")
 	@ApiOperation(value = "获取用户树")
 	public RestResult<Map<String, Object>> getUserTree(String userIds)

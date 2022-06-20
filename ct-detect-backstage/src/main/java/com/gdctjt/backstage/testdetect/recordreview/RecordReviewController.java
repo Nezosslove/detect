@@ -77,15 +77,7 @@ public class RecordReviewController extends BackController<RecordReview>
 	{
 		RecordReview recordReview = new RecordReview();
 		recordReview.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_DETECT);
-		Map<String, Object> extMap = new HashMap<>();
-		List<User> users = userService.findByUserNameOrPhone("");
-		List<User> userList = users.stream().map(u ->
-		{
-			u.setPassword("");
-			return u;
-		}).collect(Collectors.toList());
-		extMap.put("userList", userList);
-		return toAddEditExt(recordReview, extMap);
+		return toAddEdit(recordReview);
 	}
 
 	@GetMapping(value = "/getTree")
