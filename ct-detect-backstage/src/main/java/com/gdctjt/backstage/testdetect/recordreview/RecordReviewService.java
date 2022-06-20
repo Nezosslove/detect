@@ -342,10 +342,13 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			ZtreeEntity ztreeEntity = new ZtreeEntity();
 			//获取对应第三层记录表配置ZtreeEntity
 			ZtreeEntity z = chartConfigIdZtreeEntityMap.get(recordChartConfigId);
-			BeanUtils.copyProperties(z, ztreeEntity, "parentId", "parentIds");
-			ztreeEntity.setParentId(timeTwoGradeZtreeEntity.getId());
-			ztreeEntity.setParentIds(timeTwoGradeZtreeEntity.getParentIds() + "," + timeTwoGradeZtreeEntity.getId());
-			childrenList.add(ztreeEntity);
+			if(Util.blank.isNotBlank(z))
+			{
+				BeanUtils.copyProperties(z, ztreeEntity, "parentId", "parentIds");
+				ztreeEntity.setParentId(timeTwoGradeZtreeEntity.getId());
+				ztreeEntity.setParentIds(timeTwoGradeZtreeEntity.getParentIds() + "," + timeTwoGradeZtreeEntity.getId());
+				childrenList.add(ztreeEntity);
+			}
 		}
 		return childrenList;
 	}
@@ -363,10 +366,13 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			ZtreeEntity ztreeEntity = new ZtreeEntity();
 			//获取对应第三层记录表配置ZtreeEntity
 			ZtreeEntity z = chartConfigIdZtreeEntityMap.get(entry.getKey());
-			BeanUtils.copyProperties(z, ztreeEntity, "parentId", "parentIds");
-			ztreeEntity.setParentId(countTwoGradeZtreeEntity.getId());
-			ztreeEntity.setParentIds(countTwoGradeZtreeEntity.getParentIds() + "," + countTwoGradeZtreeEntity.getId());
-			childrenList.add(ztreeEntity);
+			if(Util.blank.isNotBlank(z))
+			{
+				BeanUtils.copyProperties(z, ztreeEntity, "parentId", "parentIds");
+				ztreeEntity.setParentId(countTwoGradeZtreeEntity.getId());
+				ztreeEntity.setParentIds(countTwoGradeZtreeEntity.getParentIds() + "," + countTwoGradeZtreeEntity.getId());
+				childrenList.add(ztreeEntity);
+			}
 		}
 		return childrenList;
 	}
