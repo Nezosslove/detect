@@ -40,6 +40,10 @@ public class RecordReview extends BackEntity
 	@Column(columnDefinition = ("varchar(255) COMMENT '任务登记id'"))
 	private String taskRegisterId;
 
+	@ApiModelProperty(value="工程名称")
+	@Column(columnDefinition = ("varchar(255) COMMENT '工程名称'"))
+	private String projectName;
+
 	@ApiModelProperty(value="记录编号")
 	@Column(columnDefinition = ("varchar(255) COMMENT '记录编号'"))
 	private String recordCode;
@@ -63,7 +67,6 @@ public class RecordReview extends BackEntity
 	private String tableName;
 
 	//前端据此进行跳转到对应的表
-	@NotNull(message = "模板不能为空")
 	@Column(columnDefinition = ("varchar(255) COMMENT '模板'"))
 	@ApiModelProperty(value="模板")
 	private String template;

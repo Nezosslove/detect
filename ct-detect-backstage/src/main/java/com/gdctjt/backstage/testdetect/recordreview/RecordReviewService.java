@@ -382,4 +382,10 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 	{
 		recordReviewRepository.updateStatusById(id, status, Constant.operate.YES);
 	}
+
+	@Override
+	public void removeByTaskRegisterIdIn(List<String> taskRegisterIdList)
+	{
+		recordReviewRepository.removeByTaskRegisterIdIn(taskRegisterIdList);
+	}
 }
