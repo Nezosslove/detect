@@ -44,4 +44,13 @@ public interface RecordReviewRepository extends IBaseRepository<RecordReview, St
 	@Modifying
 	@Query(value = "UPDATE bs_record_review SET `status` = :status WHERE id = :id AND del_flag = :delFlag ", nativeQuery = true)
 	void updateStatusById(@Param("id") String id, @Param("status") String status, @Param("delFlag") String delFlag);
+
+	/**
+	 * 根据任务IdList删除数据
+	 * @author houxiaohui
+	 * @date 2022/6/20 11:47
+	 * @param taskRegisterIdList	任务IdList
+	 * @return void
+	 */
+	void removeByTaskRegisterIdIn(List<String> taskRegisterIdList);
 }

@@ -98,7 +98,7 @@ public class RecordReviewController extends BackController<RecordReview>
 
 	@PostMapping(value = "/save")
 	@ApiOperation(value = "保存")
-	public RestResult save(@RequestBody RecordReview recordReview)
+	public RestResult save(@Validated @RequestBody RecordReview recordReview)
 	{
 		recordReview.setRecordDate(DateUtil.date());
 		if(Util.blank.isBlank(recordReview.getCreateUserId()))

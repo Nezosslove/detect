@@ -38,7 +38,7 @@ import java.util.Date;
 @SQLDelete(sql = "update bs_tb_culvert_technical_status_img set del_flag= '0' where id=?")
 @SQLDeleteAll(sql = "update bs_tb_culvert_technical_status_img set del_flag= '0' where id=?")
 @Where(clause = "del_flag='1' ")
-@TableMetadataAnno(code = "CulvertTechnicalStatus", name = "涵洞技术状况试验检测记录表")
+@TableMetadataAnno(code = "CulvertTechnicalStatusImg", name = "涵洞技术状况试验检测记录表（附图）")
 public class CulvertTechnicalStatusImg extends BackEntity
 {
 	@ApiModelProperty(value="试验检测实体id")
@@ -89,7 +89,7 @@ public class CulvertTechnicalStatusImg extends BackEntity
 	@Length(max = 20)
 	@Column(columnDefinition = ("varchar(100) COMMENT '图片/照片编号'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片/照片编号"})
-	public String photoCode;
+	private String photoCode;
 
 	@ApiModelProperty(value="构件名称")
 	@Length(max = 50)
@@ -125,7 +125,7 @@ public class CulvertTechnicalStatusImg extends BackEntity
 	@ApiModelProperty(value="病害记录页码1")
 	@Length(max = 20)
 	@Column(columnDefinition = ("varchar(50) COMMENT '病害记录页码1'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型页码"})
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害记录页码"})
 	private String diseasePage1;
 
 	@ApiModelProperty(value="构建编号2")
@@ -149,7 +149,7 @@ public class CulvertTechnicalStatusImg extends BackEntity
 	@ApiModelProperty(value="病害记录页码2")
 	@Length(max = 20)
 	@Column(columnDefinition = ("varchar(50) COMMENT '病害记录页码2'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型页码"})
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害记录页码"})
 	private String diseasePage2;
 
 	@ApiModelProperty(value="构建编号3")
@@ -173,7 +173,7 @@ public class CulvertTechnicalStatusImg extends BackEntity
 	@ApiModelProperty(value="病害记录页码3")
 	@Length(max = 20)
 	@Column(columnDefinition = ("varchar(50) COMMENT '病害记录页码3'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型页码"})
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害记录页码"})
 	private String diseasePage3;
 
 	@ApiModelProperty(value="构建编号4")
@@ -197,7 +197,7 @@ public class CulvertTechnicalStatusImg extends BackEntity
 	@ApiModelProperty(value="病害记录页码4")
 	@Length(max = 20)
 	@Column(columnDefinition = ("varchar(50) COMMENT '病害记录页码4'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型页码"})
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害记录页码"})
 	private String diseasePage4;
 
 	@ApiModelProperty(value="示意图1")

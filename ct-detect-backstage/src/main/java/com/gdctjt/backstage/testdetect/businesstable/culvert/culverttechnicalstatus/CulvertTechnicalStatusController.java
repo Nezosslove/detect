@@ -46,7 +46,7 @@ public class CulvertTechnicalStatusController extends BackController<CulvertTech
 		ReviewUserVO reviewUserVO = reviewService.getDefaultData();
 		extMap.put("recordUserVO", recordUserVO);
 		extMap.put("reviewUserVO", reviewUserVO);
-		return toAddEdit(culvertTechnicalStatus);
+		return toAddEditExt(culvertTechnicalStatus, extMap);
 	}
 
 	@PostMapping(value = "save")

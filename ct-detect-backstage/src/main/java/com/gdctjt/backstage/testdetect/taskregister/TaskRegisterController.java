@@ -2,6 +2,7 @@ package com.gdctjt.backstage.testdetect.taskregister;
 
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.dept.IDeptService;
+import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
 import com.gdctjt.backstage.testdetect.taskregisterdept.ITaskRegisterDeptService;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.GridPageInfo;
@@ -38,6 +39,7 @@ public class TaskRegisterController extends BackController<TaskRegister>
 	private final ITaskRegisterService taskRegisterService;
 	private final IDeptService deptService;
 	private final ITaskRegisterDeptService taskRegisterDeptService;
+	private final IRecordReviewService recordReviewService;
 
 	@GetMapping(value = "/listJson")
 	@ApiOperation(value = "列表")
@@ -109,7 +111,9 @@ public class TaskRegisterController extends BackController<TaskRegister>
 	{
 		taskRegisterService.removeByIds(ids);
 		String[] idArr = ids.split(Util.str.COMMA);
-		taskRegisterDeptService.removeByTaskRegisterIdIn(Arrays.asList(idArr));
+		List<String> idList = Arrays.asList(idArr);
+		taskRegisterDeptService.removeByTaskRegisterIdIn(idList);
+		recordReviewService.removeByTaskRegisterIdIn(idList);
 		return toOpSuccess();
 	}
 
