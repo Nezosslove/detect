@@ -15,6 +15,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.*;
@@ -42,7 +43,7 @@ public class WorkbenchController extends BackController<RecordReview>
 	@Ignore
 	@GetMapping(value = "getPersonStatistics")
 	@ApiOperation(value = "我的工作概览-统计")
-	public RestResult getPersonStatistics(String status)
+	public RestResult getPersonStatistics(@RequestParam(value = "status", defaultValue = "") String status)
 	{
 		Date date = Util.date.date();
 		Date weekBegin = Util.date.beginOfWeek(date);
