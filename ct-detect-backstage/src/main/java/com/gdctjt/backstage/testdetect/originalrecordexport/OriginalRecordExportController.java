@@ -2,6 +2,14 @@ package com.gdctjt.backstage.testdetect.originalrecordexport;
 
 import cn.hutool.core.bean.BeanUtil;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.reviseconfig.fieldmetadata.FieldMetadata;
+import com.gdctjt.backstage.reviseconfig.fieldmetadata.IFieldMetadataService;
+import com.gdctjt.backstage.reviseconfig.reviserecord.IReviseRecordService;
+import com.gdctjt.backstage.reviseconfig.reviserecord.ReviseRecord;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
+import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
+import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
 import com.gdctjt.backstage.testdetect.taskregister.TaskRegisterService;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
@@ -18,6 +26,11 @@ import org.springframework.web.bind.annotation.*;
 import springfox.documentation.annotations.ApiIgnore;
 
 import javax.validation.constraints.NotBlank;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * 原始记录导出Controller
@@ -33,6 +46,10 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 {
 	private final IOriginalRecordExportService originalRecordExportService;
 	private final TaskRegisterService taskRegisterService;
+	private final IRecordReviewService recordReviewService;
+	private final IRecordReviewTableService recordReviewTableService;
+	private final IReviseRecordService reviseRecordService;
+	private final IFieldMetadataService fieldMetadataService;
 
 	/**
 	 * @author zhangke
@@ -110,10 +127,67 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 
 	@GetMapping(value = "showReviseRecord")
 	@ApiOperation(value = "查看修改痕迹")
-	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
-	public RestResult<?> showReviseRecord(@NotBlank String id)
+	@ApiImplicitParams({@ApiImplicitParam(name = "taskRegisterId", value = "任务登记id", required = true)})
+	public RestResult<?> showReviseRecord(@NotBlank String taskRegisterId)
 	{
-		return edit(id);
+		List<RecordReview> recordReviewList = recordReviewService.findByTaskRegisterId(taskRegisterId);
+		// 试验检测数据
+		List<String> recordReviewIdList = recordReviewList.stream().map(RecordReview::getId).collect(Collectors.toList());
+		// 中间表数据
+		List<RecordReviewTable> recordReviewTableList = recordReviewTableService.findByRecordReviewIdIn(recordReviewIdList);
+		Map<String, List<RecordReviewTable>> recordReviewTableMap = recordReviewTableList.stream()
+				.collect(Collectors.groupingBy(RecordReviewTable::getRecordReviewId));
+		List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
+		List<String> typeList = recordReviewTableList.stream().map(RecordReviewTable::getType).distinct().collect(Collectors.toList());
+		// 修改痕迹数据
+		List<ReviseRecord> reviseRecordList = reviseRecordService.findByObjIdIn(objIdList);
+		Map<String, ReviseRecord> reviseRecordMap = reviseRecordList.stream()
+				.collect(Collectors.toMap(ReviseRecord::getObjId, ReviseRecord -> ReviseRecord));
+		// 单元格位置数据
+		List<FieldMetadata> fieldMetadataList = fieldMetadataService.findByFieldKeyAndTypeIn("单元格位置", typeList);
+		Map<String, FieldMetadata> fieldMetadataMap = fieldMetadataList.stream()
+				.collect(Collectors.toMap(FieldMetadata::getTypeFieldName, FieldMetadata -> FieldMetadata));
+
+		// 组装数据
+		List<ReviseRecordDTO> dataList = new ArrayList<>();
+		// 按记录编号升序
+		List<RecordReview> sortedRecordReview = recordReviewList.stream().sorted(Comparator.comparing(RecordReview::getRecordCode)).collect(Collectors.toList());
+		for(RecordReview recordReview : sortedRecordReview)
+		{
+			List<ReviseRecordDTO> subDataList = new ArrayList<>();
+			if(recordReviewTableMap.containsKey(recordReview.getId()))
+			{
+				List<RecordReviewTable> recordReviewTableList1 = recordReviewTableMap.get(recordReview.getId());
+				for(RecordReviewTable recordReviewTable : recordReviewTableList1)
+				{
+					ReviseRecordDTO reviseRecordDTO = new ReviseRecordDTO();
+					reviseRecordDTO.setRecordCode(recordReview.getRecordCode());
+					if(reviseRecordMap.containsKey(recordReviewTable.getObjId()))
+					{
+						ReviseRecord reviseRecord = reviseRecordMap.get(recordReviewTable.getObjId());
+						reviseRecordDTO.setReviseDate(reviseRecord.getReviseDate());
+						reviseRecordDTO.setFieldName(reviseRecord.getFieldName());
+						reviseRecordDTO.setReviseBefore(reviseRecord.getReviseBefore());
+						reviseRecordDTO.setReviseAfter(reviseRecord.getReviseAfter());
+						reviseRecordDTO.setReviseUserName(reviseRecord.getReviseUserName());
+						// 单元格位置
+						if(fieldMetadataMap.containsKey(reviseRecord.getType() + "." + reviseRecord.getFieldName()))
+						{
+							FieldMetadata fieldMetadata = fieldMetadataMap.get(reviseRecord.getType() + "." + reviseRecord.getFieldName());
+							reviseRecordDTO.setFieldValue(fieldMetadata.getFieldValue());
+						}
+						// 签名
+
+					}
+					subDataList.add(reviseRecordDTO);
+				}
+				// 按修改时间排序升序
+				subDataList = subDataList.stream().sorted(Comparator.comparing(ReviseRecordDTO::getReviseDate)).collect(Collectors.toList());
+			}
+			dataList.addAll(subDataList);
+		}
+
+		return toShow(dataList);
 	}
 
 	@PostMapping(value = "/feign/getOne")

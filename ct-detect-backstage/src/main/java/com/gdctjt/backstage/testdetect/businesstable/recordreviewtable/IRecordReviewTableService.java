@@ -2,6 +2,8 @@ package com.gdctjt.backstage.testdetect.businesstable.recordreviewtable;
 
 import com.gdctjt.backstage.core.service.IBackService;
 
+import java.util.List;
+
 /**
  * @author houxiaohui
  * @date 2022/6/14 14:44
@@ -18,4 +20,12 @@ public interface IRecordReviewTableService extends IBackService<RecordReviewTabl
      * @return void
      */
     void save(String recordReviewId, String objId, String type);
+
+    /**
+     * 根据试验检测IdList获取中间表数据
+     * @author linjianhui
+     * @date 2022/6/21 09:41
+     * @param recordReviewIdList 试验检测IdList
+     */
+    List<RecordReviewTable> findByRecordReviewIdIn(List<String> recordReviewIdList);
 }

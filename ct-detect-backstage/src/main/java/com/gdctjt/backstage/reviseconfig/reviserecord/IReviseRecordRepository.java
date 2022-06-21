@@ -49,4 +49,12 @@ public interface IReviseRecordRepository extends IBaseRepository<ReviseRecord, S
 	 * @return java.util.List<com.gdctjt.backstage.reviseconfig.reviserecord.ReviseRecord>
 	 */
 	List<ReviseRecord> findByTypeAndObjIdAndDelFlagOrderByReviseDateDesc(String type, String objId, String delFlag);
+
+	/**
+	 * 根据objIdList获取修订数据
+	 * @author linjianhui
+	 * @date 2022/6/21 10:10
+	 */
+	List<ReviseRecord> findByDelFlagAndObjIdIn(String delFlag, List<String> objIdList);
+
 }

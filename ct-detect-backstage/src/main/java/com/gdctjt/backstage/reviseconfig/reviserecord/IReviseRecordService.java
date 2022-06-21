@@ -32,4 +32,11 @@ public interface IReviseRecordService extends IBackService<ReviseRecord>
 	 * @return
 	 */
 	List<ReviseRecord> listReviseRecord(String type, String objId, String fieldName);
+
+	/**
+	 * 根据objIdList获取修订数据
+	 * @author linjianhui
+	 * @date 2022/6/21 10:10
+	 */
+	List<ReviseRecord> findByObjIdIn(List<String> objIdList);
 }

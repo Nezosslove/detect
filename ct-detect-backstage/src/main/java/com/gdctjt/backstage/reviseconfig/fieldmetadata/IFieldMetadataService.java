@@ -65,4 +65,13 @@ public interface IFieldMetadataService extends IBackService<FieldMetadata>
 	 * @return
 	 */
 	public List<FieldMetadata> listByTypeAndFieldName(String type, String fieldName);
+
+	/**
+	 * 根据业务类型/类名获取数据
+	 * @author linjianhui
+	 * @date 2022-06-21 11:53:43
+	 * @param typeList 业务类型/类名
+	 */
+	public List<FieldMetadata> findByFieldKeyAndTypeIn(String fieldKey, List<String> typeList);
+
 }
