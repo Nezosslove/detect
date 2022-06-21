@@ -103,10 +103,10 @@ public class TunnelTechnicalStatusImg extends BackEntity
     @FieldMetadataAnno(keys = {"字段名称"}, values = {"检测日期"})
     private String detectDate;
 
-    @ApiModelProperty(value="构建编号1")
+    @ApiModelProperty(value="构件编号1")
     @Length(max = 50)
-    @Column(columnDefinition = ("varchar(50) COMMENT '构建编号1'"))
-    @FieldMetadataAnno(keys = {"字段名称"}, values = {"构建编号"})
+    @Column(columnDefinition = ("varchar(50) COMMENT '构件编号1'"))
+    @FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号"})
     private String componentCode1;
 
     @ApiModelProperty(value="病害类型1")
@@ -127,10 +127,10 @@ public class TunnelTechnicalStatusImg extends BackEntity
     @FieldMetadataAnno(keys = {"字段名称"}, values = {"病害记录页码"})
     private String diseasePage1;
 
-    @ApiModelProperty(value="构建编号2")
+    @ApiModelProperty(value="构件编号2")
     @Length(max = 50)
-    @Column(columnDefinition = ("varchar(50) COMMENT '构建编号2'"))
-    @FieldMetadataAnno(keys = {"字段名称"}, values = {"构建编号"})
+    @Column(columnDefinition = ("varchar(50) COMMENT '构件编号2'"))
+    @FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号"})
     private String componentCode2;
 
     @ApiModelProperty(value="病害类型2")
@@ -151,10 +151,10 @@ public class TunnelTechnicalStatusImg extends BackEntity
     @FieldMetadataAnno(keys = {"字段名称"}, values = {"病害记录页码"})
     private String diseasePage2;
 
-    @ApiModelProperty(value="构建编号3")
+    @ApiModelProperty(value="构件编号3")
     @Length(max = 50)
-    @Column(columnDefinition = ("varchar(50) COMMENT '构建编号3'"))
-    @FieldMetadataAnno(keys = {"字段名称"}, values = {"构建编号"})
+    @Column(columnDefinition = ("varchar(50) COMMENT '构件编号3'"))
+    @FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号"})
     private String componentCode3;
 
     @ApiModelProperty(value="病害类型3")
@@ -175,10 +175,10 @@ public class TunnelTechnicalStatusImg extends BackEntity
     @FieldMetadataAnno(keys = {"字段名称"}, values = {"病害记录页码"})
     private String diseasePage3;
 
-    @ApiModelProperty(value="构建编号4")
+    @ApiModelProperty(value="构件编号4")
     @Length(max = 50)
-    @Column(columnDefinition = ("varchar(50) COMMENT '构建编号4'"))
-    @FieldMetadataAnno(keys = {"字段名称"}, values = {"构建编号"})
+    @Column(columnDefinition = ("varchar(50) COMMENT '构件编号4'"))
+    @FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号"})
     private String componentCode4;
 
     @ApiModelProperty(value="病害类型4")

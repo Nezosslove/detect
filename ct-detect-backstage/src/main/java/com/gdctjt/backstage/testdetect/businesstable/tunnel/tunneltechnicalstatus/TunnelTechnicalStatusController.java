@@ -8,13 +8,14 @@ import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserServi
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUserVO;
 import com.gdctjt.core.model.RestResult;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import lombok.AllArgsConstructor;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
+import javax.validation.constraints.NotBlank;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -43,6 +44,45 @@ public class TunnelTechnicalStatusController extends BackController<TunnelTechni
         Map<String, Object> extMap = new HashMap<>();
         RecordUserVO recordUserVO = recordService.getDefaultData();
         ReviewUserVO reviewUserVO = reviewService.getDefaultData();
+        extMap.put("recordUserVO", recordUserVO);
+        extMap.put("reviewUserVO", reviewUserVO);
+        return toAddEditExt(tunnelTechnicalStatus, extMap);
+    }
+
+    @PostMapping(value = "save")
+    @ApiOperation(value = "保存")
+    public RestResult save(@Validated @RequestBody TunnelTechnicalStatus tunnelTechnicalStatus)
+    {
+        revise(tunnelTechnicalStatus);
+        //保存中间表数据
+        recordReviewTableService.save(tunnelTechnicalStatus.getRecordReviewId(), tunnelTechnicalStatus.getId(), TunnelTechnicalStatus.class.getSimpleName());
+        // 获取修订信息
+        Map<String, Object> extMap = getEditShowReviseMap(tunnelTechnicalStatus.getId());
+        RecordUserVO recordUserVO = recordService.getByBusKey(tunnelTechnicalStatus.getId());
+        ReviewUserVO reviewUserVO = reviewService.getByBusKey(tunnelTechnicalStatus.getId());
+        extMap.put("recordUserVO", recordUserVO);
+        extMap.put("reviewUserVO", reviewUserVO);
+        return toAddEditExt(tunnelTechnicalStatus, extMap);
+    }
+
+    @GetMapping(value = "show")
+    @ApiOperation(value = "查看")
+    @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
+    public RestResult show(@NotBlank @RequestParam(value = "id") String id)
+    {
+        return edit(id);
+    }
+
+    @GetMapping(value = "edit")
+    @ApiOperation(value = "编辑")
+    @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
+    public RestResult edit(@NotBlank @RequestParam(value = "id") String id)
+    {
+        TunnelTechnicalStatus tunnelTechnicalStatus = tunnelTechnicalStatusService.getOne(id);
+        // 获取修订信息
+        Map<String, Object> extMap = getEditShowReviseMap(id);
+        RecordUserVO recordUserVO = recordService.getByBusKey(id);
+        ReviewUserVO reviewUserVO = reviewService.getByBusKey(id);
         extMap.put("recordUserVO", recordUserVO);
         extMap.put("reviewUserVO", reviewUserVO);
         return toAddEditExt(tunnelTechnicalStatus, extMap);
