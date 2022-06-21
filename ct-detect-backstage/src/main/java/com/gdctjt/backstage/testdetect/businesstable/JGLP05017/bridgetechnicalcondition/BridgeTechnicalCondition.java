@@ -45,7 +45,7 @@ public class BridgeTechnicalCondition extends BackEntity
 	@ApiModelProperty(value="桥梁名称")
 	@Column(columnDefinition = ("varchar(255) COMMENT '桥梁名称'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"桥梁名称"})
-	private String deptName;
+	private String bridgeName;
 
 	@ApiModelProperty(value="路线名称")
 	@Column(columnDefinition = ("varchar(255) COMMENT '路线名称'"))
