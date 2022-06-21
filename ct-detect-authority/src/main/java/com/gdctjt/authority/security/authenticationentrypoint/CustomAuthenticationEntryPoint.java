@@ -35,14 +35,7 @@ public class CustomAuthenticationEntryPoint extends LoginUrlAuthenticationEntryP
 		System.err.println(authException.getClass());
 		System.err.println(authException.getLocalizedMessage());
 		RestResult<String> restResult = null;
-		if(authException.getLocalizedMessage().equals(RestCode.INVALID_TOKEN.getMessage()))
-		{
-			restResult = RestResult.failure(RestCode.INVALID_TOKEN);
-		}
-		else
-		{
-			restResult = RestResult.failure(RestCode.LOGIN_FAILURE);
-		}
+		restResult = RestResult.failure(RestCode.INVALID_TOKEN);
     	String json = new Gson().toJson(restResult);
     	response.setContentType("application/json");
 		response.setCharacterEncoding("UTF-8");
