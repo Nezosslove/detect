@@ -79,4 +79,13 @@ public interface IFieldMetadataRepository extends IBaseRepository<FieldMetadata,
 	 */
 	@Query(value="select new map(fieldName as fieldName, defaultValue as defaultValue) from FieldMetadata where type=:type and delFlag=:delFlag and defaultValue is not null")
 	List<Map<String, Object>> getFieldNameAndDefaultValueMap(@Param("type") String type, @Param("delFlag") String delFlag);
+
+	/**
+	 * 根据业务类型/类名、字段标识Key获取数据
+	 * @author linjianhui
+	 * @date 2022-06-21 11:53:43
+	 * @param typeList 业务类型/类名
+	 */
+	List<FieldMetadata> findByDelFlagAndFieldKeyAndTypeIn(String delFlag, String fieldKey, List<String> typeList);
+
 }

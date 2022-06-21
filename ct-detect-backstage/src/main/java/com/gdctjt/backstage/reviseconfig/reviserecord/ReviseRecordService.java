@@ -38,4 +38,10 @@ public class ReviseRecordService extends BackService<ReviseRecord> implements IR
 		return this.reviseRecordRepository.findByTypeAndObjIdAndFieldNameAndDelFlagOrderByReviseDateDesc(type, objId, fieldName, Constant.entity.YES);
 	}
 
+	@Override
+	public List<ReviseRecord> findByObjIdIn(List<String> objIdList)
+	{
+		return this.reviseRecordRepository.findByDelFlagAndObjIdIn(Constant.entity.YES, objIdList);
+	}
+
 }

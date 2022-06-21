@@ -388,4 +388,11 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 	{
 		recordReviewRepository.removeByTaskRegisterIdIn(taskRegisterIdList);
 	}
+
+	@Override
+	public List<RecordReview> findByTaskRegisterId(String taskRegisterId)
+	{
+		return recordReviewRepository.findByTaskRegisterId(taskRegisterId);
+	}
+
 }

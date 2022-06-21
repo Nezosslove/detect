@@ -81,4 +81,10 @@ public class FieldMetadataService extends BackService<FieldMetadata> implements 
 		return this.fieldMetadataRepository.findByTypeAndFieldNameAndDelFlagOrderBySortOrderAsc(type, fieldName, Constant.entity.YES);
 	}
 
+	@Override
+	public List<FieldMetadata> findByFieldKeyAndTypeIn(String fieldKey, List<String> typeList)
+	{
+		return this.fieldMetadataRepository.findByDelFlagAndFieldKeyAndTypeIn(Constant.entity.YES, fieldKey, typeList);
+	}
+
 }
