@@ -2,10 +2,8 @@ package com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalc
 
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
-import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
-import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUserVO;
 import com.gdctjt.core.model.RestResult;
 import io.swagger.annotations.Api;
