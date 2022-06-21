@@ -1,14 +1,9 @@
 package com.gdctjt.backstage.testdetect.businesstable.JGLP02005c.bridgetechnicalconditionschedule;
 
 import com.gdctjt.backstage.core.controller.BackController;
-import com.gdctjt.backstage.testdetect.businesstable.JGLP02005c.bridgetechnicalconditionscheduledata.BridgeTechnicalConditionScheduleData;
-import com.gdctjt.backstage.testdetect.businesstable.JGLQ01005a.soillimitmoisture.ISoilLimitMoistureService;
-import com.gdctjt.backstage.testdetect.businesstable.JGLQ01005a.soillimitmoisture.SoilLimitMoisture;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
-import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
-import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUserVO;
 import com.gdctjt.core.model.RestResult;
 import io.swagger.annotations.Api;
@@ -20,7 +15,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
-import java.util.List;
 import java.util.Map;
 
 /**

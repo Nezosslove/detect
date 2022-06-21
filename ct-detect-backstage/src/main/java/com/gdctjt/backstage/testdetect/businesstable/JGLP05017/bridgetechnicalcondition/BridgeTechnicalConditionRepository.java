@@ -1,6 +1,5 @@
 package com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition;
 
-import com.gdctjt.backstage.testdetect.businesstable.JGLP02005c.bridgetechnicalconditionschedule.BridgeTechnicalConditionSchedule;
 import com.gdctjt.core.repository.IBaseRepository;
 import org.springframework.stereotype.Repository;
 
