@@ -1,6 +1,8 @@
 package com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition;
 
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatusimg.CulvertTechnicalStatusImg;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
@@ -34,6 +36,7 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 	private final IBridgeTechnicalConditionService bridgeTechnicalConditionService;
 	private final IRecordUserService recordService;
 	private final IReviewUserService reviewService;
+	private final IRecordReviewTableService recordReviewTableService;
 
 	@GetMapping(value = "add")
 	@ApiOperation(value = "新增")
@@ -49,6 +52,8 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 	public RestResult save(@Validated @RequestBody BridgeTechnicalCondition bridgeTechnicalCondition)
 	{
 		revise(bridgeTechnicalCondition);
+		//保存中间表数据
+		recordReviewTableService.save(bridgeTechnicalCondition.getRecordReviewId(), bridgeTechnicalCondition.getId(), BridgeTechnicalCondition.class.getSimpleName());
 		// 获取修订信息
 		Map<String, Object> extMap = getEditShowReviseMap(bridgeTechnicalCondition.getId());
 		return toAddEditExt(bridgeTechnicalCondition, extMap);
