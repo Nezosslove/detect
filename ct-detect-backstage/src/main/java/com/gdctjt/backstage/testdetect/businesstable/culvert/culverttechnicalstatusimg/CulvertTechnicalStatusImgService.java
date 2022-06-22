@@ -23,7 +23,7 @@ public class CulvertTechnicalStatusImgService extends BackService<CulvertTechnic
     {
         List<String> fieldNameList = new ArrayList<>();
         String filed = fieldName.replaceAll("[\\d]+", "");
-        for (int i = 1;  i <= 4; i++)
+        for (int i = 1; i <= 4; i++)
         {
             fieldNameList.add(filed + i);
         }

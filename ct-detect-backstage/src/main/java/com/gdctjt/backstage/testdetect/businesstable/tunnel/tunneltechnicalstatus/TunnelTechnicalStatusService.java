@@ -22,7 +22,7 @@ public class TunnelTechnicalStatusService extends BackService<TunnelTechnicalSta
     {
         List<String> fieldNameList = new ArrayList<>();
         String filed = fieldName.replaceAll("[\\d]+", "");
-        for (int i = 1;  i <= 17; i++)
+        for (int i = 1; i <= 17; i++)
         {
             fieldNameList.add(filed + i);
         }

@@ -24,7 +24,7 @@ public class SoilLimitMoistureService extends BackService<SoilLimitMoisture> imp
         List<String> fieldNameList = new ArrayList<>();
         String filed1 = "boxNumberFirst";
         String filed2 = "boxNumberSecond";
-        for (int i = 1;  i <= 6; i++)
+        for (int i = 1; i <= 6; i++)
         {
             fieldNameList.add(filed1 + i);
             fieldNameList.add(filed2 + i);

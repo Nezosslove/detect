@@ -95,10 +95,10 @@ public class CulvertTechnicalStatus extends BackEntity
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"仪器名称及编号"})
 	private String instrumentCode;
 
-	@ApiModelProperty(value="检查环境")
+	@ApiModelProperty(value="检测环境")
 	@Length(max = 20)
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"检查环境"})
-	@Column(columnDefinition = ("varchar(20) COMMENT '检查环境'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"检测环境"})
+	@Column(columnDefinition = ("varchar(20) COMMENT '检测环境'"))
 	private String detectInstrument;
 
 	@ApiModelProperty(value="检测依据")
