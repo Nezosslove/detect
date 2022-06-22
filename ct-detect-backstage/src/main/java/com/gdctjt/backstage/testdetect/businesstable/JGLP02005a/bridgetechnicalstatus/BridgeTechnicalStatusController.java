@@ -1,0 +1,91 @@
+package com.gdctjt.backstage.testdetect.businesstable.JGLP02005a.bridgetechnicalstatus;
+
+import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus.CulvertTechnicalStatus;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
+import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
+import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
+import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
+import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUserVO;
+import com.gdctjt.core.model.RestResult;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiImplicitParams;
+import io.swagger.annotations.ApiOperation;
+import lombok.AllArgsConstructor;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+import javax.validation.constraints.NotBlank;
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * @author houxiaohui
+ * @date 2022/6/21 14:18
+ */
+@Validated
+@RestController
+@RequestMapping("/businesstable/bridgetechnicalstatus")
+@AllArgsConstructor
+@Api(value = "业务-JGLP02005a桥梁技术状况试验检测记录表", tags = "业务-JGLP02005a桥梁技术状况试验检测记录表")
+public class BridgeTechnicalStatusController extends BackController<BridgeTechnicalStatus>
+{
+    private final IRecordUserService recordService;
+    private final IReviewUserService reviewService;
+    private final IRecordReviewTableService recordReviewTableService;
+    private final IBridgeTechnicalStatusService bridgeTechnicalStatusService;
+
+    @GetMapping(value = "add")
+    @ApiOperation(value = "新增")
+    public RestResult add()
+    {
+        // 处理默认值信息
+        BridgeTechnicalStatus bridgeTechnicalStatus = getDefaultValueEntity();
+        Map<String, Object> extMap = new HashMap<>();
+        RecordUserVO recordUserVO = recordService.getDefaultData();
+        ReviewUserVO reviewUserVO = reviewService.getDefaultData();
+        extMap.put("recordUserVO", recordUserVO);
+        extMap.put("reviewUserVO", reviewUserVO);
+        return toAddEditExt(bridgeTechnicalStatus, extMap);
+    }
+
+    @PostMapping(value = "save")
+    @ApiOperation(value = "保存")
+    public RestResult save(@Validated @RequestBody BridgeTechnicalStatus bridgeTechnicalStatus)
+    {
+        revise(bridgeTechnicalStatus);
+        //保存中间表数据
+        recordReviewTableService.save(bridgeTechnicalStatus.getRecordReviewId(), bridgeTechnicalStatus.getId(), BridgeTechnicalStatus.class.getSimpleName());
+        // 获取修订信息
+        Map<String, Object> extMap = getEditShowReviseMap(bridgeTechnicalStatus.getId());
+        RecordUserVO recordUserVO = recordService.getByBusKey(bridgeTechnicalStatus.getId());
+        ReviewUserVO reviewUserVO = reviewService.getByBusKey(bridgeTechnicalStatus.getId());
+        extMap.put("recordUserVO", recordUserVO);
+        extMap.put("reviewUserVO", reviewUserVO);
+        return toAddEditExt(bridgeTechnicalStatus, extMap);
+    }
+
+    @GetMapping(value = "show")
+    @ApiOperation(value = "查看")
+    @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
+    public RestResult show(@NotBlank @RequestParam(value = "id") String id)
+    {
+        return edit(id);
+    }
+
+    @GetMapping(value = "edit")
+    @ApiOperation(value = "编辑")
+    @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
+    public RestResult edit(@NotBlank @RequestParam(value = "id") String id)
+    {
+        BridgeTechnicalStatus bridgeTechnicalStatus = bridgeTechnicalStatusService.getOne(id);
+        // 获取修订信息
+        Map<String, Object> extMap = getEditShowReviseMap(id);
+        RecordUserVO recordUserVO = recordService.getByBusKey(id);
+        ReviewUserVO reviewUserVO = reviewService.getByBusKey(id);
+        extMap.put("recordUserVO", recordUserVO);
+        extMap.put("reviewUserVO", reviewUserVO);
+        return toAddEditExt(bridgeTechnicalStatus, extMap);
+    }
+}
