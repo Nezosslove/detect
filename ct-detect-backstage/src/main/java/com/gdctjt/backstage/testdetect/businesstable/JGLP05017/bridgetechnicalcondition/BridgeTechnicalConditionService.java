@@ -1,8 +1,12 @@
 package com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition;
 
 import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * JGLP05017桥梁技术状况试验检测记录表
@@ -13,5 +17,26 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class BridgeTechnicalConditionService extends BackService<BridgeTechnicalCondition> implements IBridgeTechnicalConditionService
 {
+    //获取前缀相同所有字段名称
+    @Override
+    public List<String> generateFieldNameList(String fieldName)
+    {
+        List<String> fieldNameList = new ArrayList<>();
+        String filed = fieldName.replaceAll("[\\d]+", "");
+        for (int i = 1;  i <= 4; i++)
+        {
+            fieldNameList.add(filed + i);
+        }
+        return fieldNameList;
+    }
 
+    @Override
+    public boolean checkFieldName(String fieldName)
+    {
+        return (Util.str.startWith(fieldName, "componentName") || Util.str.startWith(fieldName, "componentNo") ||
+                Util.str.startWith(fieldName, "diseaseType")|| Util.str.startWith(fieldName, "position")||
+                Util.str.startWith(fieldName, "area")|| Util.str.startWith(fieldName, "length")||
+                Util.str.startWith(fieldName, "width")|| Util.str.startWith(fieldName, "photoNo")||
+                Util.str.startWith(fieldName, "pictureNo"));
+    }
 }

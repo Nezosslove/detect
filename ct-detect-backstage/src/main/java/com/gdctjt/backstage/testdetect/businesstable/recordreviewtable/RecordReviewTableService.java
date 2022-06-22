@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.lang.reflect.UndeclaredThrowableException;
+import java.util.List;
 
 /**
  * @author houxiaohui
@@ -46,5 +47,10 @@ public class RecordReviewTableService extends BackService<RecordReviewTable> imp
                 }
             }
         }
+    }
+
+    public List<RecordReviewTable> findByRecordReviewIdIn(List<String> recordReviewIdList)
+    {
+        return recordReviewTableRepository.findByRecordReviewIdIn(recordReviewIdList);
     }
 }

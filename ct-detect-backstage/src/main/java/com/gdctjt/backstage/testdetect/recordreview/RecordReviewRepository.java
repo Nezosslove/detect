@@ -53,4 +53,12 @@ public interface RecordReviewRepository extends IBaseRepository<RecordReview, St
 	 * @return void
 	 */
 	void removeByTaskRegisterIdIn(List<String> taskRegisterIdList);
+
+	/**
+	 * 根据任务Id获取数据
+	 * @author linjianhui
+	 * @date 2022/6/21 09:29
+	 * @param taskRegisterId	任务Id
+	 */
+	List<RecordReview> findByTaskRegisterId(String taskRegisterId);
 }

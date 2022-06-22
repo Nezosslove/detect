@@ -83,4 +83,13 @@ public interface IRecordReviewService extends IBackService<RecordReview>
 	 * @return void
 	 */
 	void removeByTaskRegisterIdIn(List<String> taskRegisterIdList);
+
+	/**
+	 * 根据任务Id获取列表
+	 * @author linjianhui
+	 * @date 2022/6/21 09:29
+	 * @param taskRegisterId	任务Id
+	 * @return List<RecordReview>
+	 */
+	List<RecordReview> findByTaskRegisterId(String taskRegisterId);
 }

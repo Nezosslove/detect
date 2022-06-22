@@ -43,32 +43,32 @@ public class BridgeTechnicalCondition extends BackEntity
 	private String recordReviewId;
 
 	@ApiModelProperty(value="桥梁名称")
-	@Column(columnDefinition = ("varchar(255) COMMENT '桥梁名称'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '桥梁名称'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"桥梁名称"})
-	private String deptName;
+	private String bridgeName;
 
 	@ApiModelProperty(value="路线名称")
-	@Column(columnDefinition = ("varchar(255) COMMENT '路线名称'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '路线名称'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"路线名称"})
 	private String routeName;
 
 	@ApiModelProperty(value="委托/任务编号")
-	@Column(columnDefinition = ("varchar(255) COMMENT '委托/任务编号'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '委托/任务编号'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"委托/任务编号"})
 	private String taskNumber;
 
 	@ApiModelProperty(value="仪器名称及编号")
-	@Column(columnDefinition = ("varchar(255) COMMENT '仪器名称及编号'"))
+	@Column(columnDefinition = ("varchar(100) COMMENT '仪器名称及编号'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"仪器名称及编号"})
 	private String instrumentName;
 
 	@ApiModelProperty(value="检测环境")
-	@Column(columnDefinition = ("varchar(255) COMMENT '检测环境'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '检测环境'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"检测环境"})
 	private String detectEnvironment;
 
 	@ApiModelProperty(value="检测依据")
-	@Column(columnDefinition = ("varchar(255) COMMENT '检测依据'"))
+	@Column(columnDefinition = ("varchar(100) COMMENT '检测依据'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"检测依据"})
 	private String detectBasis;
 
@@ -80,322 +80,322 @@ public class BridgeTechnicalCondition extends BackEntity
 
 
 	@ApiModelProperty(value="构件名称第1行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件名称第1行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件名称第1行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件名称第1行"})
 	private String componentName1;
 
 	@ApiModelProperty(value="构件名称第2行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件名称第2行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件名称第2行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件名称第2行"})
 	private String componentName2;
 
 	@ApiModelProperty(value="构件名称第3行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件名称第3行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件名称第3行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件名称第3行"})
 	private String componentName3;
 
 	@ApiModelProperty(value="构件名称第4行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件名称第4行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件名称第4行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件名称第4行"})
 	private String componentName4;
 
 	@ApiModelProperty(value="构件名称第5行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件名称第5行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件名称第5行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件名称第5行"})
 	private String componentName5;
 
 	@ApiModelProperty(value="构件名称第6行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件名称第6行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件名称第6行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件名称第6行"})
 	private String componentName6;
 
 	@ApiModelProperty(value="构件名称第7行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件名称第7行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件名称第7行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件名称第7行"})
 	private String componentName7;
 
 	@ApiModelProperty(value="构件名称第8行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件名称第8行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件名称第8行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件名称第8行"})
 	private String componentName8;
 
 	@ApiModelProperty(value="构件名称第9行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件名称第9行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件名称第9行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件名称第9行"})
 	private String componentName9;
 
 	@ApiModelProperty(value="构件名称第10行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件名称第10行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件名称第10行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件名称第10行"})
 	private String componentName10;
 
 	@ApiModelProperty(value="构件名称第11行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件名称第11行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件名称第11行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件名称第11行"})
 	private String componentName11;
 
 	@ApiModelProperty(value="构件名称第12行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件名称第12行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件名称第12行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件名称第12行"})
 	private String componentName12;
 
 	@ApiModelProperty(value="构件名称第13行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件名称第13行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件名称第13行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件名称第13行"})
 	private String componentName13;
 
 	@ApiModelProperty(value="构件名称第14行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件名称第14行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件名称第14行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件名称第14行"})
 	private String componentName14;
 
 	@ApiModelProperty(value="构件名称第15行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件名称第15行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件名称第15行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件名称第15行"})
 	private String componentName15;
 
 	@ApiModelProperty(value="构件名称第16行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件名称第16行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件名称第16行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件名称第16行"})
 	private String componentName16;
 
 	@ApiModelProperty(value="构件编号第1行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件编号第1行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件编号第1行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号第1行"})
 	private String componentNo1;
 
 	@ApiModelProperty(value="构件编号第2行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件编号第2行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件编号第2行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号第2行"})
 	private String componentNo2;
 
 	@ApiModelProperty(value="构件编号第3行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件编号第3行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件编号第3行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号第3行"})
 	private String componentNo3;
 
 	@ApiModelProperty(value="构件编号第4行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件编号第4行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件编号第4行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号第4行"})
 	private String componentNo4;
 
 	@ApiModelProperty(value="构件编号第5行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件编号第5行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件编号第5行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号第5行"})
 	private String componentNo5;
 
 	@ApiModelProperty(value="构件编号第6行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件编号第6行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件编号第6行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号第6行"})
 	private String componentNo6;
 
 	@ApiModelProperty(value="构件编号第7行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件编号第7行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件编号第7行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号第7行"})
 	private String componentNo7;
 
 	@ApiModelProperty(value="构件编号第8行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件编号第8行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件编号第8行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号第8行"})
 	private String componentNo8;
 
 	@ApiModelProperty(value="构件编号第9行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件编号第9行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件编号第9行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号第9行"})
 	private String componentNo9;
 
 	@ApiModelProperty(value="构件编号第10行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件编号第10行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件编号第10行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号第10行"})
 	private String componentNo10;
 
 	@ApiModelProperty(value="构件编号第11行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件编号第11行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件编号第11行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号第11行"})
 	private String componentNo11;
 
 	@ApiModelProperty(value="构件编号第12行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件编号第12行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件编号第12行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号第12行"})
 	private String componentNo12;
 
 	@ApiModelProperty(value="构件编号第13行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件编号第13行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件编号第13行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号第13行"})
 	private String componentNo13;
 
 	@ApiModelProperty(value="构件编号第14行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件编号第14行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件编号第14行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号第14行"})
 	private String componentNo14;
 
 	@ApiModelProperty(value="构件编号第15行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件编号第15行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件编号第15行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号第15行"})
 	private String componentNo15;
 
 	@ApiModelProperty(value="构件编号第16行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '构件编号第16行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '构件编号第16行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号第16行"})
 	private String componentNo16;
 
 	@ApiModelProperty(value="病害类型第1行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '病害类型第1行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第1行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第1行"})
 	private String diseaseType1;
 
 	@ApiModelProperty(value="病害类型第2行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '病害类型第2行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第2行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第2行"})
 	private String diseaseType2;
 
 	@ApiModelProperty(value="病害类型第3行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '病害类型第3行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第3行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第3行"})
 	private String diseaseType3;
 
 	@ApiModelProperty(value="病害类型第4行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '病害类型第4行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第4行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第4行"})
 	private String diseaseType4;
 
 	@ApiModelProperty(value="病害类型第5行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '病害类型第5行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第5行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第5行"})
 	private String diseaseType5;
 
 	@ApiModelProperty(value="病害类型第6行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '病害类型第6行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第6行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第6行"})
 	private String diseaseType6;
 
 	@ApiModelProperty(value="病害类型第7行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '病害类型第7行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第7行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第7行"})
 	private String diseaseType7;
 
 	@ApiModelProperty(value="病害类型第8行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '病害类型第8行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第8行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第8行"})
 	private String diseaseType8;
 
 	@ApiModelProperty(value="病害类型第9行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '病害类型第9行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第9行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第9行"})
 	private String diseaseType9;
 
 	@ApiModelProperty(value="病害类型第10行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '病害类型第10行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第10行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第10行"})
 	private String diseaseType10;
 
 	@ApiModelProperty(value="病害类型第11行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '病害类型第11行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第11行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第11行"})
 	private String diseaseType11;
 
 	@ApiModelProperty(value="病害类型第12行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '病害类型第12行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第12行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第12行"})
 	private String diseaseType12;
 
 	@ApiModelProperty(value="病害类型第13行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '病害类型第13行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第13行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第13行"})
 	private String diseaseType13;
 
 	@ApiModelProperty(value="病害类型第14行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '病害类型第14行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第14行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第14行"})
 	private String diseaseType14;
 
 	@ApiModelProperty(value="病害类型第15行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '病害类型第15行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第15行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第15行"})
 	private String diseaseType15;
 
 	@ApiModelProperty(value="病害类型第16行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '病害类型第16行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '病害类型第16行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型第16行"})
 	private String diseaseType16;
 
 	@ApiModelProperty(value="位置第1行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '位置第1行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第1行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第1行"})
 	private String position1;
 
 	@ApiModelProperty(value="位置第2行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '位置第2行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第2行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第2行"})
 	private String position2;
 
 	@ApiModelProperty(value="位置第3行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '位置第3行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第3行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第3行"})
 	private String position3;
 
 	@ApiModelProperty(value="位置第4行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '位置第4行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第4行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第4行"})
 	private String position4;
 
 	@ApiModelProperty(value="位置第5行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '位置第5行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第5行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第5行"})
 	private String position5;
 
 	@ApiModelProperty(value="位置第6行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '位置第6行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第6行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第6行"})
 	private String position6;
 
 	@ApiModelProperty(value="位置第7行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '位置第7行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第7行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第7行"})
 	private String position7;
 
 	@ApiModelProperty(value="位置第8行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '位置第8行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第8行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第8行"})
 	private String position8;
 
 	@ApiModelProperty(value="位置第9行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '位置第9行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第9行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第9行"})
 	private String position9;
 
 	@ApiModelProperty(value="位置第10行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '位置第10行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第10行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第10行"})
 	private String position10;
 
 	@ApiModelProperty(value="位置第11行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '位置第11行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第11行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第11行"})
 	private String position11;
 
 	@ApiModelProperty(value="位置第12行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '位置第12行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第12行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第12行"})
 	private String position12;
 
 	@ApiModelProperty(value="位置第13行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '位置第13行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第13行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第13行"})
 	private String position13;
 
 	@ApiModelProperty(value="位置第14行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '位置第14行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第14行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第14行"})
 	private String position14;
 
 	@ApiModelProperty(value="位置第15行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '位置第15行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第15行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第15行"})
 	private String position15;
 
 	@ApiModelProperty(value="位置第16行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '位置第16行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '位置第16行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"位置第16行"})
 	private String position16;
 
@@ -688,162 +688,162 @@ public class BridgeTechnicalCondition extends BackEntity
 	private BigDecimal width16;
 
 	@ApiModelProperty(value="照片编号第1行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '照片编号第1行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第1行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第1行"})
 	private String photoNo1;
 
 	@ApiModelProperty(value="照片编号第2行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '照片编号第2行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第2行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第2行"})
 	private String photoNo2;
 
 	@ApiModelProperty(value="照片编号第3行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '照片编号第3行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第3行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第3行"})
 	private String photoNo3;
 
 	@ApiModelProperty(value="照片编号第4行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '照片编号第4行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第4行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第4行"})
 	private String photoNo4;
 
 	@ApiModelProperty(value="照片编号第5行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '照片编号第5行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第5行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第5行"})
 	private String photoNo5;
 
 	@ApiModelProperty(value="照片编号第6行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '照片编号第6行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第6行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第6行"})
 	private String photoNo6;
 
 	@ApiModelProperty(value="照片编号第7行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '照片编号第7行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第7行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第7行"})
 	private String photoNo7;
 
 	@ApiModelProperty(value="照片编号第8行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '照片编号第8行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第8行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第8行"})
 	private String photoNo8;
 
 	@ApiModelProperty(value="照片编号第9行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '照片编号第9行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第9行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第9行"})
 	private String photoNo9;
 
 	@ApiModelProperty(value="照片编号第10行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '照片编号第10行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第10行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第10行"})
 	private String photoNo10;
 
 	@ApiModelProperty(value="照片编号第11行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '照片编号第11行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第11行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第11行"})
 	private String photoNo11;
 
 	@ApiModelProperty(value="照片编号第12行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '照片编号第12行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第12行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第12行"})
 	private String photoNo12;
 
 	@ApiModelProperty(value="照片编号第13行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '照片编号第13行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第13行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第13行"})
 	private String photoNo13;
 
 	@ApiModelProperty(value="照片编号第14行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '照片编号第14行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第14行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第14行"})
 	private String photoNo14;
 
 	@ApiModelProperty(value="照片编号第15行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '照片编号第15行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第15行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第15行"})
 	private String photoNo15;
 
 	@ApiModelProperty(value="照片编号第16行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '照片编号第16行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '照片编号第16行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片编号第16行"})
 	private String photoNo16;
 
 	@ApiModelProperty(value="图片编号第1行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '图片编号第1行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第1行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第1行"})
 	private String pictureNo1;
 
 	@ApiModelProperty(value="图片编号第2行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '图片编号第2行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第2行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第2行"})
 	private String pictureNo2;
 
 	@ApiModelProperty(value="图片编号第3行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '图片编号第3行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第3行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第3行"})
 	private String pictureNo3;
 
 	@ApiModelProperty(value="图片编号第4行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '图片编号第4行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第4行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第4行"})
 	private String pictureNo4;
 
 	@ApiModelProperty(value="图片编号第5行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '图片编号第5行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第5行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第5行"})
 	private String pictureNo5;
 
 	@ApiModelProperty(value="图片编号第6行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '图片编号第6行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第6行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第6行"})
 	private String pictureNo6;
 
 	@ApiModelProperty(value="图片编号第7行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '图片编号第7行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第7行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第7行"})
 	private String pictureNo7;
 
 	@ApiModelProperty(value="图片编号第8行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '图片编号第8行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第8行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第8行"})
 	private String pictureNo8;
 
 	@ApiModelProperty(value="图片编号第9行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '图片编号第9行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第9行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第9行"})
 	private String pictureNo9;
 
 	@ApiModelProperty(value="图片编号第10行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '图片编号第10行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第10行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第10行"})
 	private String pictureNo10;
 
 	@ApiModelProperty(value="图片编号第11行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '图片编号第11行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第11行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第11行"})
 	private String pictureNo11;
 
 	@ApiModelProperty(value="图片编号第12行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '图片编号第12行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第12行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第12行"})
 	private String pictureNo12;
 
 	@ApiModelProperty(value="图片编号第13行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '图片编号第13行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第13行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第13行"})
 	private String pictureNo13;
 
 	@ApiModelProperty(value="图片编号第14行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '图片编号第14行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第14行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第14行"})
 	private String pictureNo14;
 
 	@ApiModelProperty(value="图片编号第15行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '图片编号第15行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第15行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第15行"})
 	private String pictureNo15;
 
 	@ApiModelProperty(value="图片编号第16行")
-	@Column(columnDefinition = ("varchar(255) COMMENT '图片编号第16行'"))
+	@Column(columnDefinition = ("varchar(50) COMMENT '图片编号第16行'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第16行"})
 	private String pictureNo16;
 
