@@ -3,9 +3,10 @@ package com.gdctjt.backstage.testdetect.businesstable.JGLP02005c.bridgetechnical
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.gdctjt.backstage.core.entity.BackEntity;
+
 import com.gdctjt.core.annotation.FieldMetadataAnno;
 import com.gdctjt.core.annotation.TableMetadataAnno;
+import com.gdctjt.core.model.BackEntity;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
