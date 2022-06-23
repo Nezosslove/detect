@@ -40,6 +40,16 @@ public class BridgeTechnicalConditionSchedule extends BackEntity
 	@Column(columnDefinition = ("varchar(64) COMMENT '试验检测实体id'"))
 	private String recordReviewId;
 
+	@ApiModelProperty(value="检测单位")
+	@Column(columnDefinition = ("varchar(255) COMMENT '检测单位'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"检测单位"})
+	private String deptName;
+
+	@ApiModelProperty(value="记录编号")
+	@Column(columnDefinition = ("varchar(255) COMMENT '记录编号'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"记录编号"})
+	private String recordCode;
+
 	@ApiModelProperty(value="桥梁名称")
 	@Column(columnDefinition = ("varchar(255) COMMENT '桥梁名称'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"桥梁名称"})
@@ -175,6 +185,28 @@ public class BridgeTechnicalConditionSchedule extends BackEntity
 	@Column(columnDefinition = ("text COMMENT '病害记录页码4'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害记录页码4"})
 	private String diseasePage4;
+
+	@ApiModelProperty(value="检测")
+	@Column(columnDefinition = ("varchar(50) COMMENT '检测'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"检测"})
+	private String detection;
+
+	@ApiModelProperty(value="记录")
+	@Column(columnDefinition = ("varchar(50) COMMENT '记录'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"记录"})
+	private String record;
+
+	@ApiModelProperty(value="复核")
+	@Column(columnDefinition = ("varchar(50) COMMENT '复核'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"复核"})
+	private String review;
+
+	@ApiModelProperty(value="记录日期")
+	@JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
+	@JSONField(format="yyyy-MM-dd")
+	@Column(columnDefinition = ("datetime COMMENT '记录日期'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"日期"})
+	private Date recordDate;
 }
 
 
