@@ -1,7 +1,7 @@
 package com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.gdctjt.backstage.core.entity.BackEntity;
+import com.gdctjt.core.model.BackEntity;
 import com.gdctjt.core.model.ZtreeEntity;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
