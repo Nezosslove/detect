@@ -1,9 +1,9 @@
 package com.gdctjt.feign.upload.minio;
 
-import cn.com.chengtech.core.constant.Constant;
-import cn.com.chengtech.feign.common.vo.BaseSortEntityVO;
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.gdctjt.core.constants.Constant;
+import com.gdctjt.feign.common.vo.BaseSortEntityVO;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
