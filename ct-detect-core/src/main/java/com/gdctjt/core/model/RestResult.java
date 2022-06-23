@@ -75,7 +75,7 @@ public class RestResult<T> implements Serializable
 		this.msg = msg;
 	}
 
-	public Object getData()
+	public T getData()
 	{
 		return data;
 	}

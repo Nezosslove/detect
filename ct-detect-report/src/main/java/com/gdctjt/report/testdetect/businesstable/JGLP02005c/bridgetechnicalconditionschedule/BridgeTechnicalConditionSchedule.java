@@ -1,0 +1,214 @@
+package com.gdctjt.report.testdetect.businesstable.JGLP02005c.bridgetechnicalconditionschedule;
+
+import com.alibaba.fastjson.annotation.JSONField;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.gdctjt.core.annotation.FieldMetadataAnno;
+import com.gdctjt.core.annotation.TableMetadataAnno;
+import com.gdctjt.core.model.BackEntity;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.SQLDeleteAll;
+import org.hibernate.annotations.Where;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Table;
+import java.util.Date;
+
+/**
+ * JGLP02005c桥梁技术状况试验检测记录表entity
+ * @author qianxinghui
+ * @date 2022/6/14 14:08
+ */
+@Entity
+@Data
+@ApiModel
+@Table(name = "bs_tb_bridge_technical_condition_schedule")
+@EqualsAndHashCode(callSuper = true)
+@JsonInclude
+@SQLDelete(sql = "update bs_tb_bridge_technical_condition_schedule set del_flag= '0' where id=?")
+@SQLDeleteAll(sql = "update bs_tb_bridge_technical_condition_schedule set del_flag= '0' where id=?")
+@Where(clause = "del_flag='1' ")
+@TableMetadataAnno(code = "JGLP02005c_BridgeTechnicalConditionSchedule", name = "桥梁技术状况试验检测记录表")
+public class BridgeTechnicalConditionSchedule extends BackEntity
+{
+	@ApiModelProperty(value="试验检测实体id")
+	@Column(columnDefinition = ("varchar(64) COMMENT '试验检测实体id'"))
+	private String recordReviewId;
+
+	@ApiModelProperty(value="检测单位")
+	@Column(columnDefinition = ("varchar(255) COMMENT '检测单位'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"检测单位"})
+	private String deptName;
+
+	@ApiModelProperty(value="记录编号")
+	@Column(columnDefinition = ("varchar(255) COMMENT '记录编号'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"记录编号"})
+	private String recordCode;
+
+	@ApiModelProperty(value="桥梁名称")
+	@Column(columnDefinition = ("varchar(255) COMMENT '桥梁名称'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"桥梁名称"})
+	private String bridgeName;
+
+	@ApiModelProperty(value="路线名称")
+	@Column(columnDefinition = ("varchar(255) COMMENT '路线名称'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"路线名称"})
+	private String routeName;
+
+	@ApiModelProperty(value="照片/图编号")
+	@Column(columnDefinition = ("varchar(255) COMMENT '照片/图编号'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"照片/图编号"})
+	private String photographNo;
+
+	@ApiModelProperty(value="部件名称")
+	@Column(columnDefinition = ("varchar(255) COMMENT '部件名称'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"部件名称"})
+	private String partName;
+
+	@ApiModelProperty(value="检测环境")
+	@Column(columnDefinition = ("varchar(255) COMMENT '检测环境'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"检测环境"})
+	private String detectEnvironment;
+
+	@ApiModelProperty(value="构件名称")
+	@Column(columnDefinition = ("varchar(255) COMMENT '构件名称'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件名称"})
+	private String componentName;
+
+	@JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
+	@JSONField(format="yyyy-MM-dd")
+	@Column(columnDefinition = ("datetime COMMENT '检测日期'"))
+	@ApiModelProperty(value="检测日期")
+	private Date detectDate;
+
+	@ApiModelProperty(value="示意图1")
+	@Column(columnDefinition = ("varchar(255) COMMENT '示意图1'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"示意图1"})
+	private String attachmentId1;
+
+	@ApiModelProperty(value="示意图2")
+	@Column(columnDefinition = ("varchar(255) COMMENT '示意图2'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"示意图2"})
+	private String attachmentId2;
+
+	@ApiModelProperty(value="示意图3")
+	@Column(columnDefinition = ("varchar(255) COMMENT '示意图3'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"示意图3"})
+	private String attachmentId3;
+
+	@ApiModelProperty(value="示意图4")
+	@Column(columnDefinition = ("varchar(255) COMMENT '示意图4'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"示意图4"})
+	private String attachmentId4;
+
+	@ApiModelProperty(value="构件编号1")
+	@Column(columnDefinition = ("varchar(255) COMMENT '构件编号1'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号1"})
+	private String componentNo1;
+
+	@ApiModelProperty(value="构件编号2")
+	@Column(columnDefinition = ("varchar(255) COMMENT '构件编号2'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号2"})
+	private String componentNo2;
+
+	@ApiModelProperty(value="构件编号3")
+	@Column(columnDefinition = ("varchar(255) COMMENT '构件编号3'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号3"})
+	private String componentNo3;
+
+	@ApiModelProperty(value="构件编号4")
+	@Column(columnDefinition = ("varchar(255) COMMENT '构件编号4'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号4"})
+	private String componentNo4;
+
+	@ApiModelProperty(value="病害类型1")
+	@Column(columnDefinition = ("varchar(255) COMMENT '病害类型1'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型1"})
+	private String diseaseType1;
+
+	@ApiModelProperty(value="病害类型2")
+	@Column(columnDefinition = ("varchar(255) COMMENT '病害类型2'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型2"})
+	private String diseaseType2;
+
+	@ApiModelProperty(value="病害类型3")
+	@Column(columnDefinition = ("varchar(255) COMMENT '病害类型3'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型3"})
+	private String diseaseType3;
+
+	@ApiModelProperty(value="病害类型4")
+	@Column(columnDefinition = ("varchar(255) COMMENT '病害类型4'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型4"})
+	private String diseaseType4;
+
+	@ApiModelProperty(value="图片编号1")
+	@Column(columnDefinition = ("varchar(255) COMMENT '图片编号1'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号1"})
+	private String pictureNumber1;
+
+	@ApiModelProperty(value="图片编号2")
+	@Column(columnDefinition = ("varchar(255) COMMENT '图片编号2'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号2"})
+	private String pictureNumber2;
+
+	@ApiModelProperty(value="图片编号3")
+	@Column(columnDefinition = ("varchar(255) COMMENT '图片编号3'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号3"})
+	private String pictureNumber3;
+
+	@ApiModelProperty(value="图片编号4")
+	@Column(columnDefinition = ("varchar(255) COMMENT '图片编号4'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号4"})
+	private String pictureNumber4;
+
+	@ApiModelProperty(value="病害记录页码1")
+	@Column(columnDefinition = ("text COMMENT '病害记录页码1'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害记录页码1"})
+	private String diseasePage1;
+
+	@ApiModelProperty(value="病害记录页码2")
+	@Column(columnDefinition = ("text COMMENT '病害记录页码2'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害记录页码2"})
+	private String diseasePage2;
+
+	@ApiModelProperty(value="病害记录页码3")
+	@Column(columnDefinition = ("text COMMENT '病害记录页码3'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害记录页码3"})
+	private String diseasePage3;
+
+	@ApiModelProperty(value="病害记录页码4")
+	@Column(columnDefinition = ("text COMMENT '病害记录页码4'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"病害记录页码4"})
+	private String diseasePage4;
+
+	@ApiModelProperty(value="检测")
+	@Column(columnDefinition = ("varchar(50) COMMENT '检测'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"检测"})
+	private String detection;
+
+	@ApiModelProperty(value="记录")
+	@Column(columnDefinition = ("varchar(50) COMMENT '记录'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"记录"})
+	private String record;
+
+	@ApiModelProperty(value="复核")
+	@Column(columnDefinition = ("varchar(50) COMMENT '复核'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"复核"})
+	private String review;
+
+	@ApiModelProperty(value="记录日期")
+	@JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
+	@JSONField(format="yyyy-MM-dd")
+	@Column(columnDefinition = ("datetime COMMENT '记录日期'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"日期"})
+	private Date recordDate;
+}
+
+
+
+
