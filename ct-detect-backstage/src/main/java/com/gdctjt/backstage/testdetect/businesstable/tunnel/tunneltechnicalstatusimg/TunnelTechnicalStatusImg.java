@@ -106,121 +106,121 @@ public class TunnelTechnicalStatusImg extends BackEntity
     @ApiModelProperty(value="构件编号1")
     @Length(max = 50)
     @Column(columnDefinition = ("varchar(50) COMMENT '构件编号1'"))
-    @FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号"})
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"构件编号", "第1列"})
     private String componentCode1;
 
     @ApiModelProperty(value="病害类型1")
     @Length(max = 20)
     @Column(columnDefinition = ("varchar(50) COMMENT '病害类型1'"))
-    @FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型"})
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"病害类型", "第1列"})
     private String diseaseType1;
 
     @ApiModelProperty(value="图片编号1")
     @Length(max = 20)
     @Column(columnDefinition = ("varchar(50) COMMENT '图片编号1'"))
-    @FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号"})
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"图片编号", "第1列"})
     private String imgCode1;
 
     @ApiModelProperty(value="病害记录页码1")
     @Length(max = 20)
     @Column(columnDefinition = ("varchar(50) COMMENT '病害记录页码1'"))
-    @FieldMetadataAnno(keys = {"字段名称"}, values = {"病害记录页码"})
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"病害记录页码", "第1列"})
     private String diseasePage1;
 
     @ApiModelProperty(value="构件编号2")
     @Length(max = 50)
     @Column(columnDefinition = ("varchar(50) COMMENT '构件编号2'"))
-    @FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号"})
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"构件编号", "第2列"})
     private String componentCode2;
 
     @ApiModelProperty(value="病害类型2")
     @Length(max = 20)
     @Column(columnDefinition = ("varchar(50) COMMENT '病害类型2'"))
-    @FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型"})
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"病害类型", "第2列"})
     private String diseaseType2;
 
     @ApiModelProperty(value="图片编号2")
     @Length(max = 20)
     @Column(columnDefinition = ("varchar(50) COMMENT '图片编号2'"))
-    @FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号"})
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"图片编号", "第2列"})
     private String imgCode2;
 
     @ApiModelProperty(value="病害记录页码2")
     @Length(max = 20)
     @Column(columnDefinition = ("varchar(50) COMMENT '病害记录页码2'"))
-    @FieldMetadataAnno(keys = {"字段名称"}, values = {"病害记录页码"})
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"病害记录页码", "第2列"})
     private String diseasePage2;
 
     @ApiModelProperty(value="构件编号3")
     @Length(max = 50)
     @Column(columnDefinition = ("varchar(50) COMMENT '构件编号3'"))
-    @FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号"})
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"构件编号", "第3列"})
     private String componentCode3;
 
     @ApiModelProperty(value="病害类型3")
     @Length(max = 20)
     @Column(columnDefinition = ("varchar(50) COMMENT '病害类型3'"))
-    @FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型"})
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"病害类型", "第3列"})
     private String diseaseType3;
 
     @ApiModelProperty(value="图片编号3")
     @Length(max = 20)
     @Column(columnDefinition = ("varchar(50) COMMENT '图片编号3'"))
-    @FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号"})
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"图片编号", "第3列"})
     private String imgCode3;
 
     @ApiModelProperty(value="病害记录页码3")
     @Length(max = 20)
     @Column(columnDefinition = ("varchar(50) COMMENT '病害记录页码3'"))
-    @FieldMetadataAnno(keys = {"字段名称"}, values = {"病害记录页码"})
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"病害记录页码", "第3列"})
     private String diseasePage3;
 
     @ApiModelProperty(value="构件编号4")
     @Length(max = 50)
     @Column(columnDefinition = ("varchar(50) COMMENT '构件编号4'"))
-    @FieldMetadataAnno(keys = {"字段名称"}, values = {"构件编号"})
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"构件编号", "第4列"})
     private String componentCode4;
 
     @ApiModelProperty(value="病害类型4")
     @Length(max = 20)
     @Column(columnDefinition = ("varchar(50) COMMENT '病害类型4'"))
-    @FieldMetadataAnno(keys = {"字段名称"}, values = {"病害类型"})
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"病害类型", "第4列"})
     private String diseaseType4;
 
     @ApiModelProperty(value="图片编号4")
     @Length(max = 20)
     @Column(columnDefinition = ("varchar(50) COMMENT '图片编号4'"))
-    @FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号"})
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"图片编号", "第4列"})
     private String imgCode4;
 
     @ApiModelProperty(value="病害记录页码4")
     @Length(max = 20)
     @Column(columnDefinition = ("varchar(50) COMMENT '病害记录页码4'"))
-    @FieldMetadataAnno(keys = {"字段名称"}, values = {"病害记录页码"})
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"病害记录页码", "第4列"})
     private String diseasePage4;
 
     @ApiModelProperty(value="示意图1")
     @Length(max = 255)
     @Column(columnDefinition = ("varchar(255) COMMENT '示意图1'"))
-    @FieldMetadataAnno(keys = {"字段名称"}, values = {"示意图"})
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"示意图", "第1列"})
     private String imgSessionId1;
 
     @ApiModelProperty(value="示意图2")
     @Length(max = 255)
     @Column(columnDefinition = ("varchar(255) COMMENT '示意图2'"))
-    @FieldMetadataAnno(keys = {"字段名称"}, values = {"示意图"})
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"示意图", "第2列"})
     private String imgSessionId2;
 
     @ApiModelProperty(value="示意图3")
     @Length(max = 255)
     @Column(columnDefinition = ("varchar(255) COMMENT '示意图3'"))
-    @FieldMetadataAnno(keys = {"字段名称"}, values = {"示意图"})
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"示意图", "第3列"})
     private String imgSessionId3;
 
     @ApiModelProperty(value="示意图4")
     @Length(max = 255)
     @Column(columnDefinition = ("varchar(255) COMMENT '示意图4'"))
-    @FieldMetadataAnno(keys = {"字段名称"}, values = {"示意图"})
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"示意图", "第4列"})
     private String imgSessionId4;
 
     @ApiModelProperty(value="记录日期")
