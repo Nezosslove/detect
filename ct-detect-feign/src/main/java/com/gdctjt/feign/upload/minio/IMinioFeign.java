@@ -122,4 +122,15 @@ public interface IMinioFeign {
 	@ApiIgnore
 	@PostMapping(value = "feign/saveAll")
 	RestResult saveAll(@RequestBody List<MinioVO> voList);
+
+	/**
+	 * 通过ID获取数据
+	 * @author linjianhui
+	 * @date 2021年11月25日
+	 * @param sessionIdList sessionIdList
+	 * @return RestResult
+	 */
+	@RequestMapping(value = "/feign/getPreviewUrlMap", method = RequestMethod.GET)
+	RestResult<Map<String, List<String>>> getPreviewUrlMap(@RequestParam("sessionIdList") List<String> sessionIdList);
+
 }
