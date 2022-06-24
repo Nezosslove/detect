@@ -6,6 +6,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.actuate.autoconfigure.metrics.MeterRegistryCustomizer;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.web.servlet.ServletComponentScan;
+import org.springframework.cloud.openfeign.EnableFeignClients;
 import org.springframework.context.annotation.Bean;
 import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.annotation.EnableScheduling;
@@ -24,8 +25,9 @@ import java.util.concurrent.ThreadPoolExecutor;
 @EnableKnife4j
 @EnableSwagger2
 @EnableAsync
+@EnableFeignClients(basePackages = { "com.gdctjt.feign.upload"})
 @SpringBootApplication(scanBasePackages = { "com.gdctjt.backstage", "com.gdctjt.feign.config",
-		"com.gdctjt.core", "com.gdctjt.redis"})
+		"com.gdctjt.core", "com.gdctjt.redis", "com.gdctjt.feign.upload"})
 // 开启日志记录功能
 @ServletComponentScan(basePackages = {"com.gdctjt.core.filter"})
 public class BackStageApplication

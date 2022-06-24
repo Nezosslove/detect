@@ -721,4 +721,20 @@ public class UserService extends BaseService<User> implements IUserService
 	{
 		userRepository.changePassword(userId, password);
 	}
+
+	@Override
+	public Map<String, String> getSignatureMap(List<String> idList)
+	{
+		Map<String, String> map = new HashMap<>();
+		List<User> userList = userRepository.findByIdInAndDelFlag(idList, Constant.operate.YES);
+		for(User user : userList)
+		{
+			if(Util.blank.isNotBlank(user.getSignatureSessionId()))
+			{
+				map.put(user.getId(), user.getSignatureSessionId());
+			}
+		}
+		return map;
+	}
+
 }

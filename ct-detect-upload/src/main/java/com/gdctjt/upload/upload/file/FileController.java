@@ -3,6 +3,7 @@ package com.gdctjt.upload.upload.file;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import com.gdctjt.core.utils.Util;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -48,6 +49,7 @@ import io.minio.MinioClient;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
+import springfox.documentation.annotations.ApiIgnore;
 
 /**
  * 文件controller
@@ -479,4 +481,29 @@ public class FileController extends BaseController<File>
 	{
 		return RestResult.ok(RestCode.OK, tokenUtil.getToken());
 	}
+
+	@PostMapping(value = "/feign/getPreviewUrlMap")
+	@ApiOperation(value = "根据sessionIdList获取urlMap")
+	@ApiIgnore
+	public RestResult<Map<String, List<String>>> getPreviewUrlMap(List<String> sessionIdList) throws Exception
+	{
+		// Map<sessionId, List<url>>
+		Map<String, List<String>> urlMap = new HashMap<>();
+		for(String sessionId : sessionIdList)
+		{
+			List<String> urlList = new ArrayList<>();
+			List<Attachment> attachmentList = attachmentService.findBySessionId(sessionId);
+			if(Util.blank.isNotBlank(attachmentList))
+			{
+				for(Attachment attachment : attachmentList)
+				{
+					String url = minioClient.presignedGetObject(attachment.getBucketName(), attachment.getFileName(), 86400); // 默认一天
+					urlList.add(url);
+				}
+				urlMap.put(sessionId, urlList);
+			}
+		}
+		return RestResult.ok(urlMap);
+	}
+
 }
