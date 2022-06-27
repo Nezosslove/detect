@@ -93,33 +93,34 @@ public class BridgeTechnicalStatusDataSet extends BaseDataSet implements IDataSe
             stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getPartNameRow4()) ? bridgeTechnicalStatus.getPartNameRow4() : "");
             stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getPartNameRow5()) ? bridgeTechnicalStatus.getPartNameRow5() : "");
             stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getPartNameRow6()) ? bridgeTechnicalStatus.getPartNameRow6() : "");
+            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getPartNameRow7()) ? bridgeTechnicalStatus.getPartNameRow7() : "");
 
             // 数量
-            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow1()) ? bridgeTechnicalStatus.getNumRow1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow2()) ? bridgeTechnicalStatus.getNumRow2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow3()) ? bridgeTechnicalStatus.getNumRow3().toString() : "");
-            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow4()) ? bridgeTechnicalStatus.getNumRow4().toString() : "");
-            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow5()) ? bridgeTechnicalStatus.getNumRow5().toString() : "");
-            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow6()) ? bridgeTechnicalStatus.getNumRow6().toString() : "");
-            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow7()) ? bridgeTechnicalStatus.getNumRow7().toString() : "");
-            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow8()) ? bridgeTechnicalStatus.getNumRow8().toString() : "");
-            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow9()) ? bridgeTechnicalStatus.getNumRow9().toString() : "");
-            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow10()) ? bridgeTechnicalStatus.getNumRow10().toString() : "");
-            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow11()) ? bridgeTechnicalStatus.getNumRow11().toString() : "");
-            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow12()) ? bridgeTechnicalStatus.getNumRow12().toString() : "");
-            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow13()) ? bridgeTechnicalStatus.getNumRow13().toString() : "");
-            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow14()) ? bridgeTechnicalStatus.getNumRow14().toString() : "");
-            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow15()) ? bridgeTechnicalStatus.getNumRow15().toString() : "");
-            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow16()) ? bridgeTechnicalStatus.getNumRow16().toString() : "");
-            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow17()) ? bridgeTechnicalStatus.getNumRow17().toString() : "");
-            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow18()) ? bridgeTechnicalStatus.getNumRow18().toString() : "");
-            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow19()) ? bridgeTechnicalStatus.getNumRow19().toString() : "");
-            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow20()) ? bridgeTechnicalStatus.getNumRow20().toString() : "");
+            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow1()) ? bridgeTechnicalStatus.getNumRow1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow2()) ? bridgeTechnicalStatus.getNumRow2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow3()) ? bridgeTechnicalStatus.getNumRow3().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow4()) ? bridgeTechnicalStatus.getNumRow4().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow5()) ? bridgeTechnicalStatus.getNumRow5().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow6()) ? bridgeTechnicalStatus.getNumRow6().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow7()) ? bridgeTechnicalStatus.getNumRow7().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow8()) ? bridgeTechnicalStatus.getNumRow8().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow9()) ? bridgeTechnicalStatus.getNumRow9().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow10()) ? bridgeTechnicalStatus.getNumRow10().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow11()) ? bridgeTechnicalStatus.getNumRow11().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow12()) ? bridgeTechnicalStatus.getNumRow12().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow13()) ? bridgeTechnicalStatus.getNumRow13().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow14()) ? bridgeTechnicalStatus.getNumRow14().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow15()) ? bridgeTechnicalStatus.getNumRow15().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow16()) ? bridgeTechnicalStatus.getNumRow16().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow17()) ? bridgeTechnicalStatus.getNumRow17().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow18()) ? bridgeTechnicalStatus.getNumRow18().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow19()) ? bridgeTechnicalStatus.getNumRow19().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getNumRow20()) ? bridgeTechnicalStatus.getNumRow20().stripTrailingZeros().toPlainString() : "");
 
             // 检测人姓名
             stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getDetectUserNames()) ? bridgeTechnicalStatus.getDetectUserNames() : "");
             // 检测日期
-            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getDetectDate()) ? simpleDateFormat.format(bridgeTechnicalStatus.getDetectDate()) : "");
+            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getRecordDate()) ? simpleDateFormat.format(bridgeTechnicalStatus.getRecordDate()) : "");
 
             listData.add(stringList);
         }

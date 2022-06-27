@@ -83,7 +83,7 @@ public class CementWaterCondenseDataSet extends BaseDataSet implements IDataSetF
             // 盲样编号
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getBlindSampleCode()) ? cementWaterCondense.getBlindSampleCode() : "");
             // 试验日期
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getTestDate()) ? cementWaterCondense.getTestDate() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getDetectDate()) ? cementWaterCondense.getDetectDate() : "");
             // 试验条件温度
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getTestConditionTemperature()) ? cementWaterCondense.getTestConditionTemperature() : "");
             // 试验条件湿度
@@ -96,41 +96,41 @@ public class CementWaterCondenseDataSet extends BaseDataSet implements IDataSetF
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getEquipmentNo()) ? cementWaterCondense.getEquipmentNo() : "");
 
             // 标准法-调整水量法-加水量
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getStandardChangeAddWater1()) ? cementWaterCondense.getStandardChangeAddWater1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getStandardChangeAddWater2()) ? cementWaterCondense.getStandardChangeAddWater2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getStandardChangeAddWater3()) ? cementWaterCondense.getStandardChangeAddWater3().toString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getStandardChangeAddWater1()) ? cementWaterCondense.getStandardChangeAddWater1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getStandardChangeAddWater2()) ? cementWaterCondense.getStandardChangeAddWater2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getStandardChangeAddWater3()) ? cementWaterCondense.getStandardChangeAddWater3().stripTrailingZeros().toPlainString() : "");
 
             // 标准法-调整水量法-试杆下沉距底板深度
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getStandardChangeDepth1()) ? cementWaterCondense.getStandardChangeDepth1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getStandardChangeDepth2()) ? cementWaterCondense.getStandardChangeDepth2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getStandardChangeDepth3()) ? cementWaterCondense.getStandardChangeDepth3().toString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getStandardChangeDepth1()) ? cementWaterCondense.getStandardChangeDepth1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getStandardChangeDepth2()) ? cementWaterCondense.getStandardChangeDepth2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getStandardChangeDepth3()) ? cementWaterCondense.getStandardChangeDepth3().stripTrailingZeros().toPlainString() : "");
 
             // 标准法-调整水量法-标准稠度用水量
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getStandardChangeUseWater1()) ? cementWaterCondense.getStandardChangeUseWater1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getStandardChangeUseWater2()) ? cementWaterCondense.getStandardChangeUseWater2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getStandardChangeUseWater3()) ? cementWaterCondense.getStandardChangeUseWater3().toString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getStandardChangeUseWater1()) ? cementWaterCondense.getStandardChangeUseWater1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getStandardChangeUseWater2()) ? cementWaterCondense.getStandardChangeUseWater2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getStandardChangeUseWater3()) ? cementWaterCondense.getStandardChangeUseWater3().stripTrailingZeros().toPlainString() : "");
 
             // 代用法-不变水量法-加水量
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getReplaceFixAddWater1()) ? cementWaterCondense.getReplaceFixAddWater1().toString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getReplaceFixAddWater1()) ? cementWaterCondense.getReplaceFixAddWater1().stripTrailingZeros().toPlainString() : "");
             // 代用法-不变水量法-试锥下沉深度
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getReplaceFixDepth1()) ? cementWaterCondense.getReplaceFixDepth1().toString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getReplaceFixDepth1()) ? cementWaterCondense.getReplaceFixDepth1().stripTrailingZeros().toPlainString() : "");
             // 代用法-不变水量法-标准稠度用水量
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getReplaceFixUserWater1()) ? cementWaterCondense.getReplaceFixUserWater1().toString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getReplaceFixUserWater1()) ? cementWaterCondense.getReplaceFixUserWater1().stripTrailingZeros().toPlainString() : "");
 
             // 代用法-调整水量法-加水量
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getReplaceChangeAddWater1()) ? cementWaterCondense.getReplaceChangeAddWater1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getReplaceChangeAddWater2()) ? cementWaterCondense.getReplaceChangeAddWater2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getReplaceChangeAddWater3()) ? cementWaterCondense.getReplaceChangeAddWater3().toString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getReplaceChangeAddWater1()) ? cementWaterCondense.getReplaceChangeAddWater1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getReplaceChangeAddWater2()) ? cementWaterCondense.getReplaceChangeAddWater2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getReplaceChangeAddWater3()) ? cementWaterCondense.getReplaceChangeAddWater3().stripTrailingZeros().toPlainString() : "");
 
             // 代用法-调整水量法-试锥下沉深度
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getReplaceChangeDepth1()) ? cementWaterCondense.getReplaceChangeDepth1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getReplaceChangeDepth2()) ? cementWaterCondense.getReplaceChangeDepth2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getReplaceChangeDepth3()) ? cementWaterCondense.getReplaceChangeDepth3().toString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getReplaceChangeDepth1()) ? cementWaterCondense.getReplaceChangeDepth1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getReplaceChangeDepth2()) ? cementWaterCondense.getReplaceChangeDepth2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getReplaceChangeDepth3()) ? cementWaterCondense.getReplaceChangeDepth3().stripTrailingZeros().toPlainString() : "");
 
             // 代用法-调整水量法-标准稠度用水量
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getReplaceChangeUseWater1()) ? cementWaterCondense.getReplaceChangeUseWater1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getReplaceChangeUseWater2()) ? cementWaterCondense.getReplaceChangeUseWater2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getReplaceChangeUseWater3()) ? cementWaterCondense.getReplaceChangeUseWater3().toString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getReplaceChangeUseWater1()) ? cementWaterCondense.getReplaceChangeUseWater1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getReplaceChangeUseWater2()) ? cementWaterCondense.getReplaceChangeUseWater2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getReplaceChangeUseWater3()) ? cementWaterCondense.getReplaceChangeUseWater3().stripTrailingZeros().toPlainString() : "");
 
             // 开始加水时间
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getAddWaterDate()) ? simpleDateFormat1.format(cementWaterCondense.getAddWaterDate()) : "");
@@ -153,21 +153,21 @@ public class CementWaterCondenseDataSet extends BaseDataSet implements IDataSetF
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseDate15()) ? cementWaterCondense.getCondenseDate15() : "");
 
             // 初凝：下沉距底板深度；终凝：下沉深度（mm）
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth1()) ? cementWaterCondense.getCondenseSinkDepth1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth2()) ? cementWaterCondense.getCondenseSinkDepth2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth3()) ? cementWaterCondense.getCondenseSinkDepth3().toString() : "");
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth4()) ? cementWaterCondense.getCondenseSinkDepth4().toString() : "");
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth5()) ? cementWaterCondense.getCondenseSinkDepth5().toString() : "");
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth6()) ? cementWaterCondense.getCondenseSinkDepth6().toString() : "");
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth7()) ? cementWaterCondense.getCondenseSinkDepth7().toString() : "");
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth8()) ? cementWaterCondense.getCondenseSinkDepth8().toString() : "");
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth9()) ? cementWaterCondense.getCondenseSinkDepth9().toString() : "");
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth10()) ? cementWaterCondense.getCondenseSinkDepth10().toString() : "");
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth11()) ? cementWaterCondense.getCondenseSinkDepth11().toString() : "");
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth12()) ? cementWaterCondense.getCondenseSinkDepth12().toString() : "");
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth13()) ? cementWaterCondense.getCondenseSinkDepth13().toString() : "");
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth14()) ? cementWaterCondense.getCondenseSinkDepth14().toString() : "");
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth15()) ? cementWaterCondense.getCondenseSinkDepth15().toString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth1()) ? cementWaterCondense.getCondenseSinkDepth1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth2()) ? cementWaterCondense.getCondenseSinkDepth2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth3()) ? cementWaterCondense.getCondenseSinkDepth3().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth4()) ? cementWaterCondense.getCondenseSinkDepth4().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth5()) ? cementWaterCondense.getCondenseSinkDepth5().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth6()) ? cementWaterCondense.getCondenseSinkDepth6().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth7()) ? cementWaterCondense.getCondenseSinkDepth7().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth8()) ? cementWaterCondense.getCondenseSinkDepth8().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth9()) ? cementWaterCondense.getCondenseSinkDepth9().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth10()) ? cementWaterCondense.getCondenseSinkDepth10().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth11()) ? cementWaterCondense.getCondenseSinkDepth11().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth12()) ? cementWaterCondense.getCondenseSinkDepth12().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth13()) ? cementWaterCondense.getCondenseSinkDepth13().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth14()) ? cementWaterCondense.getCondenseSinkDepth14().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getCondenseSinkDepth15()) ? cementWaterCondense.getCondenseSinkDepth15().stripTrailingZeros().toPlainString() : "");
 
             // 初凝时间
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getStartCondenseDate()) ? cementWaterCondense.getStartCondenseDate() : "");
