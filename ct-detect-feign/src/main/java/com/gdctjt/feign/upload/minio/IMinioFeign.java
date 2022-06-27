@@ -21,7 +21,7 @@ import java.util.Map;
  */
 @RequestMapping("/sys/at/minio")
 @Api(tags = { "附件信息minio" })
-@FeignClient(value = "ct-oa-upload", fallbackFactory = MinioFallback.class, configuration = FeignMultipartSupportConfig.class)
+@FeignClient(value = "ct-detect-upload", fallbackFactory = MinioFallback.class, configuration = FeignMultipartSupportConfig.class)
 public interface IMinioFeign {
 	@RequestMapping(value = "upload", method = RequestMethod.POST, produces = {
 			MediaType.APPLICATION_JSON_UTF8_VALUE }, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
