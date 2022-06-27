@@ -13,6 +13,7 @@ import com.raqsoft.report.usermodel.DataSetConfig;
 import org.springframework.context.ApplicationContext;
 import org.springframework.web.context.support.WebApplicationContextUtils;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -30,7 +31,8 @@ public class CulvertTechnicalStatusImgDataSet extends BaseDataSet implements IDa
             "构件编号1","构件编号2","构件编号3","构件编号4",
             "病害类型1","病害类型2","病害类型3","病害类型4",
             "图片编号1","图片编号2","图片编号3","图片编号4",
-            "病害记录页码1","病害记录页码2","病害记录页码3","病害记录页码4"
+            "病害记录页码1","病害记录页码2","病害记录页码3","病害记录页码4",
+            "检测人姓名","记录日期"
     };
 
     @Override
@@ -56,6 +58,7 @@ public class CulvertTechnicalStatusImgDataSet extends BaseDataSet implements IDa
         CommonService commonService = applicationContext.getBean(CommonService.class);
         ICulvertTechnicalStatusImgService culvertTechnicalStatusImgService = applicationContext.getBean(ICulvertTechnicalStatusImgService.class);
         CulvertTechnicalStatusImg culvertTechnicalStatusImg = culvertTechnicalStatusImgService.findTopById(id);
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
         if (Util.blank.isNotBlank(culvertTechnicalStatusImg))
         {
             // 页数
@@ -79,7 +82,9 @@ public class CulvertTechnicalStatusImgDataSet extends BaseDataSet implements IDa
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getDetectDate()) ? culvertTechnicalStatusImg.getDetectDate() : "");
 
             // 示意图
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getImgSessionId1()) ? commonService.getImages(culvertTechnicalStatusImg.getImgSessionId1()) : "");
+            List<byte[]> images1 = commonService.getImages(culvertTechnicalStatusImg.getImgSessionId1());
+            stringList.add(images1);
+//            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getImgSessionId1()) ? commonService.getImages(culvertTechnicalStatusImg.getImgSessionId1()) : "");
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getImgSessionId2()) ? commonService.getImages(culvertTechnicalStatusImg.getImgSessionId2()) : "");
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getImgSessionId3()) ? commonService.getImages(culvertTechnicalStatusImg.getImgSessionId3()) : "");
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getImgSessionId4()) ? commonService.getImages(culvertTechnicalStatusImg.getImgSessionId4()) : "");
@@ -107,6 +112,11 @@ public class CulvertTechnicalStatusImgDataSet extends BaseDataSet implements IDa
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getDiseasePage2()) ? culvertTechnicalStatusImg.getDiseasePage2() : "");
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getDiseasePage3()) ? culvertTechnicalStatusImg.getDiseasePage3() : "");
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getDiseasePage4()) ? culvertTechnicalStatusImg.getDiseasePage4() : "");
+
+            // 检测人姓名
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getDetectUserNames()) ? culvertTechnicalStatusImg.getDetectUserNames() : "");
+            // 检测日期
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getRecordDate()) ? simpleDateFormat.format(culvertTechnicalStatusImg.getRecordDate()) : "");
 
             listData.add(stringList);
         }

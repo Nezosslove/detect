@@ -109,4 +109,21 @@ public interface IAttachmentService extends IUploadService<Attachment>
 	 */
 	void confirmAttachment(List<String> sessionId);
 
+	/**
+	 * 获取指定sessionId的附件数据（因试验检测留痕上传图片confirmFlag为空）
+	 * @author houxiaohui
+	 * @date 2022/6/27 16:16
+	 * @param sessionId	sessionId
+	 * @return java.util.List<com.gdctjt.upload.upload.attachment.Attachment>
+	 */
+	List<Attachment> getDetectAttachmentList(String sessionId);
+
+	/**
+	 * 获取指定sessionIdList的附件数据（因试验检测留痕上传图片confirmFlag为空）
+	 * @author houxiaohui
+	 * @date 2022/6/27 16:16
+	 * @param sessionIdList	sessionIdList
+	 * @return java.util.List<com.gdctjt.upload.upload.attachment.Attachment>
+	 */
+	List<Attachment> getDetectAttachmentList(List<String> sessionIdList);
 }
