@@ -6,6 +6,7 @@ import com.gdctjt.backstage.reviseconfig.fieldmetadata.FieldMetadata;
 import com.gdctjt.backstage.reviseconfig.fieldmetadata.IFieldMetadataService;
 import com.gdctjt.backstage.reviseconfig.reviserecord.IReviseRecordService;
 import com.gdctjt.backstage.reviseconfig.reviserecord.ReviseRecord;
+import com.gdctjt.backstage.sys.bs.user.IUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
@@ -16,6 +17,7 @@ import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
 import com.gdctjt.feign.backstage.originalrecordexport.OriginalRecordExportVO;
+import com.gdctjt.feign.upload.minio.IMinioFeign;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -26,10 +28,7 @@ import org.springframework.web.bind.annotation.*;
 import springfox.documentation.annotations.ApiIgnore;
 
 import javax.validation.constraints.NotBlank;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -50,6 +49,8 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 	private final IRecordReviewTableService recordReviewTableService;
 	private final IReviseRecordService reviseRecordService;
 	private final IFieldMetadataService fieldMetadataService;
+	private final IUserService userService;
+	private final IMinioFeign minioFeign;
 
 	/**
 	 * @author zhangke
@@ -141,12 +142,22 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 		List<String> typeList = recordReviewTableList.stream().map(RecordReviewTable::getType).distinct().collect(Collectors.toList());
 		// 修改痕迹数据
 		List<ReviseRecord> reviseRecordList = reviseRecordService.findByObjIdIn(objIdList);
+		List<String> reviseUserIdList = reviseRecordList.stream().map(ReviseRecord::getReviseUserId).collect(Collectors.toList());
 		Map<String, ReviseRecord> reviseRecordMap = reviseRecordList.stream()
 				.collect(Collectors.toMap(ReviseRecord::getObjId, ReviseRecord -> ReviseRecord));
 		// 单元格位置数据
 		List<FieldMetadata> fieldMetadataList = fieldMetadataService.findByFieldKeyAndTypeIn("单元格位置", typeList);
 		Map<String, FieldMetadata> fieldMetadataMap = fieldMetadataList.stream()
 				.collect(Collectors.toMap(FieldMetadata::getTypeFieldName, FieldMetadata -> FieldMetadata));
+		// 签名数据
+		Map<String, String> signatureMap = userService.getSignatureMap(reviseUserIdList);
+		List<String> sessionIdList = new ArrayList<>(signatureMap.values());
+		Map<String, List<String>> signatureUrlMap = new HashMap<>();
+		RestResult<Map<String, List<String>>> restResult = minioFeign.getPreviewUrlMap(sessionIdList);
+		if(restResult.getCode() == RestResult.ok().getCode())
+		{
+			signatureUrlMap = restResult.getData();
+		}
 
 		// 组装数据
 		List<ReviseRecordDTO> dataList = new ArrayList<>();
@@ -177,7 +188,15 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 							reviseRecordDTO.setFieldValue(fieldMetadata.getFieldValue());
 						}
 						// 签名
-
+						if(signatureMap.containsKey(reviseRecord.getReviseUserId())
+								&& signatureUrlMap.containsKey(signatureMap.get(reviseRecord.getReviseUserId())))
+						{
+							List<String> urlList = signatureUrlMap.get(signatureMap.get(reviseRecord.getReviseUserId()));
+							if(Util.blank.isNotBlank(urlList))
+							{
+								reviseRecordDTO.setSignUrl(urlList.get(0));
+							}
+						}
 					}
 					subDataList.add(reviseRecordDTO);
 				}

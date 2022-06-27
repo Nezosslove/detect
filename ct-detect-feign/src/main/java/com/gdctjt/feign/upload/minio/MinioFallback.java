@@ -167,6 +167,13 @@ public class MinioFallback implements FallbackFactory<IMinioFeign>
 				return RestResult.failure(RestCode.FEIGN_FAILURE);
 			}
 
+			@Override
+			public RestResult<Map<String, List<String>>> getPreviewUrlMap(List<String> sessionIdList)
+			{
+				MinioFallback.LOGGER.info("通过sessionIdList获取url失败：", arg0);
+				return RestResult.failure(RestCode.FEIGN_FAILURE);
+			}
+
 		};
 	}
 }

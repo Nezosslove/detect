@@ -227,4 +227,11 @@ public interface IUserService extends IBackService<User>
 	 */
 	void changePassword(String userId, String password);
 
+	/**
+	 * 根据用户idList查询对应的用户签名sessionId
+	 * @author linjianhui
+	 * @date 2022/6/24 14:09
+	 * @param idList	用户IdList
+	 */
+	Map<String, String> getSignatureMap(List<String> idList);
 }
