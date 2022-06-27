@@ -1,4 +1,4 @@
-package com.gdctjt.report.dataset.tunnel.tunneltechnicalstatusimg;
+package com.gdctjt.report.testdetect.businesstable.tunnel.tunneltechnicalstatusimg;
 
 import com.gdctjt.core.repository.IBaseRepository;
 import org.springframework.stereotype.Repository;
@@ -10,4 +10,5 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface TunnelTechnicalStatusImgRepository extends IBaseRepository<TunnelTechnicalStatusImg, String>
 {
+    TunnelTechnicalStatusImg findTopById(String id);
 }
