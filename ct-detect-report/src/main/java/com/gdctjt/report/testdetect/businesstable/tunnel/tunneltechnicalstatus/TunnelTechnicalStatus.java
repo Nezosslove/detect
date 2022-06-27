@@ -1,4 +1,4 @@
-package com.gdctjt.report.dataset.tunnel.tunneltechnicalstatus;
+package com.gdctjt.report.testdetect.businesstable.tunnel.tunneltechnicalstatus;
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonFormat;

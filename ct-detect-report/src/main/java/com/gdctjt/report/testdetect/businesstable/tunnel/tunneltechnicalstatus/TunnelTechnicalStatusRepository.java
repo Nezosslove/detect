@@ -1,4 +1,4 @@
-package com.gdctjt.report.dataset.tunnel.tunneltechnicalstatus;
+package com.gdctjt.report.testdetect.businesstable.tunnel.tunneltechnicalstatus;
 
 import com.gdctjt.core.repository.IBaseRepository;
 import org.springframework.stereotype.Repository;
@@ -10,4 +10,5 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface TunnelTechnicalStatusRepository extends IBaseRepository<TunnelTechnicalStatus, String>
 {
+    TunnelTechnicalStatus findTopById(String id);
 }
