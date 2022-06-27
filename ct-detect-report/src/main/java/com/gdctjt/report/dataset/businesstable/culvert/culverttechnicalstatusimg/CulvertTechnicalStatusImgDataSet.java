@@ -1,8 +1,122 @@
 package com.gdctjt.report.dataset.businesstable.culvert.culverttechnicalstatusimg;
 
+import com.gdctjt.core.utils.Util;
+import com.gdctjt.feign.upload.minio.IMinioFeign;
+import com.gdctjt.report.common.CommonService;
+import com.gdctjt.report.core.entity.BaseDataSet;
+import com.gdctjt.report.testdetect.businesstable.culvert.culverttechnicalstatusimg.CulvertTechnicalStatusImg;
+import com.gdctjt.report.testdetect.businesstable.culvert.culverttechnicalstatusimg.ICulvertTechnicalStatusImgService;
+import com.raqsoft.report.dataset.DataSet;
+import com.raqsoft.report.dataset.IDataSetFactory;
+import com.raqsoft.report.usermodel.Context;
+import com.raqsoft.report.usermodel.DataSetConfig;
+import org.springframework.context.ApplicationContext;
+import org.springframework.web.context.support.WebApplicationContextUtils;
+
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * @author houxiaohui
  * @date 2022/6/24 15:49
  */
-public class CulvertTechnicalStatusImgDataSet {
+public class CulvertTechnicalStatusImgDataSet extends BaseDataSet implements IDataSetFactory
+{
+    IMinioFeign minioFeign = null;
+    String[] arrTitle = {
+            "第几页","总页数","检测单位","记录编号",
+            "涵洞名称","路线名称","涵洞类型","照片编号","构件名称","检测日期",
+            "示意图1","示意图2","示意图3","示意图4",
+            "构件编号1","构件编号2","构件编号3","构件编号4",
+            "病害类型1","病害类型2","病害类型3","病害类型4",
+            "图片编号1","图片编号2","图片编号3","图片编号4",
+            "病害记录页码1","病害记录页码2","病害记录页码3","病害记录页码4"
+    };
+
+    @Override
+    public DataSet createDataSet(Context ctx, DataSetConfig dsc, boolean retrieve) {
+        return createDataSetM(ctx, dsc, retrieve, false);
+    }
+
+    @Override
+    public DataSet createDataSetM(Context context, DataSetConfig dsc, boolean retrieve, boolean monitor)
+    {
+        // 构造一个数据集
+        DataSet contentDS = new DataSet("contentDS");
+        setTitle(contentDS, arrTitle);
+        List<List<Object>> listData = new ArrayList<>();
+        List<Object> stringList = new ArrayList<>();
+
+        //获取参数
+        String id = getParamValue(context, "id");
+        String saveAsName = getParamValue(context, "saveAsName");
+
+        ApplicationContext applicationContext = WebApplicationContextUtils
+                .getRequiredWebApplicationContext(context.getApplication());
+        CommonService commonService = applicationContext.getBean(CommonService.class);
+        ICulvertTechnicalStatusImgService culvertTechnicalStatusImgService = applicationContext.getBean(ICulvertTechnicalStatusImgService.class);
+        CulvertTechnicalStatusImg culvertTechnicalStatusImg = culvertTechnicalStatusImgService.findTopById(id);
+        if (Util.blank.isNotBlank(culvertTechnicalStatusImg))
+        {
+            // 页数
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getPageNo()) ? String.valueOf(culvertTechnicalStatusImg.getPageNo()) : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getTotalPage()) ? String.valueOf(culvertTechnicalStatusImg.getTotalPage()) : "");
+            // 检测单位
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getDeptName()) ? culvertTechnicalStatusImg.getDeptName() : "");
+            // 记录编号
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getRecordCode()) ? culvertTechnicalStatusImg.getRecordCode() : "");
+            // 涵洞名称
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getCulvertName()) ? culvertTechnicalStatusImg.getCulvertName() : "");
+            // 路线名称
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getLineName()) ? culvertTechnicalStatusImg.getLineName() : "");
+            // 涵洞类型
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getCulvertType()) ? culvertTechnicalStatusImg.getCulvertType() : "");
+            // 图片/照片编号
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getPhotoCode()) ? culvertTechnicalStatusImg.getPhotoCode() : "");
+            // 构件名称
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getComponentName()) ? culvertTechnicalStatusImg.getComponentName() : "");
+            // 检测日期
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getDetectDate()) ? culvertTechnicalStatusImg.getDetectDate() : "");
+
+            // 示意图
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getImgSessionId1()) ? commonService.getImages(culvertTechnicalStatusImg.getImgSessionId1()) : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getImgSessionId2()) ? commonService.getImages(culvertTechnicalStatusImg.getImgSessionId2()) : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getImgSessionId3()) ? commonService.getImages(culvertTechnicalStatusImg.getImgSessionId3()) : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getImgSessionId4()) ? commonService.getImages(culvertTechnicalStatusImg.getImgSessionId4()) : "");
+
+            // 构件编号
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getComponentCode1()) ? culvertTechnicalStatusImg.getComponentCode1() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getComponentCode2()) ? culvertTechnicalStatusImg.getComponentCode2() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getComponentCode3()) ? culvertTechnicalStatusImg.getComponentCode3() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getComponentCode4()) ? culvertTechnicalStatusImg.getComponentCode4() : "");
+
+            // 病害类型
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getDiseaseType1()) ? culvertTechnicalStatusImg.getDiseaseType1() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getDiseaseType2()) ? culvertTechnicalStatusImg.getDiseaseType2() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getDiseaseType3()) ? culvertTechnicalStatusImg.getDiseaseType3() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getDiseaseType4()) ? culvertTechnicalStatusImg.getDiseaseType4() : "");
+
+            // 图片编号
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getImgCode1()) ? culvertTechnicalStatusImg.getImgCode1() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getImgCode2()) ? culvertTechnicalStatusImg.getImgCode2() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getImgCode3()) ? culvertTechnicalStatusImg.getImgCode3() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getImgCode4()) ? culvertTechnicalStatusImg.getImgCode4() : "");
+
+            // 病害记录页码
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getDiseasePage1()) ? culvertTechnicalStatusImg.getDiseasePage1() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getDiseasePage2()) ? culvertTechnicalStatusImg.getDiseasePage2() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getDiseasePage3()) ? culvertTechnicalStatusImg.getDiseasePage3() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getDiseasePage4()) ? culvertTechnicalStatusImg.getDiseasePage4() : "");
+
+            listData.add(stringList);
+        }
+        setListData(contentDS, listData);
+        return contentDS;
+    }
+
+    @Override
+    public int getIncreasedValueNum() {
+        return 0;
+    }
+
 }
