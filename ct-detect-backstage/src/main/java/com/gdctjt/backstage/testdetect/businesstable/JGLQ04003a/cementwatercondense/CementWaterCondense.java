@@ -296,18 +296,96 @@ public class CementWaterCondense extends BackEntity
 	@Length(max = 10)
 	private String condenseDate1;
 
+	@ApiModelProperty(value="凝结时间（hh:min）第2行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第2行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第2行"})
+	@Length(max = 10)
+	private String condenseDate2;
+
+	@ApiModelProperty(value="凝结时间（hh:min）第3行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第3行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第3行"})
+	@Length(max = 10)
+	private String condenseDate3;
+
+	@ApiModelProperty(value="凝结时间（hh:min）第4行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第4行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第4行"})
+	@Length(max = 10)
+	private String condenseDate4;
+
+	@ApiModelProperty(value="凝结时间（hh:min）第5行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第5行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第5行"})
+	@Length(max = 10)
+	private String condenseDate5;
+
+	@ApiModelProperty(value="凝结时间（hh:min）第6行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第6行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第6行"})
+	@Length(max = 10)
+	private String condenseDate6;
+
+	@ApiModelProperty(value="凝结时间（hh:min）第7行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第7行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第7行"})
+	@Length(max = 10)
+	private String condenseDate7;
+
+	@ApiModelProperty(value="凝结时间（hh:min）第8行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第8行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第8行"})
+	@Length(max = 10)
+	private String condenseDate8;
+
+	@ApiModelProperty(value="凝结时间（hh:min）第9行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第9行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第9行"})
+	@Length(max = 10)
+	private String condenseDate9;
+
+	@ApiModelProperty(value="凝结时间（hh:min）第10行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第10行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第10行"})
+	@Length(max = 10)
+	private String condenseDate10;
+
+	@ApiModelProperty(value="凝结时间（hh:min）第11行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第11行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第11行"})
+	@Length(max = 10)
+	private String condenseDate11;
+
+	@ApiModelProperty(value="凝结时间（hh:min）第12行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第12行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第12行"})
+	@Length(max = 10)
+	private String condenseDate12;
+
+	@ApiModelProperty(value="凝结时间（hh:min）第13行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第13行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第13行"})
+	@Length(max = 10)
+	private String condenseDate13;
+
+	@ApiModelProperty(value="凝结时间（hh:min）第14行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第14行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第14行"})
+	@Length(max = 10)
+	private String condenseDate14;
+
+	@ApiModelProperty(value="凝结时间（hh:min）第15行")
+	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第15行'"))
+	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第15行"})
+	@Length(max = 10)
+	private String condenseDate15;
+
 	@Range(min = 0)
 	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第1行")
 	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第1行'"))
 	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第1行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth1;
-
-	@ApiModelProperty(value="凝结时间（hh:min）第2行")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第2行'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第2行"})
-	@Length(max = 10)
-	private String condenseDate2;
 
 	@Range(min = 0)
 	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第2行")
@@ -316,24 +394,12 @@ public class CementWaterCondense extends BackEntity
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth2;
 
-	@ApiModelProperty(value="凝结时间（hh:min）第3行")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第3行'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第3行"})
-	@Length(max = 10)
-	private String condenseDate3;
-
 	@Range(min = 0)
 	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第3行")
 	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第3行'"))
 	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第3行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth3;
-
-	@ApiModelProperty(value="凝结时间（hh:min）第4行")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第4行'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第4行"})
-	@Length(max = 10)
-	private String condenseDate4;
 
 	@Range(min = 0)
 	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第4行")
@@ -342,24 +408,12 @@ public class CementWaterCondense extends BackEntity
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth4;
 
-	@ApiModelProperty(value="凝结时间（hh:min）第5行")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第5行'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第5行"})
-	@Length(max = 10)
-	private String condenseDate5;
-
 	@Range(min = 0)
 	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第5行")
 	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第5行'"))
 	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第5行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth5;
-
-	@ApiModelProperty(value="凝结时间（hh:min）第6行")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第6行'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第6行"})
-	@Length(max = 10)
-	private String condenseDate6;
 
 	@Range(min = 0)
 	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第6行")
@@ -368,24 +422,12 @@ public class CementWaterCondense extends BackEntity
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth6;
 
-	@ApiModelProperty(value="凝结时间（hh:min）第7行")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第7行'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第7行"})
-	@Length(max = 10)
-	private String condenseDate7;
-
 	@Range(min = 0)
 	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第7行")
 	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第7行'"))
 	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第7行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth7;
-
-	@ApiModelProperty(value="凝结时间（hh:min）第8行")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第8行'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第8行"})
-	@Length(max = 10)
-	private String condenseDate8;
 
 	@Range(min = 0)
 	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第8行")
@@ -394,24 +436,12 @@ public class CementWaterCondense extends BackEntity
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth8;
 
-	@ApiModelProperty(value="凝结时间（hh:min）第9行")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第9行'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第9行"})
-	@Length(max = 10)
-	private String condenseDate9;
-
 	@Range(min = 0)
 	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第9行")
 	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第9行'"))
 	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第9行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth9;
-
-	@ApiModelProperty(value="凝结时间（hh:min）第10行")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第10行'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第10行"})
-	@Length(max = 10)
-	private String condenseDate10;
 
 	@Range(min = 0)
 	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第10行")
@@ -420,24 +450,12 @@ public class CementWaterCondense extends BackEntity
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth10;
 
-	@ApiModelProperty(value="凝结时间（hh:min）第11行")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第11行'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第11行"})
-	@Length(max = 10)
-	private String condenseDate11;
-
 	@Range(min = 0)
 	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第11行")
 	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第11行'"))
 	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第11行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth11;
-
-	@ApiModelProperty(value="凝结时间（hh:min）第12行")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第12行'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第12行"})
-	@Length(max = 10)
-	private String condenseDate12;
 
 	@Range(min = 0)
 	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第12行")
@@ -446,12 +464,6 @@ public class CementWaterCondense extends BackEntity
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth12;
 
-	@ApiModelProperty(value="凝结时间（hh:min）第13行")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第13行'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第13行"})
-	@Length(max = 10)
-	private String condenseDate13;
-
 	@Range(min = 0)
 	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第13行")
 	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第13行'"))
@@ -459,24 +471,12 @@ public class CementWaterCondense extends BackEntity
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth13;
 
-	@ApiModelProperty(value="凝结时间（hh:min）第14行")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第14行'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第14行"})
-	@Length(max = 10)
-	private String condenseDate14;
-
 	@Range(min = 0)
 	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第14行")
 	@Column(columnDefinition = ("decimal(6,2) COMMENT '初凝：下沉距底板深度；终凝：下沉深度（mm）第14行'"))
 	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"初凝：下沉距底板深度；终凝：下沉深度（mm）", "第14行"})
 	@JsonSerialize(using = BigDecimalSerializer.class)
 	private BigDecimal condenseSinkDepth14;
-
-	@ApiModelProperty(value="凝结时间（hh:min）第15行")
-	@Column(columnDefinition = ("varchar(50) COMMENT '凝结时间第15行'"))
-	@FieldMetadataAnno(keys = {"字段名称","单元格位置"}, values = {"凝结时间(hh:min)", "第15行"})
-	@Length(max = 10)
-	private String condenseDate15;
 
 	@Range(min = 0)
 	@ApiModelProperty(value="初凝：下沉距底板深度；终凝：下沉深度（mm）第15行")
@@ -497,13 +497,6 @@ public class CementWaterCondense extends BackEntity
 	@Length(max = 10)
 	private String endCondenseDate;
 
-	@ApiModelProperty(value="记录日期")
-	@JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
-	@JSONField(format="yyyy-MM-dd")
-	@Column(columnDefinition = ("datetime COMMENT '记录日期'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"日期"})
-	private Date recordDate;
-
 	@ApiModelProperty(value="检测人姓名")
 	@Column(columnDefinition = ("varchar(1000) COMMENT '检测人姓名'"))
 	private String detectUserNames;
@@ -511,6 +504,13 @@ public class CementWaterCondense extends BackEntity
 	@ApiModelProperty(value="检测人ids")
 	@Column(columnDefinition = ("varchar(1000) COMMENT '检测人ids'"))
 	private String detectUserIds;
+
+	@ApiModelProperty(value="记录日期")
+	@JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
+	@JSONField(format="yyyy-MM-dd")
+	@Column(columnDefinition = ("datetime COMMENT '记录日期'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"日期"})
+	private Date recordDate;
 
 	@Transient
 	private String type = "CementWaterCondense";
