@@ -127,6 +127,6 @@
         <property name="logConfig" value="WEB-INF/raqsoftReportLog.properties" />
         <property name="cachedParamsTimeout" value="120" />
 		<property name="theme" value="default" />
-		<property name="appUrlPrefix" value="/report" />
+		<property name="appUrlPrefix" value="/api/report" />
     </Server>
 </Config>

@@ -82,7 +82,8 @@ public class CulvertTechnicalStatusImgDataSet extends BaseDataSet implements IDa
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getDetectDate()) ? culvertTechnicalStatusImg.getDetectDate() : "");
 
             // 示意图
-            List<byte[]> images1 = commonService.getImages(culvertTechnicalStatusImg.getImgSessionId1());
+            List<byte[]> images1 = new ArrayList<>();
+            images1.addAll(commonService.getImages(culvertTechnicalStatusImg.getImgSessionId1()));
             stringList.add(images1);
 //            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getImgSessionId1()) ? commonService.getImages(culvertTechnicalStatusImg.getImgSessionId1()) : "");
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getImgSessionId2()) ? commonService.getImages(culvertTechnicalStatusImg.getImgSessionId2()) : "");
