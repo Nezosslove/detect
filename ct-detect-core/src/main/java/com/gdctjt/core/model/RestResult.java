@@ -94,7 +94,10 @@ public class RestResult<T> implements Serializable
 	{
 		return new RestResult<T>(RestCode.FAILURE.getCode(), RestCode.FAILURE.getMessage());
 	}
-
+	public static <T> RestResult<T> failure(T data)
+	{
+		return new RestResult<T>(RestCode.FAILURE.getCode(), RestCode.FAILURE.getMessage());
+	}
 	public static <T> RestResult<T> failure(String msg)
 	{
 		return new RestResult<T>(RestCode.FAILURE.getCode(), msg);
