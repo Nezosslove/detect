@@ -12,9 +12,9 @@ import com.raqsoft.input.view.InputServlet;
 import io.micrometer.core.instrument.MeterRegistry;
 
 
-@EnableFeignClients(basePackages = {"com.gdctjt.feign.backstage"})
+@EnableFeignClients(basePackages = {"com.gdctjt.feign.backstage","com.gdctjt.feign.upload"})
 @SpringBootApplication(scanBasePackages = {"com.gdctjt.report", "com.gdctjt.report.properties","com.gdctjt.feign.config", 
-		"com.gdctjt.redis", "com.gdctjt.core","com.gdctjt.feign.backstage"})
+		"com.gdctjt.redis", "com.gdctjt.core","com.gdctjt.feign.backstage","com.gdctjt.feign.upload"})
 public class ReportApplication
 {
 
