@@ -82,4 +82,16 @@ public class AttachmentService extends BaseService<Attachment> implements IAttac
 		attachmentRepository.updateConfirmFlag(ids);
 	}
 
+	@Override
+	public List<Attachment> getDetectAttachmentList(String sessionId)
+	{
+		return attachmentRepository.findBySessionIdAndDelFlag(sessionId, Constant.operate.YES);
+	}
+
+	@Override
+	public List<Attachment> getDetectAttachmentList(List<String> sessionIdList)
+	{
+		return attachmentRepository.findBySessionIdInAndDelFlag(sessionIdList,Constant.operate.YES);
+	}
+
 }

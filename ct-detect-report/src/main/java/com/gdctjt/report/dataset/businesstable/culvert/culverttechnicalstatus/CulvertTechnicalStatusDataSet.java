@@ -23,12 +23,12 @@ import java.util.List;
 public class CulvertTechnicalStatusDataSet extends BaseDataSet implements IDataSetFactory
 {
     String[] arrTitle = {
-            "第几页","总页数","检测单位","记录编号","涵洞名称","路线名称","委托/任务编号",
+            "第几页","总页数","检测单位","记录编号","涵洞名称","路线名称","任务编号",
             "仪器名称及编号","检测环境","检测依据","检测日期","涵洞类型",
             "构件编号第1行","构件编号第2行","构件编号第3行","构件编号第4行","构件编号第5行","构件编号第6行","构件编号第7行","构件编号第8行","构件编号第9行",
             "构件编号第10行","构件编号第11行","构件编号第12行","构件编号第13行","构件编号第14行","构件编号第15行","构件编号第16行","构件编号第17行",
-            "里程桩号第1行","里程桩号第2行","里程桩号第3行","里程桩号第4行","里程桩号第5行","里程桩号第6行","里程桩号第7行","里程桩号第8行","里程桩号第9行",
-            "里程桩号第10行","里程桩号第11行","里程桩号第12行","里程桩号第13行","里程桩号第14行","里程桩号第15行","里程桩号第16行","里程桩号第17行",
+            "构件名称第1行","构件名称第2行","构件名称第3行","构件名称第4行","构件名称第5行","构件名称第6行","构件名称第7行","构件名称第8行","构件名称第9行",
+            "构件名称第10行","构件名称第11行","构件名称第12行","构件名称第13行","构件名称第14行","构件名称第15行","构件名称第16行","构件名称第17行",
             "位置第1行","位置第2行","位置第3行","位置第4行","位置第5行","位置第6行","位置第7行","位置第8行","位置第9行",
             "位置第10行","位置第11行","位置第12行","位置第13行","位置第14行","位置第15行","位置第16行","位置第17行",
             "病害类型第1行","病害类型第2行","病害类型第3行","病害类型第4行","病害类型第5行","病害类型第6行","病害类型第7行","病害类型第8行","病害类型第9行",
@@ -174,80 +174,80 @@ public class CulvertTechnicalStatusDataSet extends BaseDataSet implements IDataS
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseTypeRow17()) ? culvertTechnicalStatus.getDiseaseTypeRow17() : "");
 
             // 病害数量
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow1()) ? culvertTechnicalStatus.getDiseaseNumRow1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow2()) ? culvertTechnicalStatus.getDiseaseNumRow2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow3()) ? culvertTechnicalStatus.getDiseaseNumRow3().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow4()) ? culvertTechnicalStatus.getDiseaseNumRow4().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow5()) ? culvertTechnicalStatus.getDiseaseNumRow5().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow6()) ? culvertTechnicalStatus.getDiseaseNumRow6().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow7()) ? culvertTechnicalStatus.getDiseaseNumRow7().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow8()) ? culvertTechnicalStatus.getDiseaseNumRow8().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow9()) ? culvertTechnicalStatus.getDiseaseNumRow9().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow10()) ? culvertTechnicalStatus.getDiseaseNumRow10().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow11()) ? culvertTechnicalStatus.getDiseaseNumRow11().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow12()) ? culvertTechnicalStatus.getDiseaseNumRow12().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow13()) ? culvertTechnicalStatus.getDiseaseNumRow13().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow14()) ? culvertTechnicalStatus.getDiseaseNumRow14().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow15()) ? culvertTechnicalStatus.getDiseaseNumRow15().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow16()) ? culvertTechnicalStatus.getDiseaseNumRow16().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow17()) ? culvertTechnicalStatus.getDiseaseNumRow17().toString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow1()) ? culvertTechnicalStatus.getDiseaseNumRow1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow2()) ? culvertTechnicalStatus.getDiseaseNumRow2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow3()) ? culvertTechnicalStatus.getDiseaseNumRow3().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow4()) ? culvertTechnicalStatus.getDiseaseNumRow4().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow5()) ? culvertTechnicalStatus.getDiseaseNumRow5().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow6()) ? culvertTechnicalStatus.getDiseaseNumRow6().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow7()) ? culvertTechnicalStatus.getDiseaseNumRow7().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow8()) ? culvertTechnicalStatus.getDiseaseNumRow8().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow9()) ? culvertTechnicalStatus.getDiseaseNumRow9().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow10()) ? culvertTechnicalStatus.getDiseaseNumRow10().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow11()) ? culvertTechnicalStatus.getDiseaseNumRow11().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow12()) ? culvertTechnicalStatus.getDiseaseNumRow12().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow13()) ? culvertTechnicalStatus.getDiseaseNumRow13().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow14()) ? culvertTechnicalStatus.getDiseaseNumRow14().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow15()) ? culvertTechnicalStatus.getDiseaseNumRow15().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow16()) ? culvertTechnicalStatus.getDiseaseNumRow16().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDiseaseNumRow17()) ? culvertTechnicalStatus.getDiseaseNumRow17().stripTrailingZeros().toPlainString() : "");
 
             // 面积
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow1()) ? culvertTechnicalStatus.getAreaRow1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow2()) ? culvertTechnicalStatus.getAreaRow2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow3()) ? culvertTechnicalStatus.getAreaRow3().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow4()) ? culvertTechnicalStatus.getAreaRow4().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow5()) ? culvertTechnicalStatus.getAreaRow5().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow6()) ? culvertTechnicalStatus.getAreaRow6().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow7()) ? culvertTechnicalStatus.getAreaRow7().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow8()) ? culvertTechnicalStatus.getAreaRow8().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow9()) ? culvertTechnicalStatus.getAreaRow9().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow10()) ? culvertTechnicalStatus.getAreaRow10().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow11()) ? culvertTechnicalStatus.getAreaRow11().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow12()) ? culvertTechnicalStatus.getAreaRow12().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow13()) ? culvertTechnicalStatus.getAreaRow13().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow14()) ? culvertTechnicalStatus.getAreaRow14().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow15()) ? culvertTechnicalStatus.getAreaRow15().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow16()) ? culvertTechnicalStatus.getAreaRow16().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow17()) ? culvertTechnicalStatus.getAreaRow17().toString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow1()) ? culvertTechnicalStatus.getAreaRow1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow2()) ? culvertTechnicalStatus.getAreaRow2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow3()) ? culvertTechnicalStatus.getAreaRow3().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow4()) ? culvertTechnicalStatus.getAreaRow4().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow5()) ? culvertTechnicalStatus.getAreaRow5().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow6()) ? culvertTechnicalStatus.getAreaRow6().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow7()) ? culvertTechnicalStatus.getAreaRow7().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow8()) ? culvertTechnicalStatus.getAreaRow8().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow9()) ? culvertTechnicalStatus.getAreaRow9().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow10()) ? culvertTechnicalStatus.getAreaRow10().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow11()) ? culvertTechnicalStatus.getAreaRow11().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow12()) ? culvertTechnicalStatus.getAreaRow12().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow13()) ? culvertTechnicalStatus.getAreaRow13().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow14()) ? culvertTechnicalStatus.getAreaRow14().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow15()) ? culvertTechnicalStatus.getAreaRow15().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow16()) ? culvertTechnicalStatus.getAreaRow16().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getAreaRow17()) ? culvertTechnicalStatus.getAreaRow17().stripTrailingZeros().toPlainString() : "");
 
             // 长度
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow1()) ? culvertTechnicalStatus.getLengthRow1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow2()) ? culvertTechnicalStatus.getLengthRow2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow3()) ? culvertTechnicalStatus.getLengthRow3().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow4()) ? culvertTechnicalStatus.getLengthRow4().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow5()) ? culvertTechnicalStatus.getLengthRow5().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow6()) ? culvertTechnicalStatus.getLengthRow6().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow7()) ? culvertTechnicalStatus.getLengthRow7().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow8()) ? culvertTechnicalStatus.getLengthRow8().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow9()) ? culvertTechnicalStatus.getLengthRow9().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow10()) ? culvertTechnicalStatus.getLengthRow10().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow11()) ? culvertTechnicalStatus.getLengthRow11().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow12()) ? culvertTechnicalStatus.getLengthRow12().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow13()) ? culvertTechnicalStatus.getLengthRow13().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow14()) ? culvertTechnicalStatus.getLengthRow14().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow15()) ? culvertTechnicalStatus.getLengthRow15().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow16()) ? culvertTechnicalStatus.getLengthRow16().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow17()) ? culvertTechnicalStatus.getLengthRow17().toString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow1()) ? culvertTechnicalStatus.getLengthRow1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow2()) ? culvertTechnicalStatus.getLengthRow2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow3()) ? culvertTechnicalStatus.getLengthRow3().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow4()) ? culvertTechnicalStatus.getLengthRow4().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow5()) ? culvertTechnicalStatus.getLengthRow5().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow6()) ? culvertTechnicalStatus.getLengthRow6().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow7()) ? culvertTechnicalStatus.getLengthRow7().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow8()) ? culvertTechnicalStatus.getLengthRow8().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow9()) ? culvertTechnicalStatus.getLengthRow9().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow10()) ? culvertTechnicalStatus.getLengthRow10().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow11()) ? culvertTechnicalStatus.getLengthRow11().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow12()) ? culvertTechnicalStatus.getLengthRow12().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow13()) ? culvertTechnicalStatus.getLengthRow13().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow14()) ? culvertTechnicalStatus.getLengthRow14().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow15()) ? culvertTechnicalStatus.getLengthRow15().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow16()) ? culvertTechnicalStatus.getLengthRow16().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getLengthRow17()) ? culvertTechnicalStatus.getLengthRow17().stripTrailingZeros().toPlainString() : "");
 
             // 宽度
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow1()) ? culvertTechnicalStatus.getWidthRow1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow2()) ? culvertTechnicalStatus.getWidthRow2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow3()) ? culvertTechnicalStatus.getWidthRow3().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow4()) ? culvertTechnicalStatus.getWidthRow4().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow5()) ? culvertTechnicalStatus.getWidthRow5().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow6()) ? culvertTechnicalStatus.getWidthRow6().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow7()) ? culvertTechnicalStatus.getWidthRow7().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow8()) ? culvertTechnicalStatus.getWidthRow8().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow9()) ? culvertTechnicalStatus.getWidthRow9().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow10()) ? culvertTechnicalStatus.getWidthRow10().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow11()) ? culvertTechnicalStatus.getWidthRow11().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow12()) ? culvertTechnicalStatus.getWidthRow12().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow13()) ? culvertTechnicalStatus.getWidthRow13().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow14()) ? culvertTechnicalStatus.getWidthRow14().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow15()) ? culvertTechnicalStatus.getWidthRow15().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow16()) ? culvertTechnicalStatus.getWidthRow16().toString() : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow17()) ? culvertTechnicalStatus.getWidthRow17().toString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow1()) ? culvertTechnicalStatus.getWidthRow1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow2()) ? culvertTechnicalStatus.getWidthRow2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow3()) ? culvertTechnicalStatus.getWidthRow3().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow4()) ? culvertTechnicalStatus.getWidthRow4().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow5()) ? culvertTechnicalStatus.getWidthRow5().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow6()) ? culvertTechnicalStatus.getWidthRow6().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow7()) ? culvertTechnicalStatus.getWidthRow7().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow8()) ? culvertTechnicalStatus.getWidthRow8().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow9()) ? culvertTechnicalStatus.getWidthRow9().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow10()) ? culvertTechnicalStatus.getWidthRow10().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow11()) ? culvertTechnicalStatus.getWidthRow11().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow12()) ? culvertTechnicalStatus.getWidthRow12().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow13()) ? culvertTechnicalStatus.getWidthRow13().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow14()) ? culvertTechnicalStatus.getWidthRow14().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow15()) ? culvertTechnicalStatus.getWidthRow15().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow16()) ? culvertTechnicalStatus.getWidthRow16().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getWidthRow17()) ? culvertTechnicalStatus.getWidthRow17().stripTrailingZeros().toPlainString() : "");
 
             // 照片编号
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getPhotoCodeRow1()) ? culvertTechnicalStatus.getPhotoCodeRow1() : "");

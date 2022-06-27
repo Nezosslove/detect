@@ -25,29 +25,29 @@ public class SoilLimitMoistureDataSet extends BaseDataSet implements IDataSetFac
     String[] arrTitle = {
             "第几页","总页数","检测单位","记录编号","工程名称","工程部位","样品信息",
             "盲样编号","试验日期","试验条件","检测依据","判定依据","主要仪器编号",
-            "第一次试验h1_1","第一次试验h1_2","第一次试验h1_3",
-            "第一次试验h2_1","第一次试验h2_2","第一次试验h2_3",
+            "第一次试验h1_1","第一次试验h1_2","第一次试验h1_3","第二次试验h1_1","第二次试验h1_2","第二次试验h1_3",
+            "第一次试验h2_1","第一次试验h2_2","第一次试验h2_3", "第二次试验h2_1","第二次试验h2_2","第二次试验h2_3",
             "第一次试验平均值h1_h2_1","第一次试验平均值h1_h2_2","第一次试验平均值h1_h2_3",
-            "第一次试验盒号1","第一次试验盒号2","第一次试验盒号3","第一次试验盒号4","第一次试验盒号5","第一次试验盒号6",
-            "第一次试验盒质量1","第一次试验盒质量2","第一次试验盒质量3","第一次试验盒质量4","第一次试验盒质量5","第一次试验盒质量6",
-            "第一次试验盒湿土质量1","第一次试验盒湿土质量2","第一次试验盒湿土质量3","第一次试验盒湿土质量4","第一次试验盒湿土质量5","第一次试验盒湿土质量6",
-            "第一次试验盒干土质量1","第一次试验盒干土质量2","第一次试验盒干土质量3","第一次试验盒干土质量4","第一次试验盒干土质量5","第一次试验盒干土质量6",
-            "第一次试验水份质量1","第一次试验水份质量2","第一次试验水份质量3","第一次试验水份质量4","第一次试验水份质量5","第一次试验水份质量6",
-            "第一次试验干土质量1","第一次试验干土质量2","第一次试验干土质量3","第一次试验干土质量4","第一次试验干土质量5","第一次试验干土质量6",
-            "第一次试验含水率1","第一次试验含水率2","第一次试验含水率3","第一次试验含水率4","第一次试验含水率5","第一次试验含水率6",
-            "第一次试验平均含水率1","第一次试验平均含水率2","第一次试验平均含水率3","第一次试验平均含水率4","第一次试验平均含水率5","第一次试验平均含水率6",
-            "第一次试验液限","第一次试验塑限","第一次试验塑性指数",
-            "第二次试验h1_1","第二次试验h1_2","第二次试验h1_3","第二次试验h2_1","第二次试验h2_2","第二次试验h2_3",
             "第二次试验平均值h1_h2_1","第二次试验平均值h1_h2_2","第二次试验平均值h1_h2_3",
+            "第一次试验盒号1","第一次试验盒号2","第一次试验盒号3","第一次试验盒号4","第一次试验盒号5","第一次试验盒号6",
             "第二次试验盒号1","第二次试验盒号2","第二次试验盒号3","第二次试验盒号4","第二次试验盒号5","第二次试验盒号6",
+            "第一次试验盒质量1","第一次试验盒质量2","第一次试验盒质量3","第一次试验盒质量4","第一次试验盒质量5","第一次试验盒质量6",
             "第二次试验盒质量1","第二次试验盒质量2","第二次试验盒质量3","第二次试验盒质量4","第二次试验盒质量5","第二次试验盒质量6",
+            "第一次试验盒湿土质量1","第一次试验盒湿土质量2","第一次试验盒湿土质量3","第一次试验盒湿土质量4","第一次试验盒湿土质量5","第一次试验盒湿土质量6",
             "第二次试验盒湿土质量1","第二次试验盒湿土质量2","第二次试验盒湿土质量3","第二次试验盒湿土质量4","第二次试验盒湿土质量5","第二次试验盒湿土质量6",
+            "第一次试验盒干土质量1","第一次试验盒干土质量2","第一次试验盒干土质量3","第一次试验盒干土质量4","第一次试验盒干土质量5","第一次试验盒干土质量6",
             "第二次试验盒干土质量1","第二次试验盒干土质量2","第二次试验盒干土质量3","第二次试验盒干土质量4","第二次试验盒干土质量5","第二次试验盒干土质量6",
+            "第一次试验水份质量1","第一次试验水份质量2","第一次试验水份质量3","第一次试验水份质量4","第一次试验水份质量5","第一次试验水份质量6",
             "第二次试验水份质量1","第二次试验水份质量2","第二次试验水份质量3","第二次试验水份质量4","第二次试验水份质量5","第二次试验水份质量6",
+            "第一次试验干土质量1","第一次试验干土质量2","第一次试验干土质量3","第一次试验干土质量4","第一次试验干土质量5","第一次试验干土质量6",
             "第二次试验干土质量1","第二次试验干土质量2","第二次试验干土质量3","第二次试验干土质量4","第二次试验干土质量5","第二次试验干土质量6",
+            "第一次试验含水率1","第一次试验含水率2","第一次试验含水率3","第一次试验含水率4","第一次试验含水率5","第一次试验含水率6",
             "第二次试验含水率1","第二次试验含水率2","第二次试验含水率3","第二次试验含水率4","第二次试验含水率5","第二次试验含水率6",
-            "第二次试验平均含水率1","第二次试验平均含水率2","第二次试验平均含水率3","第二次试验平均含水率4","第二次试验平均含水率5","第二次试验平均含水率6",
-            "第二次试验液限","第二次试验塑限","第二次试验塑性指数",
+            "第一次试验平均含水率1","第一次试验平均含水率2","第一次试验平均含水率3",
+            "第二次试验平均含水率1","第二次试验平均含水率2","第二次试验平均含水率3",
+            "第一次试验液限","第二次试验液限",
+            "第一次试验塑限","第二次试验塑限",
+            "第一次试验塑性指数","第二次试验塑性指数",
             "备注","检测人姓名","检测日期"
     };
 
@@ -93,7 +93,7 @@ public class SoilLimitMoistureDataSet extends BaseDataSet implements IDataSetFac
             // 盲样编号
             stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBlindSampleCode()) ? soilLimitMoisture.getBlindSampleCode() : "");
             // 试验日期
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getTestDate()) ? soilLimitMoisture.getTestDate() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDetectDate()) ? soilLimitMoisture.getDetectDate() : "");
             // 试验条件
             stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getTestCondition()) ? soilLimitMoisture.getTestCondition() : "");
             // 检测依据
@@ -104,19 +104,31 @@ public class SoilLimitMoistureDataSet extends BaseDataSet implements IDataSetFac
             stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getEquipmentNo()) ? soilLimitMoisture.getEquipmentNo() : "");
 
             // 第一次试验h1
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepH1First1()) ? soilLimitMoisture.getDeepH1First1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepH1First2()) ? soilLimitMoisture.getDeepH1First2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepH1First3()) ? soilLimitMoisture.getDeepH1First3().toString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepH1First1()) ? soilLimitMoisture.getDeepH1First1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepH1First2()) ? soilLimitMoisture.getDeepH1First2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepH1First3()) ? soilLimitMoisture.getDeepH1First3().stripTrailingZeros().toPlainString() : "");
+            // 第二次试验h1
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepH1Second1()) ? soilLimitMoisture.getDeepH1Second1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepH1Second2()) ? soilLimitMoisture.getDeepH1Second2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepH1Second3()) ? soilLimitMoisture.getDeepH1Second3().stripTrailingZeros().toPlainString() : "");
 
             // 第一次试验h2
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepH2First1()) ? soilLimitMoisture.getDeepH2First1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepH2First2()) ? soilLimitMoisture.getDeepH2First2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepH2First3()) ? soilLimitMoisture.getDeepH2First3().toString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepH2First1()) ? soilLimitMoisture.getDeepH2First1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepH2First2()) ? soilLimitMoisture.getDeepH2First2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepH2First3()) ? soilLimitMoisture.getDeepH2First3().stripTrailingZeros().toPlainString() : "");
+            // 第二次试验h2
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepH2Second1()) ? soilLimitMoisture.getDeepH2Second1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepH2Second2()) ? soilLimitMoisture.getDeepH2Second2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepH2Second3()) ? soilLimitMoisture.getDeepH2Second3().stripTrailingZeros().toPlainString() : "");
 
             // 第一次试验平均值h1_h2
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepAvgFirst1()) ? soilLimitMoisture.getDeepAvgFirst1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepAvgFirst2()) ? soilLimitMoisture.getDeepAvgFirst2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepAvgFirst3()) ? soilLimitMoisture.getDeepAvgFirst3().toString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepAvgFirst1()) ? soilLimitMoisture.getDeepAvgFirst1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepAvgFirst2()) ? soilLimitMoisture.getDeepAvgFirst2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepAvgFirst3()) ? soilLimitMoisture.getDeepAvgFirst3().stripTrailingZeros().toPlainString() : "");
+            // 第二次试验平均值h1_h2
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepAvgSecond1()) ? soilLimitMoisture.getDeepAvgSecond1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepAvgSecond2()) ? soilLimitMoisture.getDeepAvgSecond2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepAvgSecond3()) ? soilLimitMoisture.getDeepAvgSecond3().stripTrailingZeros().toPlainString() : "");
 
             // 第一次试验盒号
             stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxNumberFirst1()) ? soilLimitMoisture.getBoxNumberFirst1() : "");
@@ -125,82 +137,6 @@ public class SoilLimitMoistureDataSet extends BaseDataSet implements IDataSetFac
             stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxNumberFirst4()) ? soilLimitMoisture.getBoxNumberFirst4() : "");
             stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxNumberFirst5()) ? soilLimitMoisture.getBoxNumberFirst5() : "");
             stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxNumberFirst6()) ? soilLimitMoisture.getBoxNumberFirst6() : "");
-
-            // 第一次试验盒质量
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxQualityFirst1()) ? soilLimitMoisture.getBoxQualityFirst1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxQualityFirst2()) ? soilLimitMoisture.getBoxQualityFirst2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxQualityFirst3()) ? soilLimitMoisture.getBoxQualityFirst3().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxQualityFirst4()) ? soilLimitMoisture.getBoxQualityFirst4().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxQualityFirst5()) ? soilLimitMoisture.getBoxQualityFirst5().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxQualityFirst6()) ? soilLimitMoisture.getBoxQualityFirst6().toString() : "");
-
-            // 第一次试验盒湿土质量
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxWetSoilQualityFirst1()) ? soilLimitMoisture.getBoxWetSoilQualityFirst1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxWetSoilQualityFirst2()) ? soilLimitMoisture.getBoxWetSoilQualityFirst2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxWetSoilQualityFirst3()) ? soilLimitMoisture.getBoxWetSoilQualityFirst3().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxWetSoilQualityFirst4()) ? soilLimitMoisture.getBoxWetSoilQualityFirst4().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxWetSoilQualityFirst5()) ? soilLimitMoisture.getBoxWetSoilQualityFirst5().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxWetSoilQualityFirst6()) ? soilLimitMoisture.getBoxWetSoilQualityFirst6().toString() : "");
-
-            // 第一次试验盒干土质量
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxGrySoilQualityFirst1()) ? soilLimitMoisture.getBoxGrySoilQualityFirst1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxGrySoilQualityFirst2()) ? soilLimitMoisture.getBoxGrySoilQualityFirst2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxGrySoilQualityFirst3()) ? soilLimitMoisture.getBoxGrySoilQualityFirst3().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxGrySoilQualityFirst4()) ? soilLimitMoisture.getBoxGrySoilQualityFirst4().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxGrySoilQualityFirst5()) ? soilLimitMoisture.getBoxGrySoilQualityFirst5().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxGrySoilQualityFirst6()) ? soilLimitMoisture.getBoxGrySoilQualityFirst6().toString() : "");
-
-            // 第一次试验水份质量
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterQualityFirst1()) ? soilLimitMoisture.getWaterQualityFirst1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterQualityFirst2()) ? soilLimitMoisture.getWaterQualityFirst2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterQualityFirst3()) ? soilLimitMoisture.getWaterQualityFirst3().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterQualityFirst4()) ? soilLimitMoisture.getWaterQualityFirst4().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterQualityFirst5()) ? soilLimitMoisture.getWaterQualityFirst5().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterQualityFirst6()) ? soilLimitMoisture.getWaterQualityFirst6().toString() : "");
-
-            // 第一次试验干土质量
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getSoilQualityFirst1()) ? soilLimitMoisture.getSoilQualityFirst1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getSoilQualityFirst2()) ? soilLimitMoisture.getSoilQualityFirst2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getSoilQualityFirst3()) ? soilLimitMoisture.getSoilQualityFirst3().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getSoilQualityFirst4()) ? soilLimitMoisture.getSoilQualityFirst4().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getSoilQualityFirst5()) ? soilLimitMoisture.getSoilQualityFirst5().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getSoilQualityFirst6()) ? soilLimitMoisture.getSoilQualityFirst6().toString() : "");
-
-            // 第一次试验含水率
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateFirst1()) ? soilLimitMoisture.getWaterRateFirst1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateFirst2()) ? soilLimitMoisture.getWaterRateFirst2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateFirst3()) ? soilLimitMoisture.getWaterRateFirst3().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateFirst4()) ? soilLimitMoisture.getWaterRateFirst4().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateFirst5()) ? soilLimitMoisture.getWaterRateFirst5().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateFirst6()) ? soilLimitMoisture.getWaterRateFirst6().toString() : "");
-
-            // 第一次试验平均含水率
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateAvgFirst1()) ? soilLimitMoisture.getWaterRateAvgFirst1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateAvgFirst2()) ? soilLimitMoisture.getWaterRateAvgFirst2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateAvgFirst3()) ? soilLimitMoisture.getWaterRateAvgFirst3().toString() : "");
-
-            // 第一次试验液限
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getLiquidLimitFirst()) ? soilLimitMoisture.getLiquidLimitFirst().toString() : "");
-            // 第一次试验塑限
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getPlasticLimitFirst()) ? soilLimitMoisture.getPlasticLimitFirst().toString() : "");
-            // 第一次试验塑性指数
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getPlasticIndexLimitFirst()) ? soilLimitMoisture.getPlasticIndexLimitFirst().toString() : "");
-
-            // 第二次试验h1
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepH1Second1()) ? soilLimitMoisture.getDeepH1Second1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepH1Second2()) ? soilLimitMoisture.getDeepH1Second2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepH1Second3()) ? soilLimitMoisture.getDeepH1Second3().toString() : "");
-
-            // 第二次试验h2
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepH2Second1()) ? soilLimitMoisture.getDeepH2Second1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepH2Second2()) ? soilLimitMoisture.getDeepH2Second2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepH2Second3()) ? soilLimitMoisture.getDeepH2Second3().toString() : "");
-
-            // 第二次试验平均值h1_h2
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepAvgSecond1()) ? soilLimitMoisture.getDeepAvgSecond1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepAvgSecond2()) ? soilLimitMoisture.getDeepAvgSecond2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeepAvgSecond3()) ? soilLimitMoisture.getDeepAvgSecond3().toString() : "");
-
             // 第二次试验盒号
             stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxNumberSecond1()) ? soilLimitMoisture.getBoxNumberSecond1() : "");
             stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxNumberSecond2()) ? soilLimitMoisture.getBoxNumberSecond2() : "");
@@ -209,72 +145,126 @@ public class SoilLimitMoistureDataSet extends BaseDataSet implements IDataSetFac
             stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxNumberSecond5()) ? soilLimitMoisture.getBoxNumberSecond5() : "");
             stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxNumberSecond6()) ? soilLimitMoisture.getBoxNumberSecond6() : "");
 
+            // 第一次试验盒质量
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxQualityFirst1()) ? soilLimitMoisture.getBoxQualityFirst1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxQualityFirst2()) ? soilLimitMoisture.getBoxQualityFirst2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxQualityFirst3()) ? soilLimitMoisture.getBoxQualityFirst3().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxQualityFirst4()) ? soilLimitMoisture.getBoxQualityFirst4().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxQualityFirst5()) ? soilLimitMoisture.getBoxQualityFirst5().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxQualityFirst6()) ? soilLimitMoisture.getBoxQualityFirst6().stripTrailingZeros().toPlainString() : "");
             // 第二次试验盒质量
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxQualitySecond1()) ? soilLimitMoisture.getBoxQualitySecond1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxQualitySecond2()) ? soilLimitMoisture.getBoxQualitySecond2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxQualitySecond3()) ? soilLimitMoisture.getBoxQualitySecond3().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxQualitySecond4()) ? soilLimitMoisture.getBoxQualitySecond4().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxQualitySecond5()) ? soilLimitMoisture.getBoxQualitySecond5().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxQualitySecond6()) ? soilLimitMoisture.getBoxQualitySecond6().toString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxQualitySecond1()) ? soilLimitMoisture.getBoxQualitySecond1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxQualitySecond2()) ? soilLimitMoisture.getBoxQualitySecond2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxQualitySecond3()) ? soilLimitMoisture.getBoxQualitySecond3().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxQualitySecond4()) ? soilLimitMoisture.getBoxQualitySecond4().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxQualitySecond5()) ? soilLimitMoisture.getBoxQualitySecond5().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxQualitySecond6()) ? soilLimitMoisture.getBoxQualitySecond6().stripTrailingZeros().toPlainString() : "");
 
+            // 第一次试验盒湿土质量
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxWetSoilQualityFirst1()) ? soilLimitMoisture.getBoxWetSoilQualityFirst1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxWetSoilQualityFirst2()) ? soilLimitMoisture.getBoxWetSoilQualityFirst2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxWetSoilQualityFirst3()) ? soilLimitMoisture.getBoxWetSoilQualityFirst3().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxWetSoilQualityFirst4()) ? soilLimitMoisture.getBoxWetSoilQualityFirst4().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxWetSoilQualityFirst5()) ? soilLimitMoisture.getBoxWetSoilQualityFirst5().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxWetSoilQualityFirst6()) ? soilLimitMoisture.getBoxWetSoilQualityFirst6().stripTrailingZeros().toPlainString() : "");
             // 第二次试验盒湿土质量
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxWetSoilQualitySecond1()) ? soilLimitMoisture.getBoxWetSoilQualitySecond1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxWetSoilQualitySecond2()) ? soilLimitMoisture.getBoxWetSoilQualitySecond2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxWetSoilQualitySecond3()) ? soilLimitMoisture.getBoxWetSoilQualitySecond3().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxWetSoilQualitySecond4()) ? soilLimitMoisture.getBoxWetSoilQualitySecond4().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxWetSoilQualitySecond5()) ? soilLimitMoisture.getBoxWetSoilQualitySecond5().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxWetSoilQualitySecond6()) ? soilLimitMoisture.getBoxWetSoilQualitySecond6().toString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxWetSoilQualitySecond1()) ? soilLimitMoisture.getBoxWetSoilQualitySecond1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxWetSoilQualitySecond2()) ? soilLimitMoisture.getBoxWetSoilQualitySecond2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxWetSoilQualitySecond3()) ? soilLimitMoisture.getBoxWetSoilQualitySecond3().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxWetSoilQualitySecond4()) ? soilLimitMoisture.getBoxWetSoilQualitySecond4().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxWetSoilQualitySecond5()) ? soilLimitMoisture.getBoxWetSoilQualitySecond5().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxWetSoilQualitySecond6()) ? soilLimitMoisture.getBoxWetSoilQualitySecond6().stripTrailingZeros().toPlainString() : "");
 
+            // 第一次试验盒干土质量
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxGrySoilQualityFirst1()) ? soilLimitMoisture.getBoxGrySoilQualityFirst1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxGrySoilQualityFirst2()) ? soilLimitMoisture.getBoxGrySoilQualityFirst2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxGrySoilQualityFirst3()) ? soilLimitMoisture.getBoxGrySoilQualityFirst3().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxGrySoilQualityFirst4()) ? soilLimitMoisture.getBoxGrySoilQualityFirst4().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxGrySoilQualityFirst5()) ? soilLimitMoisture.getBoxGrySoilQualityFirst5().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxGrySoilQualityFirst6()) ? soilLimitMoisture.getBoxGrySoilQualityFirst6().stripTrailingZeros().toPlainString() : "");
             // 第二次试验盒干土质量
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxGrySoilQualitySecond1()) ? soilLimitMoisture.getBoxGrySoilQualitySecond1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxGrySoilQualitySecond2()) ? soilLimitMoisture.getBoxGrySoilQualitySecond2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxGrySoilQualitySecond3()) ? soilLimitMoisture.getBoxGrySoilQualitySecond3().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxGrySoilQualitySecond4()) ? soilLimitMoisture.getBoxGrySoilQualitySecond4().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxGrySoilQualitySecond5()) ? soilLimitMoisture.getBoxGrySoilQualitySecond5().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxGrySoilQualitySecond6()) ? soilLimitMoisture.getBoxGrySoilQualitySecond6().toString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxGrySoilQualitySecond1()) ? soilLimitMoisture.getBoxGrySoilQualitySecond1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxGrySoilQualitySecond2()) ? soilLimitMoisture.getBoxGrySoilQualitySecond2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxGrySoilQualitySecond3()) ? soilLimitMoisture.getBoxGrySoilQualitySecond3().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxGrySoilQualitySecond4()) ? soilLimitMoisture.getBoxGrySoilQualitySecond4().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxGrySoilQualitySecond5()) ? soilLimitMoisture.getBoxGrySoilQualitySecond5().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBoxGrySoilQualitySecond6()) ? soilLimitMoisture.getBoxGrySoilQualitySecond6().stripTrailingZeros().toPlainString() : "");
 
+            // 第一次试验水份质量
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterQualityFirst1()) ? soilLimitMoisture.getWaterQualityFirst1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterQualityFirst2()) ? soilLimitMoisture.getWaterQualityFirst2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterQualityFirst3()) ? soilLimitMoisture.getWaterQualityFirst3().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterQualityFirst4()) ? soilLimitMoisture.getWaterQualityFirst4().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterQualityFirst5()) ? soilLimitMoisture.getWaterQualityFirst5().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterQualityFirst6()) ? soilLimitMoisture.getWaterQualityFirst6().stripTrailingZeros().toPlainString() : "");
             // 第二次试验水份质量
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterQualitySecond1()) ? soilLimitMoisture.getWaterQualitySecond1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterQualitySecond2()) ? soilLimitMoisture.getWaterQualitySecond2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterQualitySecond3()) ? soilLimitMoisture.getWaterQualitySecond3().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterQualitySecond4()) ? soilLimitMoisture.getWaterQualitySecond4().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterQualitySecond5()) ? soilLimitMoisture.getWaterQualitySecond5().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterQualitySecond6()) ? soilLimitMoisture.getWaterQualitySecond6().toString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterQualitySecond1()) ? soilLimitMoisture.getWaterQualitySecond1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterQualitySecond2()) ? soilLimitMoisture.getWaterQualitySecond2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterQualitySecond3()) ? soilLimitMoisture.getWaterQualitySecond3().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterQualitySecond4()) ? soilLimitMoisture.getWaterQualitySecond4().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterQualitySecond5()) ? soilLimitMoisture.getWaterQualitySecond5().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterQualitySecond6()) ? soilLimitMoisture.getWaterQualitySecond6().stripTrailingZeros().toPlainString() : "");
 
+            // 第一次试验干土质量
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getSoilQualityFirst1()) ? soilLimitMoisture.getSoilQualityFirst1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getSoilQualityFirst2()) ? soilLimitMoisture.getSoilQualityFirst2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getSoilQualityFirst3()) ? soilLimitMoisture.getSoilQualityFirst3().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getSoilQualityFirst4()) ? soilLimitMoisture.getSoilQualityFirst4().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getSoilQualityFirst5()) ? soilLimitMoisture.getSoilQualityFirst5().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getSoilQualityFirst6()) ? soilLimitMoisture.getSoilQualityFirst6().stripTrailingZeros().toPlainString() : "");
             // 第二次试验干土质量
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getSoilQualitySecond1()) ? soilLimitMoisture.getSoilQualitySecond1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getSoilQualitySecond2()) ? soilLimitMoisture.getSoilQualitySecond2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getSoilQualitySecond3()) ? soilLimitMoisture.getSoilQualitySecond3().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getSoilQualitySecond4()) ? soilLimitMoisture.getSoilQualitySecond4().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getSoilQualitySecond5()) ? soilLimitMoisture.getSoilQualitySecond5().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getSoilQualitySecond6()) ? soilLimitMoisture.getSoilQualitySecond6().toString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getSoilQualitySecond1()) ? soilLimitMoisture.getSoilQualitySecond1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getSoilQualitySecond2()) ? soilLimitMoisture.getSoilQualitySecond2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getSoilQualitySecond3()) ? soilLimitMoisture.getSoilQualitySecond3().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getSoilQualitySecond4()) ? soilLimitMoisture.getSoilQualitySecond4().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getSoilQualitySecond5()) ? soilLimitMoisture.getSoilQualitySecond5().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getSoilQualitySecond6()) ? soilLimitMoisture.getSoilQualitySecond6().stripTrailingZeros().toPlainString() : "");
 
+            // 第一次试验含水率
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateFirst1()) ? soilLimitMoisture.getWaterRateFirst1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateFirst2()) ? soilLimitMoisture.getWaterRateFirst2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateFirst3()) ? soilLimitMoisture.getWaterRateFirst3().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateFirst4()) ? soilLimitMoisture.getWaterRateFirst4().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateFirst5()) ? soilLimitMoisture.getWaterRateFirst5().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateFirst6()) ? soilLimitMoisture.getWaterRateFirst6().stripTrailingZeros().toPlainString() : "");
             // 第二次试验含水率
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateSecond1()) ? soilLimitMoisture.getWaterRateSecond1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateSecond2()) ? soilLimitMoisture.getWaterRateSecond2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateSecond3()) ? soilLimitMoisture.getWaterRateSecond3().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateSecond4()) ? soilLimitMoisture.getWaterRateSecond4().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateSecond5()) ? soilLimitMoisture.getWaterRateSecond5().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateSecond6()) ? soilLimitMoisture.getWaterRateSecond6().toString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateSecond1()) ? soilLimitMoisture.getWaterRateSecond1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateSecond2()) ? soilLimitMoisture.getWaterRateSecond2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateSecond3()) ? soilLimitMoisture.getWaterRateSecond3().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateSecond4()) ? soilLimitMoisture.getWaterRateSecond4().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateSecond5()) ? soilLimitMoisture.getWaterRateSecond5().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateSecond6()) ? soilLimitMoisture.getWaterRateSecond6().stripTrailingZeros().toPlainString() : "");
 
+            // 第一次试验平均含水率
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateAvgFirst1()) ? soilLimitMoisture.getWaterRateAvgFirst1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateAvgFirst2()) ? soilLimitMoisture.getWaterRateAvgFirst2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateAvgFirst3()) ? soilLimitMoisture.getWaterRateAvgFirst3().stripTrailingZeros().toPlainString() : "");
             // 第二次试验平均含水率
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateAvgSecond1()) ? soilLimitMoisture.getWaterRateAvgSecond1().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateAvgSecond2()) ? soilLimitMoisture.getWaterRateAvgSecond2().toString() : "");
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateAvgSecond3()) ? soilLimitMoisture.getWaterRateAvgSecond3().toString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateAvgSecond1()) ? soilLimitMoisture.getWaterRateAvgSecond1().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateAvgSecond2()) ? soilLimitMoisture.getWaterRateAvgSecond2().stripTrailingZeros().toPlainString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getWaterRateAvgSecond3()) ? soilLimitMoisture.getWaterRateAvgSecond3().stripTrailingZeros().toPlainString() : "");
 
+            // 第一次试验液限
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getLiquidLimitFirst()) ? soilLimitMoisture.getLiquidLimitFirst().stripTrailingZeros().toPlainString() : "");
             // 第二次试验液限
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getLiquidLimitSecond()) ? soilLimitMoisture.getLiquidLimitSecond().toString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getLiquidLimitSecond()) ? soilLimitMoisture.getLiquidLimitSecond().stripTrailingZeros().toPlainString() : "");
+
+            // 第一次试验塑限
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getPlasticLimitFirst()) ? soilLimitMoisture.getPlasticLimitFirst().stripTrailingZeros().toPlainString() : "");
             // 第二次试验塑限
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getPlasticLimitSecond()) ? soilLimitMoisture.getPlasticLimitSecond().toString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getPlasticLimitSecond()) ? soilLimitMoisture.getPlasticLimitSecond().stripTrailingZeros().toPlainString() : "");
+
+            // 第一次试验塑性指数
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getPlasticIndexLimitFirst()) ? soilLimitMoisture.getPlasticIndexLimitFirst().stripTrailingZeros().toPlainString() : "");
             // 第二次试验塑性指数
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getPlasticIndexLimitSecond()) ? soilLimitMoisture.getPlasticIndexLimitSecond().toString() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getPlasticIndexLimitSecond()) ? soilLimitMoisture.getPlasticIndexLimitSecond().stripTrailingZeros().toPlainString() : "");
 
             // 备注
             stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getMemo()) ? soilLimitMoisture.getMemo() : "");
             // 检测人姓名
             stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDetectUserNames()) ? soilLimitMoisture.getDetectUserNames() : "");
             // 检测日期
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDetectDate()) ? simpleDateFormat.format(soilLimitMoisture.getDetectDate()) : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getRecordDate()) ? simpleDateFormat.format(soilLimitMoisture.getRecordDate()) : "");
             listData.add(stringList);
         }
         setListData(contentDS, listData);

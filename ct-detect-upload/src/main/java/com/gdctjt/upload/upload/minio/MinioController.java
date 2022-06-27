@@ -1,9 +1,12 @@
 package com.gdctjt.upload.upload.minio;
 
+import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.util.ArrayUtil;
 import cn.hutool.core.util.StrUtil;
 import com.gdctjt.core.controller.BaseController;
 import com.gdctjt.core.model.RestResult;
+import com.gdctjt.upload.upload.attachment.Attachment;
+import com.gdctjt.upload.upload.attachment.IAttachmentService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,7 +17,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * 附件信息controller（minio）.
@@ -29,6 +35,8 @@ public class MinioController extends BaseController<Minio>
 {
 	@Autowired
 	private IMinioService minioService;
+	@Autowired
+	private IAttachmentService attachmentService;
 
 	@ResponseBody
 	@ApiOperation(value = "下载文件.")
@@ -40,10 +48,10 @@ public class MinioController extends BaseController<Minio>
 		{
 			return RestResult.failure(bytes);
 		}
-		List<Minio> list = minioService.findBySessionId(sessionId);
-		for (Minio attachment : list)
+		List<Attachment> list = attachmentService.getDetectAttachmentList(sessionId);
+		for (Attachment attachment : list)
 		{
-			byte[] fileByte = this.minioService.getDownloadByte(attachment.getGroupNode(), attachment.getFilePath(),
+			byte[] fileByte = this.minioService.getDownloadByte(attachment.getBucketName(), attachment.getFileName(),
 					60 * 60 * 24);
 			if (ArrayUtil.isNotEmpty(fileByte))
 			{
@@ -51,5 +59,34 @@ public class MinioController extends BaseController<Minio>
 			}
 		}
 		return RestResult.ok(bytes);
+	}
+
+	@ResponseBody
+	@ApiOperation(value = "下载文件.")
+	@GetMapping(value = "downloadBySessionIds")
+	public RestResult<Map<String, List<byte[]>>> downloadBySessionIds(@RequestParam("sessionIds") List<String> sessionIds)
+	{
+		Map<String, List<byte[]>> map = new HashMap<>();
+
+		if (CollectionUtil.isEmpty(sessionIds))
+		{
+			return RestResult.failure(map);
+		}
+		List<Attachment> attachmentList = attachmentService.getDetectAttachmentList(sessionIds);
+		Map<String, List<Attachment>> sessionIdAttachmentListMap = attachmentList.stream().collect(Collectors.groupingBy(Attachment::getSessionId));
+		for (String sessionId : sessionIdAttachmentListMap.keySet()) {
+			List<Attachment> list = sessionIdAttachmentListMap.get(sessionId);
+			List<byte[]> bytes = new ArrayList<>();
+			for (Attachment attachment : list)
+			{
+				byte[] fileByte = this.minioService.getDownloadByte(attachment.getBucketName(), attachment.getFileName(), 60 * 60 * 24);
+				if (ArrayUtil.isNotEmpty(fileByte))
+				{
+					bytes.add(fileByte);
+				}
+			}
+			map.put(sessionId, bytes);
+		}
+		return RestResult.ok(map);
 	}
 }

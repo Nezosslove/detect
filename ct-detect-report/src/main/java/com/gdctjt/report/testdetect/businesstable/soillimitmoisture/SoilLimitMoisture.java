@@ -100,7 +100,7 @@ public class SoilLimitMoisture extends BackEntity
 	@Column(columnDefinition = ("varchar(255) COMMENT '试验日期'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"试验日期"})
 	@ApiModelProperty(value="试验日期")
-	public String testDate;
+	public String detectDate;
 
 	@Column(columnDefinition = ("varchar(255) COMMENT '试验条件'"))
 	@ApiModelProperty(value="试验条件")
@@ -905,7 +905,7 @@ public class SoilLimitMoisture extends BackEntity
 	@JSONField(format="yyyy-MM-dd")
 	@Column(columnDefinition = ("datetime COMMENT '检测日期'"))
 	@ApiModelProperty(value="检测日期")
-	public Date detectDate;
+	public Date recordDate;
 
 	@ApiModelProperty(value="检测人姓名")
 	@Column(columnDefinition = ("varchar(1000) COMMENT '检测人姓名'"))

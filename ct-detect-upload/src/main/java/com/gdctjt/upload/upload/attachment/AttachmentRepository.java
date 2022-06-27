@@ -112,4 +112,23 @@ public interface AttachmentRepository extends IBaseRepository<Attachment, String
 	@Query("update Attachment set confirmFlag=1 where id in :ids")
 	void updateConfirmFlag(@Param("ids") List<String> ids);
 
+	/**
+	 * 获取指定sessionIdList的附件实体
+	 * @author houxiaohui
+	 * @date 2022/6/27 15:51
+	 * @param sessionIdList sessionIdList
+	 * @param delFlag 删除标识
+	 * @return java.util.List<com.gdctjt.upload.upload.attachment.Attachment>
+	 */
+	List<Attachment> findBySessionIdInAndDelFlag(List<String> sessionIdList, String delFlag);
+
+	/**
+	 * 获取指定sessionId的附件实体
+	 * @author houxiaohui
+	 * @date 2022/6/27 15:58
+	 * @param sessionId	sessionId
+	 * @param delFlag	删除标识
+	 * @return com.gdctjt.upload.upload.attachment.Attachment
+	 */
+	List<Attachment> findBySessionIdAndDelFlag(String sessionId, String delFlag);
 }
