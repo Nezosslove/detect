@@ -14,6 +14,8 @@ import com.raqsoft.report.dataset.DataSet;
 import com.raqsoft.report.dataset.IDataSetFactory;
 import com.raqsoft.report.usermodel.Context;
 import com.raqsoft.report.usermodel.DataSetConfig;
+import lombok.SneakyThrows;
+import org.springframework.cloud.openfeign.EnableFeignClients;
 import org.springframework.context.ApplicationContext;
 import org.springframework.web.context.support.WebApplicationContextUtils;
 
@@ -21,21 +23,23 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 辅助信息录入-第一个信封形式与响应性评审汇总表-中间数据
- * @author leiyunhong
- * @date 2021-05-25 16:33:36
+ * 桥梁技术状况试验检测记录表(附图)
+ * @author qianxinghui
+ * @date 2022-06-25 16:33:36
  */
+
 public class BridgeTechnicalConditionScheduleDataSet extends BaseDataSet implements IDataSetFactory
 {
 
     IMinioFeign minioFeign = null;
     String[] arrTitle = {"标题", "检测单位", "记录编号",
-            "桥梁名称", "路线名称", "照片/图编号", "部件名称", "检测环境", "构件名称", "检测日期",
+            "桥梁名称", "路线名称", "照片", "部件名称", "检测环境", "构件名称", "检测日期",
             "示意图1", "示意图2", "示意图3", "示意图4",
             "构件编号1", "构件编号2", "构件编号3", "构件编号4",
             "病害类型1", "病害类型2", "病害类型3", "病害类型4",
             "图片编号1", "图片编号2", "图片编号3", "图片编号4",
-            "病害记录页码1", "病害记录页码2", "病害记录页码3", "病害记录页码4"};
+            "病害记录页码1", "病害记录页码2", "病害记录页码3", "病害记录页码4",
+            "检测", "记录", "复核", "日期",};
 
     @Override
     public DataSet createDataSet(Context ctx, DataSetConfig dsc, boolean retrieve)
@@ -43,6 +47,7 @@ public class BridgeTechnicalConditionScheduleDataSet extends BaseDataSet impleme
         return createDataSetM(ctx, dsc, retrieve, false);
     }
 
+    @SneakyThrows
     @Override
     public DataSet createDataSetM(Context ctx, DataSetConfig dsc, boolean retrieve, boolean monitor)
     {
@@ -60,16 +65,16 @@ public class BridgeTechnicalConditionScheduleDataSet extends BaseDataSet impleme
         BridgeTechnicalConditionSchedule bridgeTechnicalConditionSchedule = bridgeTechnicalConditionScheduleService.getOne(recordReviewTable.getObjId());
 
         rowData.add("桥梁技术状况试验检测记录表(附图)");
-        rowData.add("");
-        rowData.add("");
+        rowData.add(bridgeTechnicalConditionSchedule.getDeptName());
+        rowData.add(bridgeTechnicalConditionSchedule.getRecordCode());
 
         rowData.add(bridgeTechnicalConditionSchedule.getBridgeName());
         rowData.add(bridgeTechnicalConditionSchedule.getRouteName());
         rowData.add(bridgeTechnicalConditionSchedule.getPhotographNo());
+        rowData.add(bridgeTechnicalConditionSchedule.getPartName());
+        rowData.add(bridgeTechnicalConditionSchedule.getDetectEnvironment());
         rowData.add(bridgeTechnicalConditionSchedule.getComponentName());
-        rowData.add("");
-        rowData.add("");
-        rowData.add("");
+        rowData.add(bridgeTechnicalConditionSchedule.getDetectDate());
 
         List<byte[]> images1 = this.getImages(bridgeTechnicalConditionSchedule.getAttachmentId1());
         images1.addAll(this.getImages(bridgeTechnicalConditionSchedule.getAttachmentId1()));
@@ -84,25 +89,30 @@ public class BridgeTechnicalConditionScheduleDataSet extends BaseDataSet impleme
         images4.addAll(this.getImages(bridgeTechnicalConditionSchedule.getAttachmentId1()));
         rowData.add(images4);
 
-        rowData.add("");
-        rowData.add("");
-        rowData.add("");
-        rowData.add("");
+        rowData.add(bridgeTechnicalConditionSchedule.getComponentNo1());
+        rowData.add(bridgeTechnicalConditionSchedule.getComponentNo2());
+        rowData.add(bridgeTechnicalConditionSchedule.getComponentNo3());
+        rowData.add(bridgeTechnicalConditionSchedule.getComponentNo4());
 
-        rowData.add("");
-        rowData.add("");
-        rowData.add("");
-        rowData.add("");
+        rowData.add(bridgeTechnicalConditionSchedule.getDiseaseType1());
+        rowData.add(bridgeTechnicalConditionSchedule.getDiseaseType2());
+        rowData.add(bridgeTechnicalConditionSchedule.getDiseaseType3());
+        rowData.add(bridgeTechnicalConditionSchedule.getDiseaseType4());
 
-        rowData.add("");
-        rowData.add("");
-        rowData.add("");
-        rowData.add("");
+        rowData.add(bridgeTechnicalConditionSchedule.getPictureNumber1());
+        rowData.add(bridgeTechnicalConditionSchedule.getPictureNumber2());
+        rowData.add(bridgeTechnicalConditionSchedule.getPictureNumber3());
+        rowData.add(bridgeTechnicalConditionSchedule.getPictureNumber4());
 
-        rowData.add("");
-        rowData.add("");
-        rowData.add("");
+        rowData.add(bridgeTechnicalConditionSchedule.getDiseasePage1());
+        rowData.add(bridgeTechnicalConditionSchedule.getDiseasePage2());
+        rowData.add(bridgeTechnicalConditionSchedule.getDiseasePage3());
+        rowData.add(bridgeTechnicalConditionSchedule.getDiseasePage4());
 
+        rowData.add(bridgeTechnicalConditionSchedule.getDetection());
+        rowData.add(bridgeTechnicalConditionSchedule.getRecordCode());
+        rowData.add(bridgeTechnicalConditionSchedule.getReview());
+        rowData.add(bridgeTechnicalConditionSchedule.getRecordDate());
 
         dataList.add(rowData);
         setListData(ds, dataList);
