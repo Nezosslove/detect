@@ -48,7 +48,7 @@ public class CoverDataSet extends BaseDataSet implements IDataSetFactory
                 .getRequiredWebApplicationContext(context.getApplication());
         //获取Feign
         IOriginalRecordExportFeign originalRecordExportFeign = applicationContext.getBean(IOriginalRecordExportFeign.class);
-        RestResult<OriginalRecordExportVO> restResult = originalRecordExportFeign.getOne(id);
+        RestResult<OriginalRecordExportVO> restResult = originalRecordExportFeign.getByTaskRegisterId(id);
         OriginalRecordExportVO originalRecordExportVO = (OriginalRecordExportVO)restResult.getData();
         if (Util.blank.isNotBlank(originalRecordExportVO))
         {
