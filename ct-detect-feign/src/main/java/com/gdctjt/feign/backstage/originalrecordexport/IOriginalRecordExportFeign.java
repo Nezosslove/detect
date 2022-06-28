@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.util.List;
+
 @RequestMapping("/testdetect/originalrecordexport")
 @Api(tags = {"原始记录导出feign"})
 @FeignClient(value = "ct-detect-backstage", fallbackFactory = OriginalRecordExportFeignFallback.class)
@@ -15,12 +17,21 @@ public interface IOriginalRecordExportFeign {
 	/**
 	 * 通过ID获取数据
 	 * @author linjianhui
-	 * @date 2021年11月25日
-	 * @param id id
+	 * @date 2022年6月28日
+	 * @param taskRegisterId taskRegisterId
 	 * @return RestResult
 	 */
-	@PostMapping("/feign/getOne")
-	RestResult<OriginalRecordExportVO> getOne(@RequestParam("id") String id);
-	
+	@PostMapping("/feign/getByTaskRegisterId")
+	RestResult<OriginalRecordExportVO> getByTaskRegisterId(@RequestParam("taskRegisterId") String taskRegisterId);
+
+	/**
+	 * 获取修改痕迹
+	 * @author linjianhui
+	 * @date 2022年6月28日
+	 * @param taskRegisterId taskRegisterId
+	 * @return RestResult
+	 */
+	@PostMapping("/feign/getReviseRecord")
+	RestResult<List<ReviseRecordVO>> getReviseRecord(@RequestParam("taskRegisterId") String taskRegisterId);
 
 }
