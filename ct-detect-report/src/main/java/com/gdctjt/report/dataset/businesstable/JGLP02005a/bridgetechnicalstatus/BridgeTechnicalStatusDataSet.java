@@ -1,9 +1,12 @@
 package com.gdctjt.report.dataset.businesstable.JGLP02005a.bridgetechnicalstatus;
 
+import cn.hutool.core.collection.CollectionUtil;
 import com.gdctjt.core.utils.Util;
 import com.gdctjt.report.core.entity.BaseDataSet;
 import com.gdctjt.report.testdetect.businesstable.JGLP02005a.bridgetechnicalstatus.BridgeTechnicalStatus;
 import com.gdctjt.report.testdetect.businesstable.JGLP02005a.bridgetechnicalstatus.IBridgeTechnicalStatusService;
+import com.gdctjt.report.testdetect.businesstable.recorduser.IRecordUserService;
+import com.gdctjt.report.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.raqsoft.report.dataset.DataSet;
 import com.raqsoft.report.dataset.IDataSetFactory;
 import com.raqsoft.report.usermodel.Context;
@@ -28,7 +31,7 @@ public class BridgeTechnicalStatusDataSet extends BaseDataSet implements IDataSe
             "部件名称第1行","部件名称第2行","部件名称第3行","部件名称第4行","部件名称第5行","部件名称第6行","部件名称第7行",
             "数量第1行","数量第2行","数量第3行","数量第4行","数量第5行","数量第6行","数量第7行","数量第8行","数量第9行",
             "数量第10行","数量第11行","数量第12行","数量第13行","数量第14行","数量第15行","数量第16行","数量第17行",
-            "数量第18行","数量第19行","数量第20行","检测人姓名","记录日期"
+            "数量第18行","数量第19行","数量第20行","检测人姓名","记录日期","记录","复核"
     };
 
     @Override
@@ -53,6 +56,8 @@ public class BridgeTechnicalStatusDataSet extends BaseDataSet implements IDataSe
                 .getRequiredWebApplicationContext(context.getApplication());
         IBridgeTechnicalStatusService bridgeTechnicalStatusService = applicationContext.getBean(IBridgeTechnicalStatusService.class);
         BridgeTechnicalStatus bridgeTechnicalStatus = bridgeTechnicalStatusService.findTopById(id);
+        IRecordUserService recordUserService = applicationContext.getBean(IRecordUserService.class);
+        IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
         if (Util.blank.isNotBlank(bridgeTechnicalStatus))
         {
@@ -121,6 +126,27 @@ public class BridgeTechnicalStatusDataSet extends BaseDataSet implements IDataSe
             stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getDetectUserNames()) ? bridgeTechnicalStatus.getDetectUserNames() : "");
             // 检测日期
             stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getRecordDate()) ? simpleDateFormat.format(bridgeTechnicalStatus.getRecordDate()) : "");
+
+            // 记录人
+            if(CollectionUtil.isNotEmpty(recordUserService.getSignData(bridgeTechnicalStatus.getId())))
+            {
+                List<byte[]> recordImages = new ArrayList<>(recordUserService.getSignData(bridgeTechnicalStatus.getId()));
+                stringList.add(recordImages);
+            }
+            else
+            {
+                stringList.add("");
+            }
+            // 复核人
+            if(CollectionUtil.isNotEmpty(reviewUserService.getSignData(bridgeTechnicalStatus.getId())))
+            {
+                List<byte[]> reviewImages = new ArrayList<>(reviewUserService.getSignData(bridgeTechnicalStatus.getId()));
+                stringList.add(reviewImages);
+            }
+            else
+            {
+                stringList.add("");
+            }
 
             listData.add(stringList);
         }
