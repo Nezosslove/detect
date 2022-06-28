@@ -1,4 +1,4 @@
-package com.gdctjt.backstage.testdetect.originalrecordexport;
+package com.gdctjt.feign.backstage.originalrecordexport;
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -14,8 +14,11 @@ import java.time.LocalDateTime;
  */
 @Data
 @ApiModel(value = "修改痕迹DTO")
-public class ReviseRecordDTO
+public class ReviseRecordVO
 {
+    @ApiModelProperty(value = "序号")
+    String sort;
+
     @ApiModelProperty(value = "记录编号")
     String recordCode;
 
@@ -39,6 +42,6 @@ public class ReviseRecordDTO
     @ApiModelProperty(value = "修改人")
     String reviseUserName;
 
-    @ApiModelProperty(value = "签名")
-    String signUrl;
+    @ApiModelProperty(value = "签名sessionId")
+    String signSessionId;
 }
