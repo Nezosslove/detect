@@ -16,6 +16,7 @@ import org.springframework.web.context.support.WebApplicationContextUtils;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author houxiaohui
@@ -81,14 +82,62 @@ public class CulvertTechnicalStatusImgDataSet extends BaseDataSet implements IDa
             // 检测日期
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getDetectDate()) ? culvertTechnicalStatusImg.getDetectDate() : "");
 
+            List<String> sessionIdList = new ArrayList<>();
+            if(Util.blank.isNotBlank(culvertTechnicalStatusImg.getImgSessionId1()))
+            {
+                sessionIdList.add(culvertTechnicalStatusImg.getImgSessionId1());
+            }
+            if(Util.blank.isNotBlank(culvertTechnicalStatusImg.getImgSessionId2()))
+            {
+                sessionIdList.add(culvertTechnicalStatusImg.getImgSessionId2());
+            }
+            if(Util.blank.isNotBlank(culvertTechnicalStatusImg.getImgSessionId3()))
+            {
+                sessionIdList.add(culvertTechnicalStatusImg.getImgSessionId3());
+            }
+            if(Util.blank.isNotBlank(culvertTechnicalStatusImg.getImgSessionId4()))
+            {
+                sessionIdList.add(culvertTechnicalStatusImg.getImgSessionId4());
+            }
+            Map<String, List<byte[]>> map = commonService.getImagesMap(sessionIdList);
+
             // 示意图
-            List<byte[]> images1 = new ArrayList<>();
-            images1.addAll(commonService.getImages(culvertTechnicalStatusImg.getImgSessionId1()));
-            stringList.add(images1);
-//            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getImgSessionId1()) ? commonService.getImages(culvertTechnicalStatusImg.getImgSessionId1()) : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getImgSessionId2()) ? commonService.getImages(culvertTechnicalStatusImg.getImgSessionId2()) : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getImgSessionId3()) ? commonService.getImages(culvertTechnicalStatusImg.getImgSessionId3()) : "");
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getImgSessionId4()) ? commonService.getImages(culvertTechnicalStatusImg.getImgSessionId4()) : "");
+            if(Util.blank.isNotBlank(map.get(culvertTechnicalStatusImg.getImgSessionId1())))
+            {
+                List<byte[]> images1 = new ArrayList<>(map.get(culvertTechnicalStatusImg.getImgSessionId1()));
+                stringList.add(images1);
+            }
+            else
+            {
+                stringList.add("");
+            }
+            if(Util.blank.isNotBlank(map.get(culvertTechnicalStatusImg.getImgSessionId2())))
+            {
+                List<byte[]> images2 = new ArrayList<>(map.get(culvertTechnicalStatusImg.getImgSessionId2()));
+                stringList.add(images2);
+            }
+            else
+            {
+                stringList.add("");
+            }
+            if(Util.blank.isNotBlank(map.get(culvertTechnicalStatusImg.getImgSessionId3())))
+            {
+                List<byte[]> images3 = new ArrayList<>(map.get(culvertTechnicalStatusImg.getImgSessionId3()));
+                stringList.add(images3);
+            }
+            else
+            {
+                stringList.add("");
+            }
+            if(Util.blank.isNotBlank(map.get(culvertTechnicalStatusImg.getImgSessionId4())))
+            {
+                List<byte[]> images4 = new ArrayList<>(map.get(culvertTechnicalStatusImg.getImgSessionId4()));
+                stringList.add(images4);
+            }
+            else
+            {
+                stringList.add("");
+            }
 
             // 构件编号
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getComponentCode1()) ? culvertTechnicalStatusImg.getComponentCode1() : "");
