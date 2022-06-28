@@ -1,9 +1,12 @@
 package com.gdctjt.report.dataset.businesstable.culvert.culverttechnicalstatus;
 
+import cn.hutool.core.collection.CollectionUtil;
 import com.gdctjt.core.utils.Util;
 import com.gdctjt.report.core.entity.BaseDataSet;
 import com.gdctjt.report.testdetect.businesstable.culvert.culverttechnicalstatus.CulvertTechnicalStatus;
 import com.gdctjt.report.testdetect.businesstable.culvert.culverttechnicalstatus.ICulvertTechnicalStatusService;
+import com.gdctjt.report.testdetect.businesstable.recorduser.IRecordUserService;
+import com.gdctjt.report.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.raqsoft.report.dataset.DataSet;
 import com.raqsoft.report.dataset.IDataSetFactory;
 import com.raqsoft.report.usermodel.Context;
@@ -45,7 +48,7 @@ public class CulvertTechnicalStatusDataSet extends BaseDataSet implements IDataS
             "照片编号第10行","照片编号第11行","照片编号第12行","照片编号第13行","照片编号第14行","照片编号第15行","照片编号第16行","照片编号第17行",
             "图片编号第1行","图片编号第2行","图片编号第3行","图片编号第4行","图片编号第5行","图片编号第6行","图片编号第7行","图片编号第8行","图片编号第9行",
             "图片编号第10行","图片编号第11行","图片编号第12行","图片编号第13行","图片编号第14行","图片编号第15行","图片编号第16行","图片编号第17行",
-            "检测人姓名","记录日期"
+            "检测人姓名","记录日期","记录","复核"
     };
 
     @Override
@@ -70,6 +73,8 @@ public class CulvertTechnicalStatusDataSet extends BaseDataSet implements IDataS
                 .getRequiredWebApplicationContext(context.getApplication());
         ICulvertTechnicalStatusService culvertTechnicalStatusService = applicationContext.getBean(ICulvertTechnicalStatusService.class);
         CulvertTechnicalStatus culvertTechnicalStatus = culvertTechnicalStatusService.findTopById(id);
+        IRecordUserService recordUserService = applicationContext.getBean(IRecordUserService.class);
+        IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
         if (Util.blank.isNotBlank(culvertTechnicalStatus))
         {
@@ -291,6 +296,27 @@ public class CulvertTechnicalStatusDataSet extends BaseDataSet implements IDataS
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDetectUserNames()) ? culvertTechnicalStatus.getDetectUserNames() : "");
             // 检测日期
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getRecordDate()) ? simpleDateFormat.format(culvertTechnicalStatus.getRecordDate()) : "");
+
+            // 记录人
+            if(CollectionUtil.isNotEmpty(recordUserService.getSignData(culvertTechnicalStatus.getId())))
+            {
+                List<byte[]> recordImages = new ArrayList<>(recordUserService.getSignData(culvertTechnicalStatus.getId()));
+                stringList.add(recordImages);
+            }
+            else
+            {
+                stringList.add("");
+            }
+            // 复核人
+            if(CollectionUtil.isNotEmpty(reviewUserService.getSignData(culvertTechnicalStatus.getId())))
+            {
+                List<byte[]> reviewImages = new ArrayList<>(reviewUserService.getSignData(culvertTechnicalStatus.getId()));
+                stringList.add(reviewImages);
+            }
+            else
+            {
+                stringList.add("");
+            }
 
             listData.add(stringList);
         }

@@ -1,11 +1,14 @@
 package com.gdctjt.report.dataset.businesstable.culvert.culverttechnicalstatusimg;
 
+import cn.hutool.core.collection.CollectionUtil;
 import com.gdctjt.core.utils.Util;
 import com.gdctjt.feign.upload.minio.IMinioFeign;
 import com.gdctjt.report.common.CommonService;
 import com.gdctjt.report.core.entity.BaseDataSet;
 import com.gdctjt.report.testdetect.businesstable.culvert.culverttechnicalstatusimg.CulvertTechnicalStatusImg;
 import com.gdctjt.report.testdetect.businesstable.culvert.culverttechnicalstatusimg.ICulvertTechnicalStatusImgService;
+import com.gdctjt.report.testdetect.businesstable.recorduser.IRecordUserService;
+import com.gdctjt.report.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.raqsoft.report.dataset.DataSet;
 import com.raqsoft.report.dataset.IDataSetFactory;
 import com.raqsoft.report.usermodel.Context;
@@ -33,7 +36,7 @@ public class CulvertTechnicalStatusImgDataSet extends BaseDataSet implements IDa
             "病害类型1","病害类型2","病害类型3","病害类型4",
             "图片编号1","图片编号2","图片编号3","图片编号4",
             "病害记录页码1","病害记录页码2","病害记录页码3","病害记录页码4",
-            "检测人姓名","记录日期"
+            "检测人姓名","记录日期","记录","复核"
     };
 
     @Override
@@ -59,6 +62,8 @@ public class CulvertTechnicalStatusImgDataSet extends BaseDataSet implements IDa
         CommonService commonService = applicationContext.getBean(CommonService.class);
         ICulvertTechnicalStatusImgService culvertTechnicalStatusImgService = applicationContext.getBean(ICulvertTechnicalStatusImgService.class);
         CulvertTechnicalStatusImg culvertTechnicalStatusImg = culvertTechnicalStatusImgService.findTopById(id);
+        IRecordUserService recordUserService = applicationContext.getBean(IRecordUserService.class);
+        IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
         if (Util.blank.isNotBlank(culvertTechnicalStatusImg))
         {
@@ -167,6 +172,27 @@ public class CulvertTechnicalStatusImgDataSet extends BaseDataSet implements IDa
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getDetectUserNames()) ? culvertTechnicalStatusImg.getDetectUserNames() : "");
             // 检测日期
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getRecordDate()) ? simpleDateFormat.format(culvertTechnicalStatusImg.getRecordDate()) : "");
+
+            // 记录人
+            if(CollectionUtil.isNotEmpty(recordUserService.getSignData(culvertTechnicalStatusImg.getId())))
+            {
+                List<byte[]> recordImages = new ArrayList<>(recordUserService.getSignData(culvertTechnicalStatusImg.getId()));
+                stringList.add(recordImages);
+            }
+            else
+            {
+                stringList.add("");
+            }
+            // 复核人
+            if(CollectionUtil.isNotEmpty(reviewUserService.getSignData(culvertTechnicalStatusImg.getId())))
+            {
+                List<byte[]> reviewImages = new ArrayList<>(reviewUserService.getSignData(culvertTechnicalStatusImg.getId()));
+                stringList.add(reviewImages);
+            }
+            else
+            {
+                stringList.add("");
+            }
 
             listData.add(stringList);
         }

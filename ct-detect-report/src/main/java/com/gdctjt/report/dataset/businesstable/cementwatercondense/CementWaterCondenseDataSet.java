@@ -1,9 +1,12 @@
 package com.gdctjt.report.dataset.businesstable.cementwatercondense;
 
+import cn.hutool.core.collection.CollectionUtil;
 import com.gdctjt.core.utils.Util;
 import com.gdctjt.report.core.entity.BaseDataSet;
 import com.gdctjt.report.testdetect.businesstable.cementwatercondense.CementWaterCondense;
 import com.gdctjt.report.testdetect.businesstable.cementwatercondense.ICementWaterCondenseService;
+import com.gdctjt.report.testdetect.businesstable.recorduser.IRecordUserService;
+import com.gdctjt.report.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.raqsoft.report.dataset.DataSet;
 import com.raqsoft.report.dataset.IDataSetFactory;
 import com.raqsoft.report.usermodel.Context;
@@ -37,7 +40,7 @@ public class CementWaterCondenseDataSet extends BaseDataSet implements IDataSetF
             "凝结时间第9行","凝结时间第10行","凝结时间第11行","凝结时间第12行","凝结时间第13行","凝结时间第14行","凝结时间第15行",
             "下沉深度第1行","下沉深度第2行","下沉深度第3行","下沉深度第4行","下沉深度第5行","下沉深度第6行","下沉深度第7行","下沉深度第8行",
             "下沉深度第9行","下沉深度第10行","下沉深度第11行","下沉深度第12行","下沉深度第13行","下沉深度第14行","下沉深度第15行",
-            "初凝时间","终凝时间","检测人姓名","记录日期"
+            "初凝时间","终凝时间","检测人姓名","记录日期","记录","复核"
     };
 
     @Override
@@ -62,6 +65,8 @@ public class CementWaterCondenseDataSet extends BaseDataSet implements IDataSetF
                 .getRequiredWebApplicationContext(context.getApplication());
         ICementWaterCondenseService cementWaterCondenseService = applicationContext.getBean(ICementWaterCondenseService.class);
         CementWaterCondense cementWaterCondense = cementWaterCondenseService.findTopById(id);
+        IRecordUserService recordUserService = applicationContext.getBean(IRecordUserService.class);
+        IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
         SimpleDateFormat simpleDateFormat1 = new SimpleDateFormat("yyyy-MM-dd HH:mm");
         SimpleDateFormat simpleDateFormat2 = new SimpleDateFormat("yyyy-MM-dd");
         if (Util.blank.isNotBlank(cementWaterCondense))
@@ -177,6 +182,26 @@ public class CementWaterCondenseDataSet extends BaseDataSet implements IDataSetF
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getDetectUserNames()) ? cementWaterCondense.getDetectUserNames() : "");
             // 记录日期
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getRecordDate()) ? simpleDateFormat2.format(cementWaterCondense.getRecordDate()) : "");
+            // 记录人
+            if(CollectionUtil.isNotEmpty(recordUserService.getSignData(cementWaterCondense.getId())))
+            {
+                List<byte[]> recordImages = new ArrayList<>(recordUserService.getSignData(cementWaterCondense.getId()));
+                stringList.add(recordImages);
+            }
+            else
+            {
+                stringList.add("");
+            }
+            // 复核人
+            if(CollectionUtil.isNotEmpty(reviewUserService.getSignData(cementWaterCondense.getId())))
+            {
+                List<byte[]> reviewImages = new ArrayList<>(reviewUserService.getSignData(cementWaterCondense.getId()));
+                stringList.add(reviewImages);
+            }
+            else
+            {
+                stringList.add("");
+            }
             listData.add(stringList);
         }
         setListData(contentDS, listData);

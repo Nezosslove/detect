@@ -1,7 +1,10 @@
 package com.gdctjt.report.dataset.businesstable.soillimitmoisture;
 
+import cn.hutool.core.collection.CollectionUtil;
 import com.gdctjt.core.utils.Util;
 import com.gdctjt.report.core.entity.BaseDataSet;
+import com.gdctjt.report.testdetect.businesstable.recorduser.IRecordUserService;
+import com.gdctjt.report.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.gdctjt.report.testdetect.businesstable.soillimitmoisture.ISoilLimitMoistureService;
 import com.gdctjt.report.testdetect.businesstable.soillimitmoisture.SoilLimitMoisture;
 import com.raqsoft.report.dataset.DataSet;
@@ -48,7 +51,7 @@ public class SoilLimitMoistureDataSet extends BaseDataSet implements IDataSetFac
             "第一次试验液限","第二次试验液限",
             "第一次试验塑限","第二次试验塑限",
             "第一次试验塑性指数","第二次试验塑性指数",
-            "备注","检测人姓名","检测日期"
+            "备注","检测人姓名","检测日期","记录","复核"
     };
 
     @Override
@@ -73,6 +76,8 @@ public class SoilLimitMoistureDataSet extends BaseDataSet implements IDataSetFac
                 .getRequiredWebApplicationContext(context.getApplication());
         ISoilLimitMoistureService soilLimitMoistureService = applicationContext.getBean(ISoilLimitMoistureService.class);
         SoilLimitMoisture soilLimitMoisture = soilLimitMoistureService.findTopById(id);
+        IRecordUserService recordUserService = applicationContext.getBean(IRecordUserService.class);
+        IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
         if (Util.blank.isNotBlank(soilLimitMoisture))
         {
@@ -265,6 +270,27 @@ public class SoilLimitMoistureDataSet extends BaseDataSet implements IDataSetFac
             stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDetectUserNames()) ? soilLimitMoisture.getDetectUserNames() : "");
             // 检测日期
             stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getRecordDate()) ? simpleDateFormat.format(soilLimitMoisture.getRecordDate()) : "");
+            // 记录人
+            if(CollectionUtil.isNotEmpty(recordUserService.getSignData(soilLimitMoisture.getId())))
+            {
+                List<byte[]> recordImages = new ArrayList<>(recordUserService.getSignData(soilLimitMoisture.getId()));
+                stringList.add(recordImages);
+            }
+            else
+            {
+                stringList.add("");
+            }
+            // 复核人
+            if(CollectionUtil.isNotEmpty(reviewUserService.getSignData(soilLimitMoisture.getId())))
+            {
+                List<byte[]> reviewImages = new ArrayList<>(reviewUserService.getSignData(soilLimitMoisture.getId()));
+                stringList.add(reviewImages);
+            }
+            else
+            {
+                stringList.add("");
+            }
+
             listData.add(stringList);
         }
         setListData(contentDS, listData);
