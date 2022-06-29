@@ -35,7 +35,11 @@ public class Util {
 	public static ExceptionUtil exceptionUtil = new ExceptionUtil();
 	
 	public static JSONUtil json = new JSONUtil();
-	
+	/**
+	 * 文件工具类
+	 */
+	public static FileUtil fileUtil = new FileUtil();
+
 	/**
 	 * 数字操作工具类（防止数字失真）.
 	 */
