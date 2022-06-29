@@ -23,4 +23,9 @@ public class PathProperties
      * 临时文件目录，该目录下的所有文件被视为可以被清理
      */
     private String tmpPath = "/data/upload/tmp";
+
+    /**
+     * 下载静态文件的访问路径
+     */
+    private String staticPath = "/static";
 }

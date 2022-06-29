@@ -22,7 +22,7 @@ public interface IRecordReviewTableService extends IService<RecordReviewTable>
     void save(String recordReviewId, String objId, String type);
 
     /**
-     * 根据试验检测IdList获取中间表数据
+     * 根据试验检测IdList获取中间表数据根据记录编号排序
      * @author linjianhui
      * @date 2022/6/21 09:41
      * @param recordReviewIdList 试验检测IdList
