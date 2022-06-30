@@ -14,10 +14,12 @@ import lombok.EqualsAndHashCode;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.SQLDeleteAll;
 import org.hibernate.annotations.Where;
+import org.hibernate.validator.constraints.Range;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 import java.util.Date;
 
 /**
@@ -40,6 +42,18 @@ public class BridgeTechnicalConditionSchedule extends BackEntity
 	@ApiModelProperty(value="试验检测实体id")
 	@Column(columnDefinition = ("varchar(64) COMMENT '试验检测实体id'"))
 	private String recordReviewId;
+
+	@Range(min = 1)
+	@ApiModelProperty(value="第几页")
+	@Column(columnDefinition = ("integer(2) COMMENT '第几页'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"第几页"})
+	private Integer pageNo;
+
+	@Range(min = 1)
+	@ApiModelProperty(value="总页数")
+	@Column(columnDefinition = ("integer(2) COMMENT '总页数'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"总页数"})
+	private Integer totalPage;
 
 	@ApiModelProperty(value="检测单位")
 	@Column(columnDefinition = ("varchar(255) COMMENT '检测单位'"))
@@ -208,6 +222,9 @@ public class BridgeTechnicalConditionSchedule extends BackEntity
 	@Column(columnDefinition = ("datetime COMMENT '记录日期'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"日期"})
 	private Date recordDate;
+
+	@Transient
+	private String type = "BridgeTechnicalConditionSchedule";
 }
 
 

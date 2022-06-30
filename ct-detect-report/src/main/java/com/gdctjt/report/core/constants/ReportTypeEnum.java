@@ -1,9 +1,9 @@
 package com.gdctjt.report.core.constants;
 
 /**
- * 工作台类型
- * @author zhangke
- * @date 2020/12/30 8:23
+ * 表类型
+ * @author qianxinghui
+ * @date 2022/6/30 8:23
  */
 public enum ReportTypeEnum
 {
