@@ -3,6 +3,7 @@ package com.gdctjt.report.testdetect.businesstable.recordreview;
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.gdctjt.core.annotation.FieldMetadataAnno;
 import com.gdctjt.core.model.BackEntity;
 import com.gdctjt.core.model.ZtreeEntity;
 import io.swagger.annotations.ApiModel;
@@ -85,6 +86,20 @@ public class RecordReview extends BackEntity
 	@ApiModelProperty(value = "创建人用户Id")
 	@Column(columnDefinition = ("varchar(64) COMMENT '创建人用户'"))
 	private String createUserId;
+
+	@ApiModelProperty(value = "主要仪器")
+	@Column(columnDefinition = ("varchar(100) COMMENT '主要仪器'"))
+	private String instrumentCode;
+
+	@ApiModelProperty(value="记录")
+	@Column(columnDefinition = ("varchar(50) COMMENT '记录'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"记录"})
+	private String record;
+
+	@ApiModelProperty(value="复核")
+	@Column(columnDefinition = ("varchar(50) COMMENT '复核'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"复核"})
+	private String review;
 
 	public ZtreeEntity toZtree()
 	{

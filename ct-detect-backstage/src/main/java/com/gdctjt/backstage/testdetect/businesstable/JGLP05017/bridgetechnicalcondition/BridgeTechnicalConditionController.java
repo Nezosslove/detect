@@ -63,10 +63,9 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 		recordReviewTableService.save(bridgeTechnicalCondition.getRecordReviewId(), bridgeTechnicalCondition.getId(), BridgeTechnicalCondition.class.getSimpleName());
 		//保存试验检测实体数据
 		RecordReview recordReview = recordReviewService.getOne(bridgeTechnicalCondition.getRecordReviewId());
-		recordReview.setInstrumentCode(bridgeTechnicalCondition.getInstrumentName());
-		recordReview.setDetection(bridgeTechnicalCondition.getDetection());
-		recordReview.setReview(bridgeTechnicalCondition.getReview());
-		recordReview.setRecord(bridgeTechnicalCondition.getRecord());
+		recordReview.setInstrumentCode(bridgeTechnicalCondition.getInstrumentName());//主要仪器
+		recordReviewService.saveOrUpdate(recordReview);
+
 		// 获取修订信息
 		Map<String, Object> extMap = getEditShowReviseMap(bridgeTechnicalCondition.getId());
 		RecordUserVO recordUserVO = recordService.getByBusKey(bridgeTechnicalCondition.getId());

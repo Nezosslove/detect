@@ -399,7 +399,7 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 	}
 
 	@Override
-	public Page<RecordReview> listJsonTable(String instrumentCode, String detection, String record, String review,
+	public Page<RecordReview> listJsonTable(String instrumentCode, String userNames, String record, String review,
 											String recordDateStart, String recordDateEnd, Pageable pageable)
 	{
 		StringBuilder condition = new StringBuilder();
@@ -418,9 +418,9 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			condition.append("review like '%").append(review.trim()).append("%' and ");
 		}
 //		//查询条件：状态
-		if (Util.blank.isNotBlank(detection))
+		if (Util.blank.isNotBlank(userNames))
 		{
-			List<String> list = StrUtil.split(detection, ',');
+			List<String> list = StrUtil.split(userNames, ',');
 			condition.append("detection in ('").append(StrUtil.join("','", list)).append("') and ");
 		}
 		//查询条件：记录日期-起
