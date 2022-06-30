@@ -398,4 +398,45 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		return recordReviewRepository.findByTaskRegisterId(taskRegisterId);
 	}
 
+	@Override
+	public Page<RecordReview> listJsonTable(String instrumentCode, String detection, String record, String review,
+											String recordDateStart, String recordDateEnd, Pageable pageable)
+	{
+		StringBuilder condition = new StringBuilder();
+		String search = "";
+		//查询条件：记录编号
+		if (Util.blank.isNotBlank(instrumentCode))
+		{
+			condition.append("instrumentCode like '%").append(instrumentCode.trim()).append("%' and ");
+		}
+		if (Util.blank.isNotBlank(record))
+		{
+			condition.append("record like '%").append(record.trim()).append("%' and ");
+		}
+		if (Util.blank.isNotBlank(review))
+		{
+			condition.append("review like '%").append(review.trim()).append("%' and ");
+		}
+//		//查询条件：状态
+		if (Util.blank.isNotBlank(detection))
+		{
+			List<String> list = StrUtil.split(detection, ',');
+			condition.append("detection in ('").append(StrUtil.join("','", list)).append("') and ");
+		}
+		//查询条件：记录日期-起
+		if (Util.blank.isNotBlank(recordDateStart))
+		{
+			String start = recordDateStart + " 00:00:00";
+			condition.append("recordDate >= '").append(start).append("' and ");
+		}
+		//查询条件：记录日期-止
+		if (Util.blank.isNotBlank(recordDateEnd))
+		{
+			String end = recordDateEnd + " 23:59:59";
+			condition.append("recordDate <= '").append(end).append("' and ");
+		}
+		Page<RecordReview>  page = fuzzySearch(search, pageable, condition.toString(), null, null);
+
+		return page;
+	}
 }

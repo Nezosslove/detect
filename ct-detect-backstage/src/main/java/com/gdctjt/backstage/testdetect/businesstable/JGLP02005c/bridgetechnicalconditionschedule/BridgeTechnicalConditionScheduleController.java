@@ -17,6 +17,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -41,7 +42,12 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 	{
 		// 处理默认值信息
 		BridgeTechnicalConditionSchedule bridgeTechnicalConditionSchedule = getDefaultValueEntity();
-		return toAddEdit(bridgeTechnicalConditionSchedule);
+		RecordUserVO recordUserVO = recordService.getDefaultData();
+		ReviewUserVO reviewUserVO = reviewService.getDefaultData();
+		Map<String, Object> extMap = new HashMap<>();
+		extMap.put("recordUserVO", recordUserVO);
+		extMap.put("reviewUserVO", reviewUserVO);
+		return toAddEditExt(bridgeTechnicalConditionSchedule, extMap);
 	}
 
 	@PostMapping(value = "save")
@@ -70,12 +76,12 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 	public RestResult edit(@NotBlank @RequestParam(value = "id") String id)
 	{
 		BridgeTechnicalConditionSchedule bridgeTechnicalConditionSchedule = bridgeTechnicalConditionScheduleService.getOne(id);
-		RecordUserVO recordUser = recordService.getByBusKey(id);
-		ReviewUserVO reviewUser = reviewService.getByBusKey(id);
+		RecordUserVO recordUserVO = recordService.getByBusKey(id);
+		ReviewUserVO reviewUserVO = reviewService.getByBusKey(id);
 		// 获取修订信息
 		Map<String, Object> extMap = getEditShowReviseMap(id);
-		extMap.put("recordUser", recordUser);
-		extMap.put("reviewUser", reviewUser);
+		extMap.put("recordUserVO", recordUserVO);
+		extMap.put("reviewUserVO", reviewUserVO);
 		return toAddEditExt(bridgeTechnicalConditionSchedule, extMap);
 	}
 }
