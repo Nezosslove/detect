@@ -72,9 +72,9 @@ public class RecordUserController extends BackController<ReviewUser>
 	@ApiOperation(value = "保存记录人签名")
 	public RestResult saveRecordUser(@Validated @RequestBody RecordUser recordUser)
 	{
-		recordReviewService.updateRecordReviewStatus(recordUser.getRecordReviewId(), DetectConstant.RECORD_REVIEW_STATUS_NOT_REVIEW);
 		RecordReview recordReview = recordReviewService.getOne(recordUser.getRecordReviewId());
 		recordReview.setRecord(recordUser.getUserName());
+		recordReview.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_REVIEW);
 		recordReviewService.saveOrUpdate(recordReview);
 		revise(recordUser);
 		return toAddEdit(recordUser);
