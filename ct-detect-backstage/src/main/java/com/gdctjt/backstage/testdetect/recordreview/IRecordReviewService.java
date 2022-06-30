@@ -100,7 +100,7 @@ public interface IRecordReviewService extends IBackService<RecordReview>
 	 * @author qianxinghui
 	 * @date 2022/6/30 14:35
 	 * @param instrumentCode 主要仪器
-	 * @param detection 检测
+	 * @param userNames 检测
 	 * @param record 记录
 	 * @param review 复核
 	 * @param recordDateStart 记录日期起
@@ -108,6 +108,6 @@ public interface IRecordReviewService extends IBackService<RecordReview>
 	 * @param pageable 分页
 	 * @return Page<TaskRegister>
 	 */
-	Page<RecordReview> listJsonTable(String instrumentCode, String detection, String record, String review,
+	Page<RecordReview> listJsonTable(String instrumentCode, String userNames, String record, String review,
 									 String recordDateStart, String recordDateEnd, Pageable pageable);
 }

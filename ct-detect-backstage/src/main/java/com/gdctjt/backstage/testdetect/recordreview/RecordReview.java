@@ -92,11 +92,6 @@ public class RecordReview extends BackEntity
 	@Column(columnDefinition = ("varchar(100) COMMENT '主要仪器'"))
 	private String instrumentCode;
 
-	@ApiModelProperty(value="检测")
-	@Column(columnDefinition = ("varchar(50) COMMENT '检测'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"检测"})
-	private String detection;
-
 	@ApiModelProperty(value="记录")
 	@Column(columnDefinition = ("varchar(50) COMMENT '记录'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"记录"})
@@ -106,6 +101,7 @@ public class RecordReview extends BackEntity
 	@Column(columnDefinition = ("varchar(50) COMMENT '复核'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"复核"})
 	private String review;
+
 	public ZtreeEntity toZtree()
 	{
 		ZtreeEntity ztree = new ZtreeEntity();
