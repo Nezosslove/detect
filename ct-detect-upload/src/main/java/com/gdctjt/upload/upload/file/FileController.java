@@ -3,6 +3,7 @@ package com.gdctjt.upload.upload.file;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import cn.hutool.core.util.ObjectUtil;
 import com.gdctjt.core.utils.Util;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -506,4 +507,14 @@ public class FileController extends BaseController<File>
 		return RestResult.ok(urlMap);
 	}
 
+	@GetMapping(value = "/getPublicUrl")
+	@ApiOperation(value = "获取public文件路径")
+	public RestResult getPublicUrl(String id) throws Exception{
+		Attachment attachment = attachmentService.getOne(id);
+		if(ObjectUtil.isEmpty(attachment)){
+			return new RestResult(RestCode.FAILURE.getCode(), "文件不存在");
+		}
+		String url = minioClient.presignedGetObject(attachment.getBucketName(), attachment.getFileName(),5*60);
+		return RestResult.ok(url);
+	}
 }

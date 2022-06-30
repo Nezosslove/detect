@@ -61,9 +61,11 @@ public interface IRecordReviewService extends IBackService<RecordReview>
 	 * 获取记录表配置树
 	 * @author houxiaohui
 	 * @date 2022/6/8 9:48
+	 * @param createUserId 创建人Id
+	 * @param isIncludeCommonly 是否包含常用表数据
 	 * @return java.util.List<com.gdctjt.core.model.ZtreeEntity>
 	 */
-	List<ZtreeEntity> getTree(String createUserId);
+	List<ZtreeEntity> getTree(String createUserId, String isIncludeCommonly);
 
 	/**
 	 * 更新试验检测状态

@@ -4,7 +4,6 @@ import cn.hutool.core.date.DateUtil;
 import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.user.IUserService;
-import com.gdctjt.backstage.sys.bs.user.User;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
@@ -25,9 +24,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 /**
  * 试验检测Controller
@@ -82,9 +79,9 @@ public class RecordReviewController extends BackController<RecordReview>
 
 	@GetMapping(value = "/getTree")
 	@ApiOperation(value = "获取树")
-	public RestResult getTree()
+	public RestResult getTree(@RequestParam(value = "isIncludeCommonly", defaultValue = "1") String isIncludeCommonly)
 	{
-		return toList(recordReviewService.getTree(getUserId()));
+		return toList(recordReviewService.getTree(getUserId(), isIncludeCommonly));
 	}
 
 
