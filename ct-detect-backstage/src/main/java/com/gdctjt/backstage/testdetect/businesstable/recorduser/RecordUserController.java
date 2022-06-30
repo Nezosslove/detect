@@ -45,21 +45,26 @@ public class RecordUserController extends BackController<ReviewUser>
 		RecordReview recordReview = recordReviewService.getOne(recordReviewId);
 		if(Util.blank.isNotBlank(recordReview))
 		{
+			//获取试验检测检测人
 			String userIds = recordReview.getUserIds();
 			Set<String> userIdSet = Arrays.stream(userIds.split(Util.str.COMMA)).collect(Collectors.toSet());
+			//目前用户
 			String currentUserId = getUserId();
+			//检测人包含目前用户
 			if(userIdSet.contains(currentUserId))
 			{
+				//设置记录人为当前用户
 				RecordUser recordUser = new RecordUser();
 				User user = userService.getOne(currentUserId);
 				recordUser.setUserId(currentUserId);
 				recordUser.setUserName(user.getUsername());
 				recordUser.setSignSessionId(user.getSignatureSessionId());
-				return toAddEdit(recordReview);
+				return toAddEdit(recordUser);
 			}
 		}
+		//返回空数据
 		RecordUser recordUser = new RecordUser();
-		return toAddEdit(recordReview);
+		return toAddEdit(recordUser);
 	}
 
 	@Ignore
