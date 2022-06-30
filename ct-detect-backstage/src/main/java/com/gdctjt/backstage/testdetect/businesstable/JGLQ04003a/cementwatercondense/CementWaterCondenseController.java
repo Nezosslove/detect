@@ -8,6 +8,7 @@ import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUserVO;
+import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
 import com.gdctjt.core.model.RestResult;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
@@ -36,6 +37,7 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 	private final IRecordUserService recordService;
 	private final IReviewUserService reviewService;
 	private final IRecordReviewTableService recordReviewTableService;
+	private final IRecordReviewService recordReviewService;
 
 	@GetMapping(value = "add")
 	@ApiOperation(value = "新增")
@@ -58,6 +60,8 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 		revise(cementWaterCondense);
 		//保存中间表数据
 		recordReviewTableService.save(cementWaterCondense.getRecordReviewId(), cementWaterCondense.getId(), CementWaterCondense.class.getSimpleName());
+		//更新试验检测仪器设备编号
+		recordReviewService.updateInstrumentCode(cementWaterCondense.getRecordReviewId(), cementWaterCondense.getEquipmentNo());
 		// 获取修订信息
 		Map<String, Object> extMap = getEditShowReviseMap(cementWaterCondense.getId());
 		RecordUserVO recordUserVO = recordService.getByBusKey(cementWaterCondense.getId());

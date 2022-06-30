@@ -61,4 +61,16 @@ public interface RecordReviewRepository extends IBaseRepository<RecordReview, St
 	 * @param taskRegisterId	任务Id
 	 */
 	List<RecordReview> findByTaskRegisterId(String taskRegisterId);
+
+	/**
+	 * 更新试验检测仪器编号
+	 * @author houxiaohui
+	 * @date 2022/6/30 14:38
+	 * @param id	id
+	 * @param instrumentCode	仪器编号
+	 * @return void
+	 */
+	@Query(value = "UPDATE bs_record_review SET instrument_code = :instrumentCode WHERE id = :id AND del_flag = '1'", nativeQuery = true)
+	@Modifying
+	void updateInstrumentCode(@Param("id") String id, @Param("instrumentCode") String instrumentCode);
 }

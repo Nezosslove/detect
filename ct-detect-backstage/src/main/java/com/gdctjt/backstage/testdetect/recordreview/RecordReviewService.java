@@ -439,4 +439,13 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 
 		return page;
 	}
+
+	@Override
+	public void updateInstrumentCode(String id, String instrumentCode)
+	{
+		if(Util.blank.isNotBlank(id))
+		{
+			recordReviewRepository.updateInstrumentCode(id, instrumentCode);
+		}
+	}
 }
