@@ -1,16 +1,6 @@
 package com.gdctjt.backstage.testdetect.document;
 
-import cn.hutool.core.date.DateUtil;
-import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
-import com.gdctjt.backstage.sys.bs.user.IUserService;
-import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
-import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
-import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
-import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
-import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
-import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
-import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
@@ -61,10 +51,10 @@ public class DocumentController extends BackController<Document>
 		return toList(page, fieldNameAndDictValueMap);
 	}
 
-	@GetMapping(value = "/listJson")
+	@GetMapping(value = "/listJsonByModular")
 	@ApiOperation(value = "列表")
 	@ApiImplicitParams({@ApiImplicitParam(name = "modular", value = "模块")})
-	public RestResult listJson(String modular)
+	public RestResult listJsonByModular(String modular)
 	{
 		List<Document> documentList = documentService.findByModular(modular);
 		return toList(documentList);

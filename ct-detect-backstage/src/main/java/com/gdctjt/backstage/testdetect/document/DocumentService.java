@@ -1,27 +1,14 @@
 package com.gdctjt.backstage.testdetect.document;
 
-import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.service.BackService;
-import com.gdctjt.backstage.sys.bs.recordchart.recordchartclassify.RecordChartClassify;
-import com.gdctjt.backstage.sys.bs.recordchart.recordchartclassify.RecordChartClassifyRepository;
-import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.IRecordChartConfigService;
-import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.RecordChartConfig;
-import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.tablecode.TableCode;
-import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.tablecode.TableCodeRepository;
-import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
-import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
-import com.gdctjt.backstage.testdetect.recordreview.RecordReviewRepository;
 import com.gdctjt.core.constants.Constant;
-import com.gdctjt.core.model.ZtreeEntity;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.*;
-import java.util.stream.Collectors;
+import java.util.List;
 
 /**
  * 试验检测接口
