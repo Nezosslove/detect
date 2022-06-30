@@ -94,4 +94,20 @@ public interface IRecordReviewService extends IBackService<RecordReview>
 	 * @return List<RecordReview>
 	 */
 	List<RecordReview> findByTaskRegisterId(String taskRegisterId);
+
+	/**
+	 * 列表
+	 * @author qianxinghui
+	 * @date 2022/6/30 14:35
+	 * @param instrumentCode 主要仪器
+	 * @param detection 检测
+	 * @param record 记录
+	 * @param review 复核
+	 * @param recordDateStart 记录日期起
+	 * @param recordDateEnd 记录日期止
+	 * @param pageable 分页
+	 * @return Page<TaskRegister>
+	 */
+	Page<RecordReview> listJsonTable(String instrumentCode, String detection, String record, String review,
+									 String recordDateStart, String recordDateEnd, Pageable pageable);
 }
