@@ -113,7 +113,7 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 	}
 
 	@Override
-	public List<ZtreeEntity> getTree(String createUserId)
+	public List<ZtreeEntity> getTree(String createUserId, String isIncludeCommonly)
 	{
 		//firstGradeList -> secondGradeList -> recordChartConfig -> TableCode
 		List<ZtreeEntity> ztree = new ArrayList<>();
@@ -170,9 +170,12 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 				secondGradeMap.get(recordChartClassify.getParentId()).add(ztreeEntity);
 			}
 		}
-		//常用表数据
-		ZtreeEntity commonlyUsedZtreeEntity = generateCommonlyUsedTableZtreeEntity(createUserId, recordChartConfigZtreeEntityList);
-		ztree.add(commonlyUsedZtreeEntity);
+		//是否包含常用表数据
+		if(Constant.operate.YES.equals(isIncludeCommonly))
+		{
+			ZtreeEntity commonlyUsedZtreeEntity = generateCommonlyUsedTableZtreeEntity(createUserId, recordChartConfigZtreeEntityList);
+			ztree.add(commonlyUsedZtreeEntity);
+		}
 		//设置第一层记录表分类数据的Children（即对应的第二层记录表分类数据列表）
 		for(RecordChartClassify recordChartClassify : firstGradeList)
 		{
