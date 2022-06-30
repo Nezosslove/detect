@@ -11,7 +11,7 @@ import org.springframework.stereotype.Repository;
 public interface ReviewUserRepository extends IBaseRepository<ReviewUser, String>
 {
 	/**
-	 * 获取签名信息
+	 * 获取复核人信息
 	 * @author zhangke
 	 * @date 2022/4/13 9:58
 	 * @param busKey 业务id
@@ -20,7 +20,7 @@ public interface ReviewUserRepository extends IBaseRepository<ReviewUser, String
 	ReviewUser findTopByBusKey(String busKey);
 
 	/**
-	 * 获取签名信息
+	 * 获取复核人信息
 	 * @author houxiaohui
 	 * @date 2022/6/13 15:56
 	 * @param recordReviewId	试验检测Id
