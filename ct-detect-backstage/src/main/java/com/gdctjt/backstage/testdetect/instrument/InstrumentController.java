@@ -5,6 +5,7 @@ import cn.afterturn.easypoi.excel.entity.ExportParams;
 import cn.hutool.core.date.DateUtil;
 import com.gdctjt.backstage.core.config.ExcelExportStylerColor;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
@@ -138,5 +139,14 @@ public class InstrumentController extends BackController<Instrument>
     {
         List<String> nameList = instrumentService.searchName(name);
         return toList(nameList);
+    }
+
+    @GetMapping(value = "/getInstrumentList")
+    @ApiOperation(value = "获取编号名称列表")
+    @Ignore
+    public RestResult getInstrumentList()
+    {
+        List<String> list = instrumentService.getInstrumentList();
+        return toOp(list);
     }
 }

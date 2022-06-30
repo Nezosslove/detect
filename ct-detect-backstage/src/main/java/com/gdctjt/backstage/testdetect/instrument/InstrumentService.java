@@ -335,4 +335,12 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
         String nameStr = "%" + name.trim() + "%";
         return instrumentRepository.searchName(nameStr, Constant.operate.YES);
     }
+
+    @Override
+    public List<String> getInstrumentList()
+    {
+        List<Instrument> instrumentList = instrumentRepository.findByDelFlagOrderByCodeAsc(Constant.operate.YES);
+        List<String> list = instrumentList.stream().map(i -> i.getName() + i.getCode()).collect(Collectors.toList());
+        return list;
+    }
 }

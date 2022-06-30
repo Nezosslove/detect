@@ -110,4 +110,14 @@ public interface IRecordReviewService extends IBackService<RecordReview>
 	 */
 	Page<RecordReview> listJsonTable(String instrumentCode, String userNames, String record, String review,
 									 String recordDateStart, String recordDateEnd, Pageable pageable);
+
+	/**
+	 * 更新试验检测仪器编号
+	 * @author houxiaohui
+	 * @date 2022/6/30 14:39
+	 * @param id	id
+	 * @param instrumentCode	仪器编号
+	 * @return void
+	 */
+	void updateInstrumentCode(String id, String instrumentCode);
 }

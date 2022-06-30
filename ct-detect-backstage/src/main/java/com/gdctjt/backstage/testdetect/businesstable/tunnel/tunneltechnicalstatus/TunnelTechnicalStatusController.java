@@ -6,6 +6,7 @@ import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserServi
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUserVO;
+import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
 import com.gdctjt.core.model.RestResult;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
@@ -34,6 +35,7 @@ public class TunnelTechnicalStatusController extends BackController<TunnelTechni
     private final IReviewUserService reviewService;
     private final IRecordReviewTableService recordReviewTableService;
     private final ITunnelTechnicalStatusService tunnelTechnicalStatusService;
+    private final IRecordReviewService recordReviewService;
 
     @GetMapping(value = "add")
     @ApiOperation(value = "新增")
@@ -56,6 +58,8 @@ public class TunnelTechnicalStatusController extends BackController<TunnelTechni
         revise(tunnelTechnicalStatus);
         //保存中间表数据
         recordReviewTableService.save(tunnelTechnicalStatus.getRecordReviewId(), tunnelTechnicalStatus.getId(), TunnelTechnicalStatus.class.getSimpleName());
+        //更新试验检测仪器设备编号
+        recordReviewService.updateInstrumentCode(tunnelTechnicalStatus.getRecordReviewId(), tunnelTechnicalStatus.getInstrumentCode());
         // 获取修订信息
         Map<String, Object> extMap = getEditShowReviseMap(tunnelTechnicalStatus.getId());
         RecordUserVO recordUserVO = recordService.getByBusKey(tunnelTechnicalStatus.getId());

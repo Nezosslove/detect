@@ -69,4 +69,13 @@ public interface IInstrumentService extends IService<Instrument>
      * @return java.util.List<java.lang.String>
      */
     List<String> searchName(String name);
+
+    /**
+     * 获取“名称+编号”按编号顺序列表
+     * @author houxiaohui
+     * @date 2022/6/30 11:51
+     * @param
+     * @return java.util.List<java.lang.String>
+     */
+    List<String> getInstrumentList();
 }
