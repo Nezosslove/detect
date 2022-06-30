@@ -3,7 +3,6 @@ package com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalc
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonInclude;
-
 import com.gdctjt.core.annotation.FieldMetadataAnno;
 import com.gdctjt.core.annotation.TableMetadataAnno;
 import com.gdctjt.core.model.BackEntity;
@@ -871,20 +870,13 @@ public class BridgeTechnicalCondition extends BackEntity
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片编号第16行"})
 	private String pictureNo16;
 
-	@ApiModelProperty(value="检测")
-	@Column(columnDefinition = ("varchar(50) COMMENT '检测'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"检测"})
-	private String detection;
+	@ApiModelProperty(value="检测人姓名")
+	@Column(columnDefinition = ("varchar(1000) COMMENT '检测人姓名'"))
+	private String detectUserNames;
 
-	@ApiModelProperty(value="记录")
-	@Column(columnDefinition = ("varchar(50) COMMENT '记录'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"记录"})
-	private String record;
-
-	@ApiModelProperty(value="复核")
-	@Column(columnDefinition = ("varchar(50) COMMENT '复核'"))
-	@FieldMetadataAnno(keys = {"字段名称"}, values = {"复核"})
-	private String review;
+	@ApiModelProperty(value="检测人ids")
+	@Column(columnDefinition = ("varchar(1000) COMMENT '检测人ids'"))
+	private String detectUserIds;
 
 	@ApiModelProperty(value="记录日期")
 	@JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")

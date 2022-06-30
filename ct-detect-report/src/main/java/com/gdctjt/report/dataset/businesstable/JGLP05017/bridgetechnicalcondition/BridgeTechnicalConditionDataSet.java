@@ -11,6 +11,8 @@ import com.gdctjt.report.testdetect.businesstable.JGLP05017.bridgetechnicalcondi
 import com.gdctjt.report.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.IBridgeTechnicalConditionService;
 import com.gdctjt.report.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
 import com.gdctjt.report.testdetect.businesstable.recordreviewtable.RecordReviewTable;
+import com.gdctjt.report.testdetect.businesstable.recorduser.IRecordUserService;
+import com.gdctjt.report.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.raqsoft.report.dataset.DataSet;
 import com.raqsoft.report.dataset.IDataSetFactory;
 import com.raqsoft.report.usermodel.Context;
@@ -66,6 +68,8 @@ public class BridgeTechnicalConditionDataSet extends BaseDataSet implements IDat
         String id = getParamValue(ctx, "id");
         RecordReviewTable recordReviewTable =recordReviewTableService.getOne(id);
         BridgeTechnicalCondition bridgeTechnicalCondition = bridgeTechnicalConditionService.getOne(recordReviewTable.getObjId());
+        IRecordUserService recordUserService = applicationContext.getBean(IRecordUserService.class);
+        IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
 
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getPageNo()) ? String.valueOf(bridgeTechnicalCondition.getPageNo()) : "");
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getTotalPage()) ? String.valueOf(bridgeTechnicalCondition.getTotalPage()) : "");
@@ -235,9 +239,28 @@ public class BridgeTechnicalConditionDataSet extends BaseDataSet implements IDat
         rowData.add(bridgeTechnicalCondition.getPictureNo15());
         rowData.add(bridgeTechnicalCondition.getPictureNo16());
 
-        rowData.add(bridgeTechnicalCondition.getDetection());
-        rowData.add(bridgeTechnicalCondition.getRecordCode());
-        rowData.add(bridgeTechnicalCondition.getReview());
+        // 检测人姓名
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getDetectUserNames()) ? bridgeTechnicalCondition.getDetectUserNames() : "");
+        // 记录人
+        if(CollectionUtil.isNotEmpty(recordUserService.getSignData(bridgeTechnicalCondition.getId())))
+        {
+            List<byte[]> recordImages = new ArrayList<>(recordUserService.getSignData(bridgeTechnicalCondition.getId()));
+            rowData.add(recordImages);
+        }
+        else
+        {
+            rowData.add("");
+        }
+        // 复核人
+        if(CollectionUtil.isNotEmpty(reviewUserService.getSignData(bridgeTechnicalCondition.getId())))
+        {
+            List<byte[]> reviewImages = new ArrayList<>(reviewUserService.getSignData(bridgeTechnicalCondition.getId()));
+            rowData.add(reviewImages);
+        }
+        else
+        {
+            rowData.add("");
+        }
         rowData.add(bridgeTechnicalCondition.getRecordDate());
 
         dataList.add(rowData);
