@@ -2,21 +2,25 @@ package com.gdctjt.backstage.testdetect.businesstable.recorduser;
 
 import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.sys.bs.user.IUserService;
+import com.gdctjt.backstage.sys.bs.user.User;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
+import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
 import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.model.RestResult;
+import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
+import java.util.Arrays;
 import java.util.Date;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * 记录人
@@ -31,6 +35,32 @@ import java.util.Date;
 public class RecordUserController extends BackController<ReviewUser>
 {
 	private final IRecordReviewService recordReviewService;
+	private final IUserService userService;
+
+	@GetMapping(value = "/add")
+	@ApiOperation(value = "新增")
+	@Ignore
+	public RestResult add(@RequestParam("recordReviewId") String recordReviewId)
+	{
+		RecordReview recordReview = recordReviewService.getOne(recordReviewId);
+		if(Util.blank.isNotBlank(recordReview))
+		{
+			String userIds = recordReview.getUserIds();
+			Set<String> userIdSet = Arrays.stream(userIds.split(Util.str.COMMA)).collect(Collectors.toSet());
+			String currentUserId = getUserId();
+			if(userIdSet.contains(currentUserId))
+			{
+				RecordUser recordUser = new RecordUser();
+				User user = userService.getOne(currentUserId);
+				recordUser.setUserId(currentUserId);
+				recordUser.setUserName(user.getUsername());
+				recordUser.setSignSessionId(user.getSignatureSessionId());
+				return toAddEdit(recordReview);
+			}
+		}
+		RecordUser recordUser = new RecordUser();
+		return toAddEdit(recordReview);
+	}
 
 	@Ignore
 	@PostMapping(value = "saveRecordUser")
