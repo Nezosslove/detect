@@ -1,5 +1,6 @@
 package com.gdctjt.report.dataset.businesstable.JGLP02005c.bridgetechnicalconditionschedule;
 
+import cn.hutool.core.collection.CollectionUtil;
 import com.gdctjt.core.utils.Util;
 import com.gdctjt.feign.upload.minio.IMinioFeign;
 import com.gdctjt.report.common.CommonService;
@@ -8,6 +9,8 @@ import com.gdctjt.report.testdetect.businesstable.JGLP02005c.bridgetechnicalcond
 import com.gdctjt.report.testdetect.businesstable.JGLP02005c.bridgetechnicalconditionschedule.IBridgeTechnicalConditionScheduleService;
 import com.gdctjt.report.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
 import com.gdctjt.report.testdetect.businesstable.recordreviewtable.RecordReviewTable;
+import com.gdctjt.report.testdetect.businesstable.recorduser.IRecordUserService;
+import com.gdctjt.report.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.raqsoft.report.dataset.DataSet;
 import com.raqsoft.report.dataset.IDataSetFactory;
 import com.raqsoft.report.usermodel.Context;
@@ -61,7 +64,8 @@ public class BridgeTechnicalConditionScheduleDataSet extends BaseDataSet impleme
         String id = getParamValue(ctx, "id");
         RecordReviewTable recordReviewTable =recordReviewTableService.getOne(id);
         BridgeTechnicalConditionSchedule bridgeTechnicalConditionSchedule = bridgeTechnicalConditionScheduleService.getOne(recordReviewTable.getObjId());
-
+        IRecordUserService recordUserService = applicationContext.getBean(IRecordUserService.class);
+        IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getPageNo()) ? String.valueOf(bridgeTechnicalConditionSchedule.getPageNo()) : "");
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getTotalPage()) ? String.valueOf(bridgeTechnicalConditionSchedule.getTotalPage()) : "");
 
@@ -110,9 +114,28 @@ public class BridgeTechnicalConditionScheduleDataSet extends BaseDataSet impleme
         rowData.add(bridgeTechnicalConditionSchedule.getDiseasePage3());
         rowData.add(bridgeTechnicalConditionSchedule.getDiseasePage4());
 
-        rowData.add(bridgeTechnicalConditionSchedule.getDetection());
-        rowData.add(bridgeTechnicalConditionSchedule.getRecordCode());
-        rowData.add(bridgeTechnicalConditionSchedule.getReview());
+        // 检测人姓名
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getDetectUserNames()) ? bridgeTechnicalConditionSchedule.getDetectUserNames() : "");
+        // 记录人
+        if(CollectionUtil.isNotEmpty(recordUserService.getSignData(bridgeTechnicalConditionSchedule.getId())))
+        {
+            List<byte[]> recordImages = new ArrayList<>(recordUserService.getSignData(bridgeTechnicalConditionSchedule.getId()));
+            rowData.add(recordImages);
+        }
+        else
+        {
+            rowData.add("");
+        }
+        // 复核人
+        if(CollectionUtil.isNotEmpty(reviewUserService.getSignData(bridgeTechnicalConditionSchedule.getId())))
+        {
+            List<byte[]> reviewImages = new ArrayList<>(reviewUserService.getSignData(bridgeTechnicalConditionSchedule.getId()));
+            rowData.add(reviewImages);
+        }
+        else
+        {
+            rowData.add("");
+        }
         rowData.add(bridgeTechnicalConditionSchedule.getRecordDate());
 
         dataList.add(rowData);

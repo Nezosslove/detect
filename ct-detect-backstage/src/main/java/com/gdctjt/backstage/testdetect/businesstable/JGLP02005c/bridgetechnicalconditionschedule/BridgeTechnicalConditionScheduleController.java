@@ -61,11 +61,6 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 		revise(bridgeTechnicalConditionSchedule);
 		//保存中间表数据
 		recordReviewTableService.save(bridgeTechnicalConditionSchedule.getRecordReviewId(), bridgeTechnicalConditionSchedule.getId(), BridgeTechnicalConditionSchedule.class.getSimpleName());
-		//保存试验检测实体数据
-		RecordReview recordReview = recordReviewService.getOne(bridgeTechnicalConditionSchedule.getRecordReviewId());
-		recordReview.setDetection(bridgeTechnicalConditionSchedule.getDetection());
-		recordReview.setReview(bridgeTechnicalConditionSchedule.getReview());
-		recordReview.setRecord(bridgeTechnicalConditionSchedule.getRecord());
 		// 获取修订信息
 		RecordUserVO recordUserVO = recordService.getByBusKey(bridgeTechnicalConditionSchedule.getId());
 		ReviewUserVO reviewUserVO = reviewService.getByBusKey(bridgeTechnicalConditionSchedule.getId());

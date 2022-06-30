@@ -3,6 +3,7 @@ package com.gdctjt.backstage.testdetect.businesstable.reviewUser;
 import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
+import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
 import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.model.RestResult;
 import io.swagger.annotations.Api;
@@ -35,6 +36,9 @@ public class ReviewUserController extends BackController<ReviewUser>
 	public RestResult saveReviewUser(@Validated @RequestBody ReviewUser reviewUser)
 	{
 		recordReviewService.updateRecordReviewStatus(reviewUser.getRecordReviewId(), DetectConstant.RECORD_REVIEW_STATUS_COMPLETE);
+		RecordReview recordReview = recordReviewService.getOne(reviewUser.getRecordReviewId());
+		recordReview.setReview(reviewUser.getUserName());
+		recordReviewService.saveOrUpdate(recordReview);
 		revise(reviewUser);
 		return toAddEdit(reviewUser);
 	}
