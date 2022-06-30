@@ -50,7 +50,7 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 	{
 		revise(bridgeTechnicalConditionSchedule);
 		//保存中间表数据
-		recordReviewTableService.save(bridgeTechnicalConditionSchedule.getRecordReviewId(), bridgeTechnicalConditionSchedule.getId(), CulvertTechnicalStatusImg.class.getSimpleName());
+		recordReviewTableService.save(bridgeTechnicalConditionSchedule.getRecordReviewId(), bridgeTechnicalConditionSchedule.getId(), BridgeTechnicalConditionSchedule.class.getSimpleName());
 		// 获取修订信息
 		Map<String, Object> extMap = getEditShowReviseMap(bridgeTechnicalConditionSchedule.getId());
 		return toAddEditExt(bridgeTechnicalConditionSchedule, extMap);

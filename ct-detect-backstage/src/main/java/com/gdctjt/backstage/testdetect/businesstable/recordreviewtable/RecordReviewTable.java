@@ -37,4 +37,7 @@ public class RecordReviewTable extends BaseEntity
 
     @Column(name="type", columnDefinition=("varchar(200) COMMENT '业务类型/类名.'"))
     private String type;
+
+    @Column(name="reportName", columnDefinition=("varchar(200) COMMENT '报表名称.'"))
+    private String reportName;
 }

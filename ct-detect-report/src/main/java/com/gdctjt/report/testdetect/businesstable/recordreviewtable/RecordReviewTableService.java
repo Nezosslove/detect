@@ -49,6 +49,6 @@ public class RecordReviewTableService extends BaseService<RecordReviewTable> imp
 
     public List<RecordReviewTable> findByRecordReviewIdIn(List<String> recordReviewIdList)
     {
-        return recordReviewTableRepository.findByRecordReviewIdIn(recordReviewIdList);
+        return recordReviewTableRepository.findByRecordReviewIdInOrderByRecordCode(recordReviewIdList);
     }
 }

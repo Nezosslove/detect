@@ -1,0 +1,64 @@
+package com.gdctjt.report.testdetect.businesstable.recordreview;
+
+import com.gdctjt.core.repository.IBaseRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+/**
+ * @author zhangke
+ * @date 2022/4/1 14:26
+ */
+@Repository
+public interface RecordReviewRepository extends IBaseRepository<RecordReview, String>
+{
+	/**
+	 * 获取列表
+	 * @author zhangke
+	 * @date 2022/4/7 11:19
+	 * @param userId 检测人id
+	 * @return List<RecordReview>
+	 */
+	List<RecordReview> findByUserIdsLike(String userId);
+
+	/**
+	 * 获取创建人试验检测数剧更新时间降序
+	 * @author houxiaohui
+	 * @date 2022/6/10 15:28
+	 * @param createUserId
+	 * @return java.util.List<com.gdctjt.backstage.testdetect.recordreview.RecordReview>
+	 */
+	List<RecordReview> findByCreateUserIdOrderByUpdateDateDesc(String createUserId);
+
+	/**
+	 * 设置试验检测的状态
+	 * @author houxiaohui
+	 * @date 2022/6/13 14:11
+	 * @param id	id
+	 * @param status 状态
+	 * @return void
+	 */
+	@Modifying
+	@Query(value = "UPDATE bs_record_review SET `status` = :status WHERE id = :id AND del_flag = :delFlag ", nativeQuery = true)
+	void updateStatusById(@Param("id") String id, @Param("status") String status, @Param("delFlag") String delFlag);
+
+	/**
+	 * 根据任务IdList删除数据
+	 * @author houxiaohui
+	 * @date 2022/6/20 11:47
+	 * @param taskRegisterIdList	任务IdList
+	 * @return void
+	 */
+	void removeByTaskRegisterIdIn(List<String> taskRegisterIdList);
+
+	/**
+	 * 根据任务Id获取数据
+	 * @author linjianhui
+	 * @date 2022/6/21 09:29
+	 * @param taskRegisterId	任务Id
+	 */
+	List<RecordReview> findByTaskRegisterId(String taskRegisterId);
+}
