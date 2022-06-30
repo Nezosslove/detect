@@ -7,6 +7,8 @@ import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserServi
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUserVO;
+import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
+import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
 import com.gdctjt.core.model.RestResult;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
@@ -17,6 +19,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -35,6 +38,7 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 	private final IRecordUserService recordService;
 	private final IReviewUserService reviewService;
 	private final IRecordReviewTableService recordReviewTableService;
+	private final IRecordReviewService recordReviewService;
 
 	@GetMapping(value = "add")
 	@ApiOperation(value = "新增")
@@ -42,7 +46,12 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 	{
 		// 处理默认值信息
 		BridgeTechnicalCondition bridgeTechnicalCondition = getDefaultValueEntity();
-		return toAddEdit(bridgeTechnicalCondition);
+		Map<String, Object> extMap = new HashMap<>();
+		RecordUserVO recordUserVO = recordService.getDefaultData();
+		ReviewUserVO reviewUserVO = reviewService.getDefaultData();
+		extMap.put("recordUserVO", recordUserVO);
+		extMap.put("reviewUserVO", reviewUserVO);
+		return toAddEditExt(bridgeTechnicalCondition, extMap);
 	}
 
 	@PostMapping(value = "save")
@@ -52,8 +61,18 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 		revise(bridgeTechnicalCondition);
 		//保存中间表数据
 		recordReviewTableService.save(bridgeTechnicalCondition.getRecordReviewId(), bridgeTechnicalCondition.getId(), BridgeTechnicalCondition.class.getSimpleName());
+		//保存试验检测实体数据
+		RecordReview recordReview = recordReviewService.getOne(bridgeTechnicalCondition.getRecordReviewId());
+		recordReview.setInstrumentCode(bridgeTechnicalCondition.getInstrumentName());
+		recordReview.setDetection(bridgeTechnicalCondition.getDetection());
+		recordReview.setReview(bridgeTechnicalCondition.getReview());
+		recordReview.setRecord(bridgeTechnicalCondition.getRecord());
 		// 获取修订信息
 		Map<String, Object> extMap = getEditShowReviseMap(bridgeTechnicalCondition.getId());
+		RecordUserVO recordUserVO = recordService.getByBusKey(bridgeTechnicalCondition.getId());
+		ReviewUserVO reviewUserVO = reviewService.getByBusKey(bridgeTechnicalCondition.getId());
+		extMap.put("recordUserVO", recordUserVO);
+		extMap.put("reviewUserVO", reviewUserVO);
 		return toAddEditExt(bridgeTechnicalCondition, extMap);
 	}
 

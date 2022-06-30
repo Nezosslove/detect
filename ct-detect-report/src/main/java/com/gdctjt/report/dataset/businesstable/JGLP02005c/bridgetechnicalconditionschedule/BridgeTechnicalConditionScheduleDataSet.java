@@ -1,5 +1,6 @@
 package com.gdctjt.report.dataset.businesstable.JGLP02005c.bridgetechnicalconditionschedule;
 
+import com.gdctjt.core.utils.Util;
 import com.gdctjt.feign.upload.minio.IMinioFeign;
 import com.gdctjt.report.common.CommonService;
 import com.gdctjt.report.core.entity.BaseDataSet;
@@ -28,7 +29,7 @@ public class BridgeTechnicalConditionScheduleDataSet extends BaseDataSet impleme
 {
 
     IMinioFeign minioFeign = null;
-    String[] arrTitle = {"标题", "检测单位", "记录编号",
+    String[] arrTitle = {"第几页","总页数","标题", "检测单位", "记录编号",
             "桥梁名称", "路线名称", "照片", "部件名称", "检测环境", "构件名称", "检测日期",
             "示意图1", "示意图2", "示意图3", "示意图4",
             "构件编号1", "构件编号2", "构件编号3", "构件编号4",
@@ -60,6 +61,9 @@ public class BridgeTechnicalConditionScheduleDataSet extends BaseDataSet impleme
         String id = getParamValue(ctx, "id");
         RecordReviewTable recordReviewTable =recordReviewTableService.getOne(id);
         BridgeTechnicalConditionSchedule bridgeTechnicalConditionSchedule = bridgeTechnicalConditionScheduleService.getOne(recordReviewTable.getObjId());
+
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getPageNo()) ? String.valueOf(bridgeTechnicalConditionSchedule.getPageNo()) : "");
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getTotalPage()) ? String.valueOf(bridgeTechnicalConditionSchedule.getTotalPage()) : "");
 
         rowData.add("桥梁技术状况试验检测记录表(附图)");
         rowData.add(bridgeTechnicalConditionSchedule.getDeptName());

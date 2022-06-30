@@ -7,6 +7,8 @@ import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserServi
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUserVO;
+import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
+import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
 import com.gdctjt.core.model.RestResult;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
@@ -36,6 +38,8 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 	private final IRecordUserService recordService;
 	private final IReviewUserService reviewService;
 	private final IRecordReviewTableService recordReviewTableService;
+	private final IRecordReviewService recordReviewService;
+
 	@GetMapping(value = "add")
 	@ApiOperation(value = "新增")
 	public RestResult add()
@@ -57,8 +61,17 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 		revise(bridgeTechnicalConditionSchedule);
 		//保存中间表数据
 		recordReviewTableService.save(bridgeTechnicalConditionSchedule.getRecordReviewId(), bridgeTechnicalConditionSchedule.getId(), BridgeTechnicalConditionSchedule.class.getSimpleName());
+		//保存试验检测实体数据
+		RecordReview recordReview = recordReviewService.getOne(bridgeTechnicalConditionSchedule.getRecordReviewId());
+		recordReview.setDetection(bridgeTechnicalConditionSchedule.getDetection());
+		recordReview.setReview(bridgeTechnicalConditionSchedule.getReview());
+		recordReview.setRecord(bridgeTechnicalConditionSchedule.getRecord());
 		// 获取修订信息
+		RecordUserVO recordUserVO = recordService.getByBusKey(bridgeTechnicalConditionSchedule.getId());
+		ReviewUserVO reviewUserVO = reviewService.getByBusKey(bridgeTechnicalConditionSchedule.getId());
 		Map<String, Object> extMap = getEditShowReviseMap(bridgeTechnicalConditionSchedule.getId());
+		extMap.put("recordUserVO", recordUserVO);
+		extMap.put("reviewUserVO", reviewUserVO);
 		return toAddEditExt(bridgeTechnicalConditionSchedule, extMap);
 	}
 
