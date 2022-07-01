@@ -29,7 +29,7 @@ public class CulvertTechnicalStatusImgDataSet extends BaseDataSet implements IDa
 {
     IMinioFeign minioFeign = null;
     String[] arrTitle = {
-            "第几页","总页数","检测单位","记录编号",
+            "第几页","总页数","表编号","检测单位","记录编号",
             "涵洞名称","路线名称","涵洞类型","照片编号","构件名称","检测日期",
             "示意图1","示意图2","示意图3","示意图4",
             "构件编号1","构件编号2","构件编号3","构件编号4",
@@ -70,6 +70,8 @@ public class CulvertTechnicalStatusImgDataSet extends BaseDataSet implements IDa
             // 页数
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getPageNo()) ? String.valueOf(culvertTechnicalStatusImg.getPageNo()) : "");
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getTotalPage()) ? String.valueOf(culvertTechnicalStatusImg.getTotalPage()) : "");
+            // 表编号
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getTableCodes()) ? culvertTechnicalStatusImg.getTableCodes() : "");
             // 检测单位
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getDeptName()) ? culvertTechnicalStatusImg.getDeptName() : "");
             // 记录编号

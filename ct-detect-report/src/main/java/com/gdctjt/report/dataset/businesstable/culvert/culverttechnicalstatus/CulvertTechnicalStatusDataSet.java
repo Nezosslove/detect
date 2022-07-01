@@ -26,7 +26,7 @@ import java.util.List;
 public class CulvertTechnicalStatusDataSet extends BaseDataSet implements IDataSetFactory
 {
     String[] arrTitle = {
-            "第几页","总页数","检测单位","记录编号","涵洞名称","路线名称","任务编号",
+            "第几页","总页数","表编号","检测单位","记录编号","涵洞名称","路线名称","任务编号",
             "仪器名称及编号","检测环境","检测依据","检测日期","涵洞类型",
             "构件编号第1行","构件编号第2行","构件编号第3行","构件编号第4行","构件编号第5行","构件编号第6行","构件编号第7行","构件编号第8行","构件编号第9行",
             "构件编号第10行","构件编号第11行","构件编号第12行","构件编号第13行","构件编号第14行","构件编号第15行","构件编号第16行","构件编号第17行",
@@ -81,6 +81,8 @@ public class CulvertTechnicalStatusDataSet extends BaseDataSet implements IDataS
             // 页数
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getPageNo()) ? String.valueOf(culvertTechnicalStatus.getPageNo()) : "");
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getTotalPage()) ? String.valueOf(culvertTechnicalStatus.getTotalPage()) : "");
+            // 表编号
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getTableCodes()) ? culvertTechnicalStatus.getTableCodes() : "");
             // 检测单位
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDeptName()) ? culvertTechnicalStatus.getDeptName() : "");
             // 记录编号

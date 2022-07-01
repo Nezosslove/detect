@@ -26,7 +26,7 @@ import java.util.List;
 public class SoilLimitMoistureDataSet extends BaseDataSet implements IDataSetFactory
 {
     String[] arrTitle = {
-            "第几页","总页数","检测单位","记录编号","工程名称","工程部位","样品信息",
+            "第几页","总页数","表编号","检测单位","记录编号","工程名称","工程部位","样品信息",
             "盲样编号","试验日期","试验条件","检测依据","判定依据","主要仪器编号",
             "第一次试验h1_1","第一次试验h1_2","第一次试验h1_3","第二次试验h1_1","第二次试验h1_2","第二次试验h1_3",
             "第一次试验h2_1","第一次试验h2_2","第一次试验h2_3", "第二次试验h2_1","第二次试验h2_2","第二次试验h2_3",
@@ -84,6 +84,8 @@ public class SoilLimitMoistureDataSet extends BaseDataSet implements IDataSetFac
             // 页数
             stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getPageNo()) ? String.valueOf(soilLimitMoisture.getPageNo()) : "");
             stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getTotalPage()) ? String.valueOf(soilLimitMoisture.getTotalPage()) : "");
+            // 表编号
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getTableCodes()) ? soilLimitMoisture.getTableCodes() : "");
             // 检测单位
             stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeptName()) ? soilLimitMoisture.getDeptName() : "");
             // 记录编号
