@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.sys.bs.user;
 
 import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.date.DateTime;
 import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.commandLinerunner.init.SecurityResourceInit;
@@ -735,6 +736,25 @@ public class UserService extends BaseService<User> implements IUserService
 			}
 		}
 		return map;
+	}
+
+	@Override
+	public List<UserSimpleVo> getUserSimpleVoList(List<String> idList)
+	{
+		List<UserSimpleVo> userSimpleVoList = new ArrayList<>();
+		if(CollectionUtil.isNotEmpty(idList))
+		{
+			List<User> userList = userRepository.findByIdInAndDelFlag(idList, Constant.operate.YES);
+			userSimpleVoList = userList.stream().map(
+					user -> {
+						UserSimpleVo userSimpleVo = new UserSimpleVo();
+						userSimpleVo.setId(user.getId());
+						userSimpleVo.setName(user.getUsername());
+						return userSimpleVo;
+					}
+			).collect(Collectors.toList());
+		}
+		return userSimpleVoList;
 	}
 
 }

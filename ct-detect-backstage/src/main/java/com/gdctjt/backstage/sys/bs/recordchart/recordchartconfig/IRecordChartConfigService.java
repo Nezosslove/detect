@@ -31,4 +31,13 @@ public interface IRecordChartConfigService extends IBackService<RecordChartConfi
      * @param tableCode tableCode
      */
     List<RecordChartConfig> advancedSearchList(String tableName, String classifyId, String tableCode);
+
+    /**
+     * 根据模板获取表编号
+     * @author houxiaohui
+     * @date 2022/7/1 10:11
+     * @param template	模板
+     * @return java.lang.String
+     */
+    String getTableCodes(String template);
 }

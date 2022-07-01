@@ -26,7 +26,7 @@ import java.util.List;
 public class BridgeTechnicalStatusDataSet extends BaseDataSet implements IDataSetFactory
 {
     String[] arrTitle = {
-            "第几页","总页数","检测单位","记录编号","桥梁名称","路线名称","任务编号",
+            "第几页","总页数","表编号","检测单位","记录编号","桥梁名称","路线名称","任务编号",
             "仪器名称及编号","检测环境","检测依据","检测日期","跨径组合","结构形式",
             "部件名称第1行","部件名称第2行","部件名称第3行","部件名称第4行","部件名称第5行","部件名称第6行","部件名称第7行",
             "数量第1行","数量第2行","数量第3行","数量第4行","数量第5行","数量第6行","数量第7行","数量第8行","数量第9行",
@@ -61,13 +61,13 @@ public class BridgeTechnicalStatusDataSet extends BaseDataSet implements IDataSe
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
         if (Util.blank.isNotBlank(bridgeTechnicalStatus))
         {
-            if(Util.blank.isNotBlank(bridgeTechnicalStatus.getPageNo()))
-            {
-                // 第几页
-                stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getPageNo()) ? bridgeTechnicalStatus.getPageNo() : "");
-            }
+
+            // 第几页
+            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getPageNo()) ? bridgeTechnicalStatus.getPageNo() : "");
             // 总页数
             stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getTotalPage()) ? bridgeTechnicalStatus.getTotalPage() : "");
+            // 表编号
+            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getTableCodes()) ? bridgeTechnicalStatus.getTableCodes() : "");
             // 检测单位
             stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getDeptName()) ? bridgeTechnicalStatus.getDeptName() : "");
             // 记录编号

@@ -26,7 +26,7 @@ import java.util.List;
 public class CementWaterCondenseDataSet extends BaseDataSet implements IDataSetFactory
 {
     String[] arrTitle = {
-            "第几页","总页数","检测单位","记录编号","工程名称","工程部位","样品信息",
+            "第几页","总页数","表编号","检测单位","记录编号","工程名称","工程部位","样品信息",
             "盲样编号","试验日期","试验条件温度","试验条件湿度","检测依据","判定依据","主要仪器设备名称编号",
             "标准法调整水量法加水量第1行","标准法调整水量法加水量第2行","标准法调整水量法加水量第3行",
             "标准法调整水量法试杆下沉距底板深度第1行","标准法调整水量法试杆下沉距底板深度第2行","标准法调整水量法试杆下沉距底板深度第3行",
@@ -74,6 +74,8 @@ public class CementWaterCondenseDataSet extends BaseDataSet implements IDataSetF
             // 页数
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getPageNo()) ? String.valueOf(cementWaterCondense.getPageNo()) : "");
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getTotalPage()) ? String.valueOf(cementWaterCondense.getTotalPage()) : "");
+            // 表编号
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getTableCodes()) ? cementWaterCondense.getTableCodes() : "");
             // 检测单位
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getDeptName()) ? cementWaterCondense.getDeptName() : "");
             // 记录编号

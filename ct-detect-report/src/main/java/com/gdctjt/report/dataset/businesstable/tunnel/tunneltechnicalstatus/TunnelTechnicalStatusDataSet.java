@@ -26,7 +26,7 @@ import java.util.List;
 public class TunnelTechnicalStatusDataSet extends BaseDataSet implements IDataSetFactory
 {
     String[] arrTitle = {
-            "第几页","总页数","检测单位","记录编号","隧道名称","路线名称","任务编号",
+            "第几页","总页数","表编号","检测单位","记录编号","隧道名称","路线名称","任务编号",
             "仪器名称及编号","检测环境","检测依据","检测日期",
             "部件名称第1行","部件名称第2行","部件名称第3行","部件名称第4行","部件名称第5行","部件名称第6行","部件名称第7行","部件名称第8行","部件名称第9行",
             "部件名称第10行","部件名称第11行","部件名称第12行","部件名称第13行","部件名称第14行","部件名称第15行","部件名称第16行","部件名称第17行",
@@ -81,6 +81,8 @@ public class TunnelTechnicalStatusDataSet extends BaseDataSet implements IDataSe
             // 页数
             stringList.add(Util.blank.isNotBlank(tunnelTechnicalStatus.getPageNo()) ? String.valueOf(tunnelTechnicalStatus.getPageNo()) : "");
             stringList.add(Util.blank.isNotBlank(tunnelTechnicalStatus.getTotalPage()) ? String.valueOf(tunnelTechnicalStatus.getTotalPage()) : "");
+            // 表编号
+            stringList.add(Util.blank.isNotBlank(tunnelTechnicalStatus.getTableCodes()) ? tunnelTechnicalStatus.getTableCodes() : "");
             // 检测单位
             stringList.add(Util.blank.isNotBlank(tunnelTechnicalStatus.getDeptName()) ? tunnelTechnicalStatus.getDeptName() : "");
             // 记录编号

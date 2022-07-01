@@ -27,9 +27,8 @@ import java.util.Map;
  */
 public class TunnelTechnicalStatusImgDataSet extends BaseDataSet implements IDataSetFactory
 {
-    IMinioFeign minioFeign = null;
     String[] arrTitle = {
-            "第几页","总页数","检测单位","记录编号",
+            "第几页","总页数","表编号","检测单位","记录编号",
             "隧道名称","路线名称","构件名称","照片编号","病害位置","检测日期",
             "示意图1","示意图2","示意图3","示意图4",
             "构件编号1","构件编号2","构件编号3","构件编号4",
@@ -70,6 +69,8 @@ public class TunnelTechnicalStatusImgDataSet extends BaseDataSet implements IDat
             // 页数
             stringList.add(Util.blank.isNotBlank(tunnelTechnicalStatusImg.getPageNo()) ? String.valueOf(tunnelTechnicalStatusImg.getPageNo()) : "");
             stringList.add(Util.blank.isNotBlank(tunnelTechnicalStatusImg.getTotalPage()) ? String.valueOf(tunnelTechnicalStatusImg.getTotalPage()) : "");
+            // 表编号
+            stringList.add(Util.blank.isNotBlank(tunnelTechnicalStatusImg.getTableCodes()) ? tunnelTechnicalStatusImg.getTableCodes() : "");
             // 检测单位
             stringList.add(Util.blank.isNotBlank(tunnelTechnicalStatusImg.getDeptName()) ? tunnelTechnicalStatusImg.getDeptName() : "");
             // 记录编号

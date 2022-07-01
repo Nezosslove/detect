@@ -234,4 +234,13 @@ public interface IUserService extends IBackService<User>
 	 * @param idList	用户IdList
 	 */
 	Map<String, String> getSignatureMap(List<String> idList);
+
+	/**
+	 * 获取指定用户简短信息
+	 * @author houxiaohui
+	 * @date 2022/6/30 16:30
+	 * @param idList	用户IdList
+	 * @return java.util.List<com.gdctjt.backstage.sys.bs.user.UserSimpleVo>
+	 */
+	List<UserSimpleVo> getUserSimpleVoList(List<String> idList);
 }

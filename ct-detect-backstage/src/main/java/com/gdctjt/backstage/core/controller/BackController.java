@@ -1023,14 +1023,13 @@ public abstract class BackController<T> extends BaseController<T>
 		Class<?> clazz = getEntityClass(null, null, false);
 		if(BaseUtils.blank.isNotBlank(clazz))
 		{
-			// 获取有默认值的元数据信息
-			Map<String, String> fieldNameAndDefaultValueMap = getMetadataFieldNameAndDefaultValueMap(clazz.getSimpleName());
-			if(BaseUtils.blank.isNotBlank(fieldNameAndDefaultValueMap))
+			try
 			{
-				try
+				// 实例化对象信息
+				obj = clazz.newInstance();
+				Map<String, String> fieldNameAndDefaultValueMap = getMetadataFieldNameAndDefaultValueMap(clazz.getSimpleName());
+				if(BaseUtils.blank.isNotBlank(fieldNameAndDefaultValueMap))
 				{
-					// 实例化对象信息
-					obj = clazz.newInstance();
 					// 通过反射设置对象字段的默认值信息
 					for(Map.Entry<String, String> map : fieldNameAndDefaultValueMap.entrySet())
 					{
@@ -1041,10 +1040,10 @@ public abstract class BackController<T> extends BaseController<T>
 						}
 					}
 				}
-				catch(Exception e)
-				{
-					e.printStackTrace();
-				}
+			}
+			catch(Exception e)
+			{
+				e.printStackTrace();
 			}
 		}
 		return (T)obj;

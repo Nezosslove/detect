@@ -1,12 +1,17 @@
 package com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatusimg;
 
+import com.gdctjt.backstage.basicdata.companyinfo.CompanyInfo;
+import com.gdctjt.backstage.basicdata.companyinfo.ICompanyInfoService;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUserVO;
+import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.TunnelTechnicalStatus;
+import com.gdctjt.backstage.testdetect.common.CommonService;
 import com.gdctjt.core.model.RestResult;
+import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -34,6 +39,8 @@ public class TunnelTechnicalStatusImgController extends BackController<TunnelTec
     private final IReviewUserService reviewService;
     private final IRecordReviewTableService recordReviewTableService;
     private final ITunnelTechnicalStatusImgService tunnelTechnicalStatusImgService;
+    private final ICompanyInfoService companyInfoService;
+    private final CommonService commonService;
 
     @GetMapping(value = "add")
     @ApiOperation(value = "新增")
@@ -41,6 +48,17 @@ public class TunnelTechnicalStatusImgController extends BackController<TunnelTec
     {
         // 处理默认值信息
         TunnelTechnicalStatusImg tunnelTechnicalStatusImg = getDefaultValueEntity();
+        CompanyInfo companyInfo = companyInfoService.getCompanyInfo();
+        //初始化检测单位
+        if(Util.blank.isNotBlank(companyInfo))
+        {
+            tunnelTechnicalStatusImg.setDeptName(companyInfo.getCompanyName());
+        }
+        String tableCodes = commonService.getTableCodes(TunnelTechnicalStatusImg.class.getSimpleName());
+        if(Util.blank.isNotBlank(tableCodes))
+        {
+            tunnelTechnicalStatusImg.setTableCodes(tableCodes);
+        }
         Map<String, Object> extMap = new HashMap<>();
         RecordUserVO recordUserVO = recordService.getDefaultData();
         ReviewUserVO reviewUserVO = reviewService.getDefaultData();

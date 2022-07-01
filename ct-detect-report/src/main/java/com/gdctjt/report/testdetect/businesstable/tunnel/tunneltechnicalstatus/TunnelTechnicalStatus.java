@@ -60,6 +60,10 @@ public class TunnelTechnicalStatus extends BackEntity
     @FieldMetadataAnno(keys = {"字段名称"}, values = {"总页数"})
     private Integer totalPage;
 
+    @ApiModelProperty(value="表编号")
+    @Column(columnDefinition = ("varchar(255) COMMENT '表编号'"))
+    private String tableCodes;
+
     @ApiModelProperty(value="检测单位")
     @Column(columnDefinition = ("varchar(255) COMMENT '检测单位'"))
     @FieldMetadataAnno(keys = {"字段名称"}, values = {"检测单位"})
