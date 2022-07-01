@@ -195,5 +195,15 @@ public interface UserRepository extends IBaseRepository<User, String>
             "or phone like concat('%',:search,'%'), 1 = 1) and del_flag = '1' order by CONVERT(username USING gbk ) COLLATE gbk_chinese_ci ASC ", nativeQuery = true)
     List<User> findByUserNameOrPhone(@Param("search") String search);
 
-
+    /**
+     * 更新用户电子签名
+     * @author houxiaohui
+     * @date 2022/7/1 14:10
+     * @param userId	用户Id
+     * @param signatureSessionId	电子签名附件Id
+     * @return void
+     */
+    @Query(value = "UPDATE ct_sys_user SET signature_session_id = :signatureSessionId WHERE id = :userId AND del_flag = '1' ", nativeQuery = true)
+    @Modifying
+    void updateSignatureSessionId(@Param("userId")String userId, @Param("signatureSessionId")String signatureSessionId);
 }

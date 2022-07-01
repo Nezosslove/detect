@@ -243,4 +243,14 @@ public interface IUserService extends IBackService<User>
 	 * @return java.util.List<com.gdctjt.backstage.sys.bs.user.UserSimpleVo>
 	 */
 	List<UserSimpleVo> getUserSimpleVoList(List<String> idList);
+
+	/**
+	 * 更新用户电子签名
+	 * @author houxiaohui
+	 * @date 2022/7/1 14:10
+	 * @param userId	用户Id
+	 * @param signatureSessionId	电子签名附件Id
+	 * @return void
+	 */
+	void updateSignatureSessionId(String userId, String signatureSessionId);
 }
