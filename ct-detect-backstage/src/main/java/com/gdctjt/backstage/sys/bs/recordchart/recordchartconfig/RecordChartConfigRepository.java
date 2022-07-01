@@ -24,4 +24,13 @@ public interface RecordChartConfigRepository extends IBaseRepository<RecordChart
             " and (:tableCode = '' or id in (select record_chart_config_id from ct_sys_record_chart_config_table_code where table_code like concat('%',:tableCode,'%')))" +
             " order by create_date desc", nativeQuery = true)
     List<RecordChartConfig> advancedSearchList(@Param("tableName")String tableName, @Param("classifyId")String classifyId, @Param("tableCode")String tableCode);
+
+    /**
+     * 根据模板获取相应记录表配置实体
+     * @author houxiaohui
+     * @date 2022/7/1 9:28
+     * @param template 模板
+     * @return com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.RecordChartConfig
+     */
+    RecordChartConfig findTopByTemplate(String template);
 }

@@ -5,11 +5,13 @@ import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.tablecode.Table
 import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.tablecode.TableCodeRepository;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * 记录表配置接口
@@ -57,5 +59,14 @@ public class RecordChartConfigService extends BackService<RecordChartConfig> imp
             tableCodeRepository.saveAll(tableCodeList);
         }
         return save;
+    }
+
+    @Override
+    public String getTableCodes(String template)
+    {
+        RecordChartConfig recordChartConfig = recordChartConfigRepository.findTopByTemplate(template);
+        List<TableCode> tableCodeList = tableCodeRepository.findByRecordChartConfigId(recordChartConfig.getId());
+        String tableCodes = tableCodeList.stream().map(TableCode::getTableCode).collect(Collectors.joining(Util.str.LF));
+        return tableCodes;
     }
 }

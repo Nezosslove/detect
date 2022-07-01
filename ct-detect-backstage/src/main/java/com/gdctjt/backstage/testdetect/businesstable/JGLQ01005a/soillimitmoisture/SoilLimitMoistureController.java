@@ -1,13 +1,18 @@
 package com.gdctjt.backstage.testdetect.businesstable.JGLQ01005a.soillimitmoisture;
 
+import com.gdctjt.backstage.basicdata.companyinfo.CompanyInfo;
+import com.gdctjt.backstage.basicdata.companyinfo.ICompanyInfoService;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatusimg.CulvertTechnicalStatusImg;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUserVO;
+import com.gdctjt.backstage.testdetect.common.CommonService;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
 import com.gdctjt.core.model.RestResult;
+import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -37,6 +42,9 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 	private final IReviewUserService reviewService;
 	private final IRecordReviewTableService recordReviewTableService;
 	private final IRecordReviewService recordReviewService;
+	private final ICompanyInfoService companyInfoService;
+	private final CommonService commonService;
+
 
 	@GetMapping(value = "add")
 	@ApiOperation(value = "新增")
@@ -44,6 +52,17 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 	{
 		// 处理默认值信息
 		SoilLimitMoisture soilLimitMoisture = getDefaultValueEntity();
+		CompanyInfo companyInfo = companyInfoService.getCompanyInfo();
+		//初始化检测单位
+		if(Util.blank.isNotBlank(companyInfo))
+		{
+			soilLimitMoisture.setDeptName(companyInfo.getCompanyName());
+		}
+		String tableCodes = commonService.getTableCodes(SoilLimitMoisture.class.getSimpleName());
+		if(Util.blank.isNotBlank(tableCodes))
+		{
+			soilLimitMoisture.setTableCodes(tableCodes);
+		}
 		Map<String, Object> extMap = new HashMap<>();
 		RecordUserVO recordUserVO = recordService.getDefaultData();
 		ReviewUserVO reviewUserVO = reviewService.getDefaultData();

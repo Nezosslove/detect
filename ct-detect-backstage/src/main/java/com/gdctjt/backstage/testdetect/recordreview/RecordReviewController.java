@@ -4,10 +4,12 @@ import cn.hutool.core.date.DateUtil;
 import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.user.IUserService;
+import com.gdctjt.backstage.sys.bs.user.UserSimpleVo;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
+import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
@@ -23,7 +25,9 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -174,5 +178,16 @@ public class RecordReviewController extends BackController<RecordReview>
 		Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
 		fieldNameAndDictValueMap.put("detectStatus", "detectStatus");
 		return toList(page, fieldNameAndDictValueMap);
+	}
+
+	@GetMapping(value = "/getDetectUserList")
+	@ApiOperation(value = "获取试验检测人员")
+	@Ignore
+	public RestResult getDetectUserList(@NotBlank @RequestParam(value = "recordReviewId")String recordReviewId)
+	{
+		RecordReview recordReview = recordReviewService.getOne(recordReviewId);
+		List<String> idList = Arrays.asList(recordReview.getUserIds().split(Util.str.COMMA));
+		List<UserSimpleVo> userSimpleVoList = userService.getUserSimpleVoList(idList);
+		return toOp(userSimpleVoList);
 	}
 }

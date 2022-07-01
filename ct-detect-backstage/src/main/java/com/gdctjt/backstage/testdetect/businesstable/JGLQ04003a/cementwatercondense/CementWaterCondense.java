@@ -62,7 +62,7 @@ public class CementWaterCondense extends BackEntity
 	private Integer totalPage;
 
 	@ApiModelProperty(value="表编号")
-	@Transient
+	@Column(columnDefinition = ("varchar(255) COMMENT '表编号'"))
 	private String tableCodes;
 
 	@ApiModelProperty(value="检测单位")
