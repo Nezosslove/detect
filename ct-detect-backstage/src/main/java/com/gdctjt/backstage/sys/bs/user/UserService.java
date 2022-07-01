@@ -757,4 +757,9 @@ public class UserService extends BaseService<User> implements IUserService
 		return userSimpleVoList;
 	}
 
+	@Override
+	public void updateSignatureSessionId(String userId, String signatureSessionId)
+	{
+		userRepository.updateSignatureSessionId(userId, signatureSessionId);
+	}
 }

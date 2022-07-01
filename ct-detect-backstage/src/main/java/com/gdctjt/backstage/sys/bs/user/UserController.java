@@ -306,4 +306,13 @@ public class UserController extends BackController<User>
 		userService.changePassword(userId, inputNewPassword);
 		return toOpSuccess();
 	}
+
+	@Ignore
+	@PostMapping("/updateSignature")
+	@ApiOperation(value="更新电子签名")
+	public RestResult updateSignature(@NotBlank @RequestParam(value = "signatureSessionId") String signatureSessionId)
+	{
+		userService.updateSignatureSessionId(getUserId(), signatureSessionId);
+		return toOpSuccess();
+	}
 }
