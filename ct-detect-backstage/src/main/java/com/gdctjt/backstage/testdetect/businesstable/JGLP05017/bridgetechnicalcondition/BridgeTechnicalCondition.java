@@ -60,6 +60,10 @@ public class BridgeTechnicalCondition extends BackEntity
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"检测单位"})
 	private String deptName;
 
+	@ApiModelProperty(value="表编号")
+	@Column(columnDefinition = ("varchar(255) COMMENT '表编号'"))
+	private String tableCodes;
+
 	@ApiModelProperty(value="记录编号")
 	@Column(columnDefinition = ("varchar(255) COMMENT '记录编号'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"记录编号"})

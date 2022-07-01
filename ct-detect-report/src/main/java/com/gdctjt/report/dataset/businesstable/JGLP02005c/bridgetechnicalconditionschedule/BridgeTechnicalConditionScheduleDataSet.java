@@ -32,7 +32,7 @@ public class BridgeTechnicalConditionScheduleDataSet extends BaseDataSet impleme
 {
 
     IMinioFeign minioFeign = null;
-    String[] arrTitle = {"第几页","总页数","标题", "检测单位", "记录编号",
+    String[] arrTitle = {"第几页","总页数","表编号","标题", "检测单位", "记录编号",
             "桥梁名称", "路线名称", "照片", "部件名称", "检测环境", "构件名称", "检测日期",
             "示意图1", "示意图2", "示意图3", "示意图4",
             "构件编号1", "构件编号2", "构件编号3", "构件编号4",
@@ -69,6 +69,11 @@ public class BridgeTechnicalConditionScheduleDataSet extends BaseDataSet impleme
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getPageNo()) ? String.valueOf(bridgeTechnicalConditionSchedule.getPageNo()) : "");
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getTotalPage()) ? String.valueOf(bridgeTechnicalConditionSchedule.getTotalPage()) : "");
 
+        // 页数
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getPageNo()) ? String.valueOf(bridgeTechnicalConditionSchedule.getPageNo()) : "");
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getTotalPage()) ? String.valueOf(bridgeTechnicalConditionSchedule.getTotalPage()) : "");
+        // 表编号
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getTableCodes()) ? bridgeTechnicalConditionSchedule.getTableCodes() : "");
         rowData.add("桥梁技术状况试验检测记录表(附图)");
         rowData.add(bridgeTechnicalConditionSchedule.getDeptName());
         rowData.add(bridgeTechnicalConditionSchedule.getRecordCode());
