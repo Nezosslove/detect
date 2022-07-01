@@ -34,7 +34,7 @@ import java.util.List;
 public class BridgeTechnicalConditionDataSet extends BaseDataSet implements IDataSetFactory
 {
 
-    String[] arrTitle = {"第几页","总页数","标题", "检测单位名称", "记录编号",
+    String[] arrTitle = {"第几页","总页数","表编号","标题", "检测单位名称", "记录编号",
             "桥梁名称", "路线名称", "委托", "仪器名称及编号", "检测环境", "检测依据", "检测日期",
             "构件名称1", "构件名称2", "构件名称3", "构件名称4","构件名称5","构件名称6","构件名称7","构件名称8","构件名称9","构件名称10","构件名称11","构件名称12","构件名称13","构件名称14","构件名称15","构件名称16",
             "构件编号1", "构件编号2", "构件编号3", "构件编号4","构件编号5","构件编号6","构件编号7","构件编号8","构件编号9","构件编号10","构件编号11","构件编号12","构件编号13","构件编号14","构件编号15","构件编号16",
@@ -71,9 +71,11 @@ public class BridgeTechnicalConditionDataSet extends BaseDataSet implements IDat
         IRecordUserService recordUserService = applicationContext.getBean(IRecordUserService.class);
         IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
 
+        // 页数
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getPageNo()) ? String.valueOf(bridgeTechnicalCondition.getPageNo()) : "");
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getTotalPage()) ? String.valueOf(bridgeTechnicalCondition.getTotalPage()) : "");
-
+        // 表编号
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getTableCodes()) ? bridgeTechnicalCondition.getTableCodes() : "");
         rowData.add("桥梁技术状况试验检测记录表");
         rowData.add(bridgeTechnicalCondition.getDeptName());
         rowData.add(bridgeTechnicalCondition.getRecordCode());
