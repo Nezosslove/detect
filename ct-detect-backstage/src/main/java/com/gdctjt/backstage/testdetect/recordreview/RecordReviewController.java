@@ -1,14 +1,19 @@
 package com.gdctjt.backstage.testdetect.recordreview;
 
 import cn.hutool.core.date.DateUtil;
+import com.gdctjt.backstage.core.constant.BusinessTableEnum;
 import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.user.IUserService;
 import com.gdctjt.backstage.sys.bs.user.UserSimpleVo;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTableRepository;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
+import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.ITunnelTechnicalStatusService;
+import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.TunnelTechnicalStatus;
 import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.GridPageInfo;
@@ -46,6 +51,8 @@ public class RecordReviewController extends BackController<RecordReview>
 	private final IUserService userService;
 	private final IRecordUserService recordUserService;
 	private final IReviewUserService reviewUserService;
+	private final RecordReviewTableRepository recordReviewTableRepository;
+	private final ITunnelTechnicalStatusService tunnelTechnicalStatusService;
 
 	@GetMapping(value = "/listJson")
 	@ApiOperation(value = "列表")
@@ -190,4 +197,18 @@ public class RecordReviewController extends BackController<RecordReview>
 		List<UserSimpleVo> userSimpleVoList = userService.getUserSimpleVoList(idList);
 		return toOp(userSimpleVoList);
 	}
+
+	@GetMapping(value = "/showTable")
+	@ApiOperation(value = "查看")
+	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "试验检测id", required = true)})
+	public RestResult showTable(@NotBlank @RequestParam(value = "id") String id)
+	{
+		Map<String, Object> map = new HashMap<>();
+		RecordReviewTable recordReviewTable = recordReviewTableRepository.findTopByRecordReviewId(id);
+		Object object = recordReviewService.findByClassNameAndId(recordReviewTable.getType(),recordReviewTable.getObjId());
+		map.put("type", recordReviewTable.getType());
+		map.put("object", object);
+		return toOpExt(map);
+	}
+
 }
