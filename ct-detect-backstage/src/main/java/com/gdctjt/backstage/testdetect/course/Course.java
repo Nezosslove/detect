@@ -51,4 +51,13 @@ public class Course extends BackEntity
     @ApiModelProperty(value = "内容sessionId")
     @Column(columnDefinition = ("varchar(64) COMMENT '内容sessionId'"))
     private String sessionId;
+
+    @NotBlank
+    @ApiModelProperty(value = "封面sessionId")
+    @Column(columnDefinition = ("varchar(64) COMMENT '封面sessionId'"))
+    private String coverSessionId;
+
+    @ApiModelProperty(value = "封面url")
+    @Column(columnDefinition = ("varchar(255) COMMENT '封面url'"))
+    private String coverUrl;
 }

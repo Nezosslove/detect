@@ -93,4 +93,12 @@ public interface IFileService extends IUploadService<File>
 	 */
 	RestResult<?> exist(String identifier);
 
+	/**
+	 * 获取电子签名Url
+	 * @author houxiaohui
+	 * @date 2022/7/5 16:42
+	 * @param sessionId	sessionId
+	 * @return java.lang.String
+	 */
+	String getSignatureUrl(String sessionId);
 }
