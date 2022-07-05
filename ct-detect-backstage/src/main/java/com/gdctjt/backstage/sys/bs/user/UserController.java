@@ -15,6 +15,7 @@ import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.model.ZtreeEntity;
 import com.gdctjt.core.utils.TreeUtil;
 import com.gdctjt.core.utils.Util;
+import com.gdctjt.feign.upload.file.IFileFeign;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.apache.commons.lang3.StringUtils;
@@ -51,6 +52,8 @@ public class UserController extends BackController<User>
 	private IDeptService deptService;
 	@Autowired
 	private IRoleService roleService;
+	@Autowired
+	private IFileFeign fileFeign;
 
 	@GetMapping(value = "/listJson")
 	@ApiOperation(value = "获取用户列表数据.")
@@ -314,5 +317,15 @@ public class UserController extends BackController<User>
 	{
 		userService.updateSignatureSessionId(getUserId(), signatureSessionId);
 		return toOpSuccess();
+	}
+
+	@Ignore
+	@GetMapping(value = "getSignatureUrl")
+	@ApiOperation("获取电子签名")
+	RestResult getSignatureUrl()
+	{
+		User user = userService.getOne(getUserId());
+		String url = (String) fileFeign.getSignatureUrl(user.getSignatureSessionId()).getData();
+		return toOp(url);
 	}
 }

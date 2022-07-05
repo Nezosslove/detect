@@ -6,13 +6,7 @@ import javax.servlet.http.HttpServletResponse;
 import cn.hutool.core.util.ObjectUtil;
 import com.gdctjt.core.utils.Util;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestPart;
-import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.gdctjt.core.constants.Constant;
@@ -515,6 +509,13 @@ public class FileController extends BaseController<File>
 			return new RestResult(RestCode.FAILURE.getCode(), "文件不存在");
 		}
 		String url = minioClient.presignedGetObject(attachment.getBucketName(), attachment.getFileName(),5*60);
+		return RestResult.ok(url);
+	}
+
+	@GetMapping(value = "/getSignatureUrl")
+	RestResult<String> getSignatureUrl(@RequestParam("sessionId") String sessionId)
+	{
+		String url = this.fileService.getSignatureUrl(sessionId);
 		return RestResult.ok(url);
 	}
 }

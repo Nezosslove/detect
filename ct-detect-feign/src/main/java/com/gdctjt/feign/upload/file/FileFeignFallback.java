@@ -7,7 +7,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
-import java.util.Map;
 
 @Slf4j
 @Component
@@ -27,6 +26,12 @@ public class FileFeignFallback implements FallbackFactory<IFileFeign>{
 			public RestResult<List<AttachmentVO>> findBySessionId(String sessionId)
 			{
 				log.error("获取文件信息失败：", arg0);
+				return RestResult.failure(RestCode.FAILURE);
+			}
+			@Override
+			public RestResult getSignatureUrl(String sessionId)
+			{
+				log.error("获取电子签名失败：", arg0);
 				return RestResult.failure(RestCode.FAILURE);
 			}
 		};
