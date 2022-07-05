@@ -6,6 +6,7 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 import javax.servlet.http.HttpServletResponse;
 import java.io.*;
+import java.math.BigDecimal;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -268,13 +269,11 @@ public class ExcelUtils {
         }
         Object value = null;
         value = cell.toString();
-        /*switch (cell.getCellTypeEnum()) {
+        switch (cell.getCellTypeEnum()) {
         case BOOLEAN:
             value = cell.getBooleanCellValue();
             break;
-
         case NUMERIC:
-
             // 日期类型，转换为日期
             if (DateUtil.isCellDateFormatted(cell)) {
                 value = cell.getDateCellValue();
@@ -282,7 +281,6 @@ public class ExcelUtils {
 
             // 数值类型
             else {
-
                 // 默认返回double，创建BigDecimal返回准确值
                 value = new BigDecimal(cell.getNumericCellValue());
             }
@@ -291,8 +289,7 @@ public class ExcelUtils {
         default:
             value = cell.toString();
             break;
-        }*/
-
+        }
         return value;
     }
 
