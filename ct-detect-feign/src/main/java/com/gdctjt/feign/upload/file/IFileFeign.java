@@ -1,21 +1,21 @@
 package com.gdctjt.feign.upload.file;
 
-import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.model.RestResult;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.cloud.openfeign.FeignClient;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
-import java.util.Map;
 
 /**
  * @author zhangke
  */
-@RequestMapping("/sys/at/file")
+@RequestMapping("/file")
 @Api(tags = {"file"})
-@FeignClient(value = "supervision-upload", fallbackFactory = FileFeignFallback.class)
+@FeignClient(value = "ct-detect-upload", fallbackFactory = FileFeignFallback.class)
 public interface IFileFeign {
 
 	/**
