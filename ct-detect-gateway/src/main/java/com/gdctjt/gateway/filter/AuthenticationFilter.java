@@ -55,7 +55,7 @@ public class AuthenticationFilter implements CustomGlobalFilter {
 				try
 				{
 					bytes = authenticationEntryPoint.commence(authException);
-					exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED);
+					exchange.getResponse().setStatusCode(HttpStatus.OK);
 					buffer = exchange.getResponse().bufferFactory().wrap(bytes);
                     exchange.getResponse().getHeaders().add("Content-Type", "application/json;charset=UTF-8");
 					return exchange.getResponse().writeWith(Flux.just(buffer));
