@@ -305,4 +305,14 @@ public interface IService<T> {
 	 * @return boolean
 	 */
 	boolean checkFieldName(String fieldName);
+
+	/**
+	 * 根据实体名称和id查找对象.
+	 * @author qianxinghui </p>
+	 * @date 2019-06-23 11:31:19 </p>
+	 * @param className
+	 * @param id
+	 * @return </p>
+	 */
+	Object findByClassNameAndId(String className,String id);
 }
