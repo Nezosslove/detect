@@ -42,7 +42,8 @@
 		<swagger.version>2.9.2</swagger.version>
         <swagger-ui.version>1.9.6</swagger-ui.version>
 		<activiti.version>6.0.0</activiti.version>
-		<easypoi.version>3.2.0</easypoi.version>
+		<easypoi.version>3.3.0</easypoi.version>
+		<poi.version>3.15</poi.version>
 		<spring-nacos.version>2.0.0.RELEASE</spring-nacos.version>
 	</properties>
 

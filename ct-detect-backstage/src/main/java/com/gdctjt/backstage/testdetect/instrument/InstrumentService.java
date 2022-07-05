@@ -56,26 +56,29 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
         //编码和实体集合
         Map<String, Instrument> map = list.stream().collect(Collectors.toMap(Instrument::getCode, Function.identity()));
         //统计数据：成功数、失败数和总数
-        int successNum = 0, failNum = 0, num = 0;
+        int successNum = 0, failNum = 0, num = 1;
         for (MultipartFile multipartFile : files) {
             List<List<Object>> item = new ArrayList<>();
             try {
                 item = ExcelUtils.readExcel(ExcelInUtils.getWorkbookFromExcel(multipartFile), 0);
-
             } catch (Exception e) {
                 e.printStackTrace();
             }
-            for (List<Object> objects : item)
+            //第0行为标题跳过,从第1行开始
+            for (int i = 1; i < item.size(); ++i)
             {
+                List<Object> objects = item.get(i);
                 ++num;
                 //名称不为空
-                if(Util.blank.isNotBlank(objects.get(1)))
+                //防止访问越界
+                int j = 0;
+                if(j < objects.size() && Util.blank.isNotBlank(objects.get(j)))
                 {
-                    String name = String.valueOf(objects.get(1)).trim();
+                    String name = String.valueOf(objects.get(j++)).trim();
                     //编码不为空
-                    if(Util.blank.isNotBlank(objects.get(2)))
+                    if(j < objects.size() && Util.blank.isNotBlank(objects.get(j)))
                     {
-                        String code = String.valueOf(objects.get(2)).trim();
+                        String code = String.valueOf(objects.get(j)).trim();
                         //编码存在：更新仪器
                         if(codeSet.contains(code))
                         {
@@ -111,17 +114,13 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
                 //名称为空
                 else
                 {
-                    //编码不为空：生成失败消息
-                    if(Util.blank.isNotBlank(objects.get(2)))
-                    {
-                        ++failNum;
-                        ImportResult importResult = new ImportResult();
-                        //设置行号
-                        importResult.setLineNo(num);
-                        //设置行号
-                        importResult.setFailReason(ImportResult.FAIL_REASON_NAME_EMPTY);
-                        resultList.add(importResult);
-                    }
+                    ++failNum;
+                    ImportResult importResult = new ImportResult();
+                    //设置行号
+                    importResult.setLineNo(num);
+                    //设置行号
+                    importResult.setFailReason(ImportResult.FAIL_REASON_NAME_EMPTY);
+                    resultList.add(importResult);
                 }
             }
         }
