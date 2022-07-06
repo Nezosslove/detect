@@ -69,11 +69,21 @@ public class ReviewUser extends BackEntity
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"签名sessionId"})
 	private String signSessionId;
 
+	@ApiModelProperty(value="记录签名url")
+	@Column(columnDefinition = ("varchar(200) COMMENT '记录签名url'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"记录签名url"})
+	private String signUrl;
+
 	@NotBlank
 	@ApiModelProperty(value = "自拍照sessionId")
 	@Column(columnDefinition = ("varchar(64) COMMENT '自拍照sessionId'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"自拍照sessionId"})
 	private String imgSessionId;
+
+	@ApiModelProperty(value = "自拍照url")
+	@Column(columnDefinition = ("varchar(255) COMMENT '自拍照url'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"自拍照url"})
+	private String imgUrl;
 
 	//类型
 	public static final String TYPE = "ReviewUser";
