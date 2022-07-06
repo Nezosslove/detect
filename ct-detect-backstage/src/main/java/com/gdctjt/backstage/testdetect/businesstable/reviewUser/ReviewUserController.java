@@ -77,7 +77,6 @@ public class ReviewUserController extends BackController<ReviewUser>
 					reviewUser.setUserId(currentUserId);
 					reviewUser.setUserName(user.getUsername());
 					reviewUser.setSignSessionId(user.getSignSessionId());
-					reviewUser.setSignUrl(user.getSignUrl());
 				}
 			}
 			return toAddEdit(reviewUser);
