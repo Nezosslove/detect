@@ -23,7 +23,7 @@ public class MinioConfig
 	private String accessKey;
 	@Value("${minio.secretKey}")
 	private String secretKey;
-	@Value("${minio.bucketName}")
+	@Value("${minio.bucketName.default}")
 	private String bucketName;
 
 	@Bean
