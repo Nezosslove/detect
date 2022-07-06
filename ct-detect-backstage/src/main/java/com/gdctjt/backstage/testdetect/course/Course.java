@@ -39,7 +39,7 @@ public class Course extends BackEntity
 
     @NotBlank
     @ApiModelProperty(value="记录表配置id")
-    @Column(columnDefinition = ("varchar(64) COMMENT '记录表配置id'"))
+    @Column(columnDefinition = ("text COMMENT '记录表配置id'"))
     private String recordChartConfigIds;
 
     @NotBlank
