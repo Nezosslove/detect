@@ -17,8 +17,4 @@ public class SignatureDTO
     @ApiModelProperty(value = "电子签名SessionId")
     @NotBlank
     private String signSessionId;
-
-    @ApiModelProperty(value = "电子签名url")
-    @NotBlank
-    private String signUrl;
 }

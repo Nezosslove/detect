@@ -315,7 +315,7 @@ public class UserController extends BackController<User>
 	@ApiOperation(value="更新电子签名")
 	public RestResult updateSignature(@RequestBody @Validated SignatureDTO signatureDTO)
 	{
-		userService.updateSignatureSessionId(getUserId(), signatureDTO.getSignSessionId(), signatureDTO.getSignUrl());
+		userService.updateSignatureSessionId(getUserId(), signatureDTO.getSignSessionId());
 		return toOpSuccess();
 	}
 

@@ -758,9 +758,9 @@ public class UserService extends BaseService<User> implements IUserService
 	}
 
 	@Override
-	public void updateSignatureSessionId(String userId, String signSessionId, String signUrl)
+	public void updateSignatureSessionId(String userId, String signSessionId)
 	{
-		userRepository.updateSignatureSessionId(userId, signSessionId, signUrl);
+		userRepository.updateSignatureSessionId(userId, signSessionId);
 	}
 
 	@Override

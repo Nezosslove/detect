@@ -69,7 +69,6 @@ public class RecordUserController extends BackController<ReviewUser>
 					recordUser.setUserId(currentUserId);
 					recordUser.setUserName(user.getUsername());
 					recordUser.setSignSessionId(user.getSignSessionId());
-					recordUser.setSignUrl(user.getSignUrl());
 				}
 			}
 			return toAddEdit(recordUser);
