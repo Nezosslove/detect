@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.testdetect.document;
 
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
@@ -52,6 +53,7 @@ public class DocumentController extends BackController<Document>
 	}
 
 	@GetMapping(value = "/listJsonByModular")
+	@Ignore
 	@ApiOperation(value = "列表")
 	@ApiImplicitParams({@ApiImplicitParam(name = "modular", value = "模块")})
 	public RestResult listJsonByModular(String modular)
@@ -69,7 +71,6 @@ public class DocumentController extends BackController<Document>
 	}
 
 
-
 	@PostMapping(value = "/save")
 	@ApiOperation(value = "保存")
 	public RestResult save(@Validated @RequestBody Document document)
@@ -80,6 +81,7 @@ public class DocumentController extends BackController<Document>
 
 	@GetMapping(value = "/show")
 	@ApiOperation(value = "查看")
+	@Ignore
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "文件管理id", required = true)})
 	public RestResult show(@NotBlank @RequestParam(value = "id") String id)
 	{
