@@ -107,6 +107,7 @@ public class RecordReviewController extends BackController<RecordReview>
 			recordReview.setCreateUserId(getUserId());
 		}
 		recordReviewService.saveOrUpdate(recordReview);
+		recordReview.setTableRealId(recordReviewTableService.getObjId(recordReview.getId()));
 		return toAddEdit(recordReview);
 	}
 
