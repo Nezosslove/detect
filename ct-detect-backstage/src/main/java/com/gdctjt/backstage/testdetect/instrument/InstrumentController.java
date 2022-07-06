@@ -24,6 +24,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.net.URLEncoder;
@@ -42,7 +43,15 @@ import java.util.List;
 public class InstrumentController extends BackController<Instrument>
 {
     private final IInstrumentService instrumentService;
-    
+
+    @GetMapping(value = "/add")
+    @ApiOperation(value = "新增")
+    public RestResult add()
+    {
+        Instrument instrument = new Instrument();
+        return toAddEdit(instrument);
+    }
+
     @PostMapping(value = "/save")
     @ApiOperation(value = "保存")
     public RestResult save(@Validated @RequestBody Instrument instrument)
@@ -72,7 +81,7 @@ public class InstrumentController extends BackController<Instrument>
     @PostMapping(value = "/remove")
     @ApiOperation(value = "删除")
     @ApiImplicitParams({@ApiImplicitParam(name = "ids", value = "仪器设备ids", required = true)})
-    public RestResult remove(@NotBlank @RequestParam(value = "ids") String ids)
+    public RestResult remove(@RequestBody @NotNull List<String> ids)
     {
         instrumentService.removeByIds(ids);
         return toOpSuccess();

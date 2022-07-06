@@ -762,4 +762,10 @@ public class UserService extends BaseService<User> implements IUserService
 	{
 		userRepository.updateSignatureSessionId(userId, signatureSessionId);
 	}
+
+	@Override
+	public List<String> findIdsByUserNameLike(String userName)
+	{
+		return this.userRepository.findIdsByUserNameLike(userName);
+	}
 }

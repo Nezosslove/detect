@@ -253,4 +253,13 @@ public interface IUserService extends IBackService<User>
 	 * @return void
 	 */
 	void updateSignatureSessionId(String userId, String signatureSessionId);
+
+	/**
+	 * 获取用户ids
+	 * @author zhangke
+	 * @date 2021/8/2 14:32
+	 * @param userName 用户名
+	 * @return List<String>
+	 */
+	List<String> findIdsByUserNameLike(String userName);
 }

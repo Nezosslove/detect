@@ -3,9 +3,11 @@ package com.gdctjt.upload.upload.file;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.Date;
 import java.util.List;
 
+import cn.hutool.core.collection.CollectionUtil;
 import org.apache.http.HttpEntity;
 import org.apache.http.client.methods.CloseableHttpResponse;
 import org.apache.http.client.methods.HttpGet;
@@ -210,5 +212,23 @@ public class FileService extends BaseService<File> implements IFileService
 		fileServiceProxy.asyncMerge(chunkService, this, file, (Attachment) attachment.clone(), path, folder, filename,
 				bucket, objectName, chunk.getUniqueId());
 		return attachment.getId();
+	}
+
+	@Override
+	public String getSignatureUrl(String sessionId)
+	{
+		if(Util.blank.isBlank(sessionId))
+		{
+			return "";
+		}
+		List<Attachment> attachmentList = attachmentService.findBySessionId(sessionId);
+		if(CollectionUtil.isEmpty(attachmentList))
+		{
+			return "";
+		}
+		Attachment attachment = attachmentList.get(0);
+		byte[] fileByte = this.getDownloadByte(attachment.getBucketName(), attachment.getFileName());
+		Base64.Encoder encoder = Base64.getEncoder();//转换成base64编码格式
+		return encoder.encodeToString(fileByte);
 	}
 }

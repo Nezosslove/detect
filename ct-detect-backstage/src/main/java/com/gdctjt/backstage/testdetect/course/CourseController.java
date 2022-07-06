@@ -18,6 +18,8 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
+import java.util.List;
 
 /**
  * @author houxiaohui
@@ -85,7 +87,7 @@ public class CourseController extends BackController<Course>
     @PostMapping(value = "/remove")
     @ApiOperation(value = "删除")
     @ApiImplicitParams({@ApiImplicitParam(name = "ids", value = "课程ids", required = true)})
-    public RestResult remove(@NotBlank @RequestParam(value = "ids") String ids)
+    public RestResult remove(@RequestBody @NotNull List<String> ids)
     {
         courseService.removeByIds(ids);
         return toOpSuccess();

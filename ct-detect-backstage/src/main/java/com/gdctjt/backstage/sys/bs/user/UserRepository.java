@@ -206,4 +206,14 @@ public interface UserRepository extends IBaseRepository<User, String>
     @Query(value = "UPDATE ct_sys_user SET signature_session_id = :signatureSessionId WHERE id = :userId AND del_flag = '1' ", nativeQuery = true)
     @Modifying
     void updateSignatureSessionId(@Param("userId")String userId, @Param("signatureSessionId")String signatureSessionId);
+
+    /**
+     * 获取用户ids
+     * @author zhangke
+     * @date 2021/8/2 14:32
+     * @param userName 用户名
+     * @return List<String>
+     */
+    @Query("select id from User where username like %:userName%")
+    List<String> findIdsByUserNameLike(@Param("userName") String userName);
 }
