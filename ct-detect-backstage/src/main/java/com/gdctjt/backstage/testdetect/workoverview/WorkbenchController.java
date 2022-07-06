@@ -79,7 +79,7 @@ public class WorkbenchController extends BackController<RecordReview>
 
 		List<ProjectSummary> summaryList = new ArrayList<>();
 		//个状态统计数据
-		if(Util.blank.isBlank(status) || DetectConstant.RECORD_REVIEW_STATUS_NOT_DETECT.equals(status))
+		if(DetectConstant.RECORD_REVIEW_STATUS_NOT_DETECT.equals(status))
 		{
 			// 未完成检测汇总
 			Map<String, List<RecordReview>> notDetectMap = notDetectList.stream().collect(Collectors.groupingBy(RecordReview::getTaskRegisterId,Collectors.toList()));
@@ -93,7 +93,7 @@ public class WorkbenchController extends BackController<RecordReview>
 				summaryList.add(projectSummary);
 			}
 		}
-		else if(DetectConstant.RECORD_REVIEW_STATUS_NOT_REVIEW.equals(status))
+		else if(Util.blank.isBlank(status) || DetectConstant.RECORD_REVIEW_STATUS_NOT_REVIEW.equals(status))
 		{
 			// 未完成复核汇总
 			Map<String, List<RecordReview>> notReviewMap = notReviewList.stream().collect(Collectors.groupingBy(RecordReview::getTaskRegisterId,Collectors.toList()));;
