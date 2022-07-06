@@ -23,7 +23,7 @@ public class CourseService extends BaseService<Course> implements ICourseService
         String condition = null;
         if(Util.blank.isNotBlank(recordChartConfigId))
         {
-            condition = "recordChartConfigId = '" + recordChartConfigId + "' AND ";
+            condition = "recordChartConfigIds LIKE '%" + recordChartConfigId + "%' AND ";
         }
         return fuzzySearch(search, pageable, condition, null, null);
     }
