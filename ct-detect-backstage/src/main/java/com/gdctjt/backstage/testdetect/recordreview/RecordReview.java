@@ -102,6 +102,10 @@ public class RecordReview extends BackEntity
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"复核"})
 	private String review;
 
+	@Transient
+	@ApiModelProperty("对应的实体表Id")
+	private String tableRealId;
+
 	public ZtreeEntity toZtree()
 	{
 		ZtreeEntity ztree = new ZtreeEntity();

@@ -53,4 +53,15 @@ public class RecordReviewTableService extends BackService<RecordReviewTable> imp
     {
         return recordReviewTableRepository.findByRecordReviewIdIn(recordReviewIdList);
     }
+
+    @Override
+    public String getObjId(String recordReviewId)
+    {
+        RecordReviewTable recordReviewTable = recordReviewTableRepository.findTopByRecordReviewId(recordReviewId);
+        if(Util.blank.isNotBlank(recordReviewTable))
+        {
+            return recordReviewTable.getObjId();
+        }
+        return "";
+    }
 }

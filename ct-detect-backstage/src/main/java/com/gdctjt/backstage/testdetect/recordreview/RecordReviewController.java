@@ -6,6 +6,7 @@ import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.user.IUserService;
 import com.gdctjt.backstage.sys.bs.user.UserSimpleVo;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTableRepository;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
@@ -52,7 +53,7 @@ public class RecordReviewController extends BackController<RecordReview>
 	private final IRecordUserService recordUserService;
 	private final IReviewUserService reviewUserService;
 	private final RecordReviewTableRepository recordReviewTableRepository;
-	private final ITunnelTechnicalStatusService tunnelTechnicalStatusService;
+	private final IRecordReviewTableService recordReviewTableService;
 
 	@GetMapping(value = "/listJson")
 	@ApiOperation(value = "列表")
@@ -123,6 +124,7 @@ public class RecordReviewController extends BackController<RecordReview>
 	public RestResult edit(@NotBlank @RequestParam(value = "id") String id)
 	{
 		RecordReview recordReview = recordReviewService.getOne(id);
+		recordReview.setTableRealId(recordReviewTableService.getObjId(id));
 		return toAddEdit(recordReview);
 	}
 

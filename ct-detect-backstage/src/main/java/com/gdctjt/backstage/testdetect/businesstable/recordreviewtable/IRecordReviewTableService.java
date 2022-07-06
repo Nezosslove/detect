@@ -28,4 +28,13 @@ public interface IRecordReviewTableService extends IBackService<RecordReviewTabl
      * @param recordReviewIdList 试验检测IdList
      */
     List<RecordReviewTable> findByRecordReviewIdIn(List<String> recordReviewIdList);
+
+    /**
+     * 根据试验检测Id获取表实体Id
+     * @author houxiaohui
+     * @date 2022/7/6 16:23
+     * @param recordReviewId 试验检测Id
+     * @return java.lang.String
+     */
+    String getObjId(String recordReviewId);
 }
