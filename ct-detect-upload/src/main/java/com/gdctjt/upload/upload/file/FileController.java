@@ -511,11 +511,4 @@ public class FileController extends BaseController<File>
 		String url = minioClient.presignedGetObject(attachment.getBucketName(), attachment.getFileName(),5*60);
 		return RestResult.ok(url);
 	}
-
-	@GetMapping(value = "/getSignatureUrl")
-	RestResult<String> getSignatureUrl(@RequestParam("sessionId") String sessionId)
-	{
-		String url = this.fileService.getSignatureUrl(sessionId);
-		return RestResult.ok(url);
-	}
 }

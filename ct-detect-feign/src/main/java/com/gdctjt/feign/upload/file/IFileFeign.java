@@ -32,8 +32,4 @@ public interface IFileFeign {
 	@GetMapping(value = "findBySessionId")
 	@ApiOperation(value = "通过sessionId查询关联文件", notes = "根据sessionId查询关联的附件信息")
 	RestResult<List<AttachmentVO>> findBySessionId(@RequestParam("sessionId")String sessionId);
-
-	@GetMapping(value = "getSignatureUrl")
-	@ApiOperation("获取电子签名")
-	RestResult getSignatureUrl(@RequestParam("sessionId") String sessionId);
 }

@@ -28,12 +28,6 @@ public class FileFeignFallback implements FallbackFactory<IFileFeign>{
 				log.error("获取文件信息失败：", arg0);
 				return RestResult.failure(RestCode.FAILURE);
 			}
-			@Override
-			public RestResult getSignatureUrl(String sessionId)
-			{
-				log.error("获取电子签名失败：", arg0);
-				return RestResult.failure(RestCode.FAILURE);
-			}
 		};
 	}
 }
