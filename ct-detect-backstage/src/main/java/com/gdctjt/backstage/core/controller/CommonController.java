@@ -1,7 +1,6 @@
 package com.gdctjt.backstage.core.controller;
 
 import com.gdctjt.backstage.reviseconfig.reviserecord.ReviseRecord;
-import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.service.BaseService;
 import com.gdctjt.core.utils.Util;
@@ -14,13 +13,11 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.validation.constraints.NotBlank;
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import java.util.List;
 import java.util.Map;
 
 /**
@@ -68,7 +65,6 @@ public class CommonController extends BackController<ReviseRecord>
 
 	@GetMapping(value = "getDate")
 	@ApiOperation(value = "配合获取系统时间")
-	@Ignore
 	public RestResult<String> getDate()
 	{
 		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
