@@ -249,10 +249,11 @@ public interface IUserService extends IBackService<User>
 	 * @author houxiaohui
 	 * @date 2022/7/1 14:10
 	 * @param userId	用户Id
-	 * @param signatureSessionId	电子签名附件Id
+	 * @param signSessionId	电子签名附件Id
+	 * @param signUrl	电子签名附件Url
 	 * @return void
 	 */
-	void updateSignatureSessionId(String userId, String signatureSessionId);
+	void updateSignatureSessionId(String userId, String signSessionId, String signUrl);
 
 	/**
 	 * 获取用户ids

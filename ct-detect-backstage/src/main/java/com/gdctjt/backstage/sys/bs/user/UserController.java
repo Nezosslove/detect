@@ -313,19 +313,18 @@ public class UserController extends BackController<User>
 	@Ignore
 	@PostMapping("/updateSignature")
 	@ApiOperation(value="更新电子签名")
-	public RestResult updateSignature(@NotBlank @RequestParam(value = "signatureSessionId") String signatureSessionId)
+	public RestResult updateSignature(@RequestBody @Validated SignatureDTO signatureDTO)
 	{
-		userService.updateSignatureSessionId(getUserId(), signatureSessionId);
+		userService.updateSignatureSessionId(getUserId(), signatureDTO.getSignSessionId(), signatureDTO.getSignUrl());
 		return toOpSuccess();
 	}
 
 	@Ignore
-	@GetMapping(value = "getSignatureUrl")
+	@GetMapping(value = "/getSignatureUrl")
 	@ApiOperation("获取电子签名")
 	RestResult getSignatureUrl()
 	{
 		User user = userService.getOne(getUserId());
-		String url = (String) fileFeign.getSignatureUrl(user.getSignatureSessionId()).getData();
-		return toOp(url);
+		return toOp(user.getSignUrl());
 	}
 }

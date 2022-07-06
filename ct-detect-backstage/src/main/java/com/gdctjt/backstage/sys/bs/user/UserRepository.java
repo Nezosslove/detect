@@ -200,12 +200,13 @@ public interface UserRepository extends IBaseRepository<User, String>
      * @author houxiaohui
      * @date 2022/7/1 14:10
      * @param userId	用户Id
-     * @param signatureSessionId	电子签名附件Id
+     * @param signSessionId	电子签名附件Id
+     * @param signUrl	电子签名附件Url
      * @return void
      */
-    @Query(value = "UPDATE ct_sys_user SET signature_session_id = :signatureSessionId WHERE id = :userId AND del_flag = '1' ", nativeQuery = true)
+    @Query(value = "UPDATE ct_sys_user SET sign_session_id = :signSessionId, sign_url = :signUrl WHERE id = :userId AND del_flag = '1' ", nativeQuery = true)
     @Modifying
-    void updateSignatureSessionId(@Param("userId")String userId, @Param("signatureSessionId")String signatureSessionId);
+    void updateSignatureSessionId(@Param("userId")String userId, @Param("signSessionId")String signSessionId, @Param("signUrl")String signUrl);
 
     /**
      * 获取用户ids
