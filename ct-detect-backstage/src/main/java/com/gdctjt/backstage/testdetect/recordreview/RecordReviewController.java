@@ -206,8 +206,11 @@ public class RecordReviewController extends BackController<RecordReview>
 		Map<String, Object> map = new HashMap<>();
 		RecordReviewTable recordReviewTable = recordReviewTableRepository.findTopByRecordReviewId(id);
 		Object object = recordReviewService.findByClassNameAndId(recordReviewTable.getType(),recordReviewTable.getObjId());
+		if(Util.blank.isNotBlank(object))
+		{
+			map.put("object", object);
+		}
 		map.put("type", recordReviewTable.getType());
-		map.put("object", object);
 		return toOpExt(map);
 	}
 

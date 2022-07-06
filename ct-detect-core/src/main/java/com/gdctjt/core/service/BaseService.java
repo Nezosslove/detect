@@ -1423,22 +1423,17 @@ public class BaseService<T> implements IService<T>
 	@SuppressWarnings("unchecked")
 	public Object findByClassNameAndId(String className, String id) {
 		Object object = new Object();
-		Class<? super T> clazz = getClazz();
 		EntityManager em = null;
 		try {
 			em = getEntityManager();
-			if (Util.blank.isNotBlank(id) && Util.blank.isNotBlank(clazz)) {
+			if (Util.blank.isNotBlank(id)) {
 				// 去空格
 				id = id.trim();
-				// 1、（树结构）包含有parentIds字段信息的
-				if (Util.reflect.isExistField(clazz, Constant.field.FIELD_PARENTIDS)) {
-					// 获取所有的id信息包括所有子节点的id信息
-					Query query = em.createQuery(
-							"select * from " + className + " o where o.delFlag=:delFlag ");
-					query.setParameter(Constant.field.FIELD_DELFLAG, Constant.operate.YES);
-					query.setParameter(Constant.field.FIELD_ID, "%" + id + "%");
-					object = query.getSingleResult();
-				}
+				// 获取所有的id信息包括所有子节点的id信息
+				Query query = em.createQuery("from " + className + " o where o.delFlag = :delFlag and o.id = :id");
+				query.setParameter(Constant.field.FIELD_DELFLAG, Constant.operate.YES);
+				query.setParameter(Constant.field.FIELD_ID, id );
+				object = query.getSingleResult();
 			}
 		} catch (Exception e) {
 			log.error(e.getMessage());
