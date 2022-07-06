@@ -16,7 +16,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.validation.constraints.NotBlank;
-import java.util.List;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.Map;
 
 /**
@@ -60,5 +61,14 @@ public class CommonController extends BackController<ReviseRecord>
 		BaseService baseService = (BaseService) applicationContext.getBean(beanName);
 		//调用推荐方法
 		return toList(baseService.recommend(fieldName, search));
+	}
+
+	@GetMapping(value = "getDate")
+	@ApiOperation(value = "配合获取系统时间")
+	public RestResult<String> getDate()
+	{
+		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+		String date = sdf.format(new Date());
+		return RestResult.ok(date);
 	}
 }

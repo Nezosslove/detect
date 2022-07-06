@@ -37,41 +37,51 @@ public class ReviewUserController extends BackController<ReviewUser>
 	private final IRecordReviewService recordReviewService;
 	private final IUserService userService;
 	private final IRecordUserService recordUserService;
+	private final IReviewUserService reviewUserService;
 
-	@GetMapping(value = "/add")
-	@ApiOperation(value = "新增")
+	@GetMapping(value = "/getOldData")
+	@ApiOperation(value = "获取旧数据")
 	@Ignore
 	public RestResult add(@RequestParam("recordReviewId") String recordReviewId)
 	{
 		//获取是否存在记录人
 		RecordUser recordUser = recordUserService.getByRecordReviewId(recordReviewId);
-		//不存在
+		//不存在记录人
 		if(Util.blank.isBlank(recordUser))
 		{
 			return toOpFailure("请先完成试验检测与记录人签名");
 		}
-		RecordReview recordReview = recordReviewService.getOne(recordReviewId);
-		if(Util.blank.isNotBlank(recordReview))
+		ReviewUser reviewUser = reviewUserService.getByRecordReviewId(recordReviewId);
+		//存在复核人
+		if(Util.blank.isNotBlank(reviewUser))
 		{
-			//获取试验检测检测人
-			String userIds = recordReview.getUserIds();
-			Set<String> userIdSet = Arrays.stream(userIds.split(Util.str.COMMA)).collect(Collectors.toSet());
-			//目前用户
-			String currentUserId = getUserId();
-			//检测人包含目前用户
-			if(userIdSet.contains(currentUserId))
-			{
-				//设置记录人为当前用户
-				ReviewUser reviewUser = new ReviewUser();
-				User user = userService.getOne(currentUserId);
-				reviewUser.setUserId(currentUserId);
-				reviewUser.setUserName(user.getUsername());
-				reviewUser.setSignSessionId(user.getSignatureSessionId());
-				return toAddEdit(reviewUser);
-			}
+			return toAddEdit(reviewUser);
 		}
-		ReviewUser reviewUser = new ReviewUser();
-		return toAddEdit(reviewUser);
+		//不存在复核人
+		else
+		{
+			RecordReview recordReview = recordReviewService.getOne(recordReviewId);
+			reviewUser = new ReviewUser();
+			if(Util.blank.isNotBlank(recordReview))
+			{
+				//获取试验检测检测人
+				String userIds = recordReview.getUserIds();
+				Set<String> userIdSet = Arrays.stream(userIds.split(Util.str.COMMA)).collect(Collectors.toSet());
+				//目前用户
+				String currentUserId = getUserId();
+				//检测人包含目前用户
+				if(userIdSet.contains(currentUserId))
+				{
+					//设置记录人为当前用户
+					User user = userService.getOne(currentUserId);
+					reviewUser.setUserId(currentUserId);
+					reviewUser.setUserName(user.getUsername());
+					reviewUser.setSignSessionId(user.getSignSessionId());
+					reviewUser.setSignUrl(user.getSignUrl());
+				}
+			}
+			return toAddEdit(reviewUser);
+		}
 	}
 
 	@Ignore

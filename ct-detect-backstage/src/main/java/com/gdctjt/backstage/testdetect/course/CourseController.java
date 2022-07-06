@@ -19,7 +19,9 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author houxiaohui
@@ -58,6 +60,16 @@ public class CourseController extends BackController<Course>
         return toList(page);
     }
 
+    @GetMapping(value = "/add")
+    @ApiOperation(value = "新增")
+    public RestResult add()
+    {
+        Course course = new Course();
+        Map<String, Object> extMap = new HashMap<>();
+        extMap.put("tree", recordReviewService.getTree(getUserId(), Constant.operate.No));
+        return toAddEditExt(course, extMap);
+    }
+
     @PostMapping(value = "/save")
     @ApiOperation(value = "保存")
     public RestResult save(@Validated @RequestBody Course course)
@@ -72,7 +84,9 @@ public class CourseController extends BackController<Course>
     public RestResult edit(@NotBlank @RequestParam(value = "id") String id)
     {
         Course course = courseService.getOne(id);
-        return toAddEdit(course);
+        Map<String, Object> extMap = new HashMap<>();
+        extMap.put("tree", recordReviewService.getTree(getUserId(), Constant.operate.No));
+        return toAddEditExt(course, extMap);
     }
 
     @GetMapping(value = "/show")
@@ -81,7 +95,9 @@ public class CourseController extends BackController<Course>
     public RestResult show(@NotBlank @RequestParam(value = "id") String id)
     {
         Course course = courseService.getOne(id);
-        return toShow(course);
+        Map<String, Object> extMap = new HashMap<>();
+        extMap.put("tree", recordReviewService.getTree(getUserId(), Constant.operate.No));
+        return toShowExt(course, extMap);
     }
 
     @PostMapping(value = "/remove")

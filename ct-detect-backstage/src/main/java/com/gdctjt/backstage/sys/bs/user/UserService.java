@@ -730,9 +730,9 @@ public class UserService extends BaseService<User> implements IUserService
 		List<User> userList = userRepository.findByIdInAndDelFlag(idList, Constant.operate.YES);
 		for(User user : userList)
 		{
-			if(Util.blank.isNotBlank(user.getSignatureSessionId()))
+			if(Util.blank.isNotBlank(user.getSignSessionId()))
 			{
-				map.put(user.getId(), user.getSignatureSessionId());
+				map.put(user.getId(), user.getSignSessionId());
 			}
 		}
 		return map;
@@ -758,9 +758,9 @@ public class UserService extends BaseService<User> implements IUserService
 	}
 
 	@Override
-	public void updateSignatureSessionId(String userId, String signatureSessionId)
+	public void updateSignatureSessionId(String userId, String signSessionId, String signUrl)
 	{
-		userRepository.updateSignatureSessionId(userId, signatureSessionId);
+		userRepository.updateSignatureSessionId(userId, signSessionId, signUrl);
 	}
 
 	@Override

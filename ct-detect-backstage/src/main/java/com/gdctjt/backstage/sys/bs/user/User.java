@@ -73,9 +73,13 @@ public class User extends DetectEntity implements Cloneable
 	@Length(max = 255, message = "员工号过长")
 	private String employeeNumber;
 
-	@Column(name="signatureSessionId", columnDefinition=("varchar(255) COMMENT '签名sessionId.'"))
+	@Column(name="signSessionId", columnDefinition=("varchar(255) COMMENT '签名sessionId.'"))
 	@ApiModelProperty(value = "签名sessionId.")
-	private String signatureSessionId;
+	private String signSessionId;
+
+	@ApiModelProperty(value = "电子签名url")
+	@Column(name="signUrl", columnDefinition=("varchar(255) COMMENT '签名Url'"))
+	private String signUrl;
 
 	@ApiModelProperty(value = "部门Ids")
 	@Transient

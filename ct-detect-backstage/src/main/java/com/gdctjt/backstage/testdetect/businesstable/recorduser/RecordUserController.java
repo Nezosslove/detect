@@ -36,35 +36,44 @@ public class RecordUserController extends BackController<ReviewUser>
 {
 	private final IRecordReviewService recordReviewService;
 	private final IUserService userService;
+	private final IRecordUserService recordUserService;
 
-	@GetMapping(value = "/add")
-	@ApiOperation(value = "新增")
+	@GetMapping(value = "/getOldData")
+	@ApiOperation(value = "获取旧数据")
 	@Ignore
 	public RestResult add(@RequestParam("recordReviewId") String recordReviewId)
 	{
-		RecordReview recordReview = recordReviewService.getOne(recordReviewId);
-		if(Util.blank.isNotBlank(recordReview))
+		RecordUser recordUser = recordUserService.getByRecordReviewId(recordReviewId);
+		//记录人存在
+		if(Util.blank.isNotBlank(recordUser))
 		{
-			//获取试验检测检测人
-			String userIds = recordReview.getUserIds();
-			Set<String> userIdSet = Arrays.stream(userIds.split(Util.str.COMMA)).collect(Collectors.toSet());
-			//目前用户
-			String currentUserId = getUserId();
-			//检测人包含目前用户
-			if(userIdSet.contains(currentUserId))
-			{
-				//设置记录人为当前用户
-				RecordUser recordUser = new RecordUser();
-				User user = userService.getOne(currentUserId);
-				recordUser.setUserId(currentUserId);
-				recordUser.setUserName(user.getUsername());
-				recordUser.setSignSessionId(user.getSignatureSessionId());
-				return toAddEdit(recordUser);
-			}
+			return toAddEdit(recordUser);
 		}
-		//返回空数据
-		RecordUser recordUser = new RecordUser();
-		return toAddEdit(recordUser);
+		//记录人不存在
+		else
+		{
+			RecordReview recordReview = recordReviewService.getOne(recordReviewId);
+			recordUser = new RecordUser();
+			if(Util.blank.isNotBlank(recordReview))
+			{
+				//获取试验检测检测人
+				String userIds = recordReview.getUserIds();
+				Set<String> userIdSet = Arrays.stream(userIds.split(Util.str.COMMA)).collect(Collectors.toSet());
+				//目前用户
+				String currentUserId = getUserId();
+				//检测人包含目前用户
+				if(userIdSet.contains(currentUserId))
+				{
+					//设置记录人为当前用户
+					User user = userService.getOne(currentUserId);
+					recordUser.setUserId(currentUserId);
+					recordUser.setUserName(user.getUsername());
+					recordUser.setSignSessionId(user.getSignSessionId());
+					recordUser.setSignUrl(user.getSignUrl());
+				}
+			}
+			return toAddEdit(recordUser);
+		}
 	}
 
 	@Ignore
