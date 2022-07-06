@@ -40,12 +40,7 @@ public class Course extends BackEntity
     @NotBlank
     @ApiModelProperty(value="记录表配置id")
     @Column(columnDefinition = ("varchar(64) COMMENT '记录表配置id'"))
-    private String recordChartConfigId;
-
-    @NotBlank
-    @ApiModelProperty(value="全表名称（带编号）")
-    @Column(columnDefinition = ("varchar(255) COMMENT '全表名称（带编号）'"))
-    private String fullTableName;
+    private String recordChartConfigIds;
 
     @NotBlank
     @ApiModelProperty(value = "内容sessionId")

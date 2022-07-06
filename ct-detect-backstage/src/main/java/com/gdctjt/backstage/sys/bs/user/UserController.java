@@ -325,6 +325,8 @@ public class UserController extends BackController<User>
 	RestResult getSignatureUrl()
 	{
 		User user = userService.getOne(getUserId());
-		return toOp(user.getSignUrl());
+		SignatureDTO signatureDTO = new SignatureDTO();
+		BeanUtils.copyProperties(user, signatureDTO);
+		return toAddEdit(signatureDTO);
 	}
 }
