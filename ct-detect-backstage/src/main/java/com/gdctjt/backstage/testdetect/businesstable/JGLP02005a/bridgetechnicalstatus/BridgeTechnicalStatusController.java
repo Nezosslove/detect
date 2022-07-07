@@ -10,6 +10,7 @@ import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserServi
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUserVO;
 import com.gdctjt.backstage.testdetect.common.CommonService;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
+import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.Api;
@@ -45,7 +46,7 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
 
     @GetMapping(value = "add")
     @ApiOperation(value = "新增")
-    public RestResult add()
+    public RestResult add(@NotBlank @RequestParam("recordReviewId") String recordReviewId)
     {
         // 处理默认值信息
         BridgeTechnicalStatus bridgeTechnicalStatus = getDefaultValueEntity();
@@ -55,10 +56,17 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
         {
             bridgeTechnicalStatus.setDeptName(companyInfo.getCompanyName());
         }
+        //设置表编号
         String tableCodes = commonService.getTableCodes(BridgeTechnicalStatus.class.getSimpleName());
         if(Util.blank.isNotBlank(tableCodes))
         {
             bridgeTechnicalStatus.setTableCodes(tableCodes);
+        }
+        //设置记录编号
+        RecordReview recordReview = recordReviewService.getOne(recordReviewId);
+        if(Util.blank.isNotBlank(recordReview))
+        {
+            bridgeTechnicalStatus.setRecordCode(recordReview.getRecordCode());
         }
         Map<String, Object> extMap = new HashMap<>();
         RecordUserVO recordUserVO = recordService.getDefaultData();

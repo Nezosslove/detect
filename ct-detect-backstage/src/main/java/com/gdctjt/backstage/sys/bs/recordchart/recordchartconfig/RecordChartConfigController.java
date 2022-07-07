@@ -16,6 +16,7 @@ import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import lombok.AllArgsConstructor;
+import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.validation.annotation.Validated;
@@ -161,13 +162,15 @@ public class RecordChartConfigController extends BackController<RecordChartConfi
 	public RestResult<?> edit(@NotBlank String id)
 	{
 		RecordChartConfig recordChartConfig = recordChartConfigService.getOne(id);
+		RecordChartConfig chartConfig = new RecordChartConfig();
+		BeanUtils.copyProperties(recordChartConfig, chartConfig);
 		List<TableCode> tableCodeList = tableCodeService.findByRecordChartConfigId(id);
 		if(Util.blank.isNotBlank(tableCodeList))
 		{
 			List<String> tableCodeStrList = tableCodeList.stream().map(TableCode::getTableCode).collect(Collectors.toList());
-			recordChartConfig.setTableCodeList(tableCodeStrList);
+			chartConfig.setTableCodeList(tableCodeStrList);
 		}
-		return toAddEdit(recordChartConfig);
+		return toAddEdit(chartConfig);
 	}
 
 	@GetMapping(value = "show")
@@ -175,16 +178,18 @@ public class RecordChartConfigController extends BackController<RecordChartConfi
 	@ApiImplicitParams({
 			@ApiImplicitParam(name = "id", value = "id", required = true)
 	})
-	public RestResult<?> show(@NotBlank String id)
+	public RestResult<?> show(@NotBlank @RequestParam("id") String id)
 	{
 		RecordChartConfig recordChartConfig = recordChartConfigService.getOne(id);
+		RecordChartConfig chartConfig = new RecordChartConfig();
+		BeanUtils.copyProperties(recordChartConfig, chartConfig);
 		List<TableCode> tableCodeList = tableCodeService.findByRecordChartConfigId(id);
 		if(Util.blank.isNotBlank(tableCodeList))
 		{
 			List<String> tableCodeStrList = tableCodeList.stream().map(TableCode::getTableCode).collect(Collectors.toList());
-			recordChartConfig.setTableCodeList(tableCodeStrList);
+			chartConfig.setTableCodeList(tableCodeStrList);
 		}
-		return toShow(recordChartConfig);
+		return toShow(chartConfig);
 	}
 
 	@PostMapping(value = "remove")

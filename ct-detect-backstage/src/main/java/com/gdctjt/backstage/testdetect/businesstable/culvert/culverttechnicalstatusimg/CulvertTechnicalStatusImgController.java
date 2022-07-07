@@ -9,6 +9,8 @@ import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUserVO;
 import com.gdctjt.backstage.testdetect.common.CommonService;
+import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
+import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.Api;
@@ -41,10 +43,11 @@ public class CulvertTechnicalStatusImgController extends BackController<CulvertT
 	private final IRecordReviewTableService recordReviewTableService;
 	private final ICompanyInfoService companyInfoService;
 	private final CommonService commonService;
+	private final IRecordReviewService recordReviewService;
 
 	@GetMapping(value = "add")
 	@ApiOperation(value = "新增")
-	public RestResult add()
+	public RestResult add(@NotBlank @RequestParam("recordReviewId") String recordReviewId)
 	{
 		// 处理默认值信息
 		CulvertTechnicalStatusImg culvertTechnicalStatusImg = getDefaultValueEntity();
@@ -54,10 +57,17 @@ public class CulvertTechnicalStatusImgController extends BackController<CulvertT
 		{
 			culvertTechnicalStatusImg.setDeptName(companyInfo.getCompanyName());
 		}
+		//设置表编号
 		String tableCodes = commonService.getTableCodes(CulvertTechnicalStatusImg.class.getSimpleName());
 		if(Util.blank.isNotBlank(tableCodes))
 		{
 			culvertTechnicalStatusImg.setTableCodes(tableCodes);
+		}
+		//设置记录编号
+		RecordReview recordReview = recordReviewService.getOne(recordReviewId);
+		if(Util.blank.isNotBlank(recordReview))
+		{
+			culvertTechnicalStatusImg.setRecordCode(recordReview.getRecordCode());
 		}
 		Map<String, Object> extMap = new HashMap<>();
 		RecordUserVO recordUserVO = recordService.getDefaultData();

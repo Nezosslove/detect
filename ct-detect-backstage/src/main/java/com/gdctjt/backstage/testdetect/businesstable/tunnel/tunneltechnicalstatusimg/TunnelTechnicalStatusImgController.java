@@ -10,6 +10,8 @@ import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserServi
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.TunnelTechnicalStatus;
 import com.gdctjt.backstage.testdetect.common.CommonService;
+import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
+import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.Api;
@@ -41,10 +43,11 @@ public class TunnelTechnicalStatusImgController extends BackController<TunnelTec
     private final ITunnelTechnicalStatusImgService tunnelTechnicalStatusImgService;
     private final ICompanyInfoService companyInfoService;
     private final CommonService commonService;
+    private final IRecordReviewService recordReviewService;
 
     @GetMapping(value = "add")
     @ApiOperation(value = "新增")
-    public RestResult add()
+    public RestResult add(@NotBlank @RequestParam("recordReviewId") String recordReviewId)
     {
         // 处理默认值信息
         TunnelTechnicalStatusImg tunnelTechnicalStatusImg = getDefaultValueEntity();
@@ -54,10 +57,17 @@ public class TunnelTechnicalStatusImgController extends BackController<TunnelTec
         {
             tunnelTechnicalStatusImg.setDeptName(companyInfo.getCompanyName());
         }
+        //设置表编号
         String tableCodes = commonService.getTableCodes(TunnelTechnicalStatusImg.class.getSimpleName());
         if(Util.blank.isNotBlank(tableCodes))
         {
             tunnelTechnicalStatusImg.setTableCodes(tableCodes);
+        }
+        //设置记录编号
+        RecordReview recordReview = recordReviewService.getOne(recordReviewId);
+        if(Util.blank.isNotBlank(recordReview))
+        {
+            tunnelTechnicalStatusImg.setRecordCode(recordReview.getRecordCode());
         }
         Map<String, Object> extMap = new HashMap<>();
         RecordUserVO recordUserVO = recordService.getDefaultData();
