@@ -2,6 +2,7 @@ package com.gdctjt.backstage.testdetect.businesstable.JGLP02005c.bridgetechnical
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.gdctjt.core.annotation.FieldMetadataAnno;
 import com.gdctjt.core.annotation.TableMetadataAnno;
@@ -32,6 +33,7 @@ import java.util.Date;
 @Table(name = "bs_tb_bridge_technical_condition_schedule")
 @EqualsAndHashCode(callSuper = true)
 @JsonInclude
+@JsonIgnoreProperties(value = { "hibernateLazyInitializer", "handler" })
 @SQLDelete(sql = "update bs_tb_bridge_technical_condition_schedule set del_flag= '0' where id=?")
 @SQLDeleteAll(sql = "update bs_tb_bridge_technical_condition_schedule set del_flag= '0' where id=?")
 @Where(clause = "del_flag='1' ")

@@ -49,7 +49,7 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 
 	@GetMapping(value = "add")
 	@ApiOperation(value = "新增")
-	public RestResult add()
+	public RestResult add(@NotBlank @RequestParam("recordReviewId") String recordReviewId)
 	{
 		// 处理默认值信息
 		BridgeTechnicalConditionSchedule bridgeTechnicalConditionSchedule = getDefaultValueEntity();
@@ -64,6 +64,14 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 		{
 			bridgeTechnicalConditionSchedule.setTableCodes(tableCodes);
 		}
+		//设置记录编号
+		RecordReview recordReview = recordReviewService.getOne(recordReviewId);
+		if(Util.blank.isNotBlank(recordReview))
+		{
+			bridgeTechnicalConditionSchedule.setRecordCode(recordReview.getRecordCode());
+		}
+
+
 		RecordUserVO recordUserVO = recordService.getDefaultData();
 		ReviewUserVO reviewUserVO = reviewService.getDefaultData();
 		Map<String, Object> extMap = new HashMap<>();
