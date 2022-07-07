@@ -15,7 +15,7 @@ public enum RestCode {
 	INVALID_URL(420,"无效url"),
 	UNLOGIN(402,"用户还未登录，请先登录"),
     FORBIDDEN(403, "禁止访问"),
-    INVALID_TOKEN(410, "无效令牌"),
+    INVALID_TOKEN(410, "登录已失效"),
     INVALID_DYNAMIC_CODE(411, "无效动态验证码"),
     FAILURE(0, "服务器错误，请联系管理员"),
     REPEAT_SUBMIT(412, "请勿重复提交"),
