@@ -166,6 +166,10 @@ public class RecordReviewController extends BackController<RecordReview>
 			gridPageInfo.setSort("recordDate");
 			gridPageInfo.setDirection(Constant.sortDirection.DESC);
 		}
+		if("本周已完成".equals(status) || "本月已完成".equals(status))
+		{
+			status = DetectConstant.RECORD_REVIEW_STATUS_COMPLETE;
+		}
 		Page<RecordReview> page = recordReviewService.getListJson(taskRegisterId, status, getUserId(), recordDateStart, recordDateEnd, buildPageRequest(gridPageInfo));
 		return toList(page);
 	}
