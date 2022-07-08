@@ -64,11 +64,13 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 		{
 			bridgeTechnicalConditionSchedule.setTableCodes(tableCodes);
 		}
-		//设置记录编号
+		//设置记录编号、检测人
 		RecordReview recordReview = recordReviewService.getOne(recordReviewId);
 		if(Util.blank.isNotBlank(recordReview))
 		{
 			bridgeTechnicalConditionSchedule.setRecordCode(recordReview.getRecordCode());
+			bridgeTechnicalConditionSchedule.setDetectUserIds(recordReview.getUserIds());
+			bridgeTechnicalConditionSchedule.setDetectUserNames(recordReview.getUserNames());
 		}
 
 

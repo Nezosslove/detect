@@ -68,6 +68,8 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 		if(Util.blank.isNotBlank(recordReview))
 		{
 			bridgeTechnicalCondition.setRecordCode(recordReview.getRecordCode());
+			bridgeTechnicalCondition.setDetectUserIds(recordReview.getUserIds());
+			bridgeTechnicalCondition.setDetectUserNames(recordReview.getUserNames());
 		}
 		Map<String, Object> extMap = new HashMap<>();
 		RecordUserVO recordUserVO = recordService.getDefaultData();
