@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -67,8 +68,10 @@ public class DocumentController extends BackController<Document>
 	@ApiOperation(value = "新增")
 	public RestResult add()
 	{
+		Map<String,Object> map  = new HashMap<>();
 		Document document = new Document();
-		return toAddEdit(document);
+		map.putAll(redisDictionaryUtil.getDictionaryMap(Arrays.asList("modular")));
+		return toAddEditExt(document,map);
 	}
 
 
@@ -86,7 +89,10 @@ public class DocumentController extends BackController<Document>
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "文件管理id", required = true)})
 	public RestResult show(@NotBlank @RequestParam(value = "id") String id)
 	{
-		return edit(id);
+		Map<String,Object> map  = new HashMap<>();
+		Document document = documentService.getOne(id);
+		map.putAll(redisDictionaryUtil.getDictionaryMap(Arrays.asList("modular")));
+		return toShowExt(document,map);
 	}
 
 	@GetMapping(value = "/edit")
@@ -94,8 +100,10 @@ public class DocumentController extends BackController<Document>
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "文件管理id", required = true)})
 	public RestResult edit(@NotBlank @RequestParam(value = "id") String id)
 	{
+		Map<String,Object> map  = new HashMap<>();
 		Document document = documentService.getOne(id);
-		return toAddEdit(document);
+		map.putAll(redisDictionaryUtil.getDictionaryMap(Arrays.asList("modular")));
+		return toAddEditExt(document,map);
 	}
 
 	@PostMapping(value = "remove")
