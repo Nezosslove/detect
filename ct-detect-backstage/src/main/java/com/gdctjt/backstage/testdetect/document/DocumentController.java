@@ -16,6 +16,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -27,7 +28,7 @@ import java.util.Map;
  */
 @Validated
 @RestController
-@RequestMapping("/document")
+@RequestMapping("/testdetect/document")
 @AllArgsConstructor
 @Api(value = "文件管理模块",tags = "文件管理模块")
 public class DocumentController extends BackController<Document>
@@ -95,5 +96,16 @@ public class DocumentController extends BackController<Document>
 	{
 		Document document = documentService.getOne(id);
 		return toAddEdit(document);
+	}
+
+	@PostMapping(value = "remove")
+	@ApiOperation(value = "删除")
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "id", value = "id", required = true)
+	})
+	public RestResult<?> remove(@NotBlank @RequestParam(value = "id") String id)
+	{
+		documentService.remove(id);
+		return  toOpSuccess();
 	}
 }
