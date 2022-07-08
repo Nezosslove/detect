@@ -511,4 +511,21 @@ public class FileController extends BaseController<File>
 		String url = minioClient.presignedGetObject(attachment.getBucketName(), attachment.getFileName(),5*60);
 		return RestResult.ok(url);
 	}
+
+	@GetMapping(value = "/getPublicUrlBySessionId")
+	@ApiOperation(value = "通过sessionId获取public文件路径")
+	public RestResult getPublicUrlBySessionId(String sessionId) throws Exception
+	{
+		List<Attachment> attachmentList = attachmentService.getDetectAttachmentList(sessionId);
+		if(ObjectUtil.isEmpty(attachmentList)){
+			return new RestResult(RestCode.FAILURE.getCode(), "文件不存在");
+		}
+		List<String> urlList = new ArrayList<>();
+		for(Attachment attachment : attachmentList)
+		{
+			String url = minioClient.presignedGetObject(attachment.getBucketName(), attachment.getFileName(),5*60);
+			urlList.add(url);
+		}
+		return RestResult.ok(urlList);
+	}
 }
