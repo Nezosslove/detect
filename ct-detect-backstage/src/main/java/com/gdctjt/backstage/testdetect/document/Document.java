@@ -28,6 +28,7 @@ import javax.persistence.Table;
 @SQLDelete(sql = "update bs_document set del_flag= '0' where id=?")
 @SQLDeleteAll(sql = "update bs_document set del_flag= '0' where id=?")
 @Where(clause = "del_flag='1' ")
+
 public class Document extends BackEntity
 {
 

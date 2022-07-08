@@ -11,7 +11,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 /**
- * 试验检测接口
+ * 文件管理接口
  * @author zhangke
  * @date 2022/4/1 14:09
  */
