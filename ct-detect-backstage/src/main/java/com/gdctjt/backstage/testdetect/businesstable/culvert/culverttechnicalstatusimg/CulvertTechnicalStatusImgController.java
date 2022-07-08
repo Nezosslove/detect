@@ -63,11 +63,13 @@ public class CulvertTechnicalStatusImgController extends BackController<CulvertT
 		{
 			culvertTechnicalStatusImg.setTableCodes(tableCodes);
 		}
-		//设置记录编号
+		//设置记录编号、检测人
 		RecordReview recordReview = recordReviewService.getOne(recordReviewId);
 		if(Util.blank.isNotBlank(recordReview))
 		{
 			culvertTechnicalStatusImg.setRecordCode(recordReview.getRecordCode());
+			culvertTechnicalStatusImg.setDetectUserIds(recordReview.getUserIds());
+			culvertTechnicalStatusImg.setDetectUserNames(recordReview.getUserNames());
 		}
 		Map<String, Object> extMap = new HashMap<>();
 		RecordUserVO recordUserVO = recordService.getDefaultData();

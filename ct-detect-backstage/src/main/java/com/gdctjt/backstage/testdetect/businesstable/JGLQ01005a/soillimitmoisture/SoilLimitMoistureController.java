@@ -65,12 +65,14 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 		{
 			soilLimitMoisture.setTableCodes(tableCodes);
 		}
-		//设置记录编号、项目名称
+		//设置记录编号、项目名称、检测人
 		RecordReview recordReview = recordReviewService.getOne(recordReviewId);
 		if(Util.blank.isNotBlank(recordReview))
 		{
 			soilLimitMoisture.setRecordCode(recordReview.getRecordCode());
 			soilLimitMoisture.setProjectName(recordReview.getProjectName());
+			soilLimitMoisture.setDetectUserIds(recordReview.getUserIds());
+			soilLimitMoisture.setDetectUserNames(recordReview.getUserNames());
 		}
 		Map<String, Object> extMap = new HashMap<>();
 		RecordUserVO recordUserVO = recordService.getDefaultData();

@@ -68,6 +68,8 @@ public class TunnelTechnicalStatusImgController extends BackController<TunnelTec
         if(Util.blank.isNotBlank(recordReview))
         {
             tunnelTechnicalStatusImg.setRecordCode(recordReview.getRecordCode());
+            tunnelTechnicalStatusImg.setDetectUserIds(recordReview.getUserIds());
+            tunnelTechnicalStatusImg.setDetectUserNames(recordReview.getUserNames());
         }
         Map<String, Object> extMap = new HashMap<>();
         RecordUserVO recordUserVO = recordService.getDefaultData();
