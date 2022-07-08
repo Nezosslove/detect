@@ -7,7 +7,7 @@ import org.springframework.data.domain.Pageable;
 import java.util.List;
 
 /**
- * 试验检测接口
+ * 文件管理接口
  * @author qianxinghui
  * @date 2022/4/1 14:09
  */
