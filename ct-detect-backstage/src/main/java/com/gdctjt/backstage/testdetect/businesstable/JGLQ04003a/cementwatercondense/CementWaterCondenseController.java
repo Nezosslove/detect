@@ -62,12 +62,14 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 		{
 			cementWaterCondense.setTableCodes(tableCodes);
 		}
-		//设置记录编号、项目名称
+		//设置记录编号、项目名称、检测人
 		RecordReview recordReview = recordReviewService.getOne(recordReviewId);
 		if(Util.blank.isNotBlank(recordReview))
 		{
 			cementWaterCondense.setRecordCode(recordReview.getRecordCode());
 			cementWaterCondense.setProjectName(recordReview.getProjectName());
+			cementWaterCondense.setDetectUserIds(recordReview.getUserIds());
+			cementWaterCondense.setDetectUserNames(recordReview.getUserNames());
 		}
 		Map<String, Object> extMap = new HashMap<>();
 		RecordUserVO recordUserVO = recordService.getDefaultData();

@@ -109,7 +109,8 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 	@Override
 	public List<RecordReview> findByUserIdsLike(String userId)
 	{
-		return recordReviewRepository.findByUserIdsLike(userId);
+		String userIdStr = "%" + userId + "%";
+		return recordReviewRepository.findByUserIdsLike(userIdStr);
 	}
 
 	@Override

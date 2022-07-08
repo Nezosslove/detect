@@ -62,11 +62,13 @@ public class TunnelTechnicalStatusController extends BackController<TunnelTechni
         {
             tunnelTechnicalStatus.setTableCodes(tableCodes);
         }
-        //设置记录编号
+        //设置记录编号、检测人
         RecordReview recordReview = recordReviewService.getOne(recordReviewId);
         if(Util.blank.isNotBlank(recordReview))
         {
             tunnelTechnicalStatus.setRecordCode(recordReview.getRecordCode());
+            tunnelTechnicalStatus.setDetectUserIds(recordReview.getUserIds());
+            tunnelTechnicalStatus.setDetectUserNames(recordReview.getUserNames());
         }
         Map<String, Object> extMap = new HashMap<>();
         RecordUserVO recordUserVO = recordService.getDefaultData();
