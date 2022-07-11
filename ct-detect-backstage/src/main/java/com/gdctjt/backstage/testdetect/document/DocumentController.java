@@ -113,9 +113,9 @@ public class DocumentController extends BackController<Document>
 	@PostMapping(value = "remove")
 	@ApiOperation(value = "删除")
 	@ApiImplicitParams({
-			@ApiImplicitParam(name = "id", value = "id", required = true)
+			@ApiImplicitParam(name = "ids", value = "ids", required = true)
 	})
-	public RestResult<?> remove(@NotBlank @RequestParam(value = "ids") List<String> ids)
+	public RestResult<?> remove(@NotBlank @RequestBody List<String> ids)
 	{
 		documentService.removeByIds(ids);
 		return  toOpSuccess();
