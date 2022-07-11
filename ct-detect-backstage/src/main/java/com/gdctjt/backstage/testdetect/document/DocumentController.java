@@ -83,10 +83,10 @@ public class DocumentController extends BackController<Document>
 	@ApiOperation(value = "保存")
 	public RestResult save(@Validated @RequestBody Document document)
 	{
-		List<AttachmentVO> attachmentVOList = fileFeign.findBySessionId(document.getSessionId()).getData();
+		List<AttachmentVO> attachmentVOList = fileFeign.findBySessionId(document.getAttachmentId()).getData();
 		if(Util.blank.isNotBlank(attachmentVOList))
 		{
-			document.setSessionId(attachmentVOList.get(0).getId());
+			document.setAttachmentId(attachmentVOList.get(0).getId());
 		}
 		documentService.saveOrUpdate(document);
 		return toAddEdit(document);
