@@ -38,7 +38,7 @@ public class Menu extends BaseTreeEntity
 	@Column(name="effectiveFlag",columnDefinition=("tinyint(1) COMMENT '是否有效.'"))
 	private Boolean effectiveFlag;
 
-	@Column(name="component",columnDefinition=("varchar(50) COMMENT '菜单组件.'"))
+	@Column(name="component",columnDefinition=("varchar(100) COMMENT '菜单组件.'"))
 	private String component;
 
 	@Column(name="redirect",columnDefinition=("varchar(100) COMMENT '菜单跳转.'"))
