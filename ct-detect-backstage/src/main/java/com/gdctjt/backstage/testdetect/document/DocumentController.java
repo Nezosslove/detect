@@ -6,6 +6,10 @@ import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
+import com.gdctjt.feign.upload.file.AttachmentVO;
+import com.gdctjt.feign.upload.file.IFileFeign;
+import com.gdctjt.feign.upload.minio.IMinioFeign;
+import com.gdctjt.feign.upload.minio.MinioVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -35,7 +39,7 @@ import java.util.Map;
 public class DocumentController extends BackController<Document>
 {
 	private final IDocumentService documentService;
-
+	private final IFileFeign fileFeign;
 	@GetMapping(value = "/listJson")
 	@ApiOperation(value = "列表")
 	@ApiImplicitParams({@ApiImplicitParam(name = "search", value = "模糊查询"),
@@ -79,6 +83,11 @@ public class DocumentController extends BackController<Document>
 	@ApiOperation(value = "保存")
 	public RestResult save(@Validated @RequestBody Document document)
 	{
+		List<AttachmentVO> attachmentVOList = fileFeign.findBySessionId(document.getSessionId()).getData();
+		if(Util.blank.isNotBlank(attachmentVOList))
+		{
+			document.setSessionId(attachmentVOList.get(0).getId());
+		}
 		documentService.saveOrUpdate(document);
 		return toAddEdit(document);
 	}

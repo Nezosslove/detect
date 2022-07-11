@@ -44,6 +44,7 @@ public class Document extends BackEntity
 	@ApiModelProperty(value="排序")
 	private Long sortOrder;
 
+	//直接保存attachmentId，让前端直接拿到对应文件
 	@ApiModelProperty(value="附件id")
 	@Column(columnDefinition = ("varchar(255) COMMENT '附件id'"))
 	private String sessionId;
