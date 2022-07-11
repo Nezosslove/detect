@@ -83,11 +83,6 @@ public class DocumentController extends BackController<Document>
 	@ApiOperation(value = "保存")
 	public RestResult save(@Validated @RequestBody Document document)
 	{
-		List<AttachmentVO> attachmentVOList = fileFeign.findBySessionId(document.getAttachmentId()).getData();
-		if(Util.blank.isNotBlank(attachmentVOList))
-		{
-			document.setAttachmentId(attachmentVOList.get(0).getId());
-		}
 		documentService.saveOrUpdate(document);
 		return toAddEdit(document);
 	}
@@ -120,9 +115,9 @@ public class DocumentController extends BackController<Document>
 	@ApiImplicitParams({
 			@ApiImplicitParam(name = "id", value = "id", required = true)
 	})
-	public RestResult<?> remove(@NotBlank @RequestParam(value = "id") String id)
+	public RestResult<?> remove(@NotBlank @RequestParam(value = "ids") List<String> ids)
 	{
-		documentService.remove(id);
+		documentService.removeByIds(ids);
 		return  toOpSuccess();
 	}
 }
