@@ -217,7 +217,9 @@ public class RecordReviewController extends BackController<RecordReview>
 		{
 			map.put("object", object);
 		}
-		map.put("type", recordReviewTable.getType());
+
+		String description = BusinessTableEnum.getTemplate(recordReviewTable.getType());
+		map.put("description", description);
 		return toOpExt(map);
 	}
 
