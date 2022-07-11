@@ -115,9 +115,10 @@ public class DocumentController extends BackController<Document>
 	@ApiImplicitParams({
 			@ApiImplicitParam(name = "ids", value = "ids", required = true)
 	})
-	public RestResult<?> remove(@NotBlank @RequestBody List<String> ids)
+	public RestResult remove(@RequestBody @NotNull List<String> ids)
 	{
 		documentService.removeByIds(ids);
 		return  toOpSuccess();
 	}
+
 }
