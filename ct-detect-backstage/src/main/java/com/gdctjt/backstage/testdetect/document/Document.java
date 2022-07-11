@@ -46,5 +46,5 @@ public class Document extends BackEntity
 
 	@ApiModelProperty(value="附件id")
 	@Column(columnDefinition = ("varchar(255) COMMENT '附件id'"))
-	private String attachmentId;
+	private String sessionId;
 }
