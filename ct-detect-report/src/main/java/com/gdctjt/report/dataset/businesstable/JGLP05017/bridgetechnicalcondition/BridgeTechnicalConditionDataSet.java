@@ -65,7 +65,7 @@ public class BridgeTechnicalConditionDataSet extends BaseDataSet implements IDat
         ApplicationContext applicationContext = WebApplicationContextUtils.getRequiredWebApplicationContext(ctx.getApplication());
         IBridgeTechnicalConditionService bridgeTechnicalConditionService = applicationContext.getBean(IBridgeTechnicalConditionService.class);
         String id = getParamValue(ctx, "id");
-        BridgeTechnicalCondition bridgeTechnicalCondition = bridgeTechnicalConditionService.getOne(id);
+        BridgeTechnicalCondition bridgeTechnicalCondition = bridgeTechnicalConditionService.findTopById(id);
         IRecordUserService recordUserService = applicationContext.getBean(IRecordUserService.class);
         IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
 
