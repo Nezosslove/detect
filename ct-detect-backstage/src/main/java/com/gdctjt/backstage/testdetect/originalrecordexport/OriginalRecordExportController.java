@@ -2,6 +2,7 @@ package com.gdctjt.backstage.testdetect.originalrecordexport;
 
 import cn.hutool.core.bean.BeanUtil;
 import com.gdctjt.backstage.core.constant.BusinessTableEnum;
+import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.reviseconfig.fieldmetadata.FieldMetadata;
 import com.gdctjt.backstage.reviseconfig.fieldmetadata.IFieldMetadataService;
@@ -129,10 +130,15 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 	{
 		OriginalRecordExport export = originalRecordExportService.getOne(id);
 		TaskRegister taskRegister = taskRegisterService.getOne(export.getTaskRegisterId());
-		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdOrderByRecordCode(taskRegister.getId());
+		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdAndStatusOrderByRecordCode(taskRegister.getId(), DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
 		List<String> recordReviewIds = recordReviewList.stream().map(RecordReview::getId).collect(Collectors.toList());
 		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdIn(recordReviewIds);
 		List<Map<String, Object>> mapList = new ArrayList<>();
+		//封面
+		Map<String, Object> mapOriginalRecordExport = new HashMap<>();
+		mapOriginalRecordExport.put("object", taskRegister);
+		mapOriginalRecordExport.put("description", "封面");
+		mapList.add(mapOriginalRecordExport);
 		for(RecordReviewTable bean:recordReviewTableList)
 		{
 			Map<String, Object> map = new HashMap<>();
@@ -145,6 +151,12 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 			map.put("description", description);
 			mapList.add(map);
 		}
+		//修改痕迹
+		Map<String, Object> mapReviseRecord = new HashMap<>();
+		mapReviseRecord.put("object", taskRegister);
+		mapReviseRecord.put("description", "修改痕迹");
+		mapList.add(mapReviseRecord);
+
 		return RestResult.ok(mapList);
 	}
 
