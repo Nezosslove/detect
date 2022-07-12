@@ -12,6 +12,7 @@ import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordRe
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
 import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
+import com.gdctjt.backstage.testdetect.taskregister.ITaskRegisterService;
 import com.gdctjt.backstage.testdetect.taskregister.TaskRegister;
 import com.gdctjt.backstage.testdetect.taskregister.TaskRegisterService;
 import com.gdctjt.core.model.GridPageInfo;
@@ -52,6 +53,7 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 	private final IReviseRecordService reviseRecordService;
 	private final IFieldMetadataService fieldMetadataService;
 	private final IUserService userService;
+	private final ITaskRegisterService taskRegisterService;
 
 	/**
 	 * @author zhangke
