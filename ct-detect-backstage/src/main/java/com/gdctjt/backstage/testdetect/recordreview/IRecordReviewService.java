@@ -96,6 +96,15 @@ public interface IRecordReviewService extends IBackService<RecordReview>
 	List<RecordReview> findByTaskRegisterId(String taskRegisterId);
 
 	/**
+	 * 根据任务Id获取列表
+	 * @author qianxinghui
+	 * @date 2022/7/12 09:29
+	 * @param taskRegisterId	任务Id
+	 * @return List<RecordReview>
+	 */
+	List<RecordReview> findByTaskRegisterIdOrderByRecordCode(String taskRegisterId);
+
+	/**
 	 * 列表
 	 * @author qianxinghui
 	 * @date 2022/6/30 14:35
