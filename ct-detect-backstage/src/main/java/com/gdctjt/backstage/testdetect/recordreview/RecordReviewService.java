@@ -400,9 +400,9 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 	}
 
 	@Override
-	public List<RecordReview> findByTaskRegisterIdOrderByRecordCode(String taskRegisterId)
+	public List<RecordReview> findByTaskRegisterIdAndStatusOrderByRecordCode(String taskRegisterId,String status)
 	{
-		return recordReviewRepository.findByTaskRegisterIdOrderByRecordCode(taskRegisterId);
+		return recordReviewRepository.findByTaskRegisterIdAndStatusOrderByRecordCode(taskRegisterId,status,Constant.operate.YES);
 	}
 
 	@Override
