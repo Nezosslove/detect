@@ -2,6 +2,10 @@ package com.gdctjt.backstage.testdetect.originalrecordexport;
 
 import com.gdctjt.backstage.core.service.IBackService;
 import com.gdctjt.backstage.testdetect.taskregister.TaskRegister;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
+import java.util.Date;
 
 /**
  * 原始记录导出接口
@@ -26,4 +30,17 @@ public interface IOriginalRecordExportService extends IBackService<OriginalRecor
 	 * @param taskRegister 任务登记实体
 	 */
 	OriginalRecordExport saveByTaskRegister(TaskRegister taskRegister);
+
+	/**
+	 * 列表
+	 * @author linjianhui
+	 * @date 2022/7/12 13:45
+	 * @param projectName 工程名称
+	 * @param trustDept 委托单位
+	 * @param trustDateStart 委托日期
+	 * @param trustDateEnd 委托日期
+	 * @param pageable 分页
+	 * @return Page<OriginalRecordExport>
+	 */
+	Page<OriginalRecordExport> listJson(String projectName, String trustDept, Date trustDateStart, Date trustDateEnd, Pageable pageable);
 }
