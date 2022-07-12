@@ -1,6 +1,7 @@
 package com.gdctjt.report.testdetect.businesstable.JGLP05017.bridgetechnicalcondition;
 
 import com.gdctjt.core.repository.IBaseRepository;
+import com.gdctjt.report.testdetect.businesstable.JGLP02005a.bridgetechnicalstatus.BridgeTechnicalStatus;
 import org.springframework.stereotype.Repository;
 
 /**
@@ -12,4 +13,5 @@ import org.springframework.stereotype.Repository;
 public interface BridgeTechnicalConditionRepository extends IBaseRepository<BridgeTechnicalCondition, String>
 {
 
+    BridgeTechnicalCondition findTopById(String id);
 }

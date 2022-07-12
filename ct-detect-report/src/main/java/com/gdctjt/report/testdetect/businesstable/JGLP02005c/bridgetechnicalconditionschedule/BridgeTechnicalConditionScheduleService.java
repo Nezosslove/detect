@@ -2,6 +2,8 @@ package com.gdctjt.report.testdetect.businesstable.JGLP02005c.bridgetechnicalcon
 
 import com.gdctjt.core.service.BaseService;
 import com.gdctjt.core.utils.Util;
+import com.gdctjt.report.testdetect.businesstable.JGLP02005a.bridgetechnicalstatus.BridgeTechnicalStatus;
+import com.gdctjt.report.testdetect.businesstable.JGLP02005a.bridgetechnicalstatus.BridgeTechnicalStatusRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -17,6 +19,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class BridgeTechnicalConditionScheduleService extends BaseService<BridgeTechnicalConditionSchedule> implements IBridgeTechnicalConditionScheduleService
 {
+
+    private final BridgeTechnicalConditionScheduleRepository bridgeTechnicalConditionScheduleRepository;
     //获取前缀相同所有字段名称
     @Override
     public List<String> generateFieldNameList(String fieldName)
@@ -36,5 +40,11 @@ public class BridgeTechnicalConditionScheduleService extends BaseService<BridgeT
         return (Util.str.startWith(fieldName, "attachmentId") || Util.str.startWith(fieldName, "componentNo") ||
                 Util.str.startWith(fieldName, "diseaseType")|| Util.str.startWith(fieldName, "pictureNumber")||
                 Util.str.startWith(fieldName, "diseasePage"));
+    }
+
+    @Override
+    public BridgeTechnicalConditionSchedule findTopById(String id)
+    {
+        return bridgeTechnicalConditionScheduleRepository.findTopById(id);
     }
 }

@@ -58,12 +58,10 @@ public class BridgeTechnicalConditionScheduleDataSet extends BaseDataSet impleme
         List<List<Object>> dataList = new ArrayList<>();
         List<Object> rowData = new ArrayList<>();
         ApplicationContext applicationContext = WebApplicationContextUtils.getRequiredWebApplicationContext(ctx.getApplication());
-        IRecordReviewTableService recordReviewTableService = applicationContext.getBean(IRecordReviewTableService.class);
         IBridgeTechnicalConditionScheduleService bridgeTechnicalConditionScheduleService = applicationContext.getBean(IBridgeTechnicalConditionScheduleService.class);
         CommonService commonService = applicationContext.getBean(CommonService.class);
         String id = getParamValue(ctx, "id");
-        RecordReviewTable recordReviewTable =recordReviewTableService.getOne(id);
-        BridgeTechnicalConditionSchedule bridgeTechnicalConditionSchedule = bridgeTechnicalConditionScheduleService.getOne(recordReviewTable.getObjId());
+        BridgeTechnicalConditionSchedule bridgeTechnicalConditionSchedule = bridgeTechnicalConditionScheduleService.findTopById(id);
         IRecordUserService recordUserService = applicationContext.getBean(IRecordUserService.class);
         IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getPageNo()) ? String.valueOf(bridgeTechnicalConditionSchedule.getPageNo()) : "");

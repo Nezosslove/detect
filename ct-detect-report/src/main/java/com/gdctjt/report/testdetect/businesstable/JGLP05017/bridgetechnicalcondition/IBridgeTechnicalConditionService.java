@@ -10,5 +10,11 @@ import com.gdctjt.core.service.IService;
  */
 public interface IBridgeTechnicalConditionService extends IService<BridgeTechnicalCondition>
 {
-
+    /**
+     * 获取指定id的实体数据
+     * @author qianxinghui
+     * @date 2022/7/12 9:01
+     * @param id	id
+     */
+    BridgeTechnicalCondition findTopById(String id);
 }
