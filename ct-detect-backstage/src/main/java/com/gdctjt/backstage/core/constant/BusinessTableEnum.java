@@ -40,6 +40,12 @@ public enum BusinessTableEnum
         return map.get(entityName);
     }
 
+    public static String getDescription(String entityName)
+    {
+        Map<String, String> map = Stream.of(values()).collect(Collectors.toMap(BusinessTableEnum::getEntityName, BusinessTableEnum::getDescription));
+        return map.get(entityName);
+    }
+
     public String getEntityName()
     {
         return entityName;
@@ -48,5 +54,9 @@ public enum BusinessTableEnum
     public String getTemplate()
     {
         return template;
+    }
+    public String getDescription()
+    {
+        return description;
     }
 }

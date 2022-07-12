@@ -6,6 +6,10 @@ import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
+import com.gdctjt.feign.upload.file.AttachmentVO;
+import com.gdctjt.feign.upload.file.IFileFeign;
+import com.gdctjt.feign.upload.minio.IMinioFeign;
+import com.gdctjt.feign.upload.minio.MinioVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -17,6 +21,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -34,7 +39,7 @@ import java.util.Map;
 public class DocumentController extends BackController<Document>
 {
 	private final IDocumentService documentService;
-
+	private final IFileFeign fileFeign;
 	@GetMapping(value = "/listJson")
 	@ApiOperation(value = "列表")
 	@ApiImplicitParams({@ApiImplicitParam(name = "search", value = "模糊查询"),
@@ -67,8 +72,10 @@ public class DocumentController extends BackController<Document>
 	@ApiOperation(value = "新增")
 	public RestResult add()
 	{
+		Map<String,Object> map  = new HashMap<>();
 		Document document = new Document();
-		return toAddEdit(document);
+		map.putAll(redisDictionaryUtil.getDictionaryMap(Arrays.asList("modular")));
+		return toAddEditExt(document,map);
 	}
 
 
@@ -86,7 +93,10 @@ public class DocumentController extends BackController<Document>
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "文件管理id", required = true)})
 	public RestResult show(@NotBlank @RequestParam(value = "id") String id)
 	{
-		return edit(id);
+		Map<String,Object> map  = new HashMap<>();
+		Document document = documentService.getOne(id);
+		map.putAll(redisDictionaryUtil.getDictionaryMap(Arrays.asList("modular")));
+		return toShowExt(document,map);
 	}
 
 	@GetMapping(value = "/edit")
@@ -94,18 +104,21 @@ public class DocumentController extends BackController<Document>
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "文件管理id", required = true)})
 	public RestResult edit(@NotBlank @RequestParam(value = "id") String id)
 	{
+		Map<String,Object> map  = new HashMap<>();
 		Document document = documentService.getOne(id);
-		return toAddEdit(document);
+		map.putAll(redisDictionaryUtil.getDictionaryMap(Arrays.asList("modular")));
+		return toAddEditExt(document,map);
 	}
 
 	@PostMapping(value = "remove")
 	@ApiOperation(value = "删除")
 	@ApiImplicitParams({
-			@ApiImplicitParam(name = "id", value = "id", required = true)
+			@ApiImplicitParam(name = "ids", value = "ids", required = true)
 	})
-	public RestResult<?> remove(@NotBlank @RequestParam(value = "id") String id)
+	public RestResult remove(@RequestBody @NotNull List<String> ids)
 	{
-		documentService.remove(id);
+		documentService.removeByIds(ids);
 		return  toOpSuccess();
 	}
+
 }
