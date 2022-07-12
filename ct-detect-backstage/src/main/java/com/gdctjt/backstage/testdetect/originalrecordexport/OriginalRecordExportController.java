@@ -12,6 +12,7 @@ import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordRe
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
 import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
+import com.gdctjt.backstage.testdetect.taskregister.ITaskRegisterService;
 import com.gdctjt.backstage.testdetect.taskregister.TaskRegister;
 import com.gdctjt.backstage.testdetect.taskregister.TaskRegisterService;
 import com.gdctjt.core.model.GridPageInfo;
@@ -47,13 +48,12 @@ import java.util.stream.Collectors;
 public class OriginalRecordExportController extends BackController<OriginalRecordExport>
 {
 	private final IOriginalRecordExportService originalRecordExportService;
-	private final TaskRegisterService taskRegisterService;
 	private final IRecordReviewService recordReviewService;
 	private final IRecordReviewTableService recordReviewTableService;
 	private final IReviseRecordService reviseRecordService;
 	private final IFieldMetadataService fieldMetadataService;
 	private final IUserService userService;
-	private final IMinioFeign minioFeign;
+	private final ITaskRegisterService taskRegisterService;
 
 	/**
 	 * @author zhangke
@@ -61,12 +61,14 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 	 */
 	@GetMapping(value = "listJson")
 	@ApiOperation(value = "列表")
-	@ApiImplicitParams({@ApiImplicitParam(name = "projectName", value = "工程名称", required = true),
-			@ApiImplicitParam(name = "trustDept", value = "委托单位", required = true),
-			@ApiImplicitParam(name = "trustDate", value = "委托日期", required = true)})
-	public RestPageResult listJson(String projectName, String trustDept, String trustDate, GridPageInfo gridPageInfo)
+	@ApiImplicitParams({@ApiImplicitParam(name = "projectName", value = "工程名称"),
+			@ApiImplicitParam(name = "trustDept", value = "委托单位"),
+			@ApiImplicitParam(name = "trustDateStart", value = "委托日期开始"),
+			@ApiImplicitParam(name = "trustDateEnd", value = "委托日期结束")
+	})
+	public RestPageResult listJson(String projectName, String trustDept, Date trustDateStart, Date trustDateEnd, GridPageInfo gridPageInfo)
 	{
-		return toList(taskRegisterService.listJson(projectName, trustDept, trustDate, buildPageRequest(gridPageInfo)));
+		return toList(originalRecordExportService.listJson(projectName, trustDept, trustDateStart, trustDateEnd, buildPageRequest(gridPageInfo)));
 	}
 
 	/**

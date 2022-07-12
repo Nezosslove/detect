@@ -62,7 +62,7 @@ public class OriginalRecordExport extends BackEntity
 
 	@ApiModelProperty(value = "检测时间")
 	@Column(columnDefinition = ("varchar(255) COMMENT '检测时间'"))
-	private String detectName;
+	private String detectDate;
 
 	@ApiModelProperty(value = "记录页数")
 	@Column(columnDefinition = ("varchar(255) COMMENT '记录页数'"))
