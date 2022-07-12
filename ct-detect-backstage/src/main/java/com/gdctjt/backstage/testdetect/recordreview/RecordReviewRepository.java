@@ -63,6 +63,14 @@ public interface RecordReviewRepository extends IBaseRepository<RecordReview, St
 	List<RecordReview> findByTaskRegisterId(String taskRegisterId);
 
 	/**
+	 * 根据任务Id获取数据
+	 * @author linjianhui
+	 * @date 2022/6/21 09:29
+	 * @param taskRegisterId	任务Id
+	 */
+	List<RecordReview> findByTaskRegisterIdOrderByRecordCode(String taskRegisterId);
+
+	/**
 	 * 更新试验检测仪器编号
 	 * @author houxiaohui
 	 * @date 2022/6/30 14:38

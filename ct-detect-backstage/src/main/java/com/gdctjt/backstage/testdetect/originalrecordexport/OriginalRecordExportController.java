@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.testdetect.originalrecordexport;
 
 import cn.hutool.core.bean.BeanUtil;
+import com.gdctjt.backstage.core.constant.BusinessTableEnum;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.reviseconfig.fieldmetadata.FieldMetadata;
 import com.gdctjt.backstage.reviseconfig.fieldmetadata.IFieldMetadataService;
@@ -11,6 +12,7 @@ import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordRe
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
 import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
+import com.gdctjt.backstage.testdetect.taskregister.TaskRegister;
 import com.gdctjt.backstage.testdetect.taskregister.TaskRegisterService;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
@@ -123,8 +125,25 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
 	public RestResult<?> export(@NotBlank String id)
 	{
-
-		return null;
+		OriginalRecordExport export = originalRecordExportService.getOne(id);
+		TaskRegister taskRegister = taskRegisterService.getOne(export.getTaskRegisterId());
+		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdOrderByRecordCode(taskRegister.getId());
+		List<String> recordReviewIds = recordReviewList.stream().map(RecordReview::getId).collect(Collectors.toList());
+		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdIn(recordReviewIds);
+		List<Map<String, Object>> mapList = new ArrayList<>();
+		for(RecordReviewTable bean:recordReviewTableList)
+		{
+			Map<String, Object> map = new HashMap<>();
+			Object object = recordReviewService.findByClassNameAndId(bean.getType(),bean.getObjId());
+			if(Util.blank.isNotBlank(object))
+			{
+				map.put("object", object);
+			}
+			String description = BusinessTableEnum.getDescription(bean.getType());
+			map.put("description", description);
+			mapList.add(map);
+		}
+		return RestResult.ok(mapList);
 	}
 
 	@PostMapping(value = "/feign/getReviseRecord")
