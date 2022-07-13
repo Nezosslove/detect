@@ -17,12 +17,12 @@ public class PathProperties
     /**
      * 润乾报表模版路径,通过dockerfile将src/main/webapp/WEB-INF/reportFiles下的文件放入容器的/data/report路径
      */
-    private String reportPath = "D:/data1/report";
+    private String reportPath = "/data/report";
 
     /**
      * 临时文件目录，该目录下的所有文件被视为可以被清理
      */
-    private String tmpPath = "D:/data1/upload/tmp";
+    private String tmpPath = "/data/upload/tmp";
 
     /**
      * 下载静态文件的访问路径
