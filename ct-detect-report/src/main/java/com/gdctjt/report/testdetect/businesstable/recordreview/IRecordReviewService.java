@@ -19,4 +19,12 @@ public interface IRecordReviewService extends IService<RecordReview>
      * @return List<RecordReview>
      */
     List<RecordReview> findByTaskRegisterId(String taskRegisterId);
+    /**
+     * 根据任务Id获取列表
+     * @author qianxinghui
+     * @date 2022/7/12 09:29
+     * @param taskRegisterId	任务Id
+     * @return List<RecordReview>
+     */
+    List<RecordReview> findByTaskRegisterIdAndStatusOrderByRecordCode(String taskRegisterId,String status);
 }

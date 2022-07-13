@@ -1,5 +1,6 @@
 package com.gdctjt.report.testdetect.businesstable.recordreview;
 
+import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.service.BaseService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -22,5 +23,11 @@ public class RecordReviewService extends BaseService<RecordReview> implements IR
     public List<RecordReview> findByTaskRegisterId(String taskRegisterId)
     {
         return recordReviewRepository.findByTaskRegisterId(taskRegisterId);
+    }
+
+    @Override
+    public List<RecordReview> findByTaskRegisterIdAndStatusOrderByRecordCode(String taskRegisterId,String status)
+    {
+        return recordReviewRepository.findByTaskRegisterIdAndStatusOrderByRecordCode(taskRegisterId,status, Constant.operate.YES);
     }
 }
