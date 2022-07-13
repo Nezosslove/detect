@@ -144,7 +144,7 @@ public class InstrumentController extends BackController<Instrument>
     @GetMapping(value = "/searchName")
     @ApiOperation(value = "模糊搜索名称")
     @ApiImplicitParams({@ApiImplicitParam(name = "name", value = "名称", paramType = "query")})
-    public RestResult searchName(String name)
+    public RestResult searchName(@RequestParam(value = "name", required = false) String name)
     {
         List<String> nameList = instrumentService.searchName(name);
         return toList(nameList);
