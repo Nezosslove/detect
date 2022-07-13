@@ -123,7 +123,7 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 	 * @author zhangke
 	 * @date 2022/4/1 14:18
 	 */
-	@PostMapping(value = "export")
+	@GetMapping(value = "export")
 	@ApiOperation(value = "导出")
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
 	public RestResult<?> export(@NotBlank String id)

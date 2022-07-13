@@ -16,7 +16,7 @@ public enum BusinessTableEnum
     BRIDGETECHNICALSTATUS("BridgeTechnicalStatus", "TableBridgeTechnicalConditionsFirst", "JGLP02005a桥梁技术状况试验检测记录表"),
     BRIDGETECHNICALCONDITIONSCHEDULE("BridgeTechnicalConditionSchedule","TableBridgeTechnicalConditionsFigure", "JGLP02005c桥梁技术状况试验检测记录表（附图）"),
     BRIDGETECHNICALCONDITION("BridgeTechnicalCondition", "TableBridgeTechnicalConditionsSecond", "JGLP05017桥梁技术状况试验检测记录表"),
-    SOILLIMITMOISTURE("SoilLimitMoisture", "TableSoilLimitMoisture", "土的界限含水率试验检测记录表(液塑限联合测定仪法)"),
+    SOILLIMITMOISTURE("SoilLimitMoisture", "TableSoilLimitMoisture", "土的界限含水率试验检测记录表（液塑限联合测定仪法）"),
     CEMENTWATERCONDENSE("CementWaterCondense", "TableCementStandardConsistency", "水泥标准稠度用水量、凝结时间试验检测记录表"),
     TUNNELTECHNICALSTATUS("TunnelTechnicalStatus", "TableTunnelTechnicalConditions", "隧道技术状况试验检测记录表"),
     TUNNELTECHNICALSTATUSIMG("TunnelTechnicalStatusImg", "TableTunnelTechnicalConditionsFigure", "隧道技术状况试验检测记录表（附图）");
