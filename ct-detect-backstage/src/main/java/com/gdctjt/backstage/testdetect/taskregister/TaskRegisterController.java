@@ -2,6 +2,7 @@ package com.gdctjt.backstage.testdetect.taskregister;
 
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.dept.IDeptService;
+import com.gdctjt.backstage.testdetect.originalrecordexport.IOriginalRecordExportService;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
 import com.gdctjt.backstage.testdetect.taskregisterdept.ITaskRegisterDeptService;
 import com.gdctjt.core.constants.Constant;
@@ -40,6 +41,7 @@ public class TaskRegisterController extends BackController<TaskRegister>
 	private final IDeptService deptService;
 	private final ITaskRegisterDeptService taskRegisterDeptService;
 	private final IRecordReviewService recordReviewService;
+	private final IOriginalRecordExportService originalRecordExportService;
 
 	@GetMapping(value = "/listJson")
 	@ApiOperation(value = "列表")
@@ -81,6 +83,8 @@ public class TaskRegisterController extends BackController<TaskRegister>
 	public RestResult save(@RequestBody TaskRegister register)
 	{
 		taskRegisterService.save(register);
+		// 同步保存至原始记录导出模块
+		originalRecordExportService.saveByTaskRegister(register);
 		return toOpSuccess();
 	}
 

@@ -58,16 +58,12 @@ public class BridgeTechnicalConditionScheduleDataSet extends BaseDataSet impleme
         List<List<Object>> dataList = new ArrayList<>();
         List<Object> rowData = new ArrayList<>();
         ApplicationContext applicationContext = WebApplicationContextUtils.getRequiredWebApplicationContext(ctx.getApplication());
-        IRecordReviewTableService recordReviewTableService = applicationContext.getBean(IRecordReviewTableService.class);
         IBridgeTechnicalConditionScheduleService bridgeTechnicalConditionScheduleService = applicationContext.getBean(IBridgeTechnicalConditionScheduleService.class);
         CommonService commonService = applicationContext.getBean(CommonService.class);
         String id = getParamValue(ctx, "id");
-        RecordReviewTable recordReviewTable =recordReviewTableService.getOne(id);
-        BridgeTechnicalConditionSchedule bridgeTechnicalConditionSchedule = bridgeTechnicalConditionScheduleService.getOne(recordReviewTable.getObjId());
+        BridgeTechnicalConditionSchedule bridgeTechnicalConditionSchedule = bridgeTechnicalConditionScheduleService.findTopById(id);
         IRecordUserService recordUserService = applicationContext.getBean(IRecordUserService.class);
         IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
-        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getPageNo()) ? String.valueOf(bridgeTechnicalConditionSchedule.getPageNo()) : "");
-        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getTotalPage()) ? String.valueOf(bridgeTechnicalConditionSchedule.getTotalPage()) : "");
 
         // 页数
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getPageNo()) ? String.valueOf(bridgeTechnicalConditionSchedule.getPageNo()) : "");
@@ -75,16 +71,16 @@ public class BridgeTechnicalConditionScheduleDataSet extends BaseDataSet impleme
         // 表编号
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getTableCodes()) ? bridgeTechnicalConditionSchedule.getTableCodes() : "");
         rowData.add("桥梁技术状况试验检测记录表(附图)");
-        rowData.add(bridgeTechnicalConditionSchedule.getDeptName());
-        rowData.add(bridgeTechnicalConditionSchedule.getRecordCode());
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getDeptName()) ? bridgeTechnicalConditionSchedule.getDeptName() : "");
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getRecordCode()) ? bridgeTechnicalConditionSchedule.getRecordCode() : "");
 
-        rowData.add(bridgeTechnicalConditionSchedule.getBridgeName());
-        rowData.add(bridgeTechnicalConditionSchedule.getRouteName());
-        rowData.add(bridgeTechnicalConditionSchedule.getPhotographNo());
-        rowData.add(bridgeTechnicalConditionSchedule.getPartName());
-        rowData.add(bridgeTechnicalConditionSchedule.getDetectEnvironment());
-        rowData.add(bridgeTechnicalConditionSchedule.getComponentName());
-        rowData.add(bridgeTechnicalConditionSchedule.getDetectDate());
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getBridgeName()) ? bridgeTechnicalConditionSchedule.getBridgeName() : "");
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getRouteName()) ? bridgeTechnicalConditionSchedule.getRouteName() : "");
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getPhotographNo()) ? bridgeTechnicalConditionSchedule.getPhotographNo() : "");
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getPartName()) ? bridgeTechnicalConditionSchedule.getPartName() : "");
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getDetectEnvironment()) ? bridgeTechnicalConditionSchedule.getDetectEnvironment() : "");
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getComponentName()) ? bridgeTechnicalConditionSchedule.getComponentName() : "");
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getDetectDate()) ? bridgeTechnicalConditionSchedule.getDetectDate() : "");
 
         List<byte[]> images1 = new ArrayList<>();
         images1.addAll(commonService.getImages(bridgeTechnicalConditionSchedule.getAttachmentId1()));
@@ -99,25 +95,25 @@ public class BridgeTechnicalConditionScheduleDataSet extends BaseDataSet impleme
         images4.addAll(commonService.getImages(bridgeTechnicalConditionSchedule.getAttachmentId4()));
         rowData.add(images4);
 
-        rowData.add(bridgeTechnicalConditionSchedule.getComponentNo1());
-        rowData.add(bridgeTechnicalConditionSchedule.getComponentNo2());
-        rowData.add(bridgeTechnicalConditionSchedule.getComponentNo3());
-        rowData.add(bridgeTechnicalConditionSchedule.getComponentNo4());
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getComponentNo1()) ? bridgeTechnicalConditionSchedule.getComponentNo1() : "");
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getComponentNo2()) ? bridgeTechnicalConditionSchedule.getComponentNo2() : "");
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getComponentNo3()) ? bridgeTechnicalConditionSchedule.getComponentNo3() : "");
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getComponentNo4()) ? bridgeTechnicalConditionSchedule.getComponentNo4() : "");
 
-        rowData.add(bridgeTechnicalConditionSchedule.getDiseaseType1());
-        rowData.add(bridgeTechnicalConditionSchedule.getDiseaseType2());
-        rowData.add(bridgeTechnicalConditionSchedule.getDiseaseType3());
-        rowData.add(bridgeTechnicalConditionSchedule.getDiseaseType4());
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getDiseaseType1()) ? bridgeTechnicalConditionSchedule.getDiseaseType1() : "");
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getDiseaseType2()) ? bridgeTechnicalConditionSchedule.getDiseaseType2() : "");
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getDiseaseType3()) ? bridgeTechnicalConditionSchedule.getDiseaseType3() : "");
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getDiseaseType4()) ? bridgeTechnicalConditionSchedule.getDiseaseType4() : "");
 
-        rowData.add(bridgeTechnicalConditionSchedule.getPictureNumber1());
-        rowData.add(bridgeTechnicalConditionSchedule.getPictureNumber2());
-        rowData.add(bridgeTechnicalConditionSchedule.getPictureNumber3());
-        rowData.add(bridgeTechnicalConditionSchedule.getPictureNumber4());
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getPictureNumber1()) ? bridgeTechnicalConditionSchedule.getPictureNumber1() : "");
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getPictureNumber2()) ? bridgeTechnicalConditionSchedule.getPictureNumber2() : "");
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getPictureNumber3()) ? bridgeTechnicalConditionSchedule.getPictureNumber3() : "");
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getPictureNumber4()) ? bridgeTechnicalConditionSchedule.getPictureNumber4() : "");
 
-        rowData.add(bridgeTechnicalConditionSchedule.getDiseasePage1());
-        rowData.add(bridgeTechnicalConditionSchedule.getDiseasePage2());
-        rowData.add(bridgeTechnicalConditionSchedule.getDiseasePage3());
-        rowData.add(bridgeTechnicalConditionSchedule.getDiseasePage4());
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getDiseasePage1()) ? bridgeTechnicalConditionSchedule.getDiseasePage1() : "");
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getDiseasePage2()) ? bridgeTechnicalConditionSchedule.getDiseasePage2() : "");
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getDiseasePage3()) ? bridgeTechnicalConditionSchedule.getDiseasePage3() : "");
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getDiseasePage4()) ? bridgeTechnicalConditionSchedule.getDiseasePage4() : "");
 
         // 检测人姓名
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getDetectUserNames()) ? bridgeTechnicalConditionSchedule.getDetectUserNames() : "");

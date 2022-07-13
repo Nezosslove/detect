@@ -1,6 +1,8 @@
 package com.gdctjt.backstage.testdetect.originalrecordexport;
 
 import cn.hutool.core.bean.BeanUtil;
+import com.gdctjt.backstage.core.constant.BusinessTableEnum;
+import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.reviseconfig.fieldmetadata.FieldMetadata;
 import com.gdctjt.backstage.reviseconfig.fieldmetadata.IFieldMetadataService;
@@ -11,6 +13,8 @@ import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordRe
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
 import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
+import com.gdctjt.backstage.testdetect.taskregister.ITaskRegisterService;
+import com.gdctjt.backstage.testdetect.taskregister.TaskRegister;
 import com.gdctjt.backstage.testdetect.taskregister.TaskRegisterService;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
@@ -45,13 +49,12 @@ import java.util.stream.Collectors;
 public class OriginalRecordExportController extends BackController<OriginalRecordExport>
 {
 	private final IOriginalRecordExportService originalRecordExportService;
-	private final TaskRegisterService taskRegisterService;
 	private final IRecordReviewService recordReviewService;
 	private final IRecordReviewTableService recordReviewTableService;
 	private final IReviseRecordService reviseRecordService;
 	private final IFieldMetadataService fieldMetadataService;
 	private final IUserService userService;
-	private final IMinioFeign minioFeign;
+	private final ITaskRegisterService taskRegisterService;
 
 	/**
 	 * @author zhangke
@@ -59,12 +62,14 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 	 */
 	@GetMapping(value = "listJson")
 	@ApiOperation(value = "列表")
-	@ApiImplicitParams({@ApiImplicitParam(name = "projectName", value = "工程名称", required = true),
-			@ApiImplicitParam(name = "trustDept", value = "委托单位", required = true),
-			@ApiImplicitParam(name = "trustDate", value = "委托日期", required = true)})
-	public RestPageResult listJson(String projectName, String trustDept, String trustDate, GridPageInfo gridPageInfo)
+	@ApiImplicitParams({@ApiImplicitParam(name = "projectName", value = "工程名称"),
+			@ApiImplicitParam(name = "trustDept", value = "委托单位"),
+			@ApiImplicitParam(name = "trustDateStart", value = "委托日期开始"),
+			@ApiImplicitParam(name = "trustDateEnd", value = "委托日期结束")
+	})
+	public RestPageResult listJson(String projectName, String trustDept, Date trustDateStart, Date trustDateEnd, GridPageInfo gridPageInfo)
 	{
-		return toList(taskRegisterService.listJson(projectName, trustDept, trustDate, buildPageRequest(gridPageInfo)));
+		return toList(originalRecordExportService.listJson(projectName, trustDept, trustDateStart, trustDateEnd, buildPageRequest(gridPageInfo)));
 	}
 
 	/**
@@ -118,13 +123,41 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 	 * @author zhangke
 	 * @date 2022/4/1 14:18
 	 */
-	@PostMapping(value = "export")
+	@GetMapping(value = "export")
 	@ApiOperation(value = "导出")
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
 	public RestResult<?> export(@NotBlank String id)
 	{
+		OriginalRecordExport export = originalRecordExportService.getOne(id);
+		TaskRegister taskRegister = taskRegisterService.getOne(export.getTaskRegisterId());
+		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdAndStatusOrderByRecordCode(taskRegister.getId(), DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
+		List<String> recordReviewIds = recordReviewList.stream().map(RecordReview::getId).collect(Collectors.toList());
+		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdIn(recordReviewIds);
+		List<Map<String, Object>> mapList = new ArrayList<>();
+		//封面
+		Map<String, Object> mapOriginalRecordExport = new HashMap<>();
+		mapOriginalRecordExport.put("object", taskRegister);
+		mapOriginalRecordExport.put("description", "封面");
+		mapList.add(mapOriginalRecordExport);
+		for(RecordReviewTable bean:recordReviewTableList)
+		{
+			Map<String, Object> map = new HashMap<>();
+			Object object = recordReviewService.findByClassNameAndId(bean.getType(),bean.getObjId());
+			if(Util.blank.isNotBlank(object))
+			{
+				map.put("object", object);
+			}
+			String description = BusinessTableEnum.getDescription(bean.getType());
+			map.put("description", description);
+			mapList.add(map);
+		}
+		//修改痕迹
+		Map<String, Object> mapReviseRecord = new HashMap<>();
+		mapReviseRecord.put("object", taskRegister);
+		mapReviseRecord.put("description", "修改痕迹");
+		mapList.add(mapReviseRecord);
 
-		return null;
+		return RestResult.ok(mapList);
 	}
 
 	@PostMapping(value = "/feign/getReviseRecord")

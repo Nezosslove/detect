@@ -400,6 +400,12 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 	}
 
 	@Override
+	public List<RecordReview> findByTaskRegisterIdAndStatusOrderByRecordCode(String taskRegisterId,String status)
+	{
+		return recordReviewRepository.findByTaskRegisterIdAndStatusOrderByRecordCode(taskRegisterId,status,Constant.operate.YES);
+	}
+
+	@Override
 	public Page<RecordReview> listJsonTable(String instrumentCode, String userNames, String record, String review,
 											String recordDateStart, String recordDateEnd, Pageable pageable)
 	{
