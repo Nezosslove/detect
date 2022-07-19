@@ -403,6 +403,7 @@ public class FileController extends BaseController<File>
 	public RestResult<List<Attachment>> findBySessionId(String sessionId)
 	{
 		List<Attachment> listAttachment = attachmentService.findBySessionId(sessionId);
+		log.info("publicBucketName值为{}", publicBucketName);
 		if(Util.blank.isNotBlank(publicBucketName))
 		{
 			for(Attachment attachment : listAttachment)
