@@ -5,6 +5,7 @@ import java.util.Date;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -68,6 +69,10 @@ public class Attachment extends BaseEntity implements Cloneable
 
 	@Column(name = "userId", columnDefinition = ("varchar(36) COMMENT '上传者Id.'"))
 	private String userId;
+
+	//桶是否为public
+	@Transient
+	private String isPublic = Constant.entity.NO;
 
 	@Override
 	public Object clone() throws CloneNotSupportedException

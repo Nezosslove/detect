@@ -1,18 +1,13 @@
 package com.gdctjt.upload.upload.file;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-
+import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.ObjectUtil;
-import com.gdctjt.core.utils.Util;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
-
+import cn.hutool.core.util.StrUtil;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.controller.BaseController;
 import com.gdctjt.core.enums.RestCode;
 import com.gdctjt.core.model.RestResult;
+import com.gdctjt.core.utils.Util;
 import com.gdctjt.upload.base.util.FileUtil;
 import com.gdctjt.upload.base.util.TokenUtil;
 import com.gdctjt.upload.upload.attachment.Attachment;
@@ -20,31 +15,23 @@ import com.gdctjt.upload.upload.attachment.IAttachmentService;
 import com.gdctjt.upload.upload.chunk.Chunk;
 import com.gdctjt.upload.upload.chunk.IChunkService;
 import com.google.gson.Gson;
-
-import cn.hutool.core.util.IdUtil;
-import cn.hutool.core.util.StrUtil;
-
-import java.io.BufferedOutputStream;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.io.PrintWriter;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
 import io.minio.MinioClient;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import springfox.documentation.annotations.ApiIgnore;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.*;
 
 /**
  * 文件controller
@@ -68,6 +55,9 @@ public class FileController extends BaseController<File>
 	private MinioClient minioClient;
 	@Autowired
 	private TokenUtil tokenUtil;
+	//获取桶为public的桶名
+	@Value("${minio.bucketName.public}")
+	private String publicBucketName;
 
 	@PostMapping("exist")
 	@ApiOperation(value = "检测该文件是否已存在")
@@ -413,6 +403,16 @@ public class FileController extends BaseController<File>
 	public RestResult<List<Attachment>> findBySessionId(String sessionId)
 	{
 		List<Attachment> listAttachment = attachmentService.findBySessionId(sessionId);
+		if(Util.blank.isNotBlank(publicBucketName))
+		{
+			for(Attachment attachment : listAttachment)
+			{
+				if(publicBucketName.equals(attachment.getBucketName()))
+				{
+					attachment.setIsPublic(Constant.entity.YES);
+				}
+			}
+		}
 		return RestResult.ok(listAttachment);
 	}
 
