@@ -137,7 +137,7 @@ public class BridgeTechnicalConditionScheduleDataSet extends BaseDataSet impleme
         {
             rowData.add("");
         }
-        rowData.add(bridgeTechnicalConditionSchedule.getRecordDate());
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getRecordDate()) ? bridgeTechnicalConditionSchedule.getRecordDate() : "");
 
         dataList.add(rowData);
         setListData(ds, dataList);
