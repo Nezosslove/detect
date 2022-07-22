@@ -261,7 +261,7 @@ public class BridgeTechnicalConditionDataSet extends BaseDataSet implements IDat
         {
             rowData.add("");
         }
-        rowData.add(bridgeTechnicalCondition.getRecordDate());
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getRecordDate()) ? bridgeTechnicalCondition.getRecordDate() : "");
 
         dataList.add(rowData);
         setListData(ds, dataList);
