@@ -64,6 +64,20 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
             } catch (Exception e) {
                 e.printStackTrace();
             }
+            //获取表头
+            List<Object> objects0 = item.get(0);
+            //表头字段不为2
+            if(objects0.size() != 2)
+            {
+                return null;
+            }
+            else
+            {
+                String name = String.valueOf(objects0.get(0)).trim();
+                String code = String.valueOf(objects0.get(1)).trim();
+                if(!"仪器名称".equals(name) || !"仪器编号".equals(code))
+                    return null;
+            }
             //第0行为标题跳过,从第1行开始
             for (int i = 1; i < item.size(); ++i)
             {
@@ -75,52 +89,55 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
                 if(j < objects.size() && Util.blank.isNotBlank(objects.get(j)))
                 {
                     String name = String.valueOf(objects.get(j++)).trim();
-                    //编码不为空
-                    if(j < objects.size() && Util.blank.isNotBlank(objects.get(j)))
+                    if(Util.blank.isNotBlank(name))
                     {
-                        String code = String.valueOf(objects.get(j)).trim();
-                        //编码存在：更新仪器
-                        if(codeSet.contains(code))
+                        //编码不为空
+                        if(j < objects.size() && Util.blank.isNotBlank(objects.get(j)))
                         {
-                            ++successNum;
-                            Instrument instrument = map.get(code);
-                            instrument.setName(name);
-                            instrumentList.add(instrument);
+                            String code = String.valueOf(objects.get(j)).trim();
+                            //编码存在：更新仪器
+                            if(Util.blank.isNotBlank(code) && codeSet.contains(code))
+                            {
+                                ++successNum;
+                                Instrument instrument = map.get(code);
+                                instrument.setName(name);
+                                instrumentList.add(instrument);
+                            }
+                            //编码不存在：插入新仪器
+                            else
+                            {
+                                ++successNum;
+                                Instrument instrument = new Instrument();
+                                instrument.setName(name);
+                                instrument.setCode(code);
+                                instrumentList.add(instrument);
+                                //编号加入已存在编号
+                                codeSet.add(code);
+                            }
                         }
-                        //编码不存在：插入新仪器
+                        //编码为空：生成失败消息
                         else
                         {
-                            ++successNum;
-                            Instrument instrument = new Instrument();
-                            instrument.setName(name);
-                            instrument.setCode(code);
-                            instrumentList.add(instrument);
-                            //编号加入已存在编号
-                            codeSet.add(code);
+                            ++failNum;
+                            ImportResult importResult = new ImportResult();
+                            //设置行号
+                            importResult.setLineNo(num);
+                            //设置失败原因
+                            importResult.setFailReason(ImportResult.FAIL_REASON_CODE_EMPTY);
+                            resultList.add(importResult);
                         }
                     }
-                    //编码为空：生成失败消息
+                    //名称为空
                     else
                     {
                         ++failNum;
                         ImportResult importResult = new ImportResult();
                         //设置行号
                         importResult.setLineNo(num);
-                        //设置失败原因
-                        importResult.setFailReason(ImportResult.FAIL_REASON_CODE_EMPTY);
+                        //设置行号
+                        importResult.setFailReason(ImportResult.FAIL_REASON_NAME_EMPTY);
                         resultList.add(importResult);
                     }
-                }
-                //名称为空
-                else
-                {
-                    ++failNum;
-                    ImportResult importResult = new ImportResult();
-                    //设置行号
-                    importResult.setLineNo(num);
-                    //设置行号
-                    importResult.setFailReason(ImportResult.FAIL_REASON_NAME_EMPTY);
-                    resultList.add(importResult);
                 }
             }
         }
