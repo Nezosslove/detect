@@ -428,7 +428,7 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		if (Util.blank.isNotBlank(userNames))
 		{
 			List<String> list = StrUtil.split(userNames, ',');
-			condition.append("detection in ('").append(StrUtil.join("','", list)).append("') and ");
+			condition.append("userNames in ('").append(StrUtil.join("','", list)).append("') and ");
 		}
 		//查询条件：记录日期-起
 		if (Util.blank.isNotBlank(recordDateStart))
