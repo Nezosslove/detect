@@ -22,6 +22,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.ApplicationContext;
 import org.springframework.web.context.support.WebApplicationContextUtils;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -68,7 +69,7 @@ public class BridgeTechnicalConditionDataSet extends BaseDataSet implements IDat
         BridgeTechnicalCondition bridgeTechnicalCondition = bridgeTechnicalConditionService.findTopById(id);
         IRecordUserService recordUserService = applicationContext.getBean(IRecordUserService.class);
         IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
-
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
         // 页数
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getPageNo()) ? String.valueOf(bridgeTechnicalCondition.getPageNo()) : "");
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getTotalPage()) ? String.valueOf(bridgeTechnicalCondition.getTotalPage()) : "");
@@ -261,7 +262,7 @@ public class BridgeTechnicalConditionDataSet extends BaseDataSet implements IDat
         {
             rowData.add("");
         }
-        rowData.add(bridgeTechnicalCondition.getRecordDate());
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getRecordDate()) ? simpleDateFormat.format(bridgeTechnicalCondition.getRecordDate()) : "");
 
         dataList.add(rowData);
         setListData(ds, dataList);

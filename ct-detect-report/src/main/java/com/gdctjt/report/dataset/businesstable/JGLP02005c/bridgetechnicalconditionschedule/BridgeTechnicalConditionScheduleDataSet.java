@@ -19,6 +19,7 @@ import lombok.SneakyThrows;
 import org.springframework.context.ApplicationContext;
 import org.springframework.web.context.support.WebApplicationContextUtils;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -64,7 +65,7 @@ public class BridgeTechnicalConditionScheduleDataSet extends BaseDataSet impleme
         BridgeTechnicalConditionSchedule bridgeTechnicalConditionSchedule = bridgeTechnicalConditionScheduleService.findTopById(id);
         IRecordUserService recordUserService = applicationContext.getBean(IRecordUserService.class);
         IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
-
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
         // 页数
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getPageNo()) ? String.valueOf(bridgeTechnicalConditionSchedule.getPageNo()) : "");
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getTotalPage()) ? String.valueOf(bridgeTechnicalConditionSchedule.getTotalPage()) : "");
@@ -137,7 +138,7 @@ public class BridgeTechnicalConditionScheduleDataSet extends BaseDataSet impleme
         {
             rowData.add("");
         }
-        rowData.add(bridgeTechnicalConditionSchedule.getRecordDate());
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getRecordDate()) ? simpleDateFormat.format(bridgeTechnicalConditionSchedule.getRecordDate()) : "");
 
         dataList.add(rowData);
         setListData(ds, dataList);
