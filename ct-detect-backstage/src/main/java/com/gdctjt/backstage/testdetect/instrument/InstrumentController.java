@@ -9,6 +9,7 @@ import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
+import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -99,6 +100,10 @@ public class InstrumentController extends BackController<Instrument>
     public RestResult importFile(MultipartFile[] files)
     {
         ImportResultVo importResultVo = instrumentService.importFile(files);
+        if(Util.blank.isBlank(importResultVo))
+        {
+            return toOpFailure("模板错误");
+        }
         return toOp(importResultVo);
     }
 
