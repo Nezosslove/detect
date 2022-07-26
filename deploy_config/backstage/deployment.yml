@@ -43,13 +43,13 @@ spec:
         resources:
           limits:
             cpu: 2
-            memory: 2048Mi
+            memory: 4G
           requests:
             cpu: 500m
-            memory: 1024Mi
+            memory: 3G
         env:
         - name: JAVA_OPTS
-          value: -Xms1024m -Xmx1024m
+          value: -Xms3G -Xmx3G
         volumeMounts:
         - name: host-time
           mountPath: /etc/localtime
