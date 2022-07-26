@@ -1,7 +1,6 @@
 package com.gdctjt.report.testdetect.businesstable.JGLP02005c.bridgetechnicalconditionschedule;
 
 import com.gdctjt.core.service.IService;
-import com.gdctjt.report.testdetect.businesstable.JGLP02005a.bridgetechnicalstatus.BridgeTechnicalStatus;
 
 /**
  * JGLP02005c桥梁技术状况试验检测记录表service
