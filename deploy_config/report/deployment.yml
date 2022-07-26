@@ -55,6 +55,8 @@ spec:
           mountPath: /etc/localtime
         - name: time-zone
           mountPath: /etc/timezone
+        - name: fonts
+            mountPath: /usr/share/fonts
       volumes:
       - name: host-time
         hostPath:
@@ -62,3 +64,6 @@ spec:
       - name: time-zone
         hostPath:
           path: /etc/timezone
+      - name: fonts
+          hostPath:
+            path: /usr/share/fonts
