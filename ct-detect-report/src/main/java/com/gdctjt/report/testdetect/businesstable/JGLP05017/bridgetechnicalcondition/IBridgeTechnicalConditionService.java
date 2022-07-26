@@ -1,6 +1,5 @@
 package com.gdctjt.report.testdetect.businesstable.JGLP05017.bridgetechnicalcondition;
 
-
 import com.gdctjt.core.service.IService;
 
 /**

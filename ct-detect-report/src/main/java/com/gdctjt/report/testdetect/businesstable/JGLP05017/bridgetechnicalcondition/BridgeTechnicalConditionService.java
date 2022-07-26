@@ -2,8 +2,6 @@ package com.gdctjt.report.testdetect.businesstable.JGLP05017.bridgetechnicalcond
 
 import com.gdctjt.core.service.BaseService;
 import com.gdctjt.core.utils.Util;
-import com.gdctjt.report.testdetect.businesstable.JGLP02005a.bridgetechnicalstatus.BridgeTechnicalStatus;
-import com.gdctjt.report.testdetect.businesstable.JGLP02005c.bridgetechnicalconditionschedule.BridgeTechnicalConditionScheduleRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
