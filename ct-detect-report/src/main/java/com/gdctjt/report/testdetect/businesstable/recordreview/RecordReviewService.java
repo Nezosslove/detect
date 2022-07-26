@@ -16,14 +16,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class RecordReviewService extends BaseService<RecordReview> implements IRecordReviewService
 {
-
     private final RecordReviewRepository recordReviewRepository;
-
-    @Override
-    public List<RecordReview> findByTaskRegisterId(String taskRegisterId)
-    {
-        return recordReviewRepository.findByTaskRegisterId(taskRegisterId);
-    }
 
     @Override
     public List<RecordReview> findByTaskRegisterIdAndStatusOrderByRecordCode(String taskRegisterId,String status)
