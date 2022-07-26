@@ -37,6 +37,7 @@ maven-build:
     - chmod -R 777 deploy.sh
     - sh deploy.sh "mavenBuild" "192.1.80.36" $REF_SHA $envVal $systemList
     - cp -R ct-detect-report/src/main/webapp/WEB-INF/reportFiles deploy_config/report/
+    - ls deploy_config/report/
   artifacts:
     paths:
       - deploy_config
