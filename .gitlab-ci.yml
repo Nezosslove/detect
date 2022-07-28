@@ -36,6 +36,7 @@ maven-build:
     - cat deploy.sh
     - chmod -R 777 deploy.sh
     - sh deploy.sh "mavenBuild" "192.1.80.36" $REF_SHA $envVal $systemList
+    - cp -R ct-detect-report/src/main/webapp/WEB-INF/reportFiles deploy_config/report/
   artifacts:
     paths:
       - deploy_config
@@ -101,6 +102,7 @@ tag_maven-build:
     - cat deploy.sh
     - chmod -R 777 deploy.sh
     - sh deploy.sh "mavenBuild" "192.1.80.36" $COMMIT_TAG $envVal $systemList
+    - cp -R ct-detect-report/src/main/webapp/WEB-INF/reportFiles deploy_config/report/
   artifacts:
     paths:
       - deploy_config
