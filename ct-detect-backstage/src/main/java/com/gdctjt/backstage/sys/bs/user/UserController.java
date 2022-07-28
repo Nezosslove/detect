@@ -209,6 +209,12 @@ public class UserController extends BackController<User>
 			String password = PasswordEncoderFactories.createDelegatingPasswordEncoder().encode(Util.rsa.decrypt(user.getPassword()));
 			user.setPassword(password);
 		}
+		//为空查询密码并设置，防止覆盖
+		else
+		{
+			User userTmp = userService.getOne(user.getId());
+			user.setPassword(userTmp.getPassword());
+		}
 		user = userService.saveOrUpdate(user);
 		userDeptService.saveOrUpdateByUserIdAndDeptIds(user.getId(), deptIds);
 		userRoleService.saveOrUpdateByUserIdAndRoleIds(user.getId(), roleIds);
