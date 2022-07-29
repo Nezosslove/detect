@@ -63,6 +63,11 @@ public class ReviewUser extends BackEntity
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"当前位置"})
 	private String currentPlace;
 
+	@ApiModelProperty(value = "当前位置经纬度")
+	@Column(columnDefinition = ("varchar(255) COMMENT '当前位置经纬度'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"当前位置经纬度"})
+	public String currentPlaceLngLat;
+
 	@NotBlank
 	@ApiModelProperty(value="签名sessionId")
 	@Column(columnDefinition = ("varchar(64) COMMENT '签名sessionId'"))

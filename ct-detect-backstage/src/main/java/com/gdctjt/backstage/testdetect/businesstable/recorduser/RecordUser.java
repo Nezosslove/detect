@@ -59,9 +59,14 @@ public class RecordUser extends BackEntity
 
 	@NotBlank
 	@ApiModelProperty(value = "当前位置")
-	@Column(columnDefinition = ("varchar(500)  COMMENT '当前位置'"))
+	@Column(columnDefinition = ("varchar(500) COMMENT '当前位置'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"当前位置"})
 	private String currentPlace;
+
+	@ApiModelProperty(value = "当前位置经纬度")
+	@Column(columnDefinition = ("varchar(255) COMMENT '当前位置经纬度'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"当前位置经纬度"})
+	public String currentPlaceLngLat;
 
 	@NotBlank
 	@ApiModelProperty(value="签名sessionId")
