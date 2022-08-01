@@ -125,7 +125,7 @@ public class AppDeskShowService extends BaseService<AppDeskShow> implements IApp
 		List<AppDesk> appDesks = new ArrayList<>();
 		for (AppDeskShow show : appDeskShowLists)
 		{
-			AppDesk appDesk = appDeskService.getOne(show.getChildrenMenuId());
+			AppDesk appDesk = appDeskService.findById(show.getChildrenMenuId());
 			if (Util.blank.isNotBlank(appDesk))
 			{				
 				appDesks.add(appDesk);
