@@ -9,5 +9,12 @@ import com.gdctjt.backstage.core.service.IBackService;
  */
 public interface ICementWaterCondenseService extends IBackService<CementWaterCondense>
 {
-
+    /**
+     * 根据Id获取对象
+     * @author houxiaohui
+     * @date 2022/8/5 8:39
+     * @param id	id
+     * @return com.gdctjt.backstage.testdetect.businesstable.cementwatercondense.CementWaterCondense
+     */
+    CementWaterCondense findTopById(String id);
 }

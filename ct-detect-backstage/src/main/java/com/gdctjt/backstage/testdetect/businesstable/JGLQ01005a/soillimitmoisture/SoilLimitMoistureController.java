@@ -113,7 +113,7 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true, paramType = "query")})
 	public RestResult edit(@NotBlank @RequestParam(value = "id") String id)
 	{
-		SoilLimitMoisture soilLimitMoisture = soilLimitMoistureService.getOne(id);
+		SoilLimitMoisture soilLimitMoisture = soilLimitMoistureService.findTopById(id);
 		// 获取修订信息
 		Map<String, Object> extMap = getEditShowReviseMap(id);
 		RecordUserVO recordUserVO = recordService.getByBusKey(id);

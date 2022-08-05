@@ -109,7 +109,7 @@ public class CulvertTechnicalStatusController extends BackController<CulvertTech
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
 	public RestResult edit(@NotBlank @RequestParam(value = "id") String id)
 	{
-		CulvertTechnicalStatus culvertTechnicalStatus = culvertTechnicalStatusService.getOne(id);
+		CulvertTechnicalStatus culvertTechnicalStatus = culvertTechnicalStatusService.findTopById(id);
 		// 获取修订信息
 		Map<String, Object> extMap = getEditShowReviseMap(id);
 		RecordUserVO recordUserVO = recordService.getByBusKey(id);

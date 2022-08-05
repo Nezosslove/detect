@@ -9,5 +9,12 @@ import com.gdctjt.backstage.core.service.IBackService;
  */
 public interface ICulvertTechnicalStatusImgService extends IBackService<CulvertTechnicalStatusImg>
 {
-
+    /**
+     * 获取指定id的实体数据
+     * @author houxiaohui
+     * @date 2022/6/27 9:01
+     * @param id	id
+     * @return com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatusimg.CulvertTechnicalStatusImg
+     */
+    CulvertTechnicalStatusImg findTopById(String id);
 }

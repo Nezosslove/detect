@@ -16,6 +16,14 @@ import java.util.List;
 @RequiredArgsConstructor
 public class TunnelTechnicalStatusService extends BackService<TunnelTechnicalStatus> implements ITunnelTechnicalStatusService
 {
+    private final TunnelTechnicalStatusRepository tunnelTechnicalStatusRepository;
+
+    @Override
+    public TunnelTechnicalStatus findTopById(String id)
+    {
+        return tunnelTechnicalStatusRepository.findTopById(id);
+    }
+
     //获取前缀相同所有字段名称
     @Override
     public List<String> generateFieldNameList(String fieldName)
