@@ -16,6 +16,14 @@ import java.util.List;
 @RequiredArgsConstructor
 public class BridgeTechnicalStatusService extends BackService<BridgeTechnicalStatus> implements IBridgeTechnicalStatusService
 {
+    private final BridgeTechnicalStatusRepository bridgeTechnicalStatusRepository;
+
+    @Override
+    public BridgeTechnicalStatus findTopById(String id)
+    {
+        return bridgeTechnicalStatusRepository.findTopById(id);
+    }
+
     //获取前缀相同所有字段名称
     @Override
     public List<String> generateFieldNameList(String fieldName)

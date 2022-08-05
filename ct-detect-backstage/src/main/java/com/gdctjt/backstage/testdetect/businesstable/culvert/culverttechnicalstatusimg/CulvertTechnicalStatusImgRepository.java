@@ -11,5 +11,12 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface CulvertTechnicalStatusImgRepository extends IBaseRepository<CulvertTechnicalStatusImg, String>
 {
-
+    /**
+     * 根据Id获取实体数据
+     * @author houxiaohui
+     * @date 2022/8/5 8:43
+     * @param id	id
+     * @return com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatusimg.CulvertTechnicalStatusImg
+     */
+    CulvertTechnicalStatusImg findTopById(String id);
 }

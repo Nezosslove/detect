@@ -10,4 +10,12 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface BridgeTechnicalStatusRepository extends IBaseRepository<BridgeTechnicalStatus, String>
 {
+    /**
+     * 获取指定id的实体数据
+     * @author houxiaohui
+     * @date 2022/6/27 9:01
+     * @param id	id
+     * @return com.gdctjt.backstage.testdetect.businesstable.JGLP02005a.bridgetechnicalstatus.BridgeTechnicalStatus
+     */
+    BridgeTechnicalStatus findTopById(String id);
 }

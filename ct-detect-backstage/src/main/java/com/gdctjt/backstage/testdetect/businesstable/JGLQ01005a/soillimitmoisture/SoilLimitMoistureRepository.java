@@ -11,5 +11,12 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface SoilLimitMoistureRepository extends IBaseRepository<SoilLimitMoisture, String>
 {
-
+    /**
+     * 根据Id查找
+     * @author houxiaohui
+     * @date 2022/7/26 9:23
+     * @param id	id
+     * @return com.gdctjt.backstage.testdetect.businesstable.soillimitmoisture.SoilLimitMoisture
+     */
+    SoilLimitMoisture findTopById(String id);
 }

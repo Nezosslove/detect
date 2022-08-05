@@ -108,7 +108,7 @@ public class CulvertTechnicalStatusImgController extends BackController<CulvertT
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
 	public RestResult edit(@NotBlank @RequestParam(value = "id") String id)
 	{
-		CulvertTechnicalStatusImg culvertTechnicalStatusImg = culvertTechnicalStatusImgService.getOne(id);
+		CulvertTechnicalStatusImg culvertTechnicalStatusImg = culvertTechnicalStatusImgService.findTopById(id);
 		// 获取修订信息
 		Map<String, Object> extMap = getEditShowReviseMap(id);
 		RecordUserVO recordUserVO = recordService.getByBusKey(id);

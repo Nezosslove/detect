@@ -109,7 +109,7 @@ public class TunnelTechnicalStatusController extends BackController<TunnelTechni
     @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
     public RestResult edit(@NotBlank @RequestParam(value = "id") String id)
     {
-        TunnelTechnicalStatus tunnelTechnicalStatus = tunnelTechnicalStatusService.getOne(id);
+        TunnelTechnicalStatus tunnelTechnicalStatus = tunnelTechnicalStatusService.findTopById(id);
         // 获取修订信息
         Map<String, Object> extMap = getEditShowReviseMap(id);
         RecordUserVO recordUserVO = recordService.getByBusKey(id);

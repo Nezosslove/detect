@@ -17,6 +17,13 @@ import java.util.List;
 @RequiredArgsConstructor
 public class CulvertTechnicalStatusService extends BackService<CulvertTechnicalStatus> implements ICulvertTechnicalStatusService
 {
+    private final CulvertTechnicalStatusRepository culvertTechnicalStatusRepository;
+
+    public CulvertTechnicalStatus findTopById(String id)
+    {
+        return culvertTechnicalStatusRepository.findTopById(id);
+    }
+
     //获取前缀相同所有字段名称
     @Override
     public List<String> generateFieldNameList(String fieldName)

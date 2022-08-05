@@ -17,6 +17,14 @@ import java.util.List;
 @RequiredArgsConstructor
 public class SoilLimitMoistureService extends BackService<SoilLimitMoisture> implements ISoilLimitMoistureService
 {
+    private final SoilLimitMoistureRepository soilLimitMoistureRepository;
+
+    @Override
+    public SoilLimitMoisture findTopById(String id)
+    {
+        return soilLimitMoistureRepository.findTopById(id);
+    }
+
     //获取盒号所有字段名称
     @Override
     public List<String> generateFieldNameList(String fieldName)

@@ -11,4 +11,12 @@ import java.util.List;
  */
 public interface ISoilLimitMoistureService extends IBackService<SoilLimitMoisture>
 {
+    /**
+     * 获取指定id的实体数据
+     * @author houxiaohui
+     * @date 2022/6/27 9:06
+     * @param id	id
+     * @return com.gdctjt.backstage.testdetect.businesstable.soillimitmoisture.SoilLimitMoisture
+     */
+    SoilLimitMoisture findTopById(String id);
 }

@@ -13,5 +13,11 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class CementWaterCondenseService extends BackService<CementWaterCondense> implements ICementWaterCondenseService
 {
+    private final CementWaterCondenseRepository cementWaterCondenseRepository;
 
+    @Override
+    public CementWaterCondense findTopById(String id)
+    {
+        return cementWaterCondenseRepository.findTopById(id);
+    }
 }
