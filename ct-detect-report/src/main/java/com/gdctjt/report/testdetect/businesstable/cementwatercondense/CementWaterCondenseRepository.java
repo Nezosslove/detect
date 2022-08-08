@@ -11,5 +11,12 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface CementWaterCondenseRepository extends IBaseRepository<CementWaterCondense, String>
 {
+    /**
+     * 根据Id获取对象
+     * @author houxiaohui
+     * @date 2022/8/5 8:38
+     * @param id	id
+     * @return com.gdctjt.report.testdetect.businesstable.cementwatercondense.CementWaterCondense
+     */
     CementWaterCondense findTopById(String id);
 }
