@@ -101,12 +101,14 @@ public class RecordReviewController extends BackController<RecordReview>
 	@ApiOperation(value = "保存")
 	public RestResult save(@Validated @RequestBody RecordReview recordReview)
 	{
+		//设置记录时间
 		recordReview.setRecordDate(DateUtil.date());
 		if(Util.blank.isBlank(recordReview.getCreateUserId()))
 		{
 			recordReview.setCreateUserId(getUserId());
 		}
 		recordReviewService.saveOrUpdate(recordReview);
+		//返回试验检测对应业务表实体Id
 		recordReview.setTableRealId(recordReviewTableService.getObjId(recordReview.getId()));
 		return toAddEdit(recordReview);
 	}
@@ -125,6 +127,7 @@ public class RecordReviewController extends BackController<RecordReview>
 	public RestResult edit(@NotBlank @RequestParam(value = "id") String id)
 	{
 		RecordReview recordReview = recordReviewService.getOne(id);
+		//返回试验检测对应业务表实体Id
 		recordReview.setTableRealId(recordReviewTableService.getObjId(id));
 		return toAddEdit(recordReview);
 	}
@@ -134,6 +137,7 @@ public class RecordReviewController extends BackController<RecordReview>
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "试验检测id", required = true)})
 	public RestResult remove(@NotBlank @RequestParam(value = "id") String id)
 	{
+		//设置状态为已作废
 		recordReviewService.updateRecordReviewStatus(id, DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
 		return toOpSuccess();
 	}
@@ -144,6 +148,7 @@ public class RecordReviewController extends BackController<RecordReview>
 	public RestResult viewSignature(@NotBlank @RequestParam(value = "id") String id)
 	{
 		Map<String, Object> map = new HashMap<>();
+		//记录人、复核人数据
 		RecordUser recordUser = recordUserService.getByRecordReviewId(id);
 		ReviewUser reviewUser = reviewUserService.getByRecordReviewId(id);
 		map.put("recordUser", recordUser);
@@ -166,6 +171,7 @@ public class RecordReviewController extends BackController<RecordReview>
 			gridPageInfo.setSort("recordDate");
 			gridPageInfo.setDirection(Constant.sortDirection.DESC);
 		}
+		//只显示检测人为用户的数据
 		Page<RecordReview> page = recordReviewService.getListJson(taskRegisterId, status, getUserId(), recordDateStart, recordDateEnd, buildPageRequest(gridPageInfo));
 		return toList(page);
 	}

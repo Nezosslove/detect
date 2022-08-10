@@ -66,7 +66,7 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
             }
             //获取表头
             List<Object> objects0 = item.get(0);
-            //表头字段不为2
+            //表头字段不为2,即返回模板错误
             if(objects0.size() != 2)
             {
                 return null;
@@ -75,6 +75,7 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
             {
                 String name = String.valueOf(objects0.get(0)).trim();
                 String code = String.valueOf(objects0.get(1)).trim();
+                //字段名称不为仪器名称或仪器编号,即返回模板错误
                 if(!"仪器名称".equals(name) || !"仪器编号".equals(code))
                     return null;
             }
@@ -83,12 +84,12 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
             {
                 List<Object> objects = item.get(i);
                 ++num;
-                //名称不为空
                 //防止访问越界
                 int j = 0;
                 if(j < objects.size() && Util.blank.isNotBlank(objects.get(j)))
                 {
                     String name = String.valueOf(objects.get(j++)).trim();
+                    //名称不为空
                     if(Util.blank.isNotBlank(name))
                     {
                         //编码不为空
@@ -122,19 +123,19 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
                             ImportResult importResult = new ImportResult();
                             //设置行号
                             importResult.setLineNo(num);
-                            //设置失败原因
+                            //设置失败原因：编号为空
                             importResult.setFailReason(ImportResult.FAIL_REASON_CODE_EMPTY);
                             resultList.add(importResult);
                         }
                     }
-                    //名称为空
+                    //名称为空：生成失败消息
                     else
                     {
                         ++failNum;
                         ImportResult importResult = new ImportResult();
                         //设置行号
                         importResult.setLineNo(num);
-                        //设置行号
+                        //设置失败原因:名称为空
                         importResult.setFailReason(ImportResult.FAIL_REASON_NAME_EMPTY);
                         resultList.add(importResult);
                     }
@@ -175,7 +176,8 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
         {
             String[] arr = search.split(" ");
             //拼接模糊搜索条件
-            for (String str : arr) {
+            for (String str : arr)
+            {
                 //名称
                 condition.append(" `name` LIKE '%");
                 condition.append(str);
@@ -191,6 +193,7 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
             }
         }
         String tmp = condition.toString();
+        //非空去除末尾的 OR
         String result = tmp.length() > 0 ? tmp.substring(0, tmp.length() - 3) : tmp;
         return result;
     }
@@ -199,18 +202,21 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
     private String generateAdvancedSearchCondition(String name, String code, String createBy)
     {
         StringBuilder stringBuilder = new StringBuilder();
+        //名称
         if (Util.blank.isNotBlank(name))
         {
             stringBuilder.append("`name` LIKE '%");
             stringBuilder.append(name.trim());
             stringBuilder.append("%' AND ");
         }
+        //编码
         if (Util.blank.isNotBlank(code))
         {
             stringBuilder.append("`code` LIKE '%");
             stringBuilder.append(code.trim());
             stringBuilder.append("%' AND ");
         }
+        //创建人名称
         if (Util.blank.isNotBlank(createBy))
         {
             stringBuilder.append("create_by LIKE '%");
@@ -218,6 +224,7 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
             stringBuilder.append("%' AND ");
         }
         String tmp = stringBuilder.toString();
+        //非空去除末尾的 AND
         String result = tmp.length() > 0 ? tmp.substring(0, tmp.length() - 4) : tmp;
         return result;
     }
@@ -227,6 +234,7 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
     {
         StringBuilder condition = new StringBuilder();
         condition.append(" ORDER BY ");
+        //为空，默认创建时间倒序
         if(Util.blank.isBlank(sort))
         {
             condition.append("create_date DESC ");
@@ -239,6 +247,7 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
             }
             else
             {
+                //字段名称驼峰改下划线
                 String sortStr = Util.str.toUnderlineCase(sort);
                 condition.append(sortStr);
             }
@@ -324,7 +333,7 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
     @Override
     public List<InstrumentExcelForm> exposeExcelForm(String search, String name, String code, String createBy, String sort, String direction)
     {
-        //生产sql(编号升序)
+        //生成sql(编号升序)
         List<String> sqls = generateSQL(search, name, code, createBy, "code", Constant.sortDirection.ASC);
         //获取数据
         List<Object[]> list = (List<Object[]>) executeSqlForList(sqls.get(0));

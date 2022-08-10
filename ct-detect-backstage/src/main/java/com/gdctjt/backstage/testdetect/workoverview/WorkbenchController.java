@@ -45,28 +45,35 @@ public class WorkbenchController extends BackController<RecordReview>
 	@ApiOperation(value = "我的工作概览-统计")
 	public RestResult getPersonStatistics(@RequestParam(value = "status", defaultValue = "") String status)
 	{
+		//时间：今天
 		Date date = Util.date.date();
+		//时间：这周开始时间
 		Date weekBegin = Util.date.beginOfWeek(date);
+		//时间：这周结束时间
 		Date weekEnd = Util.date.endOfWeek(date);
+		//时间：这月开始时间
 		Date monthBegin = Util.date.beginOfMonth(date);
+		//时间：这月结束时间
 		Date monthEnd = Util.date.endOfMonth(date);
+		//用户Id
 		String userId = getUserId();
 		//获取检测人为指定用户的试验检测数据
 		List<RecordReview> recordReviews = recordReviewService.findByUserIdsLike(userId);
-		//试验检测对应的人物登记Id
+		//试验检测对应的任务登记Id
 		List<String> ids = recordReviews.stream().map(RecordReview::getTaskRegisterId).collect(Collectors.toList());
 		//任务登记Id和工程名称Map
 		Map<String, String> projectNameMap = taskRegisterService.findByIds(ids).stream().collect(Collectors.toMap(TaskRegister::getId, TaskRegister::getProjectName));
-		// 未完成检测
+		// 未完成检测数据
 		List<RecordReview> notDetectList = recordReviews.stream().filter(review -> Util.str.equals(DetectConstant.RECORD_REVIEW_STATUS_NOT_DETECT, review.getStatus())).collect(Collectors.toList());
-		// 未完成复核
+		// 未完成复核数据
 		List<RecordReview> notReviewList = recordReviews.stream().filter(review -> Util.str.equals(DetectConstant.RECORD_REVIEW_STATUS_NOT_REVIEW, review.getStatus())).collect(Collectors.toList());
-		// 本周已完成
+		// 本周已完成数据
 		List<RecordReview> weekList = recordReviews.stream().filter(review -> Util.str.equals(DetectConstant.RECORD_REVIEW_STATUS_COMPLETE, review.getStatus())
 				&& review.getRecordDate().after(weekBegin) && review.getRecordDate().before(weekEnd)).collect(Collectors.toList());
-		// 本月已完成
+		// 本月已完成数据
 		List<RecordReview> monthList = recordReviews.stream().filter(review -> Util.str.equals(DetectConstant.RECORD_REVIEW_STATUS_COMPLETE, review.getStatus())
 				&& review.getRecordDate().after(monthBegin) && review.getRecordDate().before(monthEnd)).collect(Collectors.toList());
+		//统计（数目）数据Map
 		Map<String, Object> map = new HashMap<>();
 		// 未完成检测数
 		map.put("notDetectCount", notDetectList.size());
@@ -76,7 +83,7 @@ public class WorkbenchController extends BackController<RecordReview>
 		map.put("weekCompleteCount", weekList.size());
 		// 本月已完成数
 		map.put("monthCompleteCount", monthList.size());
-
+		//对应状态详情数据
 		List<ProjectSummary> summaryList = new ArrayList<>();
 		//个状态统计数据
 		if(DetectConstant.RECORD_REVIEW_STATUS_NOT_DETECT.equals(status))
@@ -86,9 +93,13 @@ public class WorkbenchController extends BackController<RecordReview>
 			for(Map.Entry<String, List<RecordReview>> entry : notDetectMap.entrySet())
 			{
 				ProjectSummary projectSummary = new ProjectSummary();
+				//任务登记Id
 				projectSummary.setTaskRegisterId(entry.getKey());
+				//项目名称
 				projectSummary.setProjectName(projectNameMap.getOrDefault(entry.getKey(), ""));
+				//状态
 				projectSummary.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_DETECT);
+				//对应的数据的数量
 				projectSummary.setSummaryCount(entry.getValue().size());
 				summaryList.add(projectSummary);
 			}
@@ -100,9 +111,13 @@ public class WorkbenchController extends BackController<RecordReview>
 			for(Map.Entry<String, List<RecordReview>> entry : notReviewMap.entrySet())
 			{
 				ProjectSummary projectSummary = new ProjectSummary();
+				//任务登记Id
 				projectSummary.setTaskRegisterId(entry.getKey());
+				//项目名称
 				projectSummary.setProjectName(projectNameMap.getOrDefault(entry.getKey(), ""));
+				//对应的数据的数量
 				projectSummary.setSummaryCount(entry.getValue().size());
+				//状态
 				projectSummary.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_REVIEW);
 				summaryList.add(projectSummary);
 			}
@@ -114,10 +129,15 @@ public class WorkbenchController extends BackController<RecordReview>
 			for(Map.Entry<String, List<RecordReview>> entry : weekMap.entrySet())
 			{
 				ProjectSummary projectSummary = new ProjectSummary();
+				//任务登记Id
 				projectSummary.setTaskRegisterId(entry.getKey());
+				//项目名称
 				projectSummary.setProjectName(projectNameMap.getOrDefault(entry.getKey(), ""));
+				//对应的数据的数量
 				projectSummary.setSummaryCount(entry.getValue().size());
+				//状态
 				projectSummary.setStatus(DetectConstant.RECORD_REVIEW_STATUS_WEEK_COMPLETE);
+				//返回这周开始和结束时间方便前端拿到跳转去试验检测工作概览明细列表（getListJson）添加查询条件
 				projectSummary.setRecordDateStart(weekBegin);
 				projectSummary.setRecordDateEnd(weekEnd);
 				summaryList.add(projectSummary);
@@ -130,10 +150,15 @@ public class WorkbenchController extends BackController<RecordReview>
 			for(Map.Entry<String, List<RecordReview>> entry : monthMap.entrySet())
 			{
 				ProjectSummary projectSummary = new ProjectSummary();
+				//任务登记Id
 				projectSummary.setTaskRegisterId(entry.getKey());
+				//项目名称
 				projectSummary.setProjectName(projectNameMap.getOrDefault(entry.getKey(), ""));
+				//对应的数据的数量
 				projectSummary.setSummaryCount(entry.getValue().size());
+				//状态
 				projectSummary.setStatus(DetectConstant.RECORD_REVIEW_STATUS_MONTH_COMPLETE);
+				//返回这月开始和结束时间方便前端拿到跳转去试验检测工作概览明细列表（getListJson）添加查询条件
 				projectSummary.setRecordDateStart(monthBegin);
 				projectSummary.setRecordDateEnd(monthEnd);
 				summaryList.add(projectSummary);
