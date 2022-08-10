@@ -45,8 +45,8 @@ public interface IRecordReviewService extends IBackService<RecordReview>
 	 * @param pageable	分页
 	 * @return org.springframework.data.domain.Page<com.gdctjt.backstage.testdetect.recordreview.RecordReview>
 	 */
-	Page<RecordReview> getListJson(String taskRegisterId, String status, String userId,
-								   String recordDateStart, String recordDateEnd, Pageable pageable);
+	Page<RecordReview> getListJson(String search, String taskRegisterId, String recordCode, String status, String tableName, String userNames,
+								   String recordDateStart, String recordDateEnd, String userId, Pageable pageable);
 
 	/**
 	 * 获取列表

@@ -79,18 +79,34 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 	}
 
 	@Override
-	public Page<RecordReview> getListJson(String taskRegisterId, String status, String userId,
-									   String recordDateStart, String recordDateEnd, Pageable pageable)
+	public Page<RecordReview> getListJson(String search, String taskRegisterId, String recordCode, String status, String tableName, String userNames,
+										  String recordDateStart, String recordDateEnd, String userId, Pageable pageable)
 	{
 		StringBuilder condition = new StringBuilder();
 		//只显示指定任务登记（工程名称）的试验检测数据
 		condition.append("taskRegisterId = '").append(taskRegisterId.trim()).append("' and ");
 		//只显示检测人为用户的数据
 		condition.append("userIds like '%").append(userId.trim()).append("%' and ");
+		//查询条件：记录编号
+		if (Util.blank.isNotBlank(recordCode))
+		{
+			condition.append("recordCode like '%").append(recordCode.trim()).append("%' and ");
+		}
 		//查询条件：状态
 		if (Util.blank.isNotBlank(status))
 		{
-			condition.append("status = '").append(status).append("' and ");
+			List<String> list = StrUtil.split(status, ',');
+			condition.append("status in ('").append(StrUtil.join("','", list)).append("') and ");
+		}
+		//查询条件：表名称
+		if (Util.blank.isNotBlank(tableName))
+		{
+			condition.append("tableName like '%").append(tableName.trim()).append("%' and ");
+		}
+		//查询条件：检测人
+		if (Util.blank.isNotBlank(userNames))
+		{
+			condition.append("userNames like '%").append(userNames.trim()).append("%' and ");
 		}
 		//查询条件：记录日期-起
 		if (Util.blank.isNotBlank(recordDateStart))
@@ -104,7 +120,7 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			String end = recordDateEnd + " 23:59:59";
 			condition.append("recordDate <= '").append(end).append("' and ");
 		}
-		return fuzzySearch("", pageable, condition.toString(), null, null);
+		return fuzzySearch(search, pageable, condition.toString(), null, null);
 	}
 
 	@Override
