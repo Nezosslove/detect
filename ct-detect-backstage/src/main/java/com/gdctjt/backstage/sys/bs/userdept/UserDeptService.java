@@ -50,7 +50,9 @@ public class UserDeptService extends BaseService<UserDept> implements IUserDeptS
 	@Override
 	public void saveOrUpdateByUserIdAndDeptIds(String userId, String deptIds)
 	{
+		//先删除旧数据
 		userDeptRepository.removeByUserId(userId);
+		//保存新数据
 		if(Util.blank.isNotBlank(deptIds))
 		{
 			List<UserDept> userDeptList = new ArrayList<>();

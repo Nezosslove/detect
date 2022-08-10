@@ -160,6 +160,7 @@ public class InstrumentController extends BackController<Instrument>
     @Ignore
     public RestResult getInstrumentList()
     {
+        //形式：名称+编号
         List<String> list = instrumentService.getInstrumentList();
         return toOp(list);
     }

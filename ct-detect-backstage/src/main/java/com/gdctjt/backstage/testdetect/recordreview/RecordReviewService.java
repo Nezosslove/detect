@@ -85,6 +85,7 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		StringBuilder condition = new StringBuilder();
 		//只显示指定任务登记（工程名称）的试验检测数据
 		condition.append("taskRegisterId = '").append(taskRegisterId.trim()).append("' and ");
+		//只显示检测人为用户的数据
 		condition.append("userIds like '%").append(userId.trim()).append("%' and ");
 		//查询条件：状态
 		if (Util.blank.isNotBlank(status))
@@ -424,7 +425,7 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		{
 			condition.append("review like '%").append(review.trim()).append("%' and ");
 		}
-//		//查询条件：状态
+		//查询条件：状态
 		if (Util.blank.isNotBlank(userNames))
 		{
 			List<String> list = StrUtil.split(userNames, ',');

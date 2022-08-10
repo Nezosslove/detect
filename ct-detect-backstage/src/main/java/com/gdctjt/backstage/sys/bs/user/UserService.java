@@ -65,9 +65,13 @@ public class UserService extends BaseService<User> implements IUserService
 	@Override
 	public Page<User> listJson(String search, UserRequest userRequest, String sort, String direction, Pageable pageable)
 	{
+		//生成SQL(因存在多表数据查询故使用此方法)
 		List<String> sqls = generateSQL(search, userRequest, sort, direction);
+		//执行SQL获取结果
 		Page<Object[]> objects = executeSqlForPage(sqls.get(0), sqls.get(1), pageable);
+		//转为相应实体
 		List<User> userList = convertToUser(objects.getContent());
+		//拼接属性
 		processList(userList);
 		return new PageImpl<>(userList, pageable, objects.getTotalElements());
 	}
@@ -81,7 +85,9 @@ public class UserService extends BaseService<User> implements IUserService
 		List<String> roleIdList = userRoleList.stream().map(UserRole::getRoleId).collect(Collectors.toList());
 		//角色Id-名称Map
 		Map<String, String> roleIdAndNameMap = roleService.getRoleIdAndNameMap(roleIdList);
+		//用户-角色列表Map
 		Map<String, List<UserRole>> userRoleListMap = userRoleList.stream().collect(Collectors.groupingBy(UserRole::getUserId));
+		//用户-角色Id列表Map
 		Map<String, List<String>> userIdRoleIdListMap = new HashMap<>();
 		for(Map.Entry<String, List<UserRole>> entry : userRoleListMap.entrySet())
 		{
@@ -93,14 +99,18 @@ public class UserService extends BaseService<User> implements IUserService
 		List<String> deptIdList = userDeptList.stream().map(UserDept::getDeptId).collect(Collectors.toList());
 		//部门Id-名称Map
 		Map<String, String> deptIdAndNameMap = deptService.getDeptIdAndNameMap(deptIdList);
+		//用户-部门列表Map
 		Map<String, List<UserDept>> userDeptListMap = userDeptList.stream().collect(Collectors.groupingBy(UserDept::getUserId));
+		//用户-部门Id列表Map
 		Map<String, List<String>> userIdDeptIdListMap = new HashMap<>();
 		for(Map.Entry<String, List<UserDept>> entry : userDeptListMap.entrySet())
 		{
 			userIdDeptIdListMap.put(entry.getKey(), entry.getValue().stream().map(UserDept::getDeptId).collect(Collectors.toList()));
 		}
+		//循环处理每一个用户，拼接上相应的角色名和部门名
 		for(User user : list)
 		{
+			//设置用户角色名
 			List<String> roleIds = userIdRoleIdListMap.get(user.getId());
 			if(Util.blank.isNotBlank(roleIds))
 			{
@@ -114,6 +124,7 @@ public class UserService extends BaseService<User> implements IUserService
 				}
 				user.setRoleNames(roleNames.stream().collect(Collectors.joining(",")));
 			}
+			//设置用户部门名
 			List<String> deptIds = userIdDeptIdListMap.get(user.getId());
 			if(Util.blank.isNotBlank(deptIds))
 			{

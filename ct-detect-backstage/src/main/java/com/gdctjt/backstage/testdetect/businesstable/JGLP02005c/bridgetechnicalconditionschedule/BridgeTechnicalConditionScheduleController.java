@@ -59,6 +59,7 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 		{
 			bridgeTechnicalConditionSchedule.setDeptName(companyInfo.getCompanyName());
 		}
+		//设置表编号
 		String tableCodes = commonService.getTableCodes(CulvertTechnicalStatus.class.getSimpleName());
 		if(Util.blank.isNotBlank(tableCodes))
 		{
@@ -72,8 +73,6 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 			bridgeTechnicalConditionSchedule.setDetectUserIds(recordReview.getUserIds());
 			bridgeTechnicalConditionSchedule.setDetectUserNames(recordReview.getUserNames());
 		}
-
-
 		RecordUserVO recordUserVO = recordService.getDefaultData();
 		ReviewUserVO reviewUserVO = reviewService.getDefaultData();
 		Map<String, Object> extMap = new HashMap<>();

@@ -139,16 +139,17 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
 	public Page<TaskRegister> listJson(String projectName, String trustDept, String trustDate, Pageable pageable)
 	{
 		StringBuilder condition = new StringBuilder();
+		//查询条件：工程名称
 		if (StrUtil.isNotBlank(projectName))
 		{
 			condition.append("projectName like '%").append(projectName.trim()).append("%' and ");
 		}
-
+		//查询条件：委托单位
 		if (StrUtil.isNotBlank(trustDept))
 		{
 			condition.append("trustDept like '%").append(trustDept.trim()).append("%' and ");
 		}
-
+		//查询条件：委托日期
 		if (ObjectUtil.isNotNull(trustDate))
 		{
 			condition.append("trustDate = '").append(trustDate).append("' and ");

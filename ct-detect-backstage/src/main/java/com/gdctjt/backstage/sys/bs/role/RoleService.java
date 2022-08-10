@@ -113,8 +113,11 @@ public class RoleService extends BaseService<Role> implements IRoleService
 	@Override
 	public Page<Role> listJson(String search, String name, String createBy, String sort, String direction, Pageable pageable)
 	{
+		//生成SQL（因要支持中文排序故使用此方法）
 		List<String> sqls = generateSQL(search, name, createBy, sort, direction);
+		//执行SQL获取结果
 		Page<Object[]> objects = executeSqlForPage(sqls.get(0), sqls.get(1), pageable);
+		//转为相应实体
 		List<Role> resultList = convertToRole(objects.getContent());
 		return new PageImpl<>(resultList, pageable, objects.getTotalElements());
 	}
@@ -180,6 +183,7 @@ public class RoleService extends BaseService<Role> implements IRoleService
 			}
 			else
 			{
+				//驼峰转下划线
 				String sortStr = Util.str.toUnderlineCase(sort);
 				condition.append(sortStr);
 			}

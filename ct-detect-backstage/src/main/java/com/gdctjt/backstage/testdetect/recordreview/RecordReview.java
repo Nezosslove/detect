@@ -103,7 +103,7 @@ public class RecordReview extends BackEntity
 	private String review;
 
 	@Transient
-	@ApiModelProperty("对应的实体表Id")
+	@ApiModelProperty("对应的业务表表实体Id")
 	private String tableRealId;
 
 	public ZtreeEntity toZtree()
