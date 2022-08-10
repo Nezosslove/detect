@@ -158,13 +158,16 @@ public class RecordReviewController extends BackController<RecordReview>
 
 	@GetMapping(value = "/getListJson")
 	@ApiOperation(value = "工作概览明细列表")
-	@ApiImplicitParams({
+	@ApiImplicitParams({@ApiImplicitParam(name = "search", value = "模糊查询"),
 			@ApiImplicitParam(name = "taskRegisterId", value = "任务登记id"),
+			@ApiImplicitParam(name = "recordCode", value = "记录编号"),
 			@ApiImplicitParam(name = "status", value = "状态"),
+			@ApiImplicitParam(name = "tableName", value = "表名称"),
+			@ApiImplicitParam(name = "userNames", value = "检测人"),
 			@ApiImplicitParam(name = "recordDateStart", value = "记录日期-起"),
 			@ApiImplicitParam(name = "recordDateEnd", value = "记录日期-止")})
-	public RestPageResult getListJson(String taskRegisterId, String status, String recordDateStart,
-									  String recordDateEnd, GridPageInfo gridPageInfo)
+	public RestPageResult getListJson(String search, String taskRegisterId, String recordCode, String status, String tableName, String userNames,
+									  String recordDateStart, String recordDateEnd, GridPageInfo gridPageInfo)
 	{
 		if(Util.blank.isBlank(gridPageInfo.getSort()))
 		{
@@ -172,7 +175,7 @@ public class RecordReviewController extends BackController<RecordReview>
 			gridPageInfo.setDirection(Constant.sortDirection.DESC);
 		}
 		//只显示检测人为用户的数据
-		Page<RecordReview> page = recordReviewService.getListJson(taskRegisterId, status, getUserId(), recordDateStart, recordDateEnd, buildPageRequest(gridPageInfo));
+		Page<RecordReview> page = recordReviewService.getListJson(search, taskRegisterId, recordCode, status, tableName, userNames, recordDateStart, recordDateEnd, getUserId(), buildPageRequest(gridPageInfo));
 		return toList(page);
 	}
 
