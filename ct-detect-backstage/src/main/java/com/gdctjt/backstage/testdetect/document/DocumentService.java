@@ -41,7 +41,7 @@ public class DocumentService extends BackService<Document> implements IDocumentS
 	}
 
 	@Override
-	public List<Document> findByModular(String modular)
+	public Document findByModular(String modular)
 	{
 		return this.documentRepository.findByModularAndDelFlag(modular,Constant.entity.YES);
 	}

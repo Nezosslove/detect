@@ -1,6 +1,9 @@
 package com.gdctjt.backstage.testdetect.course;
 
+import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.testdetect.document.Document;
+import com.gdctjt.backstage.testdetect.document.IDocumentService;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
 import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.constants.Constant;
@@ -36,6 +39,7 @@ public class CourseController extends BackController<Course>
 {
     private final IRecordReviewService recordReviewService;
     private final ICourseService courseService;
+    private final IDocumentService documentService;
 
     @GetMapping(value = "/getTree")
     @ApiOperation(value = "获取树")
@@ -51,12 +55,21 @@ public class CourseController extends BackController<Course>
     @Ignore
     public RestPageResult listJson(String search, String recordChartConfigId, GridPageInfo gridPageInfo)
     {
+
         if(Util.blank.isBlank(gridPageInfo.getSort()))
         {
             gridPageInfo.setSort("createDate");
             gridPageInfo.setDirection(Constant.sortDirection.DESC);
         }
         Page<Course> page = courseService.listJson(search, recordChartConfigId, buildPageRequest(gridPageInfo));
+        for(Course course:page.getContent())
+        {
+            if(Util.blank.isBlank(course.getCoverSessionId()))
+            {
+                Document document =  documentService.findByModular(DetectConstant.DOCUMENT_MODULAR_JCMRFM);
+                course.setCoverSessionId(document.getSessionId());
+            }
+        }
         return toList(page);
     }
 
