@@ -65,7 +65,12 @@ public class DocumentController extends BackController<Document>
 	public RestResult listJsonByModular(String modular)
 	{
 		List<Document> documentList = documentService.findByModular(modular);
-		return toList(documentList);
+		Document document = new Document();
+		if(Util.blank.isNotBlank(documentList))
+		{
+			document = documentList.get(0);
+		}
+		return toAddEdit(document);
 	}
 
 	@GetMapping(value = "/add")
