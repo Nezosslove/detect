@@ -2,7 +2,7 @@ package com.gdctjt.backstage.testdetect.originalrecordexport;
 
 import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.service.BackService;
-import com.gdctjt.backstage.testdetect.taskregister.TaskRegister;
+import com.gdctjt.backstage.testdetect.projectregister.ProjectRegister;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -32,19 +32,19 @@ public class OriginalRecordExportService extends BackService<OriginalRecordExpor
 	}
 
 	@Override
-	public OriginalRecordExport saveByTaskRegister(TaskRegister taskRegister)
+	public OriginalRecordExport saveByProjectRegister(ProjectRegister projectRegister)
 	{
 		OriginalRecordExport originalRecordExport = new OriginalRecordExport();
-		if(Util.blank.isBlank(taskRegister))
+		if(Util.blank.isBlank(projectRegister))
 		{
 			return originalRecordExport;
 		}
-		originalRecordExport.setTaskRegisterId(taskRegister.getId());
-		originalRecordExport.setProjectName(taskRegister.getProjectName());
-		originalRecordExport.setTrustDept(taskRegister.getTrustDept());
-		originalRecordExport.setTrustDate(taskRegister.getTrustDate());
-		originalRecordExport.setCreateBy(taskRegister.getCreateBy());
-		originalRecordExport.setCreateDate(taskRegister.getCreateDate());
+		originalRecordExport.setTaskRegisterId(projectRegister.getId());
+		originalRecordExport.setProjectName(projectRegister.getProjectName());
+		originalRecordExport.setTrustDept(projectRegister.getTrustDept());
+		originalRecordExport.setTrustDate(projectRegister.getTrustDate());
+		originalRecordExport.setCreateBy(projectRegister.getCreateBy());
+		originalRecordExport.setCreateDate(projectRegister.getCreateDate());
 		originalRecordExport = this.saveOrUpdate(originalRecordExport);
 		return originalRecordExport;
 	}

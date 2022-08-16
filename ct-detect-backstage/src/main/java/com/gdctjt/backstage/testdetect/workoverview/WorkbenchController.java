@@ -4,8 +4,8 @@ import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
 import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
-import com.gdctjt.backstage.testdetect.taskregister.ITaskRegisterService;
-import com.gdctjt.backstage.testdetect.taskregister.TaskRegister;
+import com.gdctjt.backstage.testdetect.projectregister.IProjectRegisterService;
+import com.gdctjt.backstage.testdetect.projectregister.ProjectRegister;
 import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
@@ -34,7 +34,7 @@ import java.util.stream.Collectors;
 public class WorkbenchController extends BackController<RecordReview>
 {
 	private final IRecordReviewService recordReviewService;
-	private final ITaskRegisterService taskRegisterService;
+	private final IProjectRegisterService taskRegisterService;
 
 	/**
 	 * @author zhangke
@@ -62,7 +62,7 @@ public class WorkbenchController extends BackController<RecordReview>
 		//试验检测对应的任务登记Id
 		List<String> ids = recordReviews.stream().map(RecordReview::getTaskRegisterId).collect(Collectors.toList());
 		//任务登记Id和工程名称Map
-		Map<String, String> projectNameMap = taskRegisterService.findByIds(ids).stream().collect(Collectors.toMap(TaskRegister::getId, TaskRegister::getProjectName));
+		Map<String, String> projectNameMap = taskRegisterService.findByIds(ids).stream().collect(Collectors.toMap(ProjectRegister::getId, ProjectRegister::getProjectName));
 		// 未完成检测数据
 		List<RecordReview> notDetectList = recordReviews.stream().filter(review -> Util.str.equals(DetectConstant.RECORD_REVIEW_STATUS_NOT_DETECT, review.getStatus())).collect(Collectors.toList());
 		// 未完成复核数据

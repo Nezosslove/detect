@@ -1,7 +1,7 @@
 package com.gdctjt.backstage.testdetect.originalrecordexport;
 
 import com.gdctjt.backstage.core.service.IBackService;
-import com.gdctjt.backstage.testdetect.taskregister.TaskRegister;
+import com.gdctjt.backstage.testdetect.projectregister.ProjectRegister;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -27,9 +27,9 @@ public interface IOriginalRecordExportService extends IBackService<OriginalRecor
 	 * 根据任务登记同步保存
 	 * @author linjianhui
 	 * @date 2022/6/9 15:03
-	 * @param taskRegister 任务登记实体
+	 * @param projectRegister 任务登记实体
 	 */
-	OriginalRecordExport saveByTaskRegister(TaskRegister taskRegister);
+	OriginalRecordExport saveByProjectRegister(ProjectRegister projectRegister);
 
 	/**
 	 * 列表

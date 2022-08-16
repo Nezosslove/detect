@@ -129,4 +129,13 @@ public interface IRecordReviewService extends IBackService<RecordReview>
 	 * @return void
 	 */
 	void updateInstrumentCode(String id, String instrumentCode);
+
+	/**
+	 * 是否存在任务登记Id列表对应的试验检测
+	 * @author houxiaohui
+	 * @date 2022/8/16 14:07
+	 * @param taskRegisterIdList
+	 * @return boolean
+	 */
+	boolean isExistRecordReview(List<String> taskRegisterIdList);
 }

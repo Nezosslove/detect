@@ -1,4 +1,4 @@
-package com.gdctjt.backstage.testdetect.taskregisterdept;
+package com.gdctjt.backstage.testdetect.projectregisterdept;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.gdctjt.core.model.BaseEntity;
@@ -20,18 +20,18 @@ import javax.persistence.Table;
  */
 @Entity
 @Data
-@ApiModel(value = "任务登记所属机构")
-@Table(name = "bs_task_register_dept")
+@ApiModel(value = "项目登记所属机构")
+@Table(name = "bs_project_register_dept")
 @EqualsAndHashCode(callSuper = true)
 @JsonIgnoreProperties(value = {"hibernateLazyInitializer","handler"})
-@SQLDelete(sql = "update bs_task_register_dept set del_flag= '0' where id=?")
-@SQLDeleteAll(sql = "update bs_task_register_dept set del_flag= '0' where id=?")
+@SQLDelete(sql = "update bs_project_register_dept set del_flag= '0' where id=?")
+@SQLDeleteAll(sql = "update bs_project_register_dept set del_flag= '0' where id=?")
 @Where(clause = "del_flag='1' ")
-public class TaskRegisterDept extends BaseEntity
+public class ProjectRegisterDept extends BaseEntity
 {
-    @ApiModelProperty(value="任务登记Id")
-    @Column(columnDefinition = ("varchar(64) COMMENT '任务登记Id'"))
-    private String taskRegisterId;
+    @ApiModelProperty(value="项目登记Id")
+    @Column(columnDefinition = ("varchar(64) COMMENT '项目登记Id'"))
+    private String projectRegisterId;
 
     @ApiModelProperty(value="所属机构Id")
     @Column(columnDefinition = ("varchar(64) COMMENT '所属机构Id'"))

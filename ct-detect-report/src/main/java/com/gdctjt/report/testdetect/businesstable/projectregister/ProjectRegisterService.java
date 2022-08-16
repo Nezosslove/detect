@@ -1,4 +1,4 @@
-package com.gdctjt.report.testdetect.businesstable.taskregister;
+package com.gdctjt.report.testdetect.businesstable.projectregister;
 
 import com.gdctjt.core.service.BaseService;
 import lombok.RequiredArgsConstructor;
@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 @Service
 @Slf4j
 @RequiredArgsConstructor
-public class TaskRegisterService extends BaseService<TaskRegister> implements ITaskRegisterService
+public class ProjectRegisterService extends BaseService<ProjectRegister> implements IProjectRegisterService
 {
 
 }
