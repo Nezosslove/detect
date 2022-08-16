@@ -62,11 +62,11 @@ public class CourseController extends BackController<Course>
             gridPageInfo.setDirection(Constant.sortDirection.DESC);
         }
         Page<Course> page = courseService.listJson(search, recordChartConfigId, buildPageRequest(gridPageInfo));
+        Document document =  documentService.findByModular(DetectConstant.DOCUMENT_MODULAR_JCMRFM);
         for(Course course:page.getContent())
         {
             if(Util.blank.isBlank(course.getCoverSessionId()))
             {
-                Document document =  documentService.findByModular(DetectConstant.DOCUMENT_MODULAR_JCMRFM);
                 course.setCoverSessionId(document.getSessionId());
             }
         }
