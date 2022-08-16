@@ -1,0 +1,84 @@
+package com.gdctjt.backstage.testdetect.businesstable.detectuser;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.gdctjt.core.annotation.FieldMetadataAnno;
+import com.gdctjt.core.annotation.TableMetadataAnno;
+import com.gdctjt.core.model.BackEntity;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.SQLDeleteAll;
+import org.hibernate.annotations.Where;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Table;
+import javax.validation.constraints.NotBlank;
+
+/**
+ * 复核人员记录实体
+ * @author zhangke
+ * @date 2022/4/1 14:08
+ */
+@Entity
+@Data
+@ApiModel
+@Table(name = "bs_detect_user")
+@EqualsAndHashCode(callSuper = true)
+@JsonIgnoreProperties(value = {"hibernateLazyInitializer","handler"})
+@JsonInclude
+@SQLDelete(sql = "update bs_detect_user set del_flag= '0' where id=?")
+@SQLDeleteAll(sql = "update bs_detect_user set del_flag= '0' where id=?")
+@Where(clause = "del_flag='1' ")
+@TableMetadataAnno(code = "DetectUser", name = "检测人签名表")
+public class DetectUser extends BackEntity
+{
+	@NotBlank
+	@ApiModelProperty(value="业务数据id，即各表保存后的Id")
+	@Column(columnDefinition = ("varchar(64) COMMENT '业务数据id'"))
+	private String busKey;
+
+	@ApiModelProperty(value="试验检测实体id")
+	@Column(columnDefinition = ("varchar(64) COMMENT '试验检测实体id'"))
+	private String recordReviewId;
+
+	@NotBlank
+	@ApiModelProperty(value="用户id")
+	@Column(columnDefinition = ("varchar(255) COMMENT '用户id'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"用户id"})
+	private String userId;
+
+	@ApiModelProperty(value="用户名称")
+	@Column(columnDefinition = ("varchar(255) COMMENT '用户名称'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"用户名称"})
+	private String userName;
+
+	@NotBlank
+	@ApiModelProperty(value = "当前位置")
+	@Column(columnDefinition = ("varchar(500)  COMMENT '当前位置'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"当前位置"})
+	private String currentPlace;
+
+	@ApiModelProperty(value = "当前位置经纬度")
+	@Column(columnDefinition = ("varchar(255) COMMENT '当前位置经纬度'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"当前位置经纬度"})
+	public String currentPlaceLngLat;
+
+	@NotBlank
+	@ApiModelProperty(value="签名sessionId")
+	@Column(columnDefinition = ("varchar(64) COMMENT '签名sessionId'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"签名sessionId"})
+	private String signSessionId;
+
+	@NotBlank
+	@ApiModelProperty(value = "自拍照sessionId")
+	@Column(columnDefinition = ("varchar(64) COMMENT '自拍照sessionId'"))
+	@FieldMetadataAnno(keys = {"字段名称"}, values = {"自拍照sessionId"})
+	private String imgSessionId;
+
+	//类型
+	public static final String TYPE = "ReviewUser";
+}
