@@ -1,8 +1,10 @@
 package com.gdctjt.backstage.testdetect.taskregister;
 
 import com.gdctjt.backstage.core.controller.BackController;
-import com.gdctjt.backstage.testdetect.projectregister.ProjectRegister;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
+import com.gdctjt.core.constants.Constant;
+import com.gdctjt.core.model.GridPageInfo;
+import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.Api;
@@ -10,13 +12,13 @@ import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
 
 /**
  * @author houxiaohui
@@ -31,6 +33,19 @@ public class TaskRegisterController extends BackController<TaskRegister>
 {
     private final ITaskRegisterService taskRegisterService;
     private final IRecordReviewService recordReviewService;
+
+    @GetMapping(value = "/listJson")
+    @ApiOperation(value = "列表")
+    public RestPageResult listJson(String search, String projectRegisterId, GridPageInfo gridPageInfo)
+    {
+        if(Util.blank.isBlank(gridPageInfo.getSort()))
+        {
+            gridPageInfo.setSort("createDate");
+            gridPageInfo.setDirection(Constant.sortDirection.DESC);
+        }
+        Page<TaskRegister> page = taskRegisterService.listJson(search, projectRegisterId, buildPageRequest(gridPageInfo));
+        return toList(page);
+    }
 
     @GetMapping(value = "/add")
     @ApiOperation(value = "新增")

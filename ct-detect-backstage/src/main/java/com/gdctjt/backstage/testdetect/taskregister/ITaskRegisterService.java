@@ -1,6 +1,8 @@
 package com.gdctjt.backstage.testdetect.taskregister;
 
 import com.gdctjt.backstage.core.service.IBackService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 
@@ -18,4 +20,15 @@ public interface ITaskRegisterService extends IBackService<TaskRegister>
      * @return boolean
      */
     boolean isExistTaskRegister(List<String> projectRegisterIdList);
+
+    /**
+     * 列表
+     * @author houxiaohui
+     * @date 2022/8/16 14:32
+     * @param search	搜索词
+     * @param projectRegisterId 项目登记Id
+     * @param pageable	分页信息
+     * @return org.springframework.data.domain.Page<com.gdctjt.backstage.testdetect.taskregister.TaskRegister>
+     */
+    Page<TaskRegister> listJson(String search, String projectRegisterId, Pageable pageable);
 }
