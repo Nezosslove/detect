@@ -64,12 +64,7 @@ public class DocumentController extends BackController<Document>
 	@ApiImplicitParams({@ApiImplicitParam(name = "modular", value = "模块")})
 	public RestResult listJsonByModular(String modular)
 	{
-		List<Document> documentList = documentService.findByModular(modular);
-		Document document = new Document();
-		if(Util.blank.isNotBlank(documentList))
-		{
-			document = documentList.get(0);
-		}
+		Document document = documentService.findByModular(modular);
 		return toAddEdit(document);
 	}
 
