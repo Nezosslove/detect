@@ -1,4 +1,4 @@
-package com.gdctjt.report.testdetect.businesstable.taskregister;
+package com.gdctjt.report.testdetect.businesstable.projectregister;
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -27,13 +27,13 @@ import java.util.Date;
 @Entity
 @Data
 @ApiModel
-@Table(name = "bs_task_register")
+@Table(name = "bs_project_register")
 @EqualsAndHashCode(callSuper = true)
 @JsonIgnoreProperties(value = {"hibernateLazyInitializer","handler"})
-@SQLDelete(sql = "update bs_task_register set del_flag= '0' where id=?")
-@SQLDeleteAll(sql = "update bs_task_register set del_flag= '0' where id=?")
+@SQLDelete(sql = "update bs_project_register set del_flag= '0' where id=?")
+@SQLDeleteAll(sql = "update bs_project_register set del_flag= '0' where id=?")
 @Where(clause = "del_flag='1' ")
-public class TaskRegister extends BaseEntity
+public class ProjectRegister extends BaseEntity
 {
 
 	@JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
@@ -56,6 +56,6 @@ public class TaskRegister extends BaseEntity
 
 	@ApiModelProperty(value = "所属机构名称")
 	@Transient
-	@SearchField(mappingField = "id", tableName = "TaskRegisterDept", searchField = "deptName", resultField = "taskRegisterId")
+	@SearchField(mappingField = "id", tableName = "ProjectRegisterDept", searchField = "deptName", resultField = "ProjectRegisterId")
 	private String deptNames;
 }
