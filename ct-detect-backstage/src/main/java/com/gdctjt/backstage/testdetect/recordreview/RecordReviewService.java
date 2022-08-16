@@ -472,4 +472,10 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			recordReviewRepository.updateInstrumentCode(id, instrumentCode);
 		}
 	}
+
+	@Override
+	public boolean isExistRecordReview(List<String> taskRegisterIdList)
+	{
+		return Util.blank.isNotBlank(recordReviewRepository.findByTaskRegisterIdIn(taskRegisterIdList));
+	}
 }

@@ -1,10 +1,7 @@
 package com.gdctjt.backstage.testdetect.taskregister;
 
-import com.alibaba.fastjson.annotation.JSONField;
-import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.gdctjt.backstage.core.entity.BackEntity;
-import com.gdctjt.core.annotation.SearchField;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -16,13 +13,10 @@ import org.hibernate.annotations.Where;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
-import javax.persistence.Transient;
-import java.util.Date;
 
 /**
- * app任务登记实体
- * @author zhangke
- * @date 2022/4/1 14:08
+ * @author houxiaohui
+ * @date 2022/8/16 12:03
  */
 @Entity
 @Data
@@ -35,27 +29,15 @@ import java.util.Date;
 @Where(clause = "del_flag='1' ")
 public class TaskRegister extends BackEntity
 {
+    @ApiModelProperty(value="项目登记Id")
+    @Column(columnDefinition = ("varchar(64) COMMENT '项目登记Id'"))
+    private String projectRegisterId;
 
-	@JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
-	@JSONField(format="yyyy-MM-dd")
-	@Column(columnDefinition = ("datetime COMMENT '委托日期'"))
-	@ApiModelProperty(value="委托日期")
-	public Date trustDate;
+    @ApiModelProperty(value="项目登记的工程名称")
+    @Column(columnDefinition = ("varchar(255) COMMENT '工程名称'"))
+    private String projectName;
 
-	@ApiModelProperty(value="工程名称")
-	@Column(columnDefinition = ("varchar(255) COMMENT '工程名称'"))
-	private String projectName;
-
-	@ApiModelProperty(value="委托单位")
-	@Column(columnDefinition = ("varchar(255) COMMENT '委托单位'"))
-	private String trustDept;
-
-	@ApiModelProperty(value = "所属机构ids")
-	@Transient
-	private String deptIds;
-
-	@ApiModelProperty(value = "所属机构名称")
-	@Transient
-	@SearchField(mappingField = "id", tableName = "TaskRegisterDept", searchField = "deptName", resultField = "taskRegisterId")
-	private String deptNames;
+    @ApiModelProperty(value="任务名称")
+    @Column(columnDefinition = ("varchar(255) COMMENT '任务名称'"))
+    private String taskName;
 }
