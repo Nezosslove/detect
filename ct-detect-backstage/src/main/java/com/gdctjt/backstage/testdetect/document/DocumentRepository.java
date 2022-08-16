@@ -20,5 +20,5 @@ public interface DocumentRepository extends IBaseRepository<Document, String>
 	 * @date 2022/6/29 09:29
 	 * @param modular	模块
 	 */
-	List<Document> findByModularAndDelFlag(String modular,String delFlag);
+	Document findByModularAndDelFlag(String modular,String delFlag);
 }

@@ -31,9 +31,9 @@ public interface IDocumentService extends IBackService<Document>
 	 * @author zhangke
 	 * @date 2022/4/1 14:35
 	 * @param modular 模块
-	 * @return Page<TaskRegister>
+	 * @return Page<Document>
 	 */
-	List<Document> findByModular(String modular);
+	Document findByModular(String modular);
 
 
 }

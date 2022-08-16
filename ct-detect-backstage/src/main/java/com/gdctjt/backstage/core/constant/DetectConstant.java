@@ -30,4 +30,9 @@ public interface DetectConstant
 	 * 记录与复核状态：本月已完成
 	 */
 	String RECORD_REVIEW_STATUS_MONTH_COMPLETE = "本月已完成";
+
+	/**
+	 * 教程默认封面
+	 */
+	String DOCUMENT_MODULAR_JCMRFM = "教程默认封面";
 }
