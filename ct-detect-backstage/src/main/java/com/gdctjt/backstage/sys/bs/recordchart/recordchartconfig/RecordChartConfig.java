@@ -55,6 +55,11 @@ public class RecordChartConfig extends BackEntity
 	@ApiModelProperty(value="模板")
 	private String template;
 
+	@NotBlank(message = "是否离线不能为空")
+	@ApiModelProperty(value="是否离线")
+	@Column(columnDefinition = ("varchar(10) COMMENT '是否离线'"))
+	private String isOffline;
+
 	@Transient
 	@ApiModelProperty(value="表编号idList")
 	private List<String> tableCodeList;
@@ -72,6 +77,7 @@ public class RecordChartConfig extends BackEntity
 		ZtreeEntity ztree = new ZtreeEntity();
 		ztree.setId(getId());
 		ztree.setCode(getTemplate());
+		ztree.setFlag(getIsOffline());
 		return ztree;
 	}
 }

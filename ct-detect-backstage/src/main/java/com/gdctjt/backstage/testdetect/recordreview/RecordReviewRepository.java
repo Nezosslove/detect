@@ -82,4 +82,13 @@ public interface RecordReviewRepository extends IBaseRepository<RecordReview, St
 	@Query(value = "UPDATE bs_record_review SET instrument_code = :instrumentCode WHERE id = :id AND del_flag = '1'", nativeQuery = true)
 	@Modifying
 	void updateInstrumentCode(@Param("id") String id, @Param("instrumentCode") String instrumentCode);
+
+	/**
+	 * 查找任务登记Id列表对应的试验检测
+	 * @author houxiaohui
+	 * @date 2022/8/16 14:09
+	 * @param taskRegisterIdList	任务登记Id列表
+	 * @return java.util.List<com.gdctjt.backstage.testdetect.recordreview.RecordReview>
+	 */
+	List<RecordReview> findByTaskRegisterIdIn(List<String> taskRegisterIdList);
 }

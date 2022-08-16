@@ -87,6 +87,10 @@ public class CourseController extends BackController<Course>
     @ApiOperation(value = "保存")
     public RestResult save(@Validated @RequestBody Course course)
     {
+        if(Util.blank.isBlank(course.getCoverSessionId()))
+        {
+
+        }
         courseService.saveOrUpdate(course);
         return toOpSuccess();
     }

@@ -140,7 +140,9 @@ public class RecordChartConfigController extends BackController<RecordChartConfi
 	public RestResult<?> add()
 	{
 		RecordChartConfig recordChartConfig = new RecordChartConfig();
-		return toAddEdit(recordChartConfig);
+		Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
+		fieldNameAndDictValueMap.put("isOffline", "isOffline");
+		return toAddEdit(recordChartConfig, fieldNameAndDictValueMap);
 	}
 
 	@PostMapping(value = "save")
@@ -170,7 +172,9 @@ public class RecordChartConfigController extends BackController<RecordChartConfi
 			List<String> tableCodeStrList = tableCodeList.stream().map(TableCode::getTableCode).collect(Collectors.toList());
 			chartConfig.setTableCodeList(tableCodeStrList);
 		}
-		return toAddEdit(chartConfig);
+		Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
+		fieldNameAndDictValueMap.put("isOffline", "isOffline");
+		return toAddEdit(chartConfig, fieldNameAndDictValueMap);
 	}
 
 	@GetMapping(value = "show")
@@ -189,7 +193,9 @@ public class RecordChartConfigController extends BackController<RecordChartConfi
 			List<String> tableCodeStrList = tableCodeList.stream().map(TableCode::getTableCode).collect(Collectors.toList());
 			chartConfig.setTableCodeList(tableCodeStrList);
 		}
-		return toShow(chartConfig);
+		Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
+		fieldNameAndDictValueMap.put("isOffline", "isOffline");
+		return toShow(chartConfig, fieldNameAndDictValueMap);
 	}
 
 	@PostMapping(value = "remove")
