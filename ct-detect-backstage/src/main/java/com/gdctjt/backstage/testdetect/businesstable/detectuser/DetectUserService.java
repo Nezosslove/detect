@@ -28,12 +28,13 @@ public class DetectUserService extends BackService<DetectUser> implements IDetec
 	public DetectUserVO getByBusKey(String busKey)
 	{
 		DetectUserVO detectUserVO = new DetectUserVO();
-		DetectUser detectUser = detectUserRepository.findTopByBusKey(busKey);
-		if(Util.blank.isBlank(detectUser))
+		DetectUser detectUser = new DetectUser();
+		List<DetectUser> detectUserList = detectUserRepository.findTopByBusKey(busKey);
+		if(Util.blank.isNotBlank(detectUserList))
 		{
-			detectUser = new DetectUser();
+			detectUser = detectUserList.get(0);
 		}
-		detectUserVO.setDetectUser(detectUser);
+		detectUserVO.setDetectUserList(detectUserList);
 		List<String> reviseFieldNames = new ArrayList<>();
 		if(Util.blank.isNotBlank(detectUser.getId()))
 		{
@@ -44,7 +45,7 @@ public class DetectUserService extends BackService<DetectUser> implements IDetec
 	}
 
 	@Override
-	public DetectUser getByRecordReviewId(String recordReviewId)
+	public List<DetectUser> getByRecordReviewId(String recordReviewId)
 	{
 		return detectUserRepository.findTopByRecordReviewId(recordReviewId);
 	}
@@ -53,7 +54,7 @@ public class DetectUserService extends BackService<DetectUser> implements IDetec
 	public DetectUserVO getDefaultData()
 	{
 		DetectUserVO detectUserVO = new DetectUserVO();
-		detectUserVO.setDetectUser(new DetectUser());
+		detectUserVO.setDetectUserList(new ArrayList<>());
 		detectUserVO.setReviseFieldNames(new ArrayList<>());
 		return detectUserVO;
 	}

@@ -4,6 +4,7 @@ import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.gdctjt.backstage.core.entity.BackEntity;
+import com.gdctjt.backstage.testdetect.taskregister.TaskRegister;
 import com.gdctjt.core.annotation.SearchField;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
@@ -18,6 +19,7 @@ import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.persistence.Transient;
 import java.util.Date;
+import java.util.List;
 
 /**
  * app项目登记实体
@@ -58,4 +60,8 @@ public class ProjectRegister extends BackEntity
 	@Transient
 	@SearchField(mappingField = "id", tableName = "ProjectRegisterDept", searchField = "deptName", resultField = "ProjectRegisterId")
 	private String deptNames;
+
+	@ApiModelProperty(value = "任务列表")
+	@Transient
+	private List<TaskRegister> taskRegisterList;
 }

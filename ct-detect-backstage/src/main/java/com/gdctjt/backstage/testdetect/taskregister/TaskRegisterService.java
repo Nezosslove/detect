@@ -36,4 +36,10 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
         Page<TaskRegister> page = fuzzySearch(search, pageable, condition.toString(), null, null);
         return page;
     }
+
+    @Override
+    public List<TaskRegister> findByProjectRegisterId(String projectRegisterId)
+    {
+        return taskRegisterRepository.findByProjectRegisterId(projectRegisterId);
+    }
 }
