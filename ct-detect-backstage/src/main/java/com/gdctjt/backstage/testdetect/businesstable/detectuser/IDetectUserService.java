@@ -4,6 +4,8 @@ import com.gdctjt.backstage.core.service.IBackService;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUserVO;
 
+import java.util.List;
+
 /**
  * 记录人员签名 service
  * @author zhangke 
@@ -28,7 +30,7 @@ public interface IDetectUserService extends IBackService<DetectUser>
 	 * @param recordReviewId	试验检测Id
 	 * @return com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser
 	 */
-	DetectUser getByRecordReviewId(String recordReviewId);
+	List<DetectUser> getByRecordReviewId(String recordReviewId);
 
 	/**
 	 * 获取空数据（用于前端不报错）

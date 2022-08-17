@@ -13,6 +13,7 @@ import org.hibernate.annotations.Where;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 import javax.validation.constraints.NotBlank;
 
 /**
@@ -42,4 +43,8 @@ public class TaskRegister extends BackEntity
     @ApiModelProperty(value="任务名称")
     @Column(columnDefinition = ("varchar(255) COMMENT '任务名称'"))
     private String taskName;
+
+    @ApiModelProperty(value = "任务数量")
+    @Transient
+    private Integer taskRegisterNum;
 }

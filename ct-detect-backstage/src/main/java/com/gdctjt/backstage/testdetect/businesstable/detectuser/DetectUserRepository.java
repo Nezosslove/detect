@@ -4,6 +4,8 @@ import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
 import com.gdctjt.core.repository.IBaseRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 /**
  * @author zhangke
  * @date 2022/4/1 14:26
@@ -18,7 +20,7 @@ public interface DetectUserRepository extends IBaseRepository<DetectUser, String
 	 * @param busKey 业务id
 	 * @return RecordUser
 	 */
-	DetectUser findTopByBusKey(String busKey);
+	List<DetectUser> findTopByBusKey(String busKey);
 
 	/**
 	 * 获取记录人信息
@@ -27,5 +29,5 @@ public interface DetectUserRepository extends IBaseRepository<DetectUser, String
 	 * @param recordReviewId 试验检测Id
 	 * @return com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser
 	 */
-	DetectUser findTopByRecordReviewId(String recordReviewId);
+	List<DetectUser> findTopByRecordReviewId(String recordReviewId);
 }
