@@ -177,18 +177,15 @@ public class WorkbenchController extends BackController<RecordReview>
 			}
 		}
 		List<String>  typeList = new ArrayList<>();
-		if(Util.blank.isBlank(type))
+		if(recordReviewReviewsNot.size() != 0||weekListReview.size()!= 0||monthListReview.size()!= 0)
 		{
-			if(recordReviewReviewsNot.size() != 0||weekListReview.size()!= 0||monthListReview.size()!= 0)
+			typeList.add(DetectConstant.RECORD_REVIEW_TYPE_REVIEW);
+			if(recordReviewDetectsNot.size() != 0||weekListDetect.size()!= 0||monthListDetect.size()!= 0)
 			{
-				typeList.add(DetectConstant.RECORD_REVIEW_TYPE_REVIEW);
-				if(recordReviewDetectsNot.size() != 0||weekListDetect.size()!= 0||monthListDetect.size()!= 0)
+				typeList.add(DetectConstant.RECORD_REVIEW_TYPE_DETECT);
+				if(recordReviewRecordsNot.size() != 0||weekListRecord.size()!= 0||monthListRecord.size()!= 0)
 				{
-					typeList.add(DetectConstant.RECORD_REVIEW_TYPE_DETECT);
-					if(recordReviewRecordsNot.size() != 0||weekListRecord.size()!= 0||monthListRecord.size()!= 0)
-					{
-						typeList.add(DetectConstant.RECORD_REVIEW_TYPE_RECORD);
-					}
+					typeList.add(DetectConstant.RECORD_REVIEW_TYPE_RECORD);
 				}
 			}
 		}
