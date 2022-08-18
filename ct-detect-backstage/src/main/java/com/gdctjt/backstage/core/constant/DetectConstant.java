@@ -30,7 +30,22 @@ public interface DetectConstant
 	 * 记录与复核状态：本月已完成
 	 */
 	String RECORD_REVIEW_STATUS_MONTH_COMPLETE = "本月已完成";
-
+	/**
+	 * 记录与复核状态：未完成工作
+	 */
+	String RECORD_REVIEW_STATUS_NOT_WORK = "未完成工作";
+	/**
+	 * 记录与复核状态：未完成工作
+	 */
+	String RECORD_REVIEW_TYPE_RECORD = "记录";
+	/**
+	 * 记录与复核状态：未完成工作
+	 */
+	String RECORD_REVIEW_TYPE_REVIEW = "复核";
+	/**
+	 * 记录与复核状态：未完成工作
+	 */
+	String RECORD_REVIEW_TYPE_DETECT = "检测";
 	/**
 	 * 教程默认封面
 	 */

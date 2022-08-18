@@ -14,7 +14,7 @@ import java.util.List;
 @JsonInclude
 public class DetectUserVO
 {
-    private DetectUser detectUser;
+    private List<DetectUser> detectUserList;
 
     private String type = RecordUser.TYPE;
 
