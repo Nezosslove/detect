@@ -32,7 +32,7 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
     {
         //生成查询条件
         StringBuilder condition = new StringBuilder();
-        condition.append("projectRegisterId = ").append(projectRegisterId).append(" and ");
+        condition.append("projectRegisterId = '").append(projectRegisterId).append("' and ");
         Page<TaskRegister> page = fuzzySearch(search, pageable, condition.toString(), null, null);
         return page;
     }
