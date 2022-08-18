@@ -364,11 +364,11 @@ public class WorkbenchController extends BackController<RecordReview>
 					//状态
 					taskSummary.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_WORK);
 					sum = sum+recordReviewList.size();
-					taskSummary.setSummaryCount(recordReviewList.size());
+					taskSummary.setCount(recordReviewList.size());
 					taskSummaryList.add(taskSummary);
 				}
-				projectSummary.setSummaryCount(sum);
-				projectSummary.setTaskSummaryList(taskSummaryList);
+				projectSummary.setCount(sum);
+				projectSummary.setChildren(taskSummaryList);
 				summaryList.add(projectSummary);
 			}
 		}
@@ -415,11 +415,11 @@ public class WorkbenchController extends BackController<RecordReview>
 					//状态
 					taskSummary.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_WORK);
 					sum = sum+recordReviewList.size();
-					taskSummary.setSummaryCount(recordReviewList.size());
+					taskSummary.setCount(recordReviewList.size());
 					taskSummaryList.add(taskSummary);
 				}
-				projectSummary.setSummaryCount(sum);
-				projectSummary.setTaskSummaryList(taskSummaryList);
+				projectSummary.setCount(sum);
+				projectSummary.setChildren(taskSummaryList);
 				summaryList.add(projectSummary);
 			}
 
@@ -467,11 +467,11 @@ public class WorkbenchController extends BackController<RecordReview>
 					//状态
 					taskSummary.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_WORK);
 					sum = sum+recordReviewList.size();
-					taskSummary.setSummaryCount(recordReviewList.size());
+					taskSummary.setCount(recordReviewList.size());
 					taskSummaryList.add(taskSummary);
 				}
-				projectSummary.setSummaryCount(sum);
-				projectSummary.setTaskSummaryList(taskSummaryList);
+				projectSummary.setCount(sum);
+				projectSummary.setChildren(taskSummaryList);
 				summaryList.add(projectSummary);
 			}
 
