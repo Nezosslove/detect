@@ -156,42 +156,104 @@ public class WorkbenchController extends BackController<RecordReview>
 		int notDetectCount =  recordReviewDetectsNot.size()+recordReviewRecordsNot.size()+recordReviewReviewsNot.size();
 		int weekCompleteCount = weekListDetect.size()+weekListRecord.size()+weekListReview.size();
 		int monthCompleteCount = monthListDetect.size()+monthListRecord.size()+monthListReview.size();
-		// 未完成工作数
-		map.put("notDetectCount",notDetectCount);
-		// 本周已完成数
-		map.put("weekCompleteCount", weekCompleteCount);
-		// 本月已完成数
-		map.put("monthCompleteCount", monthCompleteCount);
+//		// 未完成工作数
+//		map.put("notDetectCount",notDetectCount);
+//		// 本周已完成数
+//		map.put("weekCompleteCount", weekCompleteCount);
+//		// 本月已完成数
+//		map.put("monthCompleteCount", monthCompleteCount);
 		//当传的status和type为空值
-		List<String>  statusList = new ArrayList<>();
-		if(notDetectCount != 0)
+		List<Summary>  statusList = new ArrayList<>();
+		List<Summary>  typeList = new ArrayList<>();
+		if(notDetectCount!=0)
 		{
-			statusList.add(DetectConstant.RECORD_REVIEW_STATUS_NOT_WORK);
-			if(weekCompleteCount != 0)
+			Summary summary = new Summary();
+			summary.setSummaryName(DetectConstant.RECORD_REVIEW_STATUS_NOT_WORK);
+			summary.setSummaryCount(notDetectCount);
+			if(recordReviewRecordsNot.size()!=0)
 			{
-				statusList.add(DetectConstant.RECORD_REVIEW_STATUS_WEEK_COMPLETE);
-				if(monthCompleteCount != 0)
-				{
-					statusList.add(DetectConstant.RECORD_REVIEW_STATUS_MONTH_COMPLETE);
-				}
+				Summary summary1 = new Summary();
+				summary1.setSummaryName(DetectConstant.RECORD_REVIEW_TYPE_RECORD);
+				summary1.setSummaryCount(recordReviewRecordsNot.size());
+				typeList.add(summary1);
 			}
+			if(recordReviewDetectsNot.size()!=0)
+			{
+				Summary summary1 = new Summary();
+				summary1.setSummaryName(DetectConstant.RECORD_REVIEW_TYPE_DETECT);
+				summary1.setSummaryCount(recordReviewDetectsNot.size());
+				typeList.add(summary1);
+			}
+			if(recordReviewReviewsNot.size()!=0)
+			{
+				Summary summary1 = new Summary();
+				summary1.setSummaryName(DetectConstant.RECORD_REVIEW_TYPE_REVIEW);
+				summary1.setSummaryCount(recordReviewReviewsNot.size());
+				typeList.add(summary1);
+			}
+			summary.setSummaryList(typeList);
+			statusList.add(summary);
 		}
-		List<String>  typeList = new ArrayList<>();
-		if(recordReviewReviewsNot.size() != 0||weekListReview.size()!= 0||monthListReview.size()!= 0)
+		if(weekCompleteCount!=0)
 		{
-			typeList.add(DetectConstant.RECORD_REVIEW_TYPE_REVIEW);
-			if(recordReviewDetectsNot.size() != 0||weekListDetect.size()!= 0||monthListDetect.size()!= 0)
+			Summary summary = new Summary();
+			summary.setSummaryName(DetectConstant.RECORD_REVIEW_STATUS_WEEK_COMPLETE);
+			summary.setSummaryCount(notDetectCount);
+			if(weekListRecord.size()!=0)
 			{
-				typeList.add(DetectConstant.RECORD_REVIEW_TYPE_DETECT);
-				if(recordReviewRecordsNot.size() != 0||weekListRecord.size()!= 0||monthListRecord.size()!= 0)
-				{
-					typeList.add(DetectConstant.RECORD_REVIEW_TYPE_RECORD);
-				}
+				Summary summary1 = new Summary();
+				summary1.setSummaryName(DetectConstant.RECORD_REVIEW_TYPE_RECORD);
+				summary1.setSummaryCount(weekListRecord.size());
+				typeList.add(summary1);
 			}
+			if(weekListDetect.size()!=0)
+			{
+				Summary summary1 = new Summary();
+				summary1.setSummaryName(DetectConstant.RECORD_REVIEW_TYPE_DETECT);
+				summary1.setSummaryCount(weekListDetect.size());
+				typeList.add(summary1);
+			}
+			if(weekListReview.size()!=0)
+			{
+				Summary summary1 = new Summary();
+				summary1.setSummaryName(DetectConstant.RECORD_REVIEW_TYPE_REVIEW);
+				summary1.setSummaryCount(weekListReview.size());
+				typeList.add(summary1);
+			}
+			summary.setSummaryList(typeList);
+			statusList.add(summary);
+		}
+		if(monthCompleteCount!=0)
+		{
+			Summary summary = new Summary();
+			summary.setSummaryName(DetectConstant.RECORD_REVIEW_STATUS_MONTH_COMPLETE);
+			summary.setSummaryCount(notDetectCount);
+			if(monthListRecord.size()!=0)
+			{
+				Summary summary1 = new Summary();
+				summary1.setSummaryName(DetectConstant.RECORD_REVIEW_TYPE_RECORD);
+				summary1.setSummaryCount(monthListRecord.size());
+				typeList.add(summary1);
+			}
+			if(monthListDetect.size()!=0)
+			{
+				Summary summary1 = new Summary();
+				summary1.setSummaryName(DetectConstant.RECORD_REVIEW_TYPE_DETECT);
+				summary1.setSummaryCount(monthListDetect.size());
+				typeList.add(summary1);
+			}
+			if(monthListReview.size()!=0)
+			{
+				Summary summary1 = new Summary();
+				summary1.setSummaryName(DetectConstant.RECORD_REVIEW_TYPE_REVIEW);
+				summary1.setSummaryCount(monthListReview.size());
+				typeList.add(summary1);
+			}
+			summary.setSummaryList(typeList);
+			statusList.add(summary);
 		}
 		map.put("statusList", statusList);
-		map.put("typeList", typeList);
-		if(Util.blank.isBlank(status))
+		if(Util.blank.isBlank(status)&&Util.blank.isBlank(type))
 		{
 			if(monthCompleteCount != 0)
 			{
@@ -206,18 +268,55 @@ public class WorkbenchController extends BackController<RecordReview>
 				}
 			}
 		}
-		if(Util.blank.isBlank(type))
+
+		if(Util.blank.isBlank(status)&&Util.blank.isBlank(type))
 		{
-			if(recordReviewRecordsNot.size() != 0||weekListRecord.size()!= 0||monthListRecord.size()!= 0)
+			if(monthCompleteCount!=0)
 			{
-				type = DetectConstant.RECORD_REVIEW_TYPE_RECORD;
-				if(recordReviewDetectsNot.size() != 0||weekListDetect.size()!= 0||monthListDetect.size()!= 0)
+				status = DetectConstant.RECORD_REVIEW_STATUS_MONTH_COMPLETE;
+				if(monthListReview.size()!=0)
+				{
+					type = DetectConstant.RECORD_REVIEW_TYPE_REVIEW;
+				}
+				if(monthListDetect.size()!=0)
 				{
 					type = DetectConstant.RECORD_REVIEW_TYPE_DETECT;
-					if(recordReviewReviewsNot.size() != 0||weekListReview.size()!= 0||monthListReview.size()!= 0)
-					{
-						type = DetectConstant.RECORD_REVIEW_TYPE_REVIEW;
-					}
+				}
+				if(monthListRecord.size()!=0)
+				{
+					type = DetectConstant.RECORD_REVIEW_TYPE_RECORD;
+				}
+			}
+			if(weekCompleteCount!=0)
+			{
+				status = DetectConstant.RECORD_REVIEW_STATUS_WEEK_COMPLETE;
+				if(weekListReview.size()!=0)
+				{
+					type = DetectConstant.RECORD_REVIEW_TYPE_REVIEW;
+				}
+				if(weekListDetect.size()!=0)
+				{
+					type = DetectConstant.RECORD_REVIEW_TYPE_DETECT;
+				}
+				if(weekListRecord.size()!=0)
+				{
+					type = DetectConstant.RECORD_REVIEW_TYPE_RECORD;
+				}
+			}
+			if(notDetectCount!=0)
+			{
+				status = DetectConstant.RECORD_REVIEW_STATUS_NOT_WORK;
+				if(recordReviewReviewsNot.size()!=0)
+				{
+					type = DetectConstant.RECORD_REVIEW_TYPE_REVIEW;
+				}
+				if(recordReviewDetectsNot.size()!=0)
+				{
+					type = DetectConstant.RECORD_REVIEW_TYPE_DETECT;
+				}
+				if(recordReviewRecordsNot.size()!=0)
+				{
+					type = DetectConstant.RECORD_REVIEW_TYPE_RECORD;
 				}
 			}
 		}
