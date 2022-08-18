@@ -23,7 +23,7 @@ public class TaskSummary
 	private String taskName;
 
 	@ApiModelProperty(value = "汇总数量")
-	private long summaryCount;
+	private long count;
 
 	@ApiModelProperty(value = "状态")
 	private String status;
