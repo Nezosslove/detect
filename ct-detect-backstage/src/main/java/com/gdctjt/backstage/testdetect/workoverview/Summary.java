@@ -13,14 +13,14 @@ import java.util.List;
 @Data
 public class Summary
 {
-	@ApiModelProperty(value = "工程项目名称")
-	private String summaryName;
+	@ApiModelProperty(value = "名称")
+	private String name;
 
-	@ApiModelProperty(value = "汇总数量")
-	private long summaryCount;
+	@ApiModelProperty(value = "数量")
+	private long count;
 
 	@ApiModelProperty(value="子列表")
-	private List<Summary> summaryList;
+	private List<Summary> children;
 
 }
 
