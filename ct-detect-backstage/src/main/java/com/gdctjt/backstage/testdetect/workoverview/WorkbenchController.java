@@ -119,6 +119,7 @@ public class WorkbenchController extends BackController<RecordReview>
 
 
 		//过滤未完成签名的数据
+		List<RecordReview> recordReviewDetectsNot = new ArrayList<>();
 		for(RecordReview recordReview:recordReviewDetects)
 		{
 			List<DetectUser> detectUserList = this.detectUserService.getByRecordReviewId(recordReview.getId());
@@ -126,36 +127,103 @@ public class WorkbenchController extends BackController<RecordReview>
 			{
 				if(detectUser.getUserName().equals(userName))
 				{
-					recordReviewDetects.remove(recordReview);
+					recordReviewDetectsNot.add(recordReview);
 				}
 			}
 		}
+		List<RecordReview> recordReviewRecordsNot = new ArrayList<>();
 		for(RecordReview recordReview:recordReviewRecords)
 		{
 			RecordUser recordUser = this.recordUserService.getByRecordReviewId(recordReview.getId());
 			if(Util.blank.isNotBlank(recordUser))
 			{
-				recordReviewRecords.remove(recordReview);
+				recordReviewRecordsNot.add(recordReview);
 			}
 		}
-
+		List<RecordReview> recordReviewReviewsNot = new ArrayList<>();
 		for(RecordReview recordReview:recordReviewReviews)
 		{
 			ReviewUser reviewUser = this.reviewUserService.getByRecordReviewId(recordReview.getId());
 			if(Util.blank.isNotBlank(reviewUser))
 			{
-				recordReviewReviews.remove(recordReview);
+				recordReviewReviewsNot.add(recordReview);
 			}
 		}
 
 		//统计（数目）数据Map
 		Map<String, Object> map = new HashMap<>();
+
+		int notDetectCount =  recordReviewDetectsNot.size()+recordReviewRecordsNot.size()+recordReviewReviewsNot.size();
+		int weekCompleteCount = weekListDetect.size()+weekListRecord.size()+weekListReview.size();
+		int monthCompleteCount = monthListDetect.size()+monthListRecord.size()+monthListReview.size();
 		// 未完成工作数
-		map.put("notDetectCount", recordReviewDetects.size()+recordReviewRecords.size()+recordReviewReviews.size());
+		map.put("notDetectCount",notDetectCount);
 		// 本周已完成数
-		map.put("weekCompleteCount", weekListDetect.size()+weekListRecord.size()+weekListReview.size());
+		map.put("weekCompleteCount", weekCompleteCount);
 		// 本月已完成数
-		map.put("monthCompleteCount", monthListDetect.size()+monthListRecord.size()+monthListReview.size());
+		map.put("monthCompleteCount", monthCompleteCount);
+		//当传的status和type为空值
+		List<String>  statusList = new ArrayList<>();
+		if(notDetectCount != 0)
+		{
+			statusList.add(DetectConstant.RECORD_REVIEW_STATUS_NOT_WORK);
+			if(weekCompleteCount != 0)
+			{
+				statusList.add(DetectConstant.RECORD_REVIEW_STATUS_WEEK_COMPLETE);
+				if(monthCompleteCount != 0)
+				{
+					statusList.add(DetectConstant.RECORD_REVIEW_STATUS_MONTH_COMPLETE);
+				}
+			}
+		}
+		List<String>  typeList = new ArrayList<>();
+		if(Util.blank.isBlank(type))
+		{
+			if(recordReviewReviewsNot.size() != 0||weekListReview.size()!= 0||monthListReview.size()!= 0)
+			{
+				typeList.add(DetectConstant.RECORD_REVIEW_TYPE_REVIEW);
+				if(recordReviewDetectsNot.size() != 0||weekListDetect.size()!= 0||monthListDetect.size()!= 0)
+				{
+					typeList.add(DetectConstant.RECORD_REVIEW_TYPE_DETECT);
+					if(recordReviewRecordsNot.size() != 0||weekListRecord.size()!= 0||monthListRecord.size()!= 0)
+					{
+						typeList.add(DetectConstant.RECORD_REVIEW_TYPE_RECORD);
+					}
+				}
+			}
+		}
+		map.put("statusList", statusList);
+		map.put("typeList", typeList);
+		if(Util.blank.isBlank(status))
+		{
+			if(monthCompleteCount != 0)
+			{
+				status = DetectConstant.RECORD_REVIEW_STATUS_MONTH_COMPLETE;
+				if(weekCompleteCount != 0)
+				{
+					status = DetectConstant.RECORD_REVIEW_STATUS_WEEK_COMPLETE;
+					if(notDetectCount != 0)
+					{
+						status = DetectConstant.RECORD_REVIEW_STATUS_NOT_WORK;
+					}
+				}
+			}
+		}
+		if(Util.blank.isBlank(type))
+		{
+			if(recordReviewRecordsNot.size() != 0||weekListRecord.size()!= 0||monthListRecord.size()!= 0)
+			{
+				type = DetectConstant.RECORD_REVIEW_TYPE_RECORD;
+				if(recordReviewDetectsNot.size() != 0||weekListDetect.size()!= 0||monthListDetect.size()!= 0)
+				{
+					type = DetectConstant.RECORD_REVIEW_TYPE_DETECT;
+					if(recordReviewReviewsNot.size() != 0||weekListReview.size()!= 0||monthListReview.size()!= 0)
+					{
+						type = DetectConstant.RECORD_REVIEW_TYPE_REVIEW;
+					}
+				}
+			}
+		}
 		//对应状态详情数据
 		List<ProjectSummary> summaryList = new ArrayList<>();
 		//个状态统计数据
@@ -166,17 +234,17 @@ public class WorkbenchController extends BackController<RecordReview>
 			if(DetectConstant.RECORD_REVIEW_TYPE_DETECT.equals(type))
 			{
 				projectRegisterList = projectRegisterService.findByIds(idDetects);
-				taskRegisterMap = recordReviewDetects.stream().collect(Collectors.groupingBy(RecordReview::getTaskRegisterId,Collectors.toList()));
+				taskRegisterMap = recordReviewDetectsNot.stream().collect(Collectors.groupingBy(RecordReview::getTaskRegisterId,Collectors.toList()));
 			}
 			else if(DetectConstant.RECORD_REVIEW_TYPE_REVIEW.equals(type))
 			{
 				projectRegisterList = projectRegisterService.findByIds(idReviews);
-				taskRegisterMap = recordReviewReviews.stream().collect(Collectors.groupingBy(RecordReview::getTaskRegisterId,Collectors.toList()));
+				taskRegisterMap = recordReviewReviewsNot.stream().collect(Collectors.groupingBy(RecordReview::getTaskRegisterId,Collectors.toList()));
 			}
 			else if(DetectConstant.RECORD_REVIEW_TYPE_RECORD.equals(type))
 			{
 				projectRegisterList = projectRegisterService.findByIds(idRecords);
-				taskRegisterMap = recordReviewRecords.stream().collect(Collectors.groupingBy(RecordReview::getTaskRegisterId,Collectors.toList()));
+				taskRegisterMap = recordReviewRecordsNot.stream().collect(Collectors.groupingBy(RecordReview::getTaskRegisterId,Collectors.toList()));
 			}
 			for(ProjectRegister projectRegister:projectRegisterList)
 			{
