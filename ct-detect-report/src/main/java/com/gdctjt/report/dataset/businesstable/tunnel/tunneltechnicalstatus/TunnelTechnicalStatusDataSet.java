@@ -3,6 +3,7 @@ package com.gdctjt.report.dataset.businesstable.tunnel.tunneltechnicalstatus;
 import cn.hutool.core.collection.CollectionUtil;
 import com.gdctjt.core.utils.Util;
 import com.gdctjt.report.core.entity.BaseDataSet;
+import com.gdctjt.report.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.report.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.report.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.gdctjt.report.testdetect.businesstable.tunnel.tunneltechnicalstatus.ITunnelTechnicalStatusService;
@@ -17,6 +18,7 @@ import org.springframework.web.context.support.WebApplicationContextUtils;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 隧道技术状况试验检测记录表
@@ -48,7 +50,7 @@ public class TunnelTechnicalStatusDataSet extends BaseDataSet implements IDataSe
             "照片编号第10行","照片编号第11行","照片编号第12行","照片编号第13行","照片编号第14行","照片编号第15行","照片编号第16行","照片编号第17行",
             "图片编号第1行","图片编号第2行","图片编号第3行","图片编号第4行","图片编号第5行","图片编号第6行","图片编号第7行","图片编号第8行","图片编号第9行",
             "图片编号第10行","图片编号第11行","图片编号第12行","图片编号第13行","图片编号第14行","图片编号第15行","图片编号第16行","图片编号第17行",
-            "检测人姓名","记录日期","记录","复核"
+            "检测人1","检测人2","检测人3","记录日期","记录","复核"
     };
 
     @Override
@@ -75,6 +77,7 @@ public class TunnelTechnicalStatusDataSet extends BaseDataSet implements IDataSe
         TunnelTechnicalStatus tunnelTechnicalStatus = tunnelTechnicalStatusService.findTopById(id);
         IRecordUserService recordUserService = applicationContext.getBean(IRecordUserService.class);
         IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
+        IDetectUserService detectUserService = applicationContext.getBean(IDetectUserService.class);
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
         if (Util.blank.isNotBlank(tunnelTechnicalStatus))
         {
@@ -292,8 +295,20 @@ public class TunnelTechnicalStatusDataSet extends BaseDataSet implements IDataSe
             stringList.add(Util.blank.isNotBlank(tunnelTechnicalStatus.getImgCodeRow16()) ? tunnelTechnicalStatus.getImgCodeRow16() : "");
             stringList.add(Util.blank.isNotBlank(tunnelTechnicalStatus.getImgCodeRow17()) ? tunnelTechnicalStatus.getImgCodeRow17() : "");
 
-            // 检测人姓名
-            stringList.add(Util.blank.isNotBlank(tunnelTechnicalStatus.getDetectUserNames()) ? tunnelTechnicalStatus.getDetectUserNames() : "");
+            // 检测人
+            Map<Integer, List<byte[]>> dataMap = detectUserService.getSignData(tunnelTechnicalStatus.getId());
+            for(int i = 0; i < 3; ++i)
+            {
+                if(Util.blank.isNotBlank(dataMap.get(i)))
+                {
+                    List<byte[]> detectImages = new ArrayList<>(dataMap.get(i));
+                    stringList.add(detectImages);
+                }
+                else
+                {
+                    stringList.add("");
+                }
+            }
             // 检测日期
             stringList.add(Util.blank.isNotBlank(tunnelTechnicalStatus.getRecordDate()) ? simpleDateFormat.format(tunnelTechnicalStatus.getRecordDate()) : "");
             // 记录人

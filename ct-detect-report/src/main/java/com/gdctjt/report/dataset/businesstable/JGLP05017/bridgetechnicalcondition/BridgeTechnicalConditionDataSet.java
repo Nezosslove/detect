@@ -9,8 +9,7 @@ import com.gdctjt.feign.upload.minio.IMinioFeign;
 import com.gdctjt.report.core.entity.BaseDataSet;
 import com.gdctjt.report.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.BridgeTechnicalCondition;
 import com.gdctjt.report.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.IBridgeTechnicalConditionService;
-import com.gdctjt.report.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
-import com.gdctjt.report.testdetect.businesstable.recordreviewtable.RecordReviewTable;
+import com.gdctjt.report.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.report.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.report.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.raqsoft.report.dataset.DataSet;
@@ -25,6 +24,7 @@ import org.springframework.web.context.support.WebApplicationContextUtils;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 桥梁技术状况试验检测记录表
@@ -46,7 +46,7 @@ public class BridgeTechnicalConditionDataSet extends BaseDataSet implements IDat
             "宽度1", "宽度2", "宽度3", "宽度4","宽度5","宽度6","宽度7","宽度8","宽度9","宽度10","宽度11","宽度12","宽度13","宽度14","宽度15","宽度16",
             "照片编号1", "照片编号2", "照片编号3", "照片编号4","照片编号5","照片编号6","照片编号7","照片编号8","照片编号9","照片编号10","照片编号11","照片编号12","照片编号13","照片编号14","照片编号15","照片编号16",
             "图片编号1", "图片编号2", "图片编号3", "图片编号4","图片编号5","图片编号6","图片编号7","图片编号8","图片编号9","图片编号10","图片编号11","图片编号12","图片编号13","图片编号14","图片编号15","图片编号16",
-            "检测", "记录", "复核", "记录日期"};
+            "检测人1","检测人2","检测人3", "记录", "复核", "记录日期"};
 
     @Override
     public DataSet createDataSet(Context ctx, DataSetConfig dsc, boolean retrieve)
@@ -69,6 +69,7 @@ public class BridgeTechnicalConditionDataSet extends BaseDataSet implements IDat
         BridgeTechnicalCondition bridgeTechnicalCondition = bridgeTechnicalConditionService.findTopById(id);
         IRecordUserService recordUserService = applicationContext.getBean(IRecordUserService.class);
         IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
+        IDetectUserService detectUserService = applicationContext.getBean(IDetectUserService.class);
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
         // 页数
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getPageNo()) ? String.valueOf(bridgeTechnicalCondition.getPageNo()) : "");
@@ -240,8 +241,20 @@ public class BridgeTechnicalConditionDataSet extends BaseDataSet implements IDat
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getPictureNo15()) ? bridgeTechnicalCondition.getPictureNo15() : "");
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getPictureNo16()) ? bridgeTechnicalCondition.getPictureNo16() : "");
 
-        // 检测人姓名
-        rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getDetectUserNames()) ? bridgeTechnicalCondition.getDetectUserNames() : "");
+        // 检测人
+        Map<Integer, List<byte[]>> dataMap = detectUserService.getSignData(bridgeTechnicalCondition.getId());
+        for(int i = 0; i < 3; ++i)
+        {
+            if(Util.blank.isNotBlank(dataMap.get(i)))
+            {
+                List<byte[]> detectImages = new ArrayList<>(dataMap.get(i));
+                rowData.add(detectImages);
+            }
+            else
+            {
+                rowData.add("");
+            }
+        }
         // 记录人
         if(CollectionUtil.isNotEmpty(recordUserService.getSignData(bridgeTechnicalCondition.getId())))
         {

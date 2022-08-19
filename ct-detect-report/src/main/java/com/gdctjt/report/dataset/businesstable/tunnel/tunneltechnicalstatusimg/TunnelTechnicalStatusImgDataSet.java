@@ -5,6 +5,7 @@ import com.gdctjt.core.utils.Util;
 import com.gdctjt.feign.upload.minio.IMinioFeign;
 import com.gdctjt.report.common.CommonService;
 import com.gdctjt.report.core.entity.BaseDataSet;
+import com.gdctjt.report.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.report.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.report.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.gdctjt.report.testdetect.businesstable.tunnel.tunneltechnicalstatusimg.ITunnelTechnicalStatusImgService;
@@ -35,7 +36,7 @@ public class TunnelTechnicalStatusImgDataSet extends BaseDataSet implements IDat
             "病害类型1","病害类型2","病害类型3","病害类型4",
             "图片编号1","图片编号2","图片编号3","图片编号4",
             "病害记录页码1","病害记录页码2","病害记录页码3","病害记录页码4",
-            "检测人姓名","记录日期","记录","复核"
+            "检测人1","检测人2","检测人3","记录日期","记录","复核"
     };
 
     @Override
@@ -63,6 +64,7 @@ public class TunnelTechnicalStatusImgDataSet extends BaseDataSet implements IDat
         TunnelTechnicalStatusImg tunnelTechnicalStatusImg = tunnelTechnicalStatusImgService.findTopById(id);
         IRecordUserService recordUserService = applicationContext.getBean(IRecordUserService.class);
         IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
+        IDetectUserService detectUserService = applicationContext.getBean(IDetectUserService.class);
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
         if (Util.blank.isNotBlank(tunnelTechnicalStatusImg))
         {
@@ -170,7 +172,19 @@ public class TunnelTechnicalStatusImgDataSet extends BaseDataSet implements IDat
             stringList.add(Util.blank.isNotBlank(tunnelTechnicalStatusImg.getDiseasePage4()) ? tunnelTechnicalStatusImg.getDiseasePage4() : "");
 
             // 检测人姓名
-            stringList.add(Util.blank.isNotBlank(tunnelTechnicalStatusImg.getDetectUserNames()) ? tunnelTechnicalStatusImg.getDetectUserNames() : "");
+            Map<Integer, List<byte[]>> dataMap = detectUserService.getSignData(tunnelTechnicalStatusImg.getId());
+            for(int i = 0; i < 3; ++i)
+            {
+                if(Util.blank.isNotBlank(dataMap.get(i)))
+                {
+                    List<byte[]> detectImages = new ArrayList<>(dataMap.get(i));
+                    stringList.add(detectImages);
+                }
+                else
+                {
+                    stringList.add("");
+                }
+            }
             // 检测日期
             stringList.add(Util.blank.isNotBlank(tunnelTechnicalStatusImg.getRecordDate()) ? simpleDateFormat.format(tunnelTechnicalStatusImg.getRecordDate()) : "");
 
