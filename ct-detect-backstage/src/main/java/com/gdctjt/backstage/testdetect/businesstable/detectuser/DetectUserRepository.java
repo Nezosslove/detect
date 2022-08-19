@@ -20,7 +20,7 @@ public interface DetectUserRepository extends IBaseRepository<DetectUser, String
 	 * @param busKey 业务id
 	 * @return RecordUser
 	 */
-	List<DetectUser> findTopByBusKey(String busKey);
+	List<DetectUser> findByBusKey(String busKey);
 
 	/**
 	 * 获取记录人信息
@@ -29,5 +29,5 @@ public interface DetectUserRepository extends IBaseRepository<DetectUser, String
 	 * @param recordReviewId 试验检测Id
 	 * @return com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser
 	 */
-	List<DetectUser> findTopByRecordReviewId(String recordReviewId);
+	List<DetectUser> findByRecordReviewId(String recordReviewId);
 }

@@ -4,6 +4,8 @@ import com.gdctjt.backstage.basicdata.companyinfo.CompanyInfo;
 import com.gdctjt.backstage.basicdata.companyinfo.ICompanyInfoService;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatusimg.CulvertTechnicalStatusImg;
+import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUserVO;
+import com.gdctjt.backstage.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
@@ -41,6 +43,7 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 	private final ISoilLimitMoistureService soilLimitMoistureService;
 	private final IRecordUserService recordService;
 	private final IReviewUserService reviewService;
+	private final IDetectUserService detectUserService;
 	private final IRecordReviewTableService recordReviewTableService;
 	private final IRecordReviewService recordReviewService;
 	private final ICompanyInfoService companyInfoService;
@@ -77,8 +80,10 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 		Map<String, Object> extMap = new HashMap<>();
 		RecordUserVO recordUserVO = recordService.getDefaultData();
 		ReviewUserVO reviewUserVO = reviewService.getDefaultData();
+		DetectUserVO detectUserVO = detectUserService.getDefaultData();
 		extMap.put("recordUserVO", recordUserVO);
 		extMap.put("reviewUserVO", reviewUserVO);
+		extMap.put("detectUserVO", detectUserVO);
 		return toAddEditExt(soilLimitMoisture, extMap);
 	}
 
@@ -95,8 +100,10 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 		Map<String, Object> extMap = getEditShowReviseMap(soilLimitMoisture.getId());
 		RecordUserVO recordUserVO = recordService.getByBusKey(soilLimitMoisture.getId());
 		ReviewUserVO reviewUserVO = reviewService.getByBusKey(soilLimitMoisture.getId());
+		DetectUserVO detectUserVO = detectUserService.getByBusKey(soilLimitMoisture.getId());
 		extMap.put("recordUserVO", recordUserVO);
 		extMap.put("reviewUserVO", reviewUserVO);
+		extMap.put("detectUserVO", detectUserVO);
 		return toAddEditExt(soilLimitMoisture, extMap);
 	}
 
@@ -118,8 +125,10 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 		Map<String, Object> extMap = getEditShowReviseMap(id);
 		RecordUserVO recordUserVO = recordService.getByBusKey(id);
 		ReviewUserVO reviewUserVO = reviewService.getByBusKey(id);
+		DetectUserVO detectUserVO = detectUserService.getByBusKey(id);
 		extMap.put("recordUserVO", recordUserVO);
 		extMap.put("reviewUserVO", reviewUserVO);
+		extMap.put("detectUserVO", detectUserVO);
 		return toAddEditExt(soilLimitMoisture, extMap);
 	}
 }

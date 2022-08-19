@@ -3,6 +3,8 @@ package com.gdctjt.backstage.testdetect.businesstable.JGLP02005a.bridgetechnical
 import com.gdctjt.backstage.basicdata.companyinfo.CompanyInfo;
 import com.gdctjt.backstage.basicdata.companyinfo.ICompanyInfoService;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUserVO;
+import com.gdctjt.backstage.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
@@ -38,6 +40,7 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
 {
     private final IRecordUserService recordService;
     private final IReviewUserService reviewService;
+    private final IDetectUserService detectUserService;
     private final IRecordReviewTableService recordReviewTableService;
     private final IBridgeTechnicalStatusService bridgeTechnicalStatusService;
     private final IRecordReviewService recordReviewService;
@@ -73,8 +76,10 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
         Map<String, Object> extMap = new HashMap<>();
         RecordUserVO recordUserVO = recordService.getDefaultData();
         ReviewUserVO reviewUserVO = reviewService.getDefaultData();
+        DetectUserVO detectUserVO = detectUserService.getDefaultData();
         extMap.put("recordUserVO", recordUserVO);
         extMap.put("reviewUserVO", reviewUserVO);
+        extMap.put("detectUserVO", detectUserVO);
         return toAddEditExt(bridgeTechnicalStatus, extMap);
     }
 
@@ -91,8 +96,10 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
         Map<String, Object> extMap = getEditShowReviseMap(bridgeTechnicalStatus.getId());
         RecordUserVO recordUserVO = recordService.getByBusKey(bridgeTechnicalStatus.getId());
         ReviewUserVO reviewUserVO = reviewService.getByBusKey(bridgeTechnicalStatus.getId());
+        DetectUserVO detectUserVO = detectUserService.getByBusKey(bridgeTechnicalStatus.getId());
         extMap.put("recordUserVO", recordUserVO);
         extMap.put("reviewUserVO", reviewUserVO);
+        extMap.put("detectUserVO", detectUserVO);
         return toAddEditExt(bridgeTechnicalStatus, extMap);
     }
 
@@ -114,8 +121,10 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
         Map<String, Object> extMap = getEditShowReviseMap(id);
         RecordUserVO recordUserVO = recordService.getByBusKey(id);
         ReviewUserVO reviewUserVO = reviewService.getByBusKey(id);
+        DetectUserVO detectUserVO = detectUserService.getByBusKey(id);
         extMap.put("recordUserVO", recordUserVO);
         extMap.put("reviewUserVO", reviewUserVO);
+        extMap.put("detectUserVO", detectUserVO);
         return toAddEditExt(bridgeTechnicalStatus, extMap);
     }
 }

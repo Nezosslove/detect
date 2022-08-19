@@ -29,7 +29,7 @@ public class DetectUserService extends BackService<DetectUser> implements IDetec
 	{
 		DetectUserVO detectUserVO = new DetectUserVO();
 		DetectUser detectUser = new DetectUser();
-		List<DetectUser> detectUserList = detectUserRepository.findTopByBusKey(busKey);
+		List<DetectUser> detectUserList = detectUserRepository.findByBusKey(busKey);
 		if(Util.blank.isNotBlank(detectUserList))
 		{
 			detectUser = detectUserList.get(0);
@@ -47,7 +47,7 @@ public class DetectUserService extends BackService<DetectUser> implements IDetec
 	@Override
 	public List<DetectUser> getByRecordReviewId(String recordReviewId)
 	{
-		return detectUserRepository.findTopByRecordReviewId(recordReviewId);
+		return detectUserRepository.findByRecordReviewId(recordReviewId);
 	}
 
 	@Override
