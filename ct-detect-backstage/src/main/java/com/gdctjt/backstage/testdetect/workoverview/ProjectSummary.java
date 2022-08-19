@@ -24,7 +24,7 @@ public class ProjectSummary
 	private String projectId;
 
 	@ApiModelProperty(value = "汇总数量")
-	private long summaryCount;
+	private long count;
 
 	@ApiModelProperty(value = "状态")
 	private String status;
@@ -43,6 +43,6 @@ public class ProjectSummary
 	private Date recordDateEnd;
 
 	@ApiModelProperty(value="子列表")
-	private List<TaskSummary> taskSummaryList;
+	private List<TaskSummary> children;
 }
 

@@ -168,88 +168,88 @@ public class WorkbenchController extends BackController<RecordReview>
 		if(notDetectCount!=0)
 		{
 			Summary summary = new Summary();
-			summary.setSummaryName(DetectConstant.RECORD_REVIEW_STATUS_NOT_WORK);
-			summary.setSummaryCount(notDetectCount);
+			summary.setName(DetectConstant.RECORD_REVIEW_STATUS_NOT_WORK);
+			summary.setCount(notDetectCount);
 			if(recordReviewRecordsNot.size()!=0)
 			{
 				Summary summary1 = new Summary();
-				summary1.setSummaryName(DetectConstant.RECORD_REVIEW_TYPE_RECORD);
-				summary1.setSummaryCount(recordReviewRecordsNot.size());
+				summary1.setName(DetectConstant.RECORD_REVIEW_TYPE_RECORD);
+				summary1.setCount(recordReviewRecordsNot.size());
 				typeList.add(summary1);
 			}
 			if(recordReviewDetectsNot.size()!=0)
 			{
 				Summary summary1 = new Summary();
-				summary1.setSummaryName(DetectConstant.RECORD_REVIEW_TYPE_DETECT);
-				summary1.setSummaryCount(recordReviewDetectsNot.size());
+				summary1.setName(DetectConstant.RECORD_REVIEW_TYPE_DETECT);
+				summary1.setCount(recordReviewDetectsNot.size());
 				typeList.add(summary1);
 			}
 			if(recordReviewReviewsNot.size()!=0)
 			{
 				Summary summary1 = new Summary();
-				summary1.setSummaryName(DetectConstant.RECORD_REVIEW_TYPE_REVIEW);
-				summary1.setSummaryCount(recordReviewReviewsNot.size());
+				summary1.setName(DetectConstant.RECORD_REVIEW_TYPE_REVIEW);
+				summary1.setCount(recordReviewReviewsNot.size());
 				typeList.add(summary1);
 			}
-			summary.setSummaryList(typeList);
+			summary.setChildren(typeList);
 			statusList.add(summary);
 		}
 		if(weekCompleteCount!=0)
 		{
 			Summary summary = new Summary();
-			summary.setSummaryName(DetectConstant.RECORD_REVIEW_STATUS_WEEK_COMPLETE);
-			summary.setSummaryCount(notDetectCount);
+			summary.setName(DetectConstant.RECORD_REVIEW_STATUS_WEEK_COMPLETE);
+			summary.setCount(notDetectCount);
 			if(weekListRecord.size()!=0)
 			{
 				Summary summary1 = new Summary();
-				summary1.setSummaryName(DetectConstant.RECORD_REVIEW_TYPE_RECORD);
-				summary1.setSummaryCount(weekListRecord.size());
+				summary1.setName(DetectConstant.RECORD_REVIEW_TYPE_RECORD);
+				summary1.setCount(weekListRecord.size());
 				typeList.add(summary1);
 			}
 			if(weekListDetect.size()!=0)
 			{
 				Summary summary1 = new Summary();
-				summary1.setSummaryName(DetectConstant.RECORD_REVIEW_TYPE_DETECT);
-				summary1.setSummaryCount(weekListDetect.size());
+				summary1.setName(DetectConstant.RECORD_REVIEW_TYPE_DETECT);
+				summary1.setCount(weekListDetect.size());
 				typeList.add(summary1);
 			}
 			if(weekListReview.size()!=0)
 			{
 				Summary summary1 = new Summary();
-				summary1.setSummaryName(DetectConstant.RECORD_REVIEW_TYPE_REVIEW);
-				summary1.setSummaryCount(weekListReview.size());
+				summary1.setName(DetectConstant.RECORD_REVIEW_TYPE_REVIEW);
+				summary1.setCount(weekListReview.size());
 				typeList.add(summary1);
 			}
-			summary.setSummaryList(typeList);
+			summary.setChildren(typeList);
 			statusList.add(summary);
 		}
 		if(monthCompleteCount!=0)
 		{
 			Summary summary = new Summary();
-			summary.setSummaryName(DetectConstant.RECORD_REVIEW_STATUS_MONTH_COMPLETE);
-			summary.setSummaryCount(notDetectCount);
+			summary.setName(DetectConstant.RECORD_REVIEW_STATUS_MONTH_COMPLETE);
+			summary.setCount(notDetectCount);
 			if(monthListRecord.size()!=0)
 			{
 				Summary summary1 = new Summary();
-				summary1.setSummaryName(DetectConstant.RECORD_REVIEW_TYPE_RECORD);
-				summary1.setSummaryCount(monthListRecord.size());
+				summary1.setName(DetectConstant.RECORD_REVIEW_TYPE_RECORD);
+				summary1.setCount(monthListRecord.size());
 				typeList.add(summary1);
 			}
 			if(monthListDetect.size()!=0)
 			{
 				Summary summary1 = new Summary();
-				summary1.setSummaryName(DetectConstant.RECORD_REVIEW_TYPE_DETECT);
-				summary1.setSummaryCount(monthListDetect.size());
+				summary1.setName(DetectConstant.RECORD_REVIEW_TYPE_DETECT);
+				summary1.setCount(monthListDetect.size());
 				typeList.add(summary1);
 			}
 			if(monthListReview.size()!=0)
 			{
 				Summary summary1 = new Summary();
-				summary1.setSummaryName(DetectConstant.RECORD_REVIEW_TYPE_REVIEW);
-				summary1.setSummaryCount(monthListReview.size());
+				summary1.setName(DetectConstant.RECORD_REVIEW_TYPE_REVIEW);
+				summary1.setCount(monthListReview.size());
 				typeList.add(summary1);
 			}
-			summary.setSummaryList(typeList);
+			summary.setChildren(typeList);
 			statusList.add(summary);
 		}
 		map.put("statusList", statusList);
@@ -364,11 +364,11 @@ public class WorkbenchController extends BackController<RecordReview>
 					//状态
 					taskSummary.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_WORK);
 					sum = sum+recordReviewList.size();
-					taskSummary.setSummaryCount(recordReviewList.size());
+					taskSummary.setCount(recordReviewList.size());
 					taskSummaryList.add(taskSummary);
 				}
-				projectSummary.setSummaryCount(sum);
-				projectSummary.setTaskSummaryList(taskSummaryList);
+				projectSummary.setCount(sum);
+				projectSummary.setChildren(taskSummaryList);
 				summaryList.add(projectSummary);
 			}
 		}
@@ -415,11 +415,11 @@ public class WorkbenchController extends BackController<RecordReview>
 					//状态
 					taskSummary.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_WORK);
 					sum = sum+recordReviewList.size();
-					taskSummary.setSummaryCount(recordReviewList.size());
+					taskSummary.setCount(recordReviewList.size());
 					taskSummaryList.add(taskSummary);
 				}
-				projectSummary.setSummaryCount(sum);
-				projectSummary.setTaskSummaryList(taskSummaryList);
+				projectSummary.setCount(sum);
+				projectSummary.setChildren(taskSummaryList);
 				summaryList.add(projectSummary);
 			}
 
@@ -467,11 +467,11 @@ public class WorkbenchController extends BackController<RecordReview>
 					//状态
 					taskSummary.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_WORK);
 					sum = sum+recordReviewList.size();
-					taskSummary.setSummaryCount(recordReviewList.size());
+					taskSummary.setCount(recordReviewList.size());
 					taskSummaryList.add(taskSummary);
 				}
-				projectSummary.setSummaryCount(sum);
-				projectSummary.setTaskSummaryList(taskSummaryList);
+				projectSummary.setCount(sum);
+				projectSummary.setChildren(taskSummaryList);
 				summaryList.add(projectSummary);
 			}
 
