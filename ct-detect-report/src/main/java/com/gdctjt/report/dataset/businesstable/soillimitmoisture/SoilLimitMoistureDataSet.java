@@ -3,6 +3,7 @@ package com.gdctjt.report.dataset.businesstable.soillimitmoisture;
 import cn.hutool.core.collection.CollectionUtil;
 import com.gdctjt.core.utils.Util;
 import com.gdctjt.report.core.entity.BaseDataSet;
+import com.gdctjt.report.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.report.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.report.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.gdctjt.report.testdetect.businesstable.soillimitmoisture.ISoilLimitMoistureService;
@@ -17,6 +18,7 @@ import org.springframework.web.context.support.WebApplicationContextUtils;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * JGLQ01005a土的界限含水率试验检测表（液塑限联合测定仪法）数据集
@@ -51,7 +53,7 @@ public class SoilLimitMoistureDataSet extends BaseDataSet implements IDataSetFac
             "第一次试验液限","第二次试验液限",
             "第一次试验塑限","第二次试验塑限",
             "第一次试验塑性指数","第二次试验塑性指数",
-            "备注","检测人姓名","检测日期","记录","复核"
+            "备注","检测人1","检测人2","检测人3","检测日期","记录","复核"
     };
 
     @Override
@@ -78,6 +80,7 @@ public class SoilLimitMoistureDataSet extends BaseDataSet implements IDataSetFac
         SoilLimitMoisture soilLimitMoisture = soilLimitMoistureService.findTopById(id);
         IRecordUserService recordUserService = applicationContext.getBean(IRecordUserService.class);
         IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
+        IDetectUserService detectUserService = applicationContext.getBean(IDetectUserService.class);
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
         if (Util.blank.isNotBlank(soilLimitMoisture))
         {
@@ -268,8 +271,21 @@ public class SoilLimitMoistureDataSet extends BaseDataSet implements IDataSetFac
 
             // 备注
             stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getMemo()) ? soilLimitMoisture.getMemo() : "");
-            // 检测人姓名
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDetectUserNames()) ? soilLimitMoisture.getDetectUserNames() : "");
+
+            // 检测人
+            Map<Integer, List<byte[]>> dataMap = detectUserService.getSignData(soilLimitMoisture.getId());
+            for(int i = 0; i < 3; ++i)
+            {
+                if(Util.blank.isNotBlank(dataMap.get(i)))
+                {
+                    List<byte[]> detectImages = new ArrayList<>(dataMap.get(i));
+                    stringList.add(detectImages);
+                }
+                else
+                {
+                    stringList.add("");
+                }
+            }
             // 检测日期
             stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getRecordDate()) ? simpleDateFormat.format(soilLimitMoisture.getRecordDate()) : "");
             // 记录人

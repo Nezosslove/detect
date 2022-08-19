@@ -5,6 +5,7 @@ import com.gdctjt.core.utils.Util;
 import com.gdctjt.report.core.entity.BaseDataSet;
 import com.gdctjt.report.testdetect.businesstable.cementwatercondense.CementWaterCondense;
 import com.gdctjt.report.testdetect.businesstable.cementwatercondense.ICementWaterCondenseService;
+import com.gdctjt.report.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.report.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.report.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.raqsoft.report.dataset.DataSet;
@@ -17,6 +18,7 @@ import org.springframework.web.context.support.WebApplicationContextUtils;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * JGLQ04003a JGLQ04003b JGLQ04004水泥标准稠度用水量、凝结时间试验检测记录表
@@ -40,7 +42,7 @@ public class CementWaterCondenseDataSet extends BaseDataSet implements IDataSetF
             "凝结时间第9行","凝结时间第10行","凝结时间第11行","凝结时间第12行","凝结时间第13行","凝结时间第14行","凝结时间第15行",
             "下沉深度第1行","下沉深度第2行","下沉深度第3行","下沉深度第4行","下沉深度第5行","下沉深度第6行","下沉深度第7行","下沉深度第8行",
             "下沉深度第9行","下沉深度第10行","下沉深度第11行","下沉深度第12行","下沉深度第13行","下沉深度第14行","下沉深度第15行",
-            "初凝时间","终凝时间","检测人姓名","记录日期","记录","复核"
+            "初凝时间","终凝时间","检测人1","检测人2","检测人3","记录日期","记录","复核"
     };
 
     @Override
@@ -67,6 +69,7 @@ public class CementWaterCondenseDataSet extends BaseDataSet implements IDataSetF
         CementWaterCondense cementWaterCondense = cementWaterCondenseService.findTopById(id);
         IRecordUserService recordUserService = applicationContext.getBean(IRecordUserService.class);
         IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
+        IDetectUserService detectUserService = applicationContext.getBean(IDetectUserService.class);
         SimpleDateFormat simpleDateFormat1 = new SimpleDateFormat("yyyy-MM-dd HH:mm");
         SimpleDateFormat simpleDateFormat2 = new SimpleDateFormat("yyyy-MM-dd");
         if (Util.blank.isNotBlank(cementWaterCondense))
@@ -180,8 +183,20 @@ public class CementWaterCondenseDataSet extends BaseDataSet implements IDataSetF
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getStartCondenseDate()) ? cementWaterCondense.getStartCondenseDate() : "");
             // 终凝时间
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getEndCondenseDate()) ? cementWaterCondense.getEndCondenseDate() : "");
-            // 检测人姓名
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getDetectUserNames()) ? cementWaterCondense.getDetectUserNames() : "");
+            // 检测人
+            Map<Integer, List<byte[]>> map = detectUserService.getSignData(cementWaterCondense.getId());
+            for(int i = 0; i < 3; ++i)
+            {
+                if(Util.blank.isNotBlank(map.get(i)))
+                {
+                    List<byte[]> detectImages = new ArrayList<>(map.get(i));
+                    stringList.add(detectImages);
+                }
+                else
+                {
+                    stringList.add("");
+                }
+            }
             // 记录日期
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getRecordDate()) ? simpleDateFormat2.format(cementWaterCondense.getRecordDate()) : "");
             // 记录人
