@@ -52,7 +52,7 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 	private final IReviseRecordService reviseRecordService;
 	private final IFieldMetadataService fieldMetadataService;
 	private final IUserService userService;
-	private final IProjectRegisterService taskRegisterService;
+	private final IProjectRegisterService projectRegisterService;
 
 	/**
 	 * @author zhangke
@@ -127,7 +127,7 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 	public RestResult<?> export(@NotBlank String id)
 	{
 		OriginalRecordExport export = originalRecordExportService.getOne(id);
-		ProjectRegister projectRegister = taskRegisterService.getOne(export.getTaskRegisterId());
+		ProjectRegister projectRegister = projectRegisterService.getOne(export.getTaskRegisterId());
 		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdAndStatusOrderByRecordCode(projectRegister.getId(), DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
 		List<String> recordReviewIds = recordReviewList.stream().map(RecordReview::getId).collect(Collectors.toList());
 		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdIn(recordReviewIds);

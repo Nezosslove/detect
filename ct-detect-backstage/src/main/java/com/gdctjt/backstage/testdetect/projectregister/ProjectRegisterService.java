@@ -171,7 +171,7 @@ public class ProjectRegisterService extends BackService<ProjectRegister> impleme
 		projectRegister = saveOrUpdate(projectRegister);
 		String taskRegisterId = projectRegister.getId();
 		//先删除旧的任务登记所属机构信息
-		taskRegisterDeptService.removeByProjectRegisterId(taskRegisterId);
+		taskRegisterDeptService.removeByProjectId(taskRegisterId);
 		//所属机构Id不为空
 		if(Util.blank.isNotBlank(deptIds))
 		{
@@ -182,7 +182,7 @@ public class ProjectRegisterService extends BackService<ProjectRegister> impleme
 			for(String deptId : deptIdArr)
 			{
 				ProjectRegisterDept projectRegisterDept = new ProjectRegisterDept();
-				projectRegisterDept.setProjectRegisterId(taskRegisterId);
+				projectRegisterDept.setProjectId(taskRegisterId);
 				projectRegisterDept.setDeptId(deptId);
 				projectRegisterDept.setDeptName(deptIdNameMap.get(deptId));
 				projectRegisterDeptList.add(projectRegisterDept);

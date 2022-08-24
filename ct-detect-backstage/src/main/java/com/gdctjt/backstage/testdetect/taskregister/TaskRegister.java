@@ -33,7 +33,7 @@ public class TaskRegister extends BackEntity
 {
     @ApiModelProperty(value="项目登记Id")
     @Column(columnDefinition = ("varchar(64) COMMENT '项目登记Id'"))
-    private String projectRegisterId;
+    private String projectId;
 
     @ApiModelProperty(value="项目登记的工程名称")
     @Column(columnDefinition = ("varchar(255) COMMENT '工程名称'"))

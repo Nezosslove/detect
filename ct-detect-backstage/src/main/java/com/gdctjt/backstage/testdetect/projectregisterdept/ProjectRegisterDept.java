@@ -31,7 +31,7 @@ public class ProjectRegisterDept extends BaseEntity
 {
     @ApiModelProperty(value="项目登记Id")
     @Column(columnDefinition = ("varchar(64) COMMENT '项目登记Id'"))
-    private String projectRegisterId;
+    private String projectId;
 
     @ApiModelProperty(value="所属机构Id")
     @Column(columnDefinition = ("varchar(64) COMMENT '所属机构Id'"))

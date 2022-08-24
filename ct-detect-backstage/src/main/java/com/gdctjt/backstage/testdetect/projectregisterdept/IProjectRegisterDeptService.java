@@ -15,10 +15,10 @@ public interface IProjectRegisterDeptService extends IBackService<ProjectRegiste
      * 删除指定项目登记对应的所属机构数据
      * @author houxiaohui
      * @date 2022/6/9 9:39
-     * @param projectRegisterId 项目登记Id
+     * @param projectId 项目登记Id
      * @return void
      */
-    void removeByProjectRegisterId(String projectRegisterId);
+    void removeByProjectId(String projectId);
 
     /**
      * 删除指定项目登记对应的所属机构数据
@@ -42,10 +42,10 @@ public interface IProjectRegisterDeptService extends IBackService<ProjectRegiste
      * 获取指定项目登记对应的所属机构数据
      * @author houxiaohui
      * @date 2022/6/9 9:54
-     * @param projectRegisterId 项目登记Id
+     * @param projectId 项目登记Id
      * @return java.util.Map<java.lang.String,java.lang.String>
      */
-    Map<String, String> getProjcetRegisterDeptInfo(String projectRegisterId);
+    Map<String, String> getProjcetRegisterDeptInfo(String projectId);
 
     /**
      * 获取所属机构对应的项目登记Id
