@@ -65,6 +65,10 @@ public class DocumentController extends BackController<Document>
 	public RestResult listJsonByModular(String modular)
 	{
 		Document document = documentService.findByModular(modular);
+		if(Util.blank.isNotBlank(document))
+		{
+			document.setSessionId(Util.uuid.uuid());
+		}
 		if(Util.blank.isNotBlank(document.getSessionId()))
 		{
 			document.setSessionId(Util.uuid.uuid());
