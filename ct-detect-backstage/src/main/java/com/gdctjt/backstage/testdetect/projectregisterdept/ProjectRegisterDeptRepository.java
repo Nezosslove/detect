@@ -49,7 +49,7 @@ public interface ProjectRegisterDeptRepository extends IBaseRepository<ProjectRe
      * @param delFlag	删除标识
      * @return java.util.List<java.lang.String>
      */
-    @Query(value = "SELECT project_register_id FROM bs_project_register_dept WHERE dept_id IN :deptIdList AND del_flag = :delFlag ", nativeQuery = true)
+    @Query(value = "SELECT project_id FROM bs_project_register_dept WHERE dept_id IN :deptIdList AND del_flag = :delFlag ", nativeQuery = true)
     List<String> findByDeptIdIn(@Param("deptIdList") List<String> deptIdList, @Param("delFlag") String delFlag);
 
     /**
