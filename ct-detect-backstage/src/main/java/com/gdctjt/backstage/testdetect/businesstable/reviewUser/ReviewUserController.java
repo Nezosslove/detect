@@ -89,7 +89,8 @@ public class ReviewUserController extends BackController<ReviewUser>
 	public RestResult saveReviewUser(@Validated @RequestBody ReviewUser reviewUser)
 	{
 		RecordReview recordReview = recordReviewService.getOne(reviewUser.getRecordReviewId());
-		recordReview.setReview(reviewUser.getUserName());
+		recordReview.setReviewUserName(reviewUser.getUserName());
+		recordReview.setRecordUserId(reviewUser.getUserId());
 		recordReview.setStatus(DetectConstant.RECORD_REVIEW_STATUS_COMPLETE);
 		recordReviewService.saveOrUpdate(recordReview);
 		revise(reviewUser);
