@@ -5,6 +5,8 @@ import com.gdctjt.backstage.basicdata.companyinfo.ICompanyInfoService;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus.CulvertTechnicalStatus;
 import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatusimg.CulvertTechnicalStatusImg;
+import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUserVO;
+import com.gdctjt.backstage.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
@@ -42,6 +44,7 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 	private final IBridgeTechnicalConditionScheduleService bridgeTechnicalConditionScheduleService;
 	private final IRecordUserService recordService;
 	private final IReviewUserService reviewService;
+	private final IDetectUserService detectUserService;
 	private final IRecordReviewTableService recordReviewTableService;
 	private final IRecordReviewService recordReviewService;
 	private final CommonService commonService;
@@ -75,9 +78,11 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 		}
 		RecordUserVO recordUserVO = recordService.getDefaultData();
 		ReviewUserVO reviewUserVO = reviewService.getDefaultData();
+		DetectUserVO detectUserVO = detectUserService.getDefaultData();
 		Map<String, Object> extMap = new HashMap<>();
 		extMap.put("recordUserVO", recordUserVO);
 		extMap.put("reviewUserVO", reviewUserVO);
+		extMap.put("detectUserVO", detectUserVO);
 		return toAddEditExt(bridgeTechnicalConditionSchedule, extMap);
 	}
 
@@ -91,9 +96,11 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 		// 获取修订信息
 		RecordUserVO recordUserVO = recordService.getByBusKey(bridgeTechnicalConditionSchedule.getId());
 		ReviewUserVO reviewUserVO = reviewService.getByBusKey(bridgeTechnicalConditionSchedule.getId());
+		DetectUserVO detectUserVO = detectUserService.getByBusKey(bridgeTechnicalConditionSchedule.getId());
 		Map<String, Object> extMap = getEditShowReviseMap(bridgeTechnicalConditionSchedule.getId());
 		extMap.put("recordUserVO", recordUserVO);
 		extMap.put("reviewUserVO", reviewUserVO);
+		extMap.put("detectUserVO", detectUserVO);
 		return toAddEditExt(bridgeTechnicalConditionSchedule, extMap);
 	}
 
@@ -113,10 +120,12 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 		BridgeTechnicalConditionSchedule bridgeTechnicalConditionSchedule = bridgeTechnicalConditionScheduleService.getOne(id);
 		RecordUserVO recordUserVO = recordService.getByBusKey(id);
 		ReviewUserVO reviewUserVO = reviewService.getByBusKey(id);
+		DetectUserVO detectUserVO = detectUserService.getByBusKey(id);
 		// 获取修订信息
 		Map<String, Object> extMap = getEditShowReviseMap(id);
 		extMap.put("recordUserVO", recordUserVO);
 		extMap.put("reviewUserVO", reviewUserVO);
+		extMap.put("detectUserVO", detectUserVO);
 		return toAddEditExt(bridgeTechnicalConditionSchedule, extMap);
 	}
 }

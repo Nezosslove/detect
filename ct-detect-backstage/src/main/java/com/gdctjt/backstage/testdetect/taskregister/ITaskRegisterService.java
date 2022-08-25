@@ -27,18 +27,18 @@ public interface ITaskRegisterService extends IBackService<TaskRegister>
      * @author houxiaohui
      * @date 2022/8/16 14:32
      * @param search	搜索词
-     * @param projectRegisterId 项目登记Id
+     * @param projectId 项目登记Id
      * @param pageable	分页信息
      * @return org.springframework.data.domain.Page<com.gdctjt.backstage.testdetect.taskregister.TaskRegister>
      */
-    Page<TaskRegister> listJson(String search, String projectRegisterId, Pageable pageable);
+    Page<TaskRegister> listJson(String search, String projectId, Pageable pageable);
 
     /**
      * 获取列表
      * @author qianxinghui
-     * @param projectRegisterId 项目登记Id
+     * @param projectId 项目登记Id
      * @date 2022/5/25 10:16
      * @return List<TaskRegister>
      */
-    List<TaskRegister> findByProjectRegisterId(String projectRegisterId);
+    List<TaskRegister> findByProjectId(String projectId);
 }

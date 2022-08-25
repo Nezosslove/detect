@@ -3,6 +3,8 @@ package com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalst
 import com.gdctjt.backstage.basicdata.companyinfo.CompanyInfo;
 import com.gdctjt.backstage.basicdata.companyinfo.ICompanyInfoService;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUserVO;
+import com.gdctjt.backstage.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
@@ -40,6 +42,7 @@ public class CulvertTechnicalStatusImgController extends BackController<CulvertT
 	private final ICulvertTechnicalStatusImgService culvertTechnicalStatusImgService;
 	private final IRecordUserService recordService;
 	private final IReviewUserService reviewService;
+	private final IDetectUserService detectUserService;
 	private final IRecordReviewTableService recordReviewTableService;
 	private final ICompanyInfoService companyInfoService;
 	private final CommonService commonService;
@@ -74,8 +77,10 @@ public class CulvertTechnicalStatusImgController extends BackController<CulvertT
 		Map<String, Object> extMap = new HashMap<>();
 		RecordUserVO recordUserVO = recordService.getDefaultData();
 		ReviewUserVO reviewUserVO = reviewService.getDefaultData();
+		DetectUserVO detectUserVO = detectUserService.getDefaultData();
 		extMap.put("recordUserVO", recordUserVO);
 		extMap.put("reviewUserVO", reviewUserVO);
+		extMap.put("detectUserVO", detectUserVO);
 		return toAddEditExt(culvertTechnicalStatusImg, extMap);
 	}
 
@@ -90,8 +95,10 @@ public class CulvertTechnicalStatusImgController extends BackController<CulvertT
 		Map<String, Object> extMap = getEditShowReviseMap(culvertTechnicalStatusImg.getId());
 		RecordUserVO recordUserVO = recordService.getByBusKey(culvertTechnicalStatusImg.getId());
 		ReviewUserVO reviewUserVO = reviewService.getByBusKey(culvertTechnicalStatusImg.getId());
+		DetectUserVO detectUserVO = detectUserService.getByBusKey(culvertTechnicalStatusImg.getId());
 		extMap.put("recordUserVO", recordUserVO);
 		extMap.put("reviewUserVO", reviewUserVO);
+		extMap.put("detectUserVO", detectUserVO);
 		return toAddEditExt(culvertTechnicalStatusImg, extMap);
 	}
 
@@ -113,8 +120,10 @@ public class CulvertTechnicalStatusImgController extends BackController<CulvertT
 		Map<String, Object> extMap = getEditShowReviseMap(id);
 		RecordUserVO recordUserVO = recordService.getByBusKey(id);
 		ReviewUserVO reviewUserVO = reviewService.getByBusKey(id);
+		DetectUserVO detectUserVO = detectUserService.getByBusKey(id);
 		extMap.put("recordUserVO", recordUserVO);
 		extMap.put("reviewUserVO", reviewUserVO);
+		extMap.put("detectUserVO", detectUserVO);
 		return toAddEditExt(culvertTechnicalStatusImg, extMap);
 	}
 }

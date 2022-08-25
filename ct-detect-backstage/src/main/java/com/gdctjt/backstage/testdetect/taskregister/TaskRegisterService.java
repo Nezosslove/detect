@@ -24,22 +24,22 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
     @Override
     public boolean isExistTaskRegister(List<String> projectRegisterIdList)
     {
-        return Util.blank.isNotBlank(taskRegisterRepository.findByProjectRegisterIdIn(projectRegisterIdList));
+        return Util.blank.isNotBlank(taskRegisterRepository.findByProjectIdIn(projectRegisterIdList));
     }
 
     @Override
-    public Page<TaskRegister> listJson(String search, String projectRegisterId, Pageable pageable)
+    public Page<TaskRegister> listJson(String search, String projectId, Pageable pageable)
     {
         //生成查询条件
         StringBuilder condition = new StringBuilder();
-        condition.append("projectRegisterId = '").append(projectRegisterId).append("' and ");
+        condition.append("projectId = '").append(projectId).append("' and ");
         Page<TaskRegister> page = fuzzySearch(search, pageable, condition.toString(), null, null);
         return page;
     }
 
     @Override
-    public List<TaskRegister> findByProjectRegisterId(String projectRegisterId)
+    public List<TaskRegister> findByProjectId(String projectId)
     {
-        return taskRegisterRepository.findByProjectRegisterId(projectRegisterId);
+        return taskRegisterRepository.findByProjectId(projectId);
     }
 }

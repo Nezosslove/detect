@@ -3,6 +3,8 @@ package com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstat
 import com.gdctjt.backstage.basicdata.companyinfo.CompanyInfo;
 import com.gdctjt.backstage.basicdata.companyinfo.ICompanyInfoService;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUserVO;
+import com.gdctjt.backstage.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
@@ -44,7 +46,7 @@ public class TunnelTechnicalStatusImgController extends BackController<TunnelTec
     private final ICompanyInfoService companyInfoService;
     private final CommonService commonService;
     private final IRecordReviewService recordReviewService;
-
+    private final IDetectUserService detectUserService;
     @GetMapping(value = "add")
     @ApiOperation(value = "新增")
     public RestResult add(@NotBlank @RequestParam("recordReviewId") String recordReviewId)
@@ -74,8 +76,10 @@ public class TunnelTechnicalStatusImgController extends BackController<TunnelTec
         Map<String, Object> extMap = new HashMap<>();
         RecordUserVO recordUserVO = recordService.getDefaultData();
         ReviewUserVO reviewUserVO = reviewService.getDefaultData();
+        DetectUserVO detectUserVO = detectUserService.getDefaultData();
         extMap.put("recordUserVO", recordUserVO);
         extMap.put("reviewUserVO", reviewUserVO);
+        extMap.put("detectUserVO", detectUserVO);
         return toAddEditExt(tunnelTechnicalStatusImg, extMap);
     }
 
@@ -90,8 +94,10 @@ public class TunnelTechnicalStatusImgController extends BackController<TunnelTec
         Map<String, Object> extMap = getEditShowReviseMap(tunnelTechnicalStatusImg.getId());
         RecordUserVO recordUserVO = recordService.getByBusKey(tunnelTechnicalStatusImg.getId());
         ReviewUserVO reviewUserVO = reviewService.getByBusKey(tunnelTechnicalStatusImg.getId());
+        DetectUserVO detectUserVO = detectUserService.getByBusKey(tunnelTechnicalStatusImg.getId());
         extMap.put("recordUserVO", recordUserVO);
         extMap.put("reviewUserVO", reviewUserVO);
+        extMap.put("detectUserVO", detectUserVO);
         return toAddEditExt(tunnelTechnicalStatusImg, extMap);
     }
 
@@ -113,8 +119,10 @@ public class TunnelTechnicalStatusImgController extends BackController<TunnelTec
         Map<String, Object> extMap = getEditShowReviseMap(id);
         RecordUserVO recordUserVO = recordService.getByBusKey(id);
         ReviewUserVO reviewUserVO = reviewService.getByBusKey(id);
+        DetectUserVO detectUserVO = detectUserService.getByBusKey(id);
         extMap.put("recordUserVO", recordUserVO);
         extMap.put("reviewUserVO", reviewUserVO);
+        extMap.put("detectUserVO", detectUserVO);
         return toAddEditExt(tunnelTechnicalStatusImg, extMap);
     }
 }

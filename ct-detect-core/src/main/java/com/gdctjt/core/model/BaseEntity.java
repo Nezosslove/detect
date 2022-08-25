@@ -1,6 +1,8 @@
 package com.gdctjt.core.model;
 
 import java.io.Serializable;
+import java.io.UnsupportedEncodingException;
+import java.net.URLDecoder;
 import java.util.Date;
 
 import javax.persistence.Column;
@@ -9,7 +11,10 @@ import javax.persistence.Id;
 import javax.persistence.MappedSuperclass;
 import javax.persistence.PrePersist;
 import javax.persistence.PreUpdate;
+import javax.servlet.http.HttpServletRequest;
 
+import com.gdctjt.core.utils.Util;
+import io.swagger.annotations.ApiModelProperty;
 import org.hibernate.annotations.GenericGenerator;
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -41,6 +46,10 @@ public class BaseEntity implements Serializable {
 	@Column(name="delFlag",columnDefinition=("varchar(1) COMMENT '删除标识.'"))
 	protected String delFlag = Constant.operate.YES;
 
+	@Column(name = "createBy", columnDefinition = ("varchar(255) COMMENT '创建人'"))
+	@ApiModelProperty(value="创建人")
+	public String createBy;
+
 	/**
 	 * 创建日期.
 	 */
@@ -63,6 +72,17 @@ public class BaseEntity implements Serializable {
 	{
 		this.createDate = new Date();
 		this.updateDate = new Date();
+		HttpServletRequest request = Util.request.getRequest();
+		try
+		{
+			if (Util.blank.isNotBlank(request) && Util.blank.isNotBlank(request.getHeader("originalName")))
+			{
+				this.createBy = URLDecoder.decode(request.getHeader("originalName"), "UTF-8");
+			}
+		} catch (UnsupportedEncodingException e)
+		{
+
+		}
 	}
 
 	@PreUpdate

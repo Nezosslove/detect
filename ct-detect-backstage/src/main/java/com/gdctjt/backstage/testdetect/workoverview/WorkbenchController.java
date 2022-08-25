@@ -353,7 +353,7 @@ public class WorkbenchController extends BackController<RecordReview>
 				//状态
 				projectSummary.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_WORK);
 				//对应的数据的数量
-				List<TaskRegister> taskRegisterList = this.taskRegisterService.findByProjectRegisterId(projectRegister.getId());
+				List<TaskRegister> taskRegisterList = this.taskRegisterService.findByProjectId(projectRegister.getId());
 				for(TaskRegister taskRegister:taskRegisterList)
 				{
 					TaskSummary taskSummary = new TaskSummary();
@@ -402,7 +402,7 @@ public class WorkbenchController extends BackController<RecordReview>
 				//状态
 				projectSummary.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_WORK);
 				//对应的数据的数量
-				List<TaskRegister> taskRegisterList = this.taskRegisterService.findByProjectRegisterId(projectRegister.getId());
+				List<TaskRegister> taskRegisterList = this.taskRegisterService.findByProjectId(projectRegister.getId());
 
 				for(TaskRegister taskRegister:taskRegisterList)
 				{
@@ -454,7 +454,7 @@ public class WorkbenchController extends BackController<RecordReview>
 				//状态
 				projectSummary.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_WORK);
 				//对应的数据的数量
-				List<TaskRegister> taskRegisterList = this.taskRegisterService.findByProjectRegisterId(projectRegister.getId());
+				List<TaskRegister> taskRegisterList = this.taskRegisterService.findByProjectId(projectRegister.getId());
 
 				for(TaskRegister taskRegister:taskRegisterList)
 				{

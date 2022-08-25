@@ -36,14 +36,14 @@ public class TaskRegisterController extends BackController<TaskRegister>
 
     @GetMapping(value = "/listJson")
     @ApiOperation(value = "列表")
-    public RestPageResult listJson(String search, String projectRegisterId, GridPageInfo gridPageInfo)
+    public RestPageResult listJson(String search, String projectId, GridPageInfo gridPageInfo)
     {
         if(Util.blank.isBlank(gridPageInfo.getSort()))
         {
             gridPageInfo.setSort("createDate");
             gridPageInfo.setDirection(Constant.sortDirection.DESC);
         }
-        Page<TaskRegister> page = taskRegisterService.listJson(search, projectRegisterId, buildPageRequest(gridPageInfo));
+        Page<TaskRegister> page = taskRegisterService.listJson(search, projectId, buildPageRequest(gridPageInfo));
         return toList(page);
     }
 

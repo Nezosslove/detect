@@ -18,28 +18,28 @@ public interface ProjectRegisterDeptRepository extends IBaseRepository<ProjectRe
      * 删除指定项目登记对应的所属机构数据
      * @author houxiaohui
      * @date 2022/6/9 9:38
-     * @param projectRegisterId 项目登记Id
+     * @param projectId 项目登记Id
      * @return void
      */
-    void removeByProjectRegisterId(String projectRegisterId);
+    void removeByProjectId(String projectId);
 
     /**
      * 删除指定项目登记对应的所属机构数据
      * @author houxiaohui
      * @date 2022/6/9 9:38
-     * @param projectRegisterIdList 项目登记Id列表
+     * @param projectIdList 项目登记Id列表
      * @return void
      */
-    void removeByProjectRegisterIdIn(List<String> projectRegisterIdList);
+    void removeByProjectIdIn(List<String> projectIdList);
 
     /**
      * 获取指定项目登记对应的所属机构数据
      * @author houxiaohui
      * @date 2022/6/9 9:53
-     * @param projectRegisterId	项目登记Id
+     * @param projectId	项目登记Id
      * @return List<TaskRegisterDept>
      */
-    List<ProjectRegisterDept> findByProjectRegisterId(String projectRegisterId);
+    List<ProjectRegisterDept> findByProjectId(String projectId);
 
     /**
      * 获取所属机构对应的项目登记Id
@@ -56,8 +56,8 @@ public interface ProjectRegisterDeptRepository extends IBaseRepository<ProjectRe
      * 获取指定项目登记Id对应项目登记所属机构信息
      * @author houxiaohui
      * @date 2022/6/10 10:55
-     * @param projectRegisterIdList 项目登记Id
+     * @param projectIdList 项目登记Id
      * @return java.util.List<com.gdctjt.backstage.testdetect.taskregisterdept.TaskRegisterDept>
      */
-    List<ProjectRegisterDept> findByProjectRegisterIdIn(List<String> projectRegisterIdList);
+    List<ProjectRegisterDept> findByProjectIdIn(List<String> projectIdList);
 }

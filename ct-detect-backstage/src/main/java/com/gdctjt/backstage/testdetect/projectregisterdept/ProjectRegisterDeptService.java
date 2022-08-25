@@ -26,15 +26,15 @@ public class ProjectRegisterDeptService extends BackService<ProjectRegisterDept>
 
     @Override
     @Transactional
-    public void removeByProjectRegisterId(String projectRegisterId)
+    public void removeByProjectId(String projectId)
     {
-        projectRegisterDeptRepository.removeByProjectRegisterId(projectRegisterId);
+        projectRegisterDeptRepository.removeByProjectId(projectId);
     }
 
     @Override
     public void removeByProjectRegisterIdIn(List<String> projectRegisterIdList)
     {
-        projectRegisterDeptRepository.removeByProjectRegisterIdIn(projectRegisterIdList);
+        projectRegisterDeptRepository.removeByProjectIdIn(projectRegisterIdList);
     }
 
     @Override
@@ -45,9 +45,9 @@ public class ProjectRegisterDeptService extends BackService<ProjectRegisterDept>
     }
 
     @Override
-    public Map<String, String> getProjcetRegisterDeptInfo(String projectRegisterId)
+    public Map<String, String> getProjcetRegisterDeptInfo(String projectId)
     {
-        List<ProjectRegisterDept> projectRegisterDeptList = projectRegisterDeptRepository.findByProjectRegisterId(projectRegisterId);
+        List<ProjectRegisterDept> projectRegisterDeptList = projectRegisterDeptRepository.findByProjectId(projectId);
         Map<String, String> map = new HashMap<>();
         String deptIds = projectRegisterDeptList.stream().map(ProjectRegisterDept::getDeptId).collect(Collectors.joining(Util.str.COMMA));
         String deptNames = projectRegisterDeptList.stream().map(ProjectRegisterDept::getDeptName).collect(Collectors.joining(Util.str.COMMA));
@@ -63,11 +63,11 @@ public class ProjectRegisterDeptService extends BackService<ProjectRegisterDept>
     }
 
     @Override
-    public Map<String, List<ProjectRegisterDept>> getProjectRegisterIdEntityList(List<String> projectRegisterIdList)
+    public Map<String, List<ProjectRegisterDept>> getProjectRegisterIdEntityList(List<String> projectIdList)
     {
-        List<ProjectRegisterDept> projectRegisterDeptList = projectRegisterDeptRepository.findByProjectRegisterIdIn(projectRegisterIdList);
+        List<ProjectRegisterDept> projectRegisterDeptList = projectRegisterDeptRepository.findByProjectIdIn(projectIdList);
         //任务Id分组
-        Map<String, List<ProjectRegisterDept>> map = projectRegisterDeptList.stream().collect(Collectors.groupingBy(ProjectRegisterDept::getProjectRegisterId));
+        Map<String, List<ProjectRegisterDept>> map = projectRegisterDeptList.stream().collect(Collectors.groupingBy(ProjectRegisterDept::getProjectId));
         return map;
     }
 }
