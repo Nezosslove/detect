@@ -105,10 +105,18 @@ public class RecordReview extends BackEntity
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"记录"})
 	private String record;
 
+	@ApiModelProperty(value = "记录人id")
+	@Column(columnDefinition = ("text COMMENT '记录人id'"))
+	private String recordId;
+
 	@ApiModelProperty(value="复核")
 	@Column(columnDefinition = ("varchar(50) COMMENT '复核'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"复核"})
 	private String review;
+
+	@ApiModelProperty(value = "复核id")
+	@Column(columnDefinition = ("text COMMENT '复核id'"))
+	private String reviewId;
 
 	@Transient
 	@ApiModelProperty("对应的业务表表实体Id")
