@@ -359,7 +359,7 @@ public class WorkbenchController extends BackController<RecordReview>
 					TaskSummary taskSummary = new TaskSummary();
 					List<RecordReview> recordReviewList = taskRegisterMap.getOrDefault(taskRegister.getId(),new ArrayList<>());
 					//项目名称
-					taskSummary.setTaskName(taskRegister.getTaskName());
+					taskSummary.setTaskRegisterName(taskRegister.getTaskRegisterName());
 					taskSummary.setTaskRegisterId(taskRegister.getId());
 					//状态
 					taskSummary.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_WORK);
@@ -410,7 +410,7 @@ public class WorkbenchController extends BackController<RecordReview>
 					List<RecordReview> recordReviewList = new ArrayList<>();
 					recordReviewList =  weekMap.getOrDefault(taskRegister.getId(),new ArrayList<>());
 					//项目名称
-					taskSummary.setTaskName(taskRegister.getTaskName());
+					taskSummary.setTaskRegisterName(taskRegister.getTaskRegisterName());
 					taskSummary.setTaskRegisterId(taskRegister.getId());
 					//状态
 					taskSummary.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_WORK);
@@ -462,7 +462,7 @@ public class WorkbenchController extends BackController<RecordReview>
 					List<RecordReview> recordReviewList = new ArrayList<>();
 					recordReviewList =  monthMap.getOrDefault(taskRegister.getId(),new ArrayList<>());
 					//项目名称
-					taskSummary.setTaskName(taskRegister.getTaskName());
+					taskSummary.setTaskRegisterName(taskRegister.getTaskRegisterName());
 					taskSummary.setTaskRegisterId(taskRegister.getId());
 					//状态
 					taskSummary.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_WORK);

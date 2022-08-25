@@ -20,7 +20,7 @@ public class TaskSummary
 	private String taskRegisterId;
 
 	@ApiModelProperty(value = "任务登记名称")
-	private String taskName;
+	private String taskRegisterName;
 
 	@ApiModelProperty(value = "汇总数量")
 	private long count;

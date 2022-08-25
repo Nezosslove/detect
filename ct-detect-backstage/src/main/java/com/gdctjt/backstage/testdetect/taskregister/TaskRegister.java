@@ -42,7 +42,7 @@ public class TaskRegister extends BackEntity
     @NotBlank
     @ApiModelProperty(value="任务名称")
     @Column(columnDefinition = ("varchar(255) COMMENT '任务名称'"))
-    private String taskName;
+    private String taskRegisterName;
 
     @ApiModelProperty(value = "任务数量")
     @Transient
