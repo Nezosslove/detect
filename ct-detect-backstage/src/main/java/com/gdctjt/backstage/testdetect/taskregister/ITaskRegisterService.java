@@ -41,4 +41,13 @@ public interface ITaskRegisterService extends IBackService<TaskRegister>
      * @return List<TaskRegister>
      */
     List<TaskRegister> findByProjectId(String projectId);
+
+    /**
+     * 根据项目id和任务名称查询任务列表
+     * @author yeguanhong
+     * @date 2022-08-30 11:58:47
+     * @param projectId 项目id
+     * @param taskRegisterName 任务名称搜索关键字
+     */
+    List<TaskRegister> findByProjectIdAndTaskRegisterName(String projectId,String taskRegisterName);
 }
