@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.lang.reflect.UndeclaredThrowableException;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -63,5 +64,24 @@ public class RecordReviewTableService extends BackService<RecordReviewTable> imp
             return recordReviewTable.getObjId();
         }
         return "";
+    }
+
+    @Override
+    public void batchSave(String recordReviewId, List<String> objIdList, String type)
+    {
+        //只保存一次
+        if(Util.blank.isNotBlank(recordReviewId) && Util.blank.isNotBlank(objIdList))
+        {
+            List<RecordReviewTable> recordReviewTableList = new ArrayList<>();
+            for (String objId : objIdList)
+            {
+                RecordReviewTable recordReviewTable = new RecordReviewTable();
+                recordReviewTable.setRecordReviewId(recordReviewId);
+                recordReviewTable.setObjId(objId);
+                recordReviewTable.setType(type);
+                recordReviewTableList.add(recordReviewTable);
+            }
+            this.recordReviewTableRepository.saveAll(recordReviewTableList);
+        }
     }
 }

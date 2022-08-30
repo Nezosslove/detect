@@ -42,4 +42,10 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
     {
         return taskRegisterRepository.findByProjectId(projectId);
     }
+
+    @Override
+    public List<TaskRegister> findAllByProjectIdList(List<String> projectIdList)
+    {
+        return taskRegisterRepository.findByProjectIdIn(projectIdList);
+    }
 }

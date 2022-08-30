@@ -39,4 +39,12 @@ public interface IDetectUserService extends IBackService<DetectUser>
 	 * @return com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUserVO
 	 */
 	DetectUserVO getDefaultData();
+
+	/**
+	 * 批量保存
+	 * @author leiyunhong
+	 * @date 2022-08-30 10:31:37
+	 * @param detectUserList
+	 */
+	List<DetectUser> saveAll(List<DetectUser> detectUserList);
 }

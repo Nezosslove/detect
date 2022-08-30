@@ -19,6 +19,7 @@ import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.persistence.Transient;
 import java.util.Date;
+import java.util.List;
 
 /**
  * 试验检测实体
@@ -80,14 +81,6 @@ public class RecordReview extends BackEntity
 	@ApiModelProperty(value="模板")
 	private String template;
 
-	@ApiModelProperty(value = "检测人")
-	@Column(columnDefinition = ("text COMMENT '检测人'"))
-	private String userNames;
-
-	@ApiModelProperty(value = "检测人ids")
-	@Column(columnDefinition = ("text COMMENT '检测人ids'"))
-	private String userIds;
-
 	@ApiModelProperty(value = "状态")
 	@Column(columnDefinition = ("varchar(64) COMMENT '状态'"))
 	private String status;
@@ -97,11 +90,11 @@ public class RecordReview extends BackEntity
 	private String createUserId;
 
 	@ApiModelProperty(value = "主要仪器")
-	@Column(columnDefinition = ("varchar(100) COMMENT '主要仪器'"))
+	@Column(columnDefinition = ("varchar(255) COMMENT '主要仪器'"))
 	private String instrumentCode;
 
 	@ApiModelProperty(value="记录")
-	@Column(columnDefinition = ("varchar(50) COMMENT '记录'"))
+	@Column(columnDefinition = ("text COMMENT '记录'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"记录"})
 	private String recordUserName;
 
@@ -109,8 +102,16 @@ public class RecordReview extends BackEntity
 	@Column(columnDefinition = ("text COMMENT '记录人id'"))
 	private String recordUserId;
 
+	@ApiModelProperty(value = "检测人")
+	@Column(columnDefinition = ("text COMMENT '检测人'"))
+	private String userNames;
+
+	@ApiModelProperty(value = "检测人ids")
+	@Column(columnDefinition = ("text COMMENT '检测人ids'"))
+	private String userIds;
+
 	@ApiModelProperty(value="复核")
-	@Column(columnDefinition = ("varchar(50) COMMENT '复核'"))
+	@Column(columnDefinition = ("text COMMENT '复核'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"复核"})
 	private String reviewUserName;
 

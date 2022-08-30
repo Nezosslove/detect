@@ -33,4 +33,12 @@ public interface RecordChartConfigRepository extends IBaseRepository<RecordChart
      * @return com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.RecordChartConfig
      */
     RecordChartConfig findTopByTemplate(String template);
+
+    /**
+     * 根据是否离线查询记录表配置列表
+     * @author leiyunhong
+     * @date 2022-08-29 15:41:16
+     * @param isOffline 是否离线
+     */
+    List<RecordChartConfig> findByIsOffline(String isOffline);
 }

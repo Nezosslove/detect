@@ -133,6 +133,12 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 	@Override
 	public List<ZtreeEntity> getTree(String createUserId, String isIncludeCommonly)
 	{
+		return this.getTree(createUserId, isIncludeCommonly, null);
+	}
+
+	@Override
+	public List<ZtreeEntity> getTree(String createUserId, String isIncludeCommonly , String isOffline)
+	{
 		//firstGradeList -> secondGradeList -> recordChartConfig -> TableCode
 		List<ZtreeEntity> ztree = new ArrayList<>();
 		//获取第一层记录表分类数据
@@ -149,7 +155,15 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		secondGradeList = tmpList.stream().filter(item -> Util.blank.isNotBlank(item.getCode())).sorted(Comparator.comparing(RecordChartClassify::getCode)).collect(Collectors.toList());
 		secondGradeList.addAll(tmpList.stream().filter(item -> Util.blank.isBlank(item.getCode())).collect(Collectors.toList()));
 		//获取全部记录表配置实体数据（recordChartConfig）
-		List<RecordChartConfig> recordChartConfigList = recordChartConfigService.listByDelFlag(Constant.operate.YES);
+		List<RecordChartConfig> recordChartConfigList;
+		if (Util.blank.isNotBlank(isOffline) && RecordChartConfig.OFFLINE_YES.equals(isOffline))
+		{
+			recordChartConfigList = recordChartConfigService.findByIsOffline(Constant.operate.YES);
+		}
+		else
+		{
+			recordChartConfigList = recordChartConfigService.listByDelFlag(Constant.operate.YES);
+		}
 		//记录表配置实体Id数据
 		List<String> recordChartConfigIdList = recordChartConfigList.stream().map(RecordChartConfig::getId).collect(Collectors.toList());
 		//获取表编号数据(TableCode)
@@ -478,4 +492,12 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 	{
 		return Util.blank.isNotBlank(recordReviewRepository.findByTaskRegisterIdIn(taskRegisterIdList));
 	}
+
+	@Override
+	public List<RecordReview> saveAll(List<RecordReview> recordReviewList)
+	{
+		return this.recordReviewRepository.saveAll(recordReviewList);
+	}
+
+
 }

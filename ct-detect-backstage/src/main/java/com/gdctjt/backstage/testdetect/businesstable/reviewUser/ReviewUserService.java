@@ -53,4 +53,10 @@ public class ReviewUserService extends BackService<ReviewUser> implements IRevie
 		reviewUserVO.setReviseFieldNames(new ArrayList<>());
 		return reviewUserVO;
 	}
+
+	@Override
+	public List<ReviewUser> saveAll(List<ReviewUser> reviewUserList)
+	{
+		return this.reviewUserRepository.saveAll(reviewUserList);
+	}
 }

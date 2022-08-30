@@ -46,6 +46,12 @@ public enum BusinessTableEnum
         return map.get(entityName);
     }
 
+    public static String getEntityName(String template)
+    {
+        Map<String, String> map = Stream.of(values()).collect(Collectors.toMap(BusinessTableEnum::getTemplate, BusinessTableEnum::getEntityName));
+        return map.get(template);
+    }
+
     public String getEntityName()
     {
         return entityName;
