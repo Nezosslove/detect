@@ -117,17 +117,30 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 		return toAddEdit(originalRecordExportService.getOne(id));
 	}
 
+	@GetMapping(value = "findByTaskRegisterId")
+	@ApiOperation(value = "根据任务id查询封面")
+	@ApiImplicitParams({@ApiImplicitParam(name = "taskRegisterId", value = "taskRegisterId", required = true)})
+	public RestResult<?> findByTaskRegisterId(@NotBlank String taskRegisterId)
+	{
+		OriginalRecordExport originalRecordExport = originalRecordExportService.getByTaskRegisterId(taskRegisterId);
+		if(Util.blank.isBlank(originalRecordExport))
+		{
+			originalRecordExport = new OriginalRecordExport();
+			originalRecordExport.setTaskRegisterId(taskRegisterId);
+		}
+		return toAddEdit(originalRecordExportService.getByTaskRegisterId(taskRegisterId));
+	}
+
 	/**
 	 * @author zhangke
 	 * @date 2022/4/1 14:18
 	 */
 	@GetMapping(value = "export")
 	@ApiOperation(value = "导出")
-	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
-	public RestResult<?> export(@NotBlank String id)
+	@ApiImplicitParams({@ApiImplicitParam(name = "taskRegisterId", value = "taskRegisterId", required = true)})
+	public RestResult<?> export(@NotBlank String taskRegisterId)
 	{
-		OriginalRecordExport export = originalRecordExportService.getOne(id);
-		ProjectRegister projectRegister = projectRegisterService.getOne(export.getTaskRegisterId());
+		ProjectRegister projectRegister = projectRegisterService.getOne(taskRegisterId);
 		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdAndStatusOrderByRecordCode(projectRegister.getId(), DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
 		List<String> recordReviewIds = recordReviewList.stream().map(RecordReview::getId).collect(Collectors.toList());
 		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdIn(recordReviewIds);

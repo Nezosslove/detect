@@ -50,6 +50,27 @@ public class ProjectRegisterService extends BackService<ProjectRegister> impleme
 		return page;
 	}
 
+	@Override
+	public Page<ProjectRegister> listProjectRegister(String search, List<String> rangDeptIdList, Pageable pageable) {
+
+		StringBuilder condition = new StringBuilder();
+		//获取用户可以查看的（下属）机构Id
+		List<String> rangDeptIdOriginList = deptAuthorityService.findByParentDeptIdIn(rangDeptIdList);
+		//加入本身的所在机构Id
+		rangDeptIdOriginList.addAll(rangDeptIdList);
+		//去重
+		List<String> rangDeptIdProcessedList = rangDeptIdOriginList.stream().distinct().collect(Collectors.toList());
+		//获取机构Id对应的任务登记Id
+		List<String> projectRegisterIdList = taskRegisterDeptService.findByDeptIdIn(rangDeptIdProcessedList);
+		String projectRegisterIdStr = listConvertToString(projectRegisterIdList);
+		//查询条件：用户所能看到的部门的任务登记Id
+		condition.append("id IN ").append(projectRegisterIdStr).append(" and ");
+
+
+		Page<ProjectRegister> page = fuzzySearch(search, pageable, condition.toString(), null, null);
+		return page;
+	}
+
 	//处理分页数据
 	void processPage(List<ProjectRegister> projectRegisterList)
 	{

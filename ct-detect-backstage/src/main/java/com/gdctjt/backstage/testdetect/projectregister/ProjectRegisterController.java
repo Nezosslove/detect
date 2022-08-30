@@ -67,6 +67,23 @@ public class ProjectRegisterController extends BackController<ProjectRegister>
 		return toListExt(page, extMap);
 	}
 
+	@GetMapping(value = "/listProjectRegister")
+	@ApiOperation(value = "列表")
+	@ApiImplicitParams({@ApiImplicitParam(name = "search", value = "模糊查询")})
+	public RestPageResult listJson(String search, GridPageInfo gridPageInfo)
+	{
+		if(Util.blank.isBlank(gridPageInfo.getSort()))
+		{
+			gridPageInfo.setSort("trustDate");
+			gridPageInfo.setDirection(Constant.sortDirection.DESC);
+		}
+		Page<ProjectRegister> page = projectRegisterService.listProjectRegister(search, getDeptIds(), buildPageRequest(gridPageInfo));
+		//机构数据
+		Map<String, Object> extMap = new HashMap<>();
+		extMap.putAll(deptService.getTree(null));
+		return toListExt(page, extMap);
+	}
+
 	@GetMapping(value = "/add")
 	@ApiOperation(value = "新增")
 	public RestResult add()

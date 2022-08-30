@@ -47,6 +47,14 @@ public class TaskRegisterController extends BackController<TaskRegister>
         return toList(page);
     }
 
+    @GetMapping(value = "/listByProjectId")
+    @ApiOperation(value = "查询项目下的任务列表")
+    public RestResult listByProjectId(String projectId)
+    {
+        List<TaskRegister> taskRegisterList = taskRegisterService.findByProjectId(projectId);
+        return toList(taskRegisterList);
+    }
+
     @GetMapping(value = "/add")
     @ApiOperation(value = "新增")
     public RestResult add()
