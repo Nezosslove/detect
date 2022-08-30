@@ -40,4 +40,12 @@ public interface IRecordChartConfigService extends IBackService<RecordChartConfi
      * @return java.lang.String
      */
     String getTableCodes(String template);
+
+    /**
+     * 查询离线的所有表配置信息
+     * @author leiyunhong
+     * @date 2022-08-29 15:39:53
+     * @param isOffline 是否离线
+     */
+    List<RecordChartConfig> findByIsOffline(String isOffline);
 }

@@ -2,6 +2,8 @@ package com.gdctjt.backstage.testdetect.businesstable.recorduser;
 
 import com.gdctjt.backstage.core.service.IBackService;
 
+import java.util.List;
+
 /**
  * 记录人员签名 service
  * @author zhangke 
@@ -35,4 +37,12 @@ public interface IRecordUserService extends IBackService<RecordUser>
 	 * @return com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO
 	 */
 	RecordUserVO getDefaultData();
+
+	/**
+	 * 批量保存
+	 * @author leiyunhong
+	 * @date 2022-08-30 10:29:35
+	 * @param recordUserList
+	 */
+	List<RecordUser> saveAll(List<RecordUser> recordUserList);
 }

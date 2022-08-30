@@ -58,4 +58,10 @@ public class DetectUserService extends BackService<DetectUser> implements IDetec
 		detectUserVO.setReviseFieldNames(new ArrayList<>());
 		return detectUserVO;
 	}
+
+	@Override
+	public List<DetectUser> saveAll(List<DetectUser> detectUserList)
+	{
+		return this.detectUserRepository.saveAll(detectUserList);
+	}
 }

@@ -69,4 +69,10 @@ public class RecordChartConfigService extends BackService<RecordChartConfig> imp
         String tableCodes = tableCodeList.stream().map(TableCode::getTableCode).collect(Collectors.joining(Util.str.LF));
         return tableCodes;
     }
+
+    @Override
+    public List<RecordChartConfig> findByIsOffline(String isOffline)
+    {
+        return this.recordChartConfigRepository.findByIsOffline(isOffline);
+    }
 }

@@ -83,4 +83,12 @@ public interface IProjectRegisterService extends IBackService<ProjectRegister>
 
 
 	void removeByTaskRegisterIds(String ids);
+
+	/**
+	 * 查询用户能查看的所有项目信息
+	 * @author leiyunhong
+	 * @date 2022-08-29 14:41:36
+	 * @param  rangDeptIdList 用户所属部门s
+	 */
+	List<ProjectRegister> findAllByRangDeptIdList(List<String> rangDeptIdList);
 }

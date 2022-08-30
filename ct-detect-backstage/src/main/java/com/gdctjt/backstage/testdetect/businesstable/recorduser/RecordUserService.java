@@ -55,4 +55,10 @@ public class RecordUserService extends BackService<RecordUser> implements IRecor
 		recordUserVO.setReviseFieldNames(new ArrayList<>());
 		return recordUserVO;
 	}
+
+	@Override
+	public List<RecordUser> saveAll(List<RecordUser> recordUserList)
+	{
+		return this.recordUserRepository.saveAll(recordUserList);
+	}
 }

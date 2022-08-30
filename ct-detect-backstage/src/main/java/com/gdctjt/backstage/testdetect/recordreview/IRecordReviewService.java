@@ -66,6 +66,15 @@ public interface IRecordReviewService extends IBackService<RecordReview>
 	 * @return java.util.List<com.gdctjt.core.model.ZtreeEntity>
 	 */
 	List<ZtreeEntity> getTree(String createUserId, String isIncludeCommonly);
+	/**
+	 * 获取记录表配置树
+	 * @author leiyunhong
+	 * @date 2022-08-29 15:43:06
+	 * @param createUserId 创建人Id
+	 * @param isIncludeCommonly 是否包含常用表数据
+	 * @param isOffline 记录表是否离线
+	 */
+	List<ZtreeEntity> getTree(String createUserId, String isIncludeCommonly, String isOffline);
 
 	/**
 	 * 更新试验检测状态
@@ -138,4 +147,12 @@ public interface IRecordReviewService extends IBackService<RecordReview>
 	 * @return boolean
 	 */
 	boolean isExistRecordReview(List<String> taskRegisterIdList);
+
+	/**
+	 * 批量保存
+	 * @author leiyunhong
+	 * @date 2022-08-29 16:46:00
+	 * @param recordReviewList
+	 */
+	List<RecordReview> saveAll(List<RecordReview> recordReviewList);
 }

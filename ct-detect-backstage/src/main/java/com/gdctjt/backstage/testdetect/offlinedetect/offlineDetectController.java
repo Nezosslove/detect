@@ -1,0 +1,155 @@
+package com.gdctjt.backstage.testdetect.offlinedetect;
+
+import cn.hutool.core.convert.Convert;
+import cn.hutool.core.util.StrUtil;
+import cn.hutool.extra.spring.SpringUtil;
+import com.gdctjt.backstage.basicdata.companyinfo.CompanyInfo;
+import com.gdctjt.backstage.basicdata.companyinfo.ICompanyInfoService;
+import com.gdctjt.backstage.core.constant.BusinessTableEnum;
+import com.gdctjt.backstage.core.constant.DetectConstant;
+import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.sys.bs.dept.IDeptService;
+import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUser;
+import com.gdctjt.backstage.testdetect.businesstable.detectuser.IDetectUserService;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
+import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
+import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
+import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
+import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
+import com.gdctjt.backstage.testdetect.projectregister.IProjectRegisterService;
+import com.gdctjt.backstage.testdetect.projectregister.ProjectRegister;
+import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
+import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
+import com.gdctjt.backstage.testdetect.taskregister.ITaskRegisterService;
+import com.gdctjt.backstage.testdetect.taskregister.TaskRegister;
+import com.gdctjt.core.constants.Constant;
+import com.gdctjt.core.model.BackEntity;
+import com.gdctjt.core.model.RestResult;
+import com.gdctjt.core.model.ZtreeEntity;
+import com.gdctjt.core.service.BaseService;
+import com.gdctjt.core.utils.Util;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import lombok.AllArgsConstructor;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+/**
+ * 离线检测controller
+ * @author leiyunhong
+ * @date 2022-08-29 14:29:14
+ */
+@Validated
+@RestController
+@RequestMapping("/offlinedetect")
+@AllArgsConstructor
+@Api(value = "app离线检测模块",tags = "app离线检测模块")
+public class offlineDetectController extends BackController<ProjectRegister>
+{
+    private final IProjectRegisterService projectRegisterService;
+    private final ITaskRegisterService taskRegisterService;
+    private final IRecordReviewService recordReviewService;
+    private final ICompanyInfoService companyInfoService;
+    private final IRecordReviewTableService recordReviewTableService;
+    private final IDeptService deptService;
+    private final IRecordUserService recordUserService;
+    private final IDetectUserService detectUserService;
+    private final IReviewUserService reviewUserService;
+
+    @GetMapping(value = "/download")
+    @ApiOperation(value = "下载数据")
+    public RestResult download()
+    {
+        Map<String, Object> extMap = new HashMap<>();
+        // 项目数据
+        List<ProjectRegister> projectRegisterList = this.projectRegisterService.findAllByRangDeptIdList(this.getDeptIds());
+        List<String> projectRegisterIdList = projectRegisterList.stream().map(ProjectRegister::getId).collect(Collectors.toList());
+        extMap.put("projectRegisterList", projectRegisterList);
+        // 任务数据
+        List<TaskRegister> taskRegisterList = this.taskRegisterService.findAllByProjectIdList(projectRegisterIdList);
+        extMap.put("taskRegisterList", taskRegisterList);
+        // 记录表树
+        List<ZtreeEntity> recordTabTree = recordReviewService.getTree(getUserId(), Constant.entity.NO, Constant.entity.YES);
+        extMap.put("recordTabTree", recordTabTree);
+        // 员工信息
+        List userTree = Convert.toList(this.deptService.getUserTree(null).get("list"));
+        extMap.put("userTree", userTree);
+        // 检测单位
+        CompanyInfo companyInfo = companyInfoService.getCompanyInfo();
+        extMap.put("companyInfo", companyInfo);
+        return toOpExt(extMap);
+    }
+
+    @PostMapping(value = "/upload")
+    @ApiOperation(value = "上传数据")
+    public RestResult upload(@RequestBody OfflineDetectUploadDTO offlineDetectUploadDTO)
+    {
+        // 实验检测信息
+        RecordReview recordReview = offlineDetectUploadDTO.getRecordReview();
+        if(Util.blank.isBlank(recordReview.getCreateUserId()))
+        {
+            recordReview.setCreateUserId(getUserId());
+        }
+        // 记录表信息
+        List<Object> tableList = offlineDetectUploadDTO.getTableList();
+        if (Util.blank.isNotBlank(tableList))
+        {
+            // 获取主要仪器设备名称编号
+            String equipmentNo = Util.reflect.getString(tableList.get(0), "equipmentNo");
+            if (Util.blank.isNotBlank(equipmentNo))
+            {
+                recordReview.setInstrumentCode(equipmentNo);
+            }
+            recordReview = this.recordReviewService.saveOrUpdate(recordReview);
+            //改为首字母小写
+            String entityName = BusinessTableEnum.getEntityName(recordReview.getTemplate());
+            String beanName = StrUtil.lowerFirst(entityName) + "Service";
+            BaseService baseService = SpringUtil.getBean(beanName, BaseService.class);
+            List<BackEntity> list = Convert.toList(BackEntity.class, baseService.baseRepository.saveAll(tableList));
+            this.recordReviewTableService.batchSave(recordReview.getId(), list.stream().map(BackEntity::getId).collect(Collectors.toList()), entityName);
+        }
+        else
+        {
+            recordReview = this.recordReviewService.saveOrUpdate(recordReview);
+        }
+        // 记录人
+        if (Util.blank.isNotBlank(offlineDetectUploadDTO.getRecordUserList()))
+        {
+            List<RecordUser> recordUserList = offlineDetectUploadDTO.getRecordUserList();
+            for (RecordUser recordUser : recordUserList)
+            {
+                recordUser.setRecordReviewId(recordReview.getId());
+            }
+            recordReview.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_REVIEW);
+            this.recordUserService.saveAll(recordUserList);
+        }
+        // 检测人
+        if (Util.blank.isNotBlank(offlineDetectUploadDTO.getDetectUserList()))
+        {
+            List<DetectUser> detectUserList =  offlineDetectUploadDTO.getDetectUserList();
+            for (DetectUser detectUser : detectUserList)
+            {
+                detectUser.setRecordReviewId(recordReview.getId());
+            }
+            this.detectUserService.saveAll(detectUserList);
+        }
+        // 复核人
+        if (Util.blank.isNotBlank(offlineDetectUploadDTO.getReviewUserList()))
+        {
+            List<ReviewUser> reviewUserList = offlineDetectUploadDTO.getReviewUserList();
+            for (ReviewUser reviewUser : reviewUserList)
+            {
+                reviewUser.setRecordReviewId(recordReview.getId());
+            }
+            recordReview.setStatus(DetectConstant.RECORD_REVIEW_STATUS_COMPLETE);
+            this.reviewUserService.saveAll(reviewUserList);
+        }
+        this.recordReviewService.saveOrUpdate(recordReview);
+        return toOpSuccess();
+    }
+}

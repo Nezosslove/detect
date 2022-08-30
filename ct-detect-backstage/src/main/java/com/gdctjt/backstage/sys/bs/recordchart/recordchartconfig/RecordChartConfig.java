@@ -72,6 +72,10 @@ public class RecordChartConfig extends BackEntity
 	@ApiModelProperty(value="所属分类名称")
 	private String classifyNames;
 
+	// 是否离线
+	public static final String OFFLINE_YES = "是";
+	public static final String OFFLINE_NO = "否";
+
 	public ZtreeEntity toZtree()
 	{
 		ZtreeEntity ztree = new ZtreeEntity();

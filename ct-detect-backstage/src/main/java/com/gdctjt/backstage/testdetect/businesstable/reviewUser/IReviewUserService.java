@@ -2,6 +2,8 @@ package com.gdctjt.backstage.testdetect.businesstable.reviewUser;
 
 import com.gdctjt.backstage.core.service.IBackService;
 
+import java.util.List;
+
 /**
  * 记录人员签名 service
  * @author zhangke 
@@ -35,4 +37,12 @@ public interface IReviewUserService extends IBackService<ReviewUser>
 	 * @return com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUserVO
 	 */
 	ReviewUserVO getDefaultData();
+
+	/**
+	 * 批量保存
+	 * @author leiyunhong
+	 * @date 2022-08-30 10:40:39
+	 * @param reviewUserList
+	 */
+	List<ReviewUser> saveAll(List<ReviewUser> reviewUserList);
 }

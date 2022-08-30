@@ -37,4 +37,14 @@ public interface IRecordReviewTableService extends IBackService<RecordReviewTabl
      * @return java.lang.String
      */
     String getObjId(String recordReviewId);
+
+    /**
+     * 批量保存试验检测Id对应业务表Ids的中间表数据
+     * @author leiyunhong
+     * @date 2022-08-29 18:15:30
+     * @param recordReviewId	试验检测id
+     * @param objIdList	业务ids
+     * @param type	业务类型/类名
+     */
+    void batchSave(String recordReviewId, List<String> objIdList, String type);
 }
