@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.testdetect.taskregister;
 
 import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -41,5 +42,10 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
     public List<TaskRegister> findByProjectId(String projectId)
     {
         return taskRegisterRepository.findByProjectId(projectId);
+    }
+
+    @Override
+    public List<TaskRegister> findByProjectIdAndTaskRegisterName(String projectId, String taskRegisterName) {
+        return taskRegisterRepository.findByProjectIdAndTaskRegisterNameLike(projectId,taskRegisterName, Constant.operate.YES);
     }
 }
