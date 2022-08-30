@@ -24,7 +24,7 @@ import java.util.stream.Collectors;
 
 /**
  * app项目登记接口
- * @author zhangke 
+ * @author zhangke
  * @date 2022/4/1 14:09
  */
 @Service
@@ -34,7 +34,7 @@ public class ProjectRegisterService extends BackService<ProjectRegister> impleme
 {
 
 	private final ProjectRegisterRepository projectRegisterRepository;
-	private final IProjectRegisterDeptService projectRegisterDeptService;
+	private final IProjectRegisterDeptService taskRegisterDeptService;
 	private final IDeptService deptService;
 	private final IDeptAuthorityService deptAuthorityService;
 
@@ -77,7 +77,7 @@ public class ProjectRegisterService extends BackService<ProjectRegister> impleme
 		//获取分页数据中的任务登记Id列表
 		List<String> taskRegisterIdList = projectRegisterList.stream().map(ProjectRegister::getId).collect(Collectors.toList());
 		//获取任务登记Id和对应任务登记所属机构的Map
-		Map<String, List<ProjectRegisterDept>> map = projectRegisterDeptService.getProjectRegisterIdEntityList(taskRegisterIdList);
+		Map<String, List<ProjectRegisterDept>> map = taskRegisterDeptService.getProjectRegisterIdEntityList(taskRegisterIdList);
 		//处理每条数据填充上所属结构Ids和名称
 		for(ProjectRegister projectRegister : projectRegisterList)
 		{
@@ -94,7 +94,7 @@ public class ProjectRegisterService extends BackService<ProjectRegister> impleme
 
 	//生成查询条件
 	private String generateCondition(String projectName, String trustDept, String searchDeptIds,
-							 String trustDateStart, String trustDateEnd, String createBy, List<String> rangDeptIdList)
+									 String trustDateStart, String trustDateEnd, String createBy, List<String> rangDeptIdList)
 	{
 		StringBuilder condition = new StringBuilder();
 		//获取用户可以查看的（下属）机构Id
@@ -103,11 +103,11 @@ public class ProjectRegisterService extends BackService<ProjectRegister> impleme
 		rangDeptIdOriginList.addAll(rangDeptIdList);
 		//去重
 		List<String> rangDeptIdProcessedList = rangDeptIdOriginList.stream().distinct().collect(Collectors.toList());
-		//获取机构Id对应的项目登记Id
-		List<String> projectRegisterIdList = projectRegisterDeptService.findByDeptIdIn(rangDeptIdProcessedList);
-		String projectRegisterIdStr = listConvertToString(projectRegisterIdList);
-		//查询条件：用户所能看到的部门的项目登记Id
-		condition.append("id IN ").append(projectRegisterIdStr).append(" and ");
+		//获取机构Id对应的任务登记Id
+		List<String> taskRegisterIdList = taskRegisterDeptService.findByDeptIdIn(rangDeptIdProcessedList);
+		String taskRegisterIdStr = listConvertToString(taskRegisterIdList);
+		//查询条件：用户所能看到的部门的任务登记Id
+		condition.append("id IN ").append(taskRegisterIdStr).append(" and ");
 		//查询条件：工程名称
 		if (Util.blank.isNotBlank(projectName))
 		{
@@ -133,7 +133,7 @@ public class ProjectRegisterService extends BackService<ProjectRegister> impleme
 		{
 			List<String> searchDeptIdList = Arrays.asList(searchDeptIds.split(Util.str.COMMA));
 			//获取高级搜索所属机构Id对应的任务登记Id
-			List<String> searchTaskRegisterIdList = projectRegisterDeptService.findByDeptIdIn(searchDeptIdList);
+			List<String> searchTaskRegisterIdList = taskRegisterDeptService.findByDeptIdIn(searchDeptIdList);
 			String searchTaskRegisterIdStr = listConvertToString(searchTaskRegisterIdList);
 			//高级搜索所属机构对应的任务登记Id
 			condition.append("id IN ").append(searchTaskRegisterIdStr).append(" and ");
@@ -192,7 +192,7 @@ public class ProjectRegisterService extends BackService<ProjectRegister> impleme
 		projectRegister = saveOrUpdate(projectRegister);
 		String taskRegisterId = projectRegister.getId();
 		//先删除旧的任务登记所属机构信息
-		projectRegisterDeptService.removeByProjectId(taskRegisterId);
+		taskRegisterDeptService.removeByProjectId(taskRegisterId);
 		//所属机构Id不为空
 		if(Util.blank.isNotBlank(deptIds))
 		{
@@ -208,7 +208,7 @@ public class ProjectRegisterService extends BackService<ProjectRegister> impleme
 				projectRegisterDept.setDeptName(deptIdNameMap.get(deptId));
 				projectRegisterDeptList.add(projectRegisterDept);
 			}
-			projectRegisterDeptService.saveAll(projectRegisterDeptList);
+			taskRegisterDeptService.saveAll(projectRegisterDeptList);
 		}
 	}
 
@@ -228,7 +228,7 @@ public class ProjectRegisterService extends BackService<ProjectRegister> impleme
 		//删除任务登记数据
 		projectRegisterRepository.removeByIdIn(idList);
 		//删除任务登记所属机构数据
-		projectRegisterDeptService.removeByProjectRegisterIdIn(idList);
+		taskRegisterDeptService.removeByProjectRegisterIdIn(idList);
 	}
 
 	@Override
@@ -241,7 +241,7 @@ public class ProjectRegisterService extends BackService<ProjectRegister> impleme
 		//去重
 		List<String> rangDeptIdProcessedList = rangDeptIdOriginList.stream().distinct().collect(Collectors.toList());
 		//获取机构Id对应的项目登记Id
-		List<String> projectRegisterIdList = projectRegisterDeptService.findByDeptIdIn(rangDeptIdProcessedList);
+		List<String> projectRegisterIdList = taskRegisterDeptService.findByDeptIdIn(rangDeptIdProcessedList);
 		List<ProjectRegister> projectRegisterList = this.findByIds(projectRegisterIdList);
 		return projectRegisterList;
 	}
