@@ -53,7 +53,7 @@ public class CoverDataSet extends BaseDataSet implements IDataSetFactory
         if (Util.blank.isNotBlank(originalRecordExportVO))
         {
             // 工程名称
-            stringList.add(Util.blank.isNotBlank(originalRecordExportVO.getProjectName()) ? originalRecordExportVO.getProjectName()+"☑" : "");
+            stringList.add(Util.blank.isNotBlank(originalRecordExportVO.getProjectName()) ? originalRecordExportVO.getProjectName() : "");
             // 委托单位
             stringList.add(Util.blank.isNotBlank(originalRecordExportVO.getTrustDept()) ? originalRecordExportVO.getTrustDept() : "");
             // 检测内容
