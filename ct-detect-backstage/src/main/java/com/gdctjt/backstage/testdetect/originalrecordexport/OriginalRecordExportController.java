@@ -13,8 +13,8 @@ import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordRe
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
 import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
-import com.gdctjt.backstage.testdetect.projectregister.IProjectRegisterService;
-import com.gdctjt.backstage.testdetect.projectregister.ProjectRegister;
+import com.gdctjt.backstage.testdetect.taskregister.ITaskRegisterService;
+import com.gdctjt.backstage.testdetect.taskregister.TaskRegister;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
@@ -52,7 +52,7 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 	private final IReviseRecordService reviseRecordService;
 	private final IFieldMetadataService fieldMetadataService;
 	private final IUserService userService;
-	private final IProjectRegisterService projectRegisterService;
+	private final ITaskRegisterService taskRegisterService;
 
 	/**
 	 * @author zhangke
@@ -140,14 +140,14 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 	@ApiImplicitParams({@ApiImplicitParam(name = "taskRegisterId", value = "taskRegisterId", required = true)})
 	public RestResult<?> export(@NotBlank String taskRegisterId)
 	{
-		ProjectRegister projectRegister = projectRegisterService.getOne(taskRegisterId);
-		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdAndStatusOrderByRecordCode(projectRegister.getId(), DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
+        TaskRegister taskRegister = taskRegisterService.getOne(taskRegisterId);
+		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdAndStatusOrderByRecordCode(taskRegister.getId(), DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
 		List<String> recordReviewIds = recordReviewList.stream().map(RecordReview::getId).collect(Collectors.toList());
 		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdIn(recordReviewIds);
 		List<Map<String, Object>> mapList = new ArrayList<>();
 		//封面
 		Map<String, Object> mapOriginalRecordExport = new HashMap<>();
-		mapOriginalRecordExport.put("object", projectRegister);
+		mapOriginalRecordExport.put("object", taskRegister);
 		mapOriginalRecordExport.put("description", "封面");
 		mapList.add(mapOriginalRecordExport);
 		for(RecordReviewTable bean:recordReviewTableList)
@@ -164,7 +164,7 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 		}
 		//修改痕迹
 		Map<String, Object> mapReviseRecord = new HashMap<>();
-		mapReviseRecord.put("object", projectRegister);
+		mapReviseRecord.put("object", taskRegister);
 		mapReviseRecord.put("description", "修改痕迹");
 		mapList.add(mapReviseRecord);
 

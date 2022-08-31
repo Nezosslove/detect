@@ -67,9 +67,11 @@ public class reportSetController
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "原始记录导出id", paramType = "query")})
 	public RestResult generalPdfFile(@RequestParam("id") String id , @ApiIgnore HttpServletRequest request, @ApiIgnore HttpServletResponse response)
 	{
-		OriginalRecordExport export = originalRecordExportService.getOne(id);
+		OriginalRecordExport export = originalRecordExportService.getByTaskRegisterId(id);
+		//OriginalRecordExport export = originalRecordExportService.getOne(id);
 //		TaskRegister taskRegister = taskRegisterService.getOne(export.getTaskRegisterId());
-		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdAndStatusOrderByRecordCode(export.getTaskRegisterId(), DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
+		//List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdAndStatusOrderByRecordCode(export.getTaskRegisterId(), DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
+		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdAndStatusOrderByRecordCode(id, DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
 		List<String> recordReviewIdList = recordReviewList.stream().map(RecordReview::getId).collect(Collectors.toList());
 		List<RecordReviewTable> recordReviewTableList =  recordReviewTableService.findByRecordReviewIdIn(recordReviewIdList);
 		List<String> filePaths = new ArrayList<>();
