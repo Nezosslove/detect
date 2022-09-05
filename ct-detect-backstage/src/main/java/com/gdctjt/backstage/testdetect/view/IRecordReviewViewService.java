@@ -2,6 +2,7 @@ package com.gdctjt.backstage.testdetect.view;
 
 import com.gdctjt.backstage.core.service.IBackService;
 import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
+import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.ZtreeEntity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -13,7 +14,7 @@ import java.util.List;
  * @author zhangke
  * @date 2022/4/1 14:09
  */
-public interface IRecordReviewViewService extends IBackService<RecordReviewView>
+public interface IRecordReviewViewService
 {
 
 	/**
@@ -30,6 +31,6 @@ public interface IRecordReviewViewService extends IBackService<RecordReviewView>
 	 * @return Page<TaskRegister>
 	 */
 	Page<RecordReviewView> listJsonTable(List<String> rangDeptIdList, String equipmentNo, String userNames, String record, String review,
-                                         String recordDateStart, String recordDateEnd, Pageable pageable);
+										 String recordDateStart, String recordDateEnd, Pageable pageable);
 
 }

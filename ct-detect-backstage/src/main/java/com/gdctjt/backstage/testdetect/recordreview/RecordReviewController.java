@@ -212,11 +212,11 @@ public class RecordReviewController extends BackController<RecordReview>
 
 	@GetMapping(value = "/showTable")
 	@ApiOperation(value = "查看")
-	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "试验检测id", required = true)})
+	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "表id", required = true)})
 	public RestResult showTable(@NotBlank @RequestParam(value = "id") String id)
 	{
 		Map<String, Object> map = new HashMap<>();
-		RecordReviewTable recordReviewTable = recordReviewTableRepository.findTopByRecordReviewId(id);
+		RecordReviewTable recordReviewTable = recordReviewTableRepository.findByObjId(id);
 		Object object = recordReviewService.findByClassNameAndId(recordReviewTable.getType(),recordReviewTable.getObjId());
 		if(Util.blank.isNotBlank(object))
 		{

@@ -8,6 +8,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import javax.persistence.*;
+import java.io.Serializable;
 import java.util.Date;
 
 /**
@@ -21,14 +22,13 @@ import java.util.Date;
 //要先将视图创建出来，否则 JPA 会自动创建表
 /**
  * 创建视图语句
-
  create VIEW record_review_view
  as
  select t5.*,e.user_name as user_names from (
  select t4.*,d.user_name as review from (
  select t3.*,c.user_name as record from (
- select t1.id as record_review_id,t1.obj_id,t1.project_name,t1.task_register_name,t1.record_code,t1.table_name,t2.equipment_no,t2.date from (
- select a.instrument_code,a.id,b.obj_id,a.project_name,a.task_register_name,a.record_code,a.table_name from bs_record_review a LEFT JOIN bs_tb_record_review_table b on b.record_review_id = a.id
+ select t1.id as record_review_id,t1.obj_id,t1.project_name,t1.task_register_name,t1.task_register_id,t1.record_code,t1.table_name,t2.equipment_no,t2.date as record_date from (
+ select a.instrument_code,a.id,b.obj_id,a.project_name,a.task_register_name,a.task_register_id,a.record_code,a.table_name from bs_record_review a LEFT JOIN bs_tb_record_review_table b on b.record_review_id = a.id
  where a.del_flag = 1 and b.del_flag = 1)t1 LEFT JOIN (select t.* from(
 
  SELECT id,record_date as date,record_review_id,null as equipment_no FROM bs_tb_bridge_technical_condition
@@ -53,22 +53,20 @@ import java.util.Date;
  )t3 LEFT JOIN bs_record_user c on c.bus_key = t3.obj_id
  )t4 LEFT JOIN bs_review_user d on d.bus_key = t4.obj_id
  )t5 LEFT JOIN bs_detect_user e on e.bus_key = t5.obj_id
-
-
  */
 @Table(name = "record_review_view")
 @ApiModel
-public class RecordReviewView extends BackEntity
+public class RecordReviewView implements Serializable
 {
+
+	@ApiModelProperty(value = "试验检测id")
+	@Column(name = "record_review_id", columnDefinition = ("varchar(64) COMMENT 'record_review_id'"))
+	private String recordReviewId;
 
 	@Id
 	@ApiModelProperty(value = "记录表id")
 	@Column(name = "obj_id", columnDefinition = ("varchar(64) COMMENT 'obj_id'"))
 	private String objId;
-
-	@ApiModelProperty(value = "试验检测id")
-	@Column(name = "record_review_id", columnDefinition = ("varchar(64) COMMENT 'record_review_id'"))
-	private String recordReviewId;
 
 	@ApiModelProperty(value="工程名称")
 	@Column(columnDefinition = ("varchar(255) COMMENT '工程名称'"))
@@ -77,6 +75,10 @@ public class RecordReviewView extends BackEntity
 	@ApiModelProperty(value="任务登记名称")
 	@Column(columnDefinition = ("varchar(255) COMMENT '任务登记名称'"))
 	public String taskRegisterName;
+
+	@ApiModelProperty(value="任务登记id")
+	@Column(columnDefinition = ("varchar(255) COMMENT '任务登记id'"))
+	public String taskRegisterId;
 
 	@ApiModelProperty(value="记录编号")
 	@Column(columnDefinition = ("varchar(255) COMMENT '记录编号'"))
@@ -96,16 +98,16 @@ public class RecordReviewView extends BackEntity
 	@ApiModelProperty(value="记录日期")
 	private Date recordDate;
 
-	@Transient
 	@ApiModelProperty(value="记录")
+	@Column(columnDefinition = ("varchar(255) COMMENT '记录'"))
 	private String record;
 
-	@Transient
-	@ApiModelProperty(value = "检测人")
-	private String userNames;
-
-	@Transient
 	@ApiModelProperty(value="复核")
+	@Column(columnDefinition = ("varchar(255) COMMENT '复核'"))
 	private String review;
+
+	@ApiModelProperty(value = "检测人")
+	@Column(columnDefinition = ("varchar(255) COMMENT '检测人'"))
+	private String userNames;
 
 }

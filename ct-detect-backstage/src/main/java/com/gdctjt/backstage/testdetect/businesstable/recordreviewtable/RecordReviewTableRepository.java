@@ -29,4 +29,12 @@ public interface RecordReviewTableRepository extends IBaseRepository<RecordRevie
      * @param recordReviewIdList 试验检测IdList
      */
     List<RecordReviewTable> findByRecordReviewIdIn(List<String> recordReviewIdList);
+    /**
+     * 根据试验检测Id获取中间表数据
+     * @author qianxinghui
+     * @date 2022/6/14 16:41
+     * @param objId
+     * @return com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable
+     */
+    RecordReviewTable findByObjId(String objId);
 }
