@@ -6,6 +6,7 @@ import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
@@ -26,7 +27,9 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * @author houxiaohui
@@ -80,6 +83,28 @@ public class TunnelTechnicalStatusImgController extends BackController<TunnelTec
         extMap.put("recordUserVO", recordUserVO);
         extMap.put("reviewUserVO", reviewUserVO);
         extMap.put("detectUserVO", detectUserVO);
+        //修改第几页共几页
+        List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdAndStatus(recordReviewId,"正常");
+        List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
+        List<TunnelTechnicalStatusImg> tunnelTechnicalStatusImgList = this.tunnelTechnicalStatusImgService.findByIdIn(objIdList);
+        if(Util.blank.isNotBlank(tunnelTechnicalStatusImgList))
+        {
+            TunnelTechnicalStatusImg entity = tunnelTechnicalStatusImgList.get(0);
+            int num = entity.getTotalPage()+1;
+            tunnelTechnicalStatusImg.setTotalPage(num);
+            tunnelTechnicalStatusImg.setPageNo(num);
+            for(TunnelTechnicalStatusImg bean:tunnelTechnicalStatusImgList)
+            {
+                bean.setTotalPage(num);
+                this.tunnelTechnicalStatusImgService.saveOrUpdate(bean);
+            }
+        }
+        else
+        {
+            tunnelTechnicalStatusImg.setTotalPage(1);
+            tunnelTechnicalStatusImg.setPageNo(1);
+        }
+        this.tunnelTechnicalStatusImgService.saveOrUpdate(tunnelTechnicalStatusImg);
         return toAddEditExt(tunnelTechnicalStatusImg, extMap);
     }
 

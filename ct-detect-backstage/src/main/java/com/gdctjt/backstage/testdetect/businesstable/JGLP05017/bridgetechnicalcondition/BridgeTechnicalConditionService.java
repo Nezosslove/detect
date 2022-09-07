@@ -1,6 +1,9 @@
 package com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition;
 
 import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.backstage.testdetect.businesstable.JGLQ01005a.soillimitmoisture.SoilLimitMoisture;
+import com.gdctjt.backstage.testdetect.businesstable.JGLQ01005a.soillimitmoisture.SoilLimitMoistureRepository;
+import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -17,6 +20,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class BridgeTechnicalConditionService extends BackService<BridgeTechnicalCondition> implements IBridgeTechnicalConditionService
 {
+    private final BridgeTechnicalConditionRepository bridgeTechnicalConditionRepository;
     //获取前缀相同所有字段名称
     @Override
     public List<String> generateFieldNameList(String fieldName)
@@ -38,5 +42,11 @@ public class BridgeTechnicalConditionService extends BackService<BridgeTechnical
                 Util.str.startWith(fieldName, "area")|| Util.str.startWith(fieldName, "length")||
                 Util.str.startWith(fieldName, "width")|| Util.str.startWith(fieldName, "photoNo")||
                 Util.str.startWith(fieldName, "pictureNo"));
+    }
+
+    @Override
+    public List<BridgeTechnicalCondition> findByIdIn(List<String> idList)
+    {
+        return bridgeTechnicalConditionRepository.findByIdInAndDelFlag(idList, Constant.entity.YES);
     }
 }

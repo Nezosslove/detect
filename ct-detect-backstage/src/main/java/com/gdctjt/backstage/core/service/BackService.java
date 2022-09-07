@@ -46,4 +46,34 @@ public class BackService<T> extends BaseService<T> implements IBackService<T>
         }
         return objectList;
     }
+
+    /**
+     * 获取数据的id信息集合（如果是树节点就包含子节点id信息）.
+     *
+     * @author qianxinghui
+     * @date 2022-07-05 15:14:20
+     * @param id </p>
+     * @return </p>
+     */
+    @SuppressWarnings("unchecked")
+    public List<Object> findByClassNameAndRecordReviewIdIn(String className, List<String> recordReviewIdList) {
+        List<Object> objectList = new ArrayList<>();
+        EntityManager em = null;
+        try {
+            em = getEntityManager();
+            if (Util.blank.isNotBlank(recordReviewIdList)) {
+                // 去空格
+                // 获取所有的id信息包括所有子节点的id信息
+                Query query = em.createQuery("from " + className + " o where o.delFlag = :delFlag and o.recordReviewId in :recordReviewIdList");
+                query.setParameter(Constant.field.FIELD_DELFLAG, Constant.operate.YES);
+                query.setParameter("recordReviewIdList", recordReviewIdList );
+                objectList = query.getResultList();
+            }
+        } catch (Exception e) {
+            log.error(e.getMessage());
+        } finally {
+            EntityManagerFactoryUtils.closeEntityManager(em);
+        }
+        return objectList;
+    }
 }

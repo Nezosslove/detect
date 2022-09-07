@@ -3,9 +3,11 @@ package com.gdctjt.backstage.testdetect.businesstable.JGLP02005a.bridgetechnical
 import com.gdctjt.backstage.basicdata.companyinfo.CompanyInfo;
 import com.gdctjt.backstage.basicdata.companyinfo.ICompanyInfoService;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.testdetect.businesstable.JGLP02005c.bridgetechnicalconditionschedule.BridgeTechnicalConditionSchedule;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
@@ -25,7 +27,9 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * @author houxiaohui
@@ -80,6 +84,28 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
         extMap.put("recordUserVO", recordUserVO);
         extMap.put("reviewUserVO", reviewUserVO);
         extMap.put("detectUserVO", detectUserVO);
+        //修改第几页共几页
+        List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdAndStatus(recordReviewId,"正常");
+        List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
+        List<BridgeTechnicalStatus> bridgeTechnicalStatusList = this.bridgeTechnicalStatusService.findByIdIn(objIdList);
+        if(Util.blank.isNotBlank(bridgeTechnicalStatusList))
+        {
+            BridgeTechnicalStatus entity = bridgeTechnicalStatusList.get(0);
+            int num = entity.getTotalPage()+1;
+            bridgeTechnicalStatus.setTotalPage(num);
+            bridgeTechnicalStatus.setPageNo(num);
+            for(BridgeTechnicalStatus bean:bridgeTechnicalStatusList)
+            {
+                bean.setTotalPage(num);
+                this.bridgeTechnicalStatusService.saveOrUpdate(bean);
+            }
+        }
+        else
+        {
+            bridgeTechnicalStatus.setTotalPage(1);
+            bridgeTechnicalStatus.setPageNo(1);
+        }
+        this.bridgeTechnicalStatusService.saveOrUpdate(bridgeTechnicalStatus);
         return toAddEditExt(bridgeTechnicalStatus, extMap);
     }
 

@@ -1,6 +1,8 @@
 package com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus;
 
 import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.backstage.testdetect.businesstable.JGLQ04003a.cementwatercondense.CementWaterCondense;
+import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -43,5 +45,11 @@ public class TunnelTechnicalStatusService extends BackService<TunnelTechnicalSta
         // 是否为:部件名称/里程桩号/位置/病害类型/照片编号/图片编号
         return (Util.str.startWith(fieldName, "partNameRow") || Util.str.startWith(fieldName, "mileageRow") || Util.str.startWith(fieldName, "positionRow") ||
                 Util.str.startWith(fieldName, "diseaseTypeRow") || Util.str.startWith(fieldName, "photoCodeRow") || Util.str.startWith(fieldName, "imgCodeRow"));
+    }
+
+    @Override
+    public List<TunnelTechnicalStatus> findByIdIn(List<String> idList)
+    {
+        return tunnelTechnicalStatusRepository.findByIdInAndDelFlag(idList, Constant.entity.YES);
     }
 }

@@ -1,6 +1,9 @@
 package com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition;
 
 import com.gdctjt.backstage.core.service.IBackService;
+import com.gdctjt.backstage.testdetect.businesstable.JGLQ01005a.soillimitmoisture.SoilLimitMoisture;
+
+import java.util.List;
 
 /**
  * JGLP05017桥梁技术状况试验检测记录表service
@@ -9,5 +12,12 @@ import com.gdctjt.backstage.core.service.IBackService;
  */
 public interface IBridgeTechnicalConditionService extends IBackService<BridgeTechnicalCondition>
 {
-
+    /**
+     * 根据试验检测Id获取列表
+     * @author qianxinghui
+     * @date 2022/8/5 8:39
+     * @param idList 试验检测ids
+     * @return
+     */
+    List<BridgeTechnicalCondition> findByIdIn(List<String> idList);
 }

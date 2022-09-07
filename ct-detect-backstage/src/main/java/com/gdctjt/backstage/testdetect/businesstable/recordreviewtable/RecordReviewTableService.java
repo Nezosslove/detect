@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.testdetect.businesstable.recordreviewtable;
 
 import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -9,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.lang.reflect.UndeclaredThrowableException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * @author houxiaohui
@@ -55,6 +57,11 @@ public class RecordReviewTableService extends BackService<RecordReviewTable> imp
         return recordReviewTableRepository.findByRecordReviewIdIn(recordReviewIdList);
     }
 
+    public List<RecordReviewTable> findByRecordReviewIdAndStatus(String recordReviewId,String status)
+    {
+        return recordReviewTableRepository.findByRecordReviewIdAndStatusAndDelFlag(recordReviewId,status, Constant.operate.YES);
+    }
+
     @Override
     public String getObjId(String recordReviewId)
     {
@@ -83,5 +90,17 @@ public class RecordReviewTableService extends BackService<RecordReviewTable> imp
             }
             this.recordReviewTableRepository.saveAll(recordReviewTableList);
         }
+    }
+
+    public List<Object> findObjList(String recordReviewId,String status)
+    {
+        List<RecordReviewTable> recordReviewTableList =this.findByRecordReviewIdAndStatus(recordReviewId,status);
+        if(Util.blank.isNotBlank(recordReviewTableList))
+        {
+            RecordReviewTable recordReviewTable = recordReviewTableList.get(0);
+            List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
+            return this.findByClassNameAndRecordReviewIdIn(recordReviewTable.getType(),objIdList);
+        }
+        return null;
     }
 }

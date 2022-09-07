@@ -1,7 +1,10 @@
 package com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatusimg;
 
+import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.TunnelTechnicalStatus;
 import com.gdctjt.core.repository.IBaseRepository;
 import org.springframework.stereotype.Repository;
+
+import java.util.List;
 
 /**
  * @author houxiaohui
@@ -18,4 +21,13 @@ public interface TunnelTechnicalStatusImgRepository extends IBaseRepository<Tunn
      * @return com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatusimg.TunnelTechnicalStatusImg
      */
     TunnelTechnicalStatusImg findTopById(String id);
+
+    /**
+     * 根据试验检测Id获取列表
+     * @author qianxinghui
+     * @date 2022/8/5 8:39
+     * @param idList 试验检测id
+     * @return com.gdctjt.backstage.testdetect.businesstable.cementwatercondense.CementWaterCondense
+     */
+    List<TunnelTechnicalStatusImg> findByIdInAndDelFlag(List<String> idList, String delFlag);
 }

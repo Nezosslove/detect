@@ -3,11 +3,13 @@ package com.gdctjt.backstage.testdetect.businesstable.JGLP02005c.bridgetechnical
 import com.gdctjt.backstage.basicdata.companyinfo.CompanyInfo;
 import com.gdctjt.backstage.basicdata.companyinfo.ICompanyInfoService;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.BridgeTechnicalCondition;
 import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus.CulvertTechnicalStatus;
 import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatusimg.CulvertTechnicalStatusImg;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
@@ -27,7 +29,9 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * JGLP02005c桥梁技术状况试验检测记录表Controller
@@ -83,6 +87,28 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 		extMap.put("recordUserVO", recordUserVO);
 		extMap.put("reviewUserVO", reviewUserVO);
 		extMap.put("detectUserVO", detectUserVO);
+		//修改第几页共几页
+		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdAndStatus(recordReviewId,"正常");
+		List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
+		List<BridgeTechnicalConditionSchedule> bridgeTechnicalConditionScheduleList = this.bridgeTechnicalConditionScheduleService.findByIdIn(objIdList);
+		if(Util.blank.isNotBlank(bridgeTechnicalConditionScheduleList))
+		{
+			BridgeTechnicalConditionSchedule entity = bridgeTechnicalConditionScheduleList.get(0);
+			int num = entity.getTotalPage()+1;
+			bridgeTechnicalConditionSchedule.setTotalPage(num);
+			bridgeTechnicalConditionSchedule.setPageNo(num);
+			for(BridgeTechnicalConditionSchedule bean:bridgeTechnicalConditionScheduleList)
+			{
+				bean.setTotalPage(num);
+				this.bridgeTechnicalConditionScheduleService.saveOrUpdate(bean);
+			}
+		}
+		else
+		{
+			bridgeTechnicalConditionSchedule.setTotalPage(1);
+			bridgeTechnicalConditionSchedule.setPageNo(1);
+		}
+		this.bridgeTechnicalConditionScheduleService.saveOrUpdate(bridgeTechnicalConditionSchedule);
 		return toAddEditExt(bridgeTechnicalConditionSchedule, extMap);
 	}
 

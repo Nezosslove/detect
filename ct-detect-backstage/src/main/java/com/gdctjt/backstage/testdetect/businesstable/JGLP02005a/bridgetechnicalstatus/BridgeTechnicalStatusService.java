@@ -1,6 +1,8 @@
 package com.gdctjt.backstage.testdetect.businesstable.JGLP02005a.bridgetechnicalstatus;
 
 import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.backstage.testdetect.businesstable.JGLP02005c.bridgetechnicalconditionschedule.BridgeTechnicalConditionSchedule;
+import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -41,6 +43,12 @@ public class BridgeTechnicalStatusService extends BackService<BridgeTechnicalSta
     public boolean checkFieldName(String fieldName)
     {
         return (Util.str.startWith(fieldName, "partNameRow") || Util.str.startWith(fieldName, "numRow"));
+    }
+
+    @Override
+    public List<BridgeTechnicalStatus> findByIdIn(List<String> idList)
+    {
+        return bridgeTechnicalStatusRepository.findByIdInAndDelFlag(idList, Constant.entity.YES);
     }
 
 }

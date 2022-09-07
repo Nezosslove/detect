@@ -1,6 +1,9 @@
 package com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatusimg;
 
 import com.gdctjt.backstage.core.service.IBackService;
+import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.TunnelTechnicalStatus;
+
+import java.util.List;
 
 /**
  * @author houxiaohui
@@ -16,4 +19,13 @@ public interface ITunnelTechnicalStatusImgService extends IBackService<TunnelTec
      * @return com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatusimg.TunnelTechnicalStatusImg
      */
     TunnelTechnicalStatusImg findTopById(String id);
+
+    /**
+     * 根据试验检测Id获取列表
+     * @author qianxinghui
+     * @date 2022/8/5 8:39
+     * @param idList 试验检测ids
+     * @return
+     */
+    List<TunnelTechnicalStatusImg> findByIdIn(List<String> idList);
 }

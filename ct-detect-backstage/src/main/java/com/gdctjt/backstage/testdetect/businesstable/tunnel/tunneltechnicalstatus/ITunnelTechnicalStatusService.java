@@ -1,6 +1,9 @@
 package com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus;
 
 import com.gdctjt.backstage.core.service.IBackService;
+import com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.BridgeTechnicalCondition;
+
+import java.util.List;
 
 /**
  * @author houxiaohui
@@ -16,4 +19,13 @@ public interface ITunnelTechnicalStatusService extends IBackService<TunnelTechni
      * @return com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.TunnelTechnicalStatus
      */
     TunnelTechnicalStatus findTopById(String id);
+
+    /**
+     * 根据试验检测Id获取列表
+     * @author qianxinghui
+     * @date 2022/8/5 8:39
+     * @param idList 试验检测ids
+     * @return
+     */
+    List<TunnelTechnicalStatus> findByIdIn(List<String> idList);
 }

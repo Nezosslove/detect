@@ -1,8 +1,11 @@
 package com.gdctjt.backstage.testdetect.businesstable.JGLQ04003a.cementwatercondense;
 
 import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.core.constants.Constant;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 /**
  * JGLQ04003a JGLQ04003b JGLQ04004水泥标准稠度用水量、凝结时间试验检测记录表
@@ -20,4 +23,11 @@ public class CementWaterCondenseService extends BackService<CementWaterCondense>
     {
         return cementWaterCondenseRepository.findTopById(id);
     }
+
+    @Override
+    public List<CementWaterCondense> findByIdIn(List<String> idList)
+    {
+        return cementWaterCondenseRepository.findByIdInAndDelFlag(idList,Constant.entity.YES);
+    }
+
 }

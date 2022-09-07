@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.testdetect.businesstable.JGLQ01005a.soillimitmoisture;
 
 import com.gdctjt.backstage.core.service.IBackService;
+import com.gdctjt.backstage.testdetect.businesstable.JGLQ04003a.cementwatercondense.CementWaterCondense;
 
 import java.util.List;
 
@@ -19,4 +20,13 @@ public interface ISoilLimitMoistureService extends IBackService<SoilLimitMoistur
      * @return com.gdctjt.backstage.testdetect.businesstable.soillimitmoisture.SoilLimitMoisture
      */
     SoilLimitMoisture findTopById(String id);
+
+    /**
+     * 根据试验检测Id获取列表
+     * @author qianxinghui
+     * @date 2022/8/5 8:39
+     * @param idList 试验检测ids
+     * @return
+     */
+    List<SoilLimitMoisture> findByIdIn(List<String> idList);
 }

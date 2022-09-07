@@ -74,6 +74,11 @@ public class RecordReviewController extends BackController<RecordReview>
 			gridPageInfo.setDirection(Constant.sortDirection.DESC);
 		}
 		Page<RecordReview> page = recordReviewService.listJson(search, taskRegisterId, recordCode, status, tableName, userNames, recordDateStart, recordDateEnd, buildPageRequest(gridPageInfo));
+		for(RecordReview bean:page.getContent())
+		{
+			List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdAndStatus(bean.getId(),"正常");
+			bean.setPageNum("共"+recordReviewTableList.size()+"页");
+		}
 		//试验检测数据状态数据字典
 		Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
 		fieldNameAndDictValueMap.put("detectStatus", "detectStatus");
@@ -179,25 +184,6 @@ public class RecordReviewController extends BackController<RecordReview>
 		return toList(page);
 	}
 
-
-	@GetMapping(value = "/listJsonTable")
-	@ApiOperation(value = "原始记录查重列表")
-	@ApiImplicitParams({
-			@ApiImplicitParam(name = "instrumentCode", value = "主要仪器"),
-			@ApiImplicitParam(name = "userNames", value = "检测人"),
-			@ApiImplicitParam(name = "record", value = "记录人"),
-			@ApiImplicitParam(name = "review", value = "复核人"),
-			@ApiImplicitParam(name = "recordDateStart", value = "记录日期-起"),
-			@ApiImplicitParam(name = "recordDateEnd", value = "记录日期-止")})
-	public RestPageResult listJsonTable(String instrumentCode, String userNames, String record, String review,
-										String recordDateStart, String recordDateEnd, GridPageInfo gridPageInfo)
-	{
-		Page<RecordReview> page = recordReviewService.listJsonTable(instrumentCode, userNames, record, review, recordDateStart, recordDateEnd, buildPageRequest(gridPageInfo));
-		//试验检测数据状态数据字典
-		Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
-		fieldNameAndDictValueMap.put("detectStatus", "detectStatus");
-		return toList(page, fieldNameAndDictValueMap);
-	}
 
 	@GetMapping(value = "/getDetectUserList")
 	@ApiOperation(value = "获取试验检测人员")

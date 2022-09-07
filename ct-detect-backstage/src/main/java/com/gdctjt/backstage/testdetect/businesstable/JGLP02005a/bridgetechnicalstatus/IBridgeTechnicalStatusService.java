@@ -1,6 +1,9 @@
 package com.gdctjt.backstage.testdetect.businesstable.JGLP02005a.bridgetechnicalstatus;
 
 import com.gdctjt.backstage.core.service.IBackService;
+import com.gdctjt.backstage.testdetect.businesstable.JGLP02005c.bridgetechnicalconditionschedule.BridgeTechnicalConditionSchedule;
+
+import java.util.List;
 
 /**
  * @author houxiaohui
@@ -16,4 +19,12 @@ public interface IBridgeTechnicalStatusService extends IBackService<BridgeTechni
      * @return com.gdctjt.backstage.testdetect.businesstable.JGLP02005a.bridgetechnicalstatus.BridgeTechnicalStatus
      */
     BridgeTechnicalStatus findTopById(String id);
+    /**
+     * 根据试验检测Id获取列表
+     * @author qianxinghui
+     * @date 2022/8/5 8:39
+     * @param idList 试验检测ids
+     * @return
+     */
+    List<BridgeTechnicalStatus> findByIdIn(List<String> idList);
 }

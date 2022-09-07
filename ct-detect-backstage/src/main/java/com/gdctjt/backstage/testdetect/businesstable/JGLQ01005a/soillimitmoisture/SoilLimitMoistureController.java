@@ -3,10 +3,12 @@ package com.gdctjt.backstage.testdetect.businesstable.JGLQ01005a.soillimitmoistu
 import com.gdctjt.backstage.basicdata.companyinfo.CompanyInfo;
 import com.gdctjt.backstage.basicdata.companyinfo.ICompanyInfoService;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.testdetect.businesstable.JGLQ04003a.cementwatercondense.CementWaterCondense;
 import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatusimg.CulvertTechnicalStatusImg;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
@@ -26,7 +28,9 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * JGLP02005a土的界限含水率试验检测表（液塑限联合测定仪法）Controller
@@ -84,6 +88,28 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 		extMap.put("recordUserVO", recordUserVO);
 		extMap.put("reviewUserVO", reviewUserVO);
 		extMap.put("detectUserVO", detectUserVO);
+		//修改第几页共几页
+		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdAndStatus(recordReviewId,"正常");
+		List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
+		List<SoilLimitMoisture> soilLimitMoistureList = this.soilLimitMoistureService.findByIdIn(objIdList);
+		if(Util.blank.isNotBlank(soilLimitMoistureList))
+		{
+			SoilLimitMoisture entity = soilLimitMoistureList.get(0);
+			int num = entity.getTotalPage()+1;
+			soilLimitMoisture.setTotalPage(num);
+			soilLimitMoisture.setPageNo(num);
+			for(SoilLimitMoisture bean:soilLimitMoistureList)
+			{
+				bean.setTotalPage(num);
+				this.soilLimitMoistureService.saveOrUpdate(bean);
+			}
+		}
+		else
+		{
+			soilLimitMoisture.setTotalPage(1);
+			soilLimitMoisture.setPageNo(1);
+		}
+		this.soilLimitMoistureService.saveOrUpdate(soilLimitMoisture);
 		return toAddEditExt(soilLimitMoisture, extMap);
 	}
 

@@ -1,6 +1,8 @@
 package com.gdctjt.backstage.testdetect.businesstable.JGLQ01005a.soillimitmoisture;
 
 import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.backstage.testdetect.businesstable.JGLQ04003a.cementwatercondense.CementWaterCondense;
+import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -44,5 +46,11 @@ public class SoilLimitMoistureService extends BackService<SoilLimitMoisture> imp
     public boolean checkFieldName(String fieldName)
     {
         return Util.str.startWith(fieldName, "boxNumber");
+    }
+
+    @Override
+    public List<SoilLimitMoisture> findByIdIn(List<String> idList)
+    {
+        return soilLimitMoistureRepository.findByIdInAndDelFlag(idList, Constant.entity.YES);
     }
 }

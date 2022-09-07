@@ -3,11 +3,13 @@ package com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalc
 import com.gdctjt.backstage.basicdata.companyinfo.CompanyInfo;
 import com.gdctjt.backstage.basicdata.companyinfo.ICompanyInfoService;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.testdetect.businesstable.JGLQ01005a.soillimitmoisture.SoilLimitMoisture;
 import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus.CulvertTechnicalStatus;
 import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatusimg.CulvertTechnicalStatusImg;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
@@ -27,7 +29,9 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * JGLP05017桥梁技术状况试验检测记录表Controller
@@ -81,6 +85,28 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 		extMap.put("recordUserVO", recordUserVO);
 		extMap.put("reviewUserVO", reviewUserVO);
 		extMap.put("detectUserVO", detectUserVO);
+		//修改第几页共几页
+		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdAndStatus(recordReviewId,"正常");
+		List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
+		List<BridgeTechnicalCondition> bridgeTechnicalConditionList = this.bridgeTechnicalConditionService.findByIdIn(objIdList);
+		if(Util.blank.isNotBlank(bridgeTechnicalConditionList))
+		{
+			BridgeTechnicalCondition entity = bridgeTechnicalConditionList.get(0);
+			int num = entity.getTotalPage()+1;
+			bridgeTechnicalCondition.setTotalPage(num);
+			bridgeTechnicalCondition.setPageNo(num);
+			for(BridgeTechnicalCondition bean:bridgeTechnicalConditionList)
+			{
+				bean.setTotalPage(num);
+				this.bridgeTechnicalConditionService.saveOrUpdate(bean);
+			}
+		}
+		else
+		{
+			bridgeTechnicalCondition.setTotalPage(1);
+			bridgeTechnicalCondition.setPageNo(1);
+		}
+		this.bridgeTechnicalConditionService.saveOrUpdate(bridgeTechnicalCondition);
 		return toAddEditExt(bridgeTechnicalCondition, extMap);
 	}
 

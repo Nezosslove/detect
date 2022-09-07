@@ -6,6 +6,7 @@ import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
@@ -25,7 +26,9 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * JGLQ04003a JGLQ04003b JGLQ04004水泥标准稠度用水量、凝结时间试验检测记录表 Controller
@@ -81,6 +84,28 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 		extMap.put("recordUserVO", recordUserVO);
 		extMap.put("reviewUserVO", reviewUserVO);
 		extMap.put("detectUserVO", detectUserVO);
+		//修改第几页共几页
+		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdAndStatus(recordReviewId,"正常");
+		List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
+		List<CementWaterCondense> cementWaterCondenseList = this.cementWaterCondenseService.findByIdIn(objIdList);
+		if(Util.blank.isNotBlank(cementWaterCondenseList))
+		{
+			CementWaterCondense entity = cementWaterCondenseList.get(0);
+			int num = entity.getTotalPage()+1;
+			cementWaterCondense.setTotalPage(num);
+			cementWaterCondense.setPageNo(num);
+			for(CementWaterCondense bean:cementWaterCondenseList)
+			{
+				bean.setTotalPage(num);
+				this.cementWaterCondenseService.saveOrUpdate(bean);
+			}
+		}
+		else
+		{
+			cementWaterCondense.setTotalPage(1);
+			cementWaterCondense.setPageNo(1);
+		}
+		this.cementWaterCondenseService.saveOrUpdate(cementWaterCondense);
 		return toAddEditExt(cementWaterCondense, extMap);
 	}
 

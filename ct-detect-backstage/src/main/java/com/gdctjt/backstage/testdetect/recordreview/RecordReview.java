@@ -123,6 +123,10 @@ public class RecordReview extends BackEntity
 	@ApiModelProperty("对应的业务表表实体Id")
 	private String tableRealId;
 
+	@Transient
+	@ApiModelProperty("共几页")
+	private String pageNum;
+
 	public ZtreeEntity toZtree()
 	{
 		ZtreeEntity ztree = new ZtreeEntity();

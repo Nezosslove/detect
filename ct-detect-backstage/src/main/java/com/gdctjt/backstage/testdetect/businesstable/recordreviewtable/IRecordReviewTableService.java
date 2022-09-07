@@ -47,4 +47,22 @@ public interface IRecordReviewTableService extends IBackService<RecordReviewTabl
      * @param type	业务类型/类名
      */
     void batchSave(String recordReviewId, List<String> objIdList, String type);
+
+    /**
+     * 根据试验检测IdList获取中间表数据
+     * @author qianxinghui
+     * @date 2022/6/21 09:41
+     * @param recordReviewId 试验检测Id
+     * @param status 状态
+     */
+    List<RecordReviewTable> findByRecordReviewIdAndStatus(String recordReviewId,String status);
+
+    /**
+     * 根据试验检测IdList获取中间表数据
+     * @author qianxinghui
+     * @date 2022/6/21 09:41
+     * @param recordReviewId 试验检测Id
+     * @param status 状态
+     */
+    List<Object> findObjList(String recordReviewId,String status);
 }

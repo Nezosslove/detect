@@ -1,7 +1,10 @@
 package com.gdctjt.backstage.testdetect.businesstable.JGLQ01005a.soillimitmoisture;
 
+import com.gdctjt.backstage.testdetect.businesstable.JGLQ04003a.cementwatercondense.CementWaterCondense;
 import com.gdctjt.core.repository.IBaseRepository;
 import org.springframework.stereotype.Repository;
+
+import java.util.List;
 
 /**
  * JGLP02005a土的界限含水率试验检测表（液塑限联合测定仪法）
@@ -19,4 +22,13 @@ public interface SoilLimitMoistureRepository extends IBaseRepository<SoilLimitMo
      * @return com.gdctjt.backstage.testdetect.businesstable.soillimitmoisture.SoilLimitMoisture
      */
     SoilLimitMoisture findTopById(String id);
+
+    /**
+     * 根据试验检测Id获取列表
+     * @author qianxinghui
+     * @date 2022/8/5 8:39
+     * @param idList 试验检测id
+     * @return com.gdctjt.backstage.testdetect.businesstable.cementwatercondense.CementWaterCondense
+     */
+    List<SoilLimitMoisture> findByIdInAndDelFlag(List<String> idList, String delFlag);
 }

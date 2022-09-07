@@ -3,9 +3,11 @@ package com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalst
 import com.gdctjt.backstage.basicdata.companyinfo.CompanyInfo;
 import com.gdctjt.backstage.basicdata.companyinfo.ICompanyInfoService;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.testdetect.businesstable.JGLP02005a.bridgetechnicalstatus.BridgeTechnicalStatus;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
@@ -25,7 +27,9 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * 涵洞技术状况试验检测记录表 Controller
@@ -80,6 +84,28 @@ public class CulvertTechnicalStatusController extends BackController<CulvertTech
 		extMap.put("recordUserVO", recordUserVO);
 		extMap.put("reviewUserVO", reviewUserVO);
 		extMap.put("detectUserVO", detectUserVO);
+		//修改第几页共几页
+		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdAndStatus(recordReviewId,"正常");
+		List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
+		List<CulvertTechnicalStatus> culvertTechnicalStatusList = this.culvertTechnicalStatusService.findByIdIn(objIdList);
+		if(Util.blank.isNotBlank(culvertTechnicalStatusList))
+		{
+			CulvertTechnicalStatus entity = culvertTechnicalStatusList.get(0);
+			int num = entity.getTotalPage()+1;
+			culvertTechnicalStatus.setTotalPage(num);
+			culvertTechnicalStatus.setPageNo(num);
+			for(CulvertTechnicalStatus bean:culvertTechnicalStatusList)
+			{
+				bean.setTotalPage(num);
+				this.culvertTechnicalStatusService.saveOrUpdate(bean);
+			}
+		}
+		else
+		{
+			culvertTechnicalStatus.setTotalPage(1);
+			culvertTechnicalStatus.setPageNo(1);
+		}
+		this.culvertTechnicalStatusService.saveOrUpdate(culvertTechnicalStatus);
 		return toAddEditExt(culvertTechnicalStatus, extMap);
 	}
 

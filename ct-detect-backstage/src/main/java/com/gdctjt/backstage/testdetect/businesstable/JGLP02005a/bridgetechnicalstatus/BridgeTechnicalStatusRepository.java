@@ -1,7 +1,10 @@
 package com.gdctjt.backstage.testdetect.businesstable.JGLP02005a.bridgetechnicalstatus;
 
+import com.gdctjt.backstage.testdetect.businesstable.JGLP02005c.bridgetechnicalconditionschedule.BridgeTechnicalConditionSchedule;
 import com.gdctjt.core.repository.IBaseRepository;
 import org.springframework.stereotype.Repository;
+
+import java.util.List;
 
 /**
  * @author houxiaohui
@@ -18,4 +21,13 @@ public interface BridgeTechnicalStatusRepository extends IBaseRepository<BridgeT
      * @return com.gdctjt.backstage.testdetect.businesstable.JGLP02005a.bridgetechnicalstatus.BridgeTechnicalStatus
      */
     BridgeTechnicalStatus findTopById(String id);
+
+    /**
+     * 根据试验检测Id获取列表
+     * @author qianxinghui
+     * @date 2022/8/5 8:39
+     * @param idList 试验检测id
+     * @return com.gdctjt.backstage.testdetect.businesstable.cementwatercondense.CementWaterCondense
+     */
+    List<BridgeTechnicalStatus> findByIdInAndDelFlag(List<String> idList, String delFlag);
 }

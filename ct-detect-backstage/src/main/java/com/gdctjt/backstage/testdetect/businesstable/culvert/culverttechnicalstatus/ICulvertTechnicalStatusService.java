@@ -1,6 +1,9 @@
 package com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus;
 
 import com.gdctjt.backstage.core.service.IBackService;
+import com.gdctjt.backstage.testdetect.businesstable.JGLP02005a.bridgetechnicalstatus.BridgeTechnicalStatus;
+
+import java.util.List;
 
 /**
  * 涵洞技术状况试验检测记录表
@@ -17,4 +20,13 @@ public interface ICulvertTechnicalStatusService extends IBackService<CulvertTech
      * @return com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus.CulvertTechnicalStatus
      */
     CulvertTechnicalStatus findTopById(String id);
+
+    /**
+     * 根据试验检测Id获取列表
+     * @author qianxinghui
+     * @date 2022/8/5 8:39
+     * @param idList 试验检测ids
+     * @return
+     */
+    List<CulvertTechnicalStatus> findByIdIn(List<String> idList);
 }

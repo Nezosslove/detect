@@ -1,6 +1,8 @@
 package com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus;
 
 import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.backstage.testdetect.businesstable.JGLP02005a.bridgetechnicalstatus.BridgeTechnicalStatus;
+import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -42,6 +44,12 @@ public class CulvertTechnicalStatusService extends BackService<CulvertTechnicalS
     {
         return (Util.str.startWith(fieldName, "componentCodeRow") || Util.str.startWith(fieldName, "componentNameRow") || Util.str.startWith(fieldName, "positionRow") ||
                 Util.str.startWith(fieldName, "diseaseTypeRow") || Util.str.startWith(fieldName, "photoCodeRow") || Util.str.startWith(fieldName, "imgCodeRow"));
+    }
+
+    @Override
+    public List<CulvertTechnicalStatus> findByIdIn(List<String> idList)
+    {
+        return culvertTechnicalStatusRepository.findByIdInAndDelFlag(idList, Constant.entity.YES);
     }
 
 }
