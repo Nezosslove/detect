@@ -45,7 +45,7 @@ public class RecordReviewTableController extends BackController<RecordReviewTabl
 	@GetMapping(value = "/getUrl")
 	@ApiOperation(value = "获取路径")
 	@ApiImplicitParams({@ApiImplicitParam(name = "recordReviewId", value = "试验检测id")})
-	public RestResult listJson(String recordReviewId)
+	public RestResult getUrl(String recordReviewId)
 	{
 		List<RecordReviewTable> recordReviewTableList =this.recordReviewTableService.findByRecordReviewIdAndStatus(recordReviewId,"正常");
 		String type = "";
@@ -61,7 +61,7 @@ public class RecordReviewTableController extends BackController<RecordReviewTabl
 	@ApiOperation(value = "列表")
 	@ApiImplicitParams({@ApiImplicitParam(name = "status", value = "状态"),
 			@ApiImplicitParam(name = "recordReviewId", value = "试验检测id")})
-	public RestResult show(String status,String recordReviewId)
+	public RestResult listJson(String status,String recordReviewId)
 	{
 		List<Object> objectList = this.recordReviewTableService.findObjList(recordReviewId,status);
 		return RestResult.ok(objectList);

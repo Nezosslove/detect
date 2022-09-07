@@ -64,7 +64,7 @@ public class BackService<T> extends BaseService<T> implements IBackService<T>
             if (Util.blank.isNotBlank(recordReviewIdList)) {
                 // 去空格
                 // 获取所有的id信息包括所有子节点的id信息
-                Query query = em.createQuery("from " + className + " o where o.delFlag = :delFlag and o.recordReviewId in :recordReviewIdList");
+                Query query = em.createQuery("from " + className + " o where o.delFlag = :delFlag and o.recordReviewId in :recordReviewIdList order by pageNo");
                 query.setParameter(Constant.field.FIELD_DELFLAG, Constant.operate.YES);
                 query.setParameter("recordReviewIdList", recordReviewIdList );
                 objectList = query.getResultList();
