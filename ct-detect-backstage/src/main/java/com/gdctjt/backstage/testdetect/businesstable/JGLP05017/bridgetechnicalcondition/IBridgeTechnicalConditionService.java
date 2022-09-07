@@ -20,4 +20,13 @@ public interface IBridgeTechnicalConditionService extends IBackService<BridgeTec
      * @return
      */
     List<BridgeTechnicalCondition> findByIdIn(List<String> idList);
+
+    /**
+     * 更新试验检测状态
+     * @author houxiaohui
+     * @date 2022/6/13 14:14
+     * @param id	id
+     * @return void
+     */
+    void updatePageNum(String id);
 }

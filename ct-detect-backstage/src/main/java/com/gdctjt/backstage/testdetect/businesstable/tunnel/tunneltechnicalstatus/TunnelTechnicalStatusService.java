@@ -2,6 +2,8 @@ package com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstat
 
 import com.gdctjt.backstage.core.service.BackService;
 import com.gdctjt.backstage.testdetect.businesstable.JGLQ04003a.cementwatercondense.CementWaterCondense;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTableRepository;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
@@ -9,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * @author houxiaohui
@@ -19,7 +22,7 @@ import java.util.List;
 public class TunnelTechnicalStatusService extends BackService<TunnelTechnicalStatus> implements ITunnelTechnicalStatusService
 {
     private final TunnelTechnicalStatusRepository tunnelTechnicalStatusRepository;
-
+    private final RecordReviewTableRepository recordReviewTableRepository;
     @Override
     public TunnelTechnicalStatus findTopById(String id)
     {
@@ -50,6 +53,24 @@ public class TunnelTechnicalStatusService extends BackService<TunnelTechnicalSta
     @Override
     public List<TunnelTechnicalStatus> findByIdIn(List<String> idList)
     {
-        return tunnelTechnicalStatusRepository.findByIdInAndDelFlag(idList, Constant.entity.YES);
+        return tunnelTechnicalStatusRepository.findByIdInAndDelFlagOrderByPageNo(idList, Constant.entity.YES);
+    }
+
+    @Override
+    public void updatePageNum(String id)
+    {
+        //重新排页码
+        RecordReviewTable recordReviewTable = this.recordReviewTableRepository.findByObjId(id);
+        List<RecordReviewTable> recordReviewTableList =this.recordReviewTableRepository.findByRecordReviewIdAndStatusAndDelFlag(recordReviewTable.getRecordReviewId(),"正常",Constant.entity.YES);
+        List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
+        List<TunnelTechnicalStatus> tunnelTechnicalStatusList = tunnelTechnicalStatusRepository.findByIdInAndDelFlagOrderByPageNo(objIdList, Constant.entity.YES);
+        int pageNo = 1;
+        //todo 重新设置记录编号
+        for(TunnelTechnicalStatus tunnelTechnicalStatus:tunnelTechnicalStatusList)
+        {
+            tunnelTechnicalStatus.setPageNo(pageNo++);
+            tunnelTechnicalStatus.setTotalPage(tunnelTechnicalStatus.getTotalPage()-1);
+        }
+        this.tunnelTechnicalStatusRepository.saveAll(tunnelTechnicalStatusList);
     }
 }

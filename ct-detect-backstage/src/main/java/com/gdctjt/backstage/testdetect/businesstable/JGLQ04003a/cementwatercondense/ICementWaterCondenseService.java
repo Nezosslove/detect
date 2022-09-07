@@ -28,4 +28,13 @@ public interface ICementWaterCondenseService extends IBackService<CementWaterCon
      * @return com.gdctjt.backstage.testdetect.businesstable.cementwatercondense.CementWaterCondense
      */
     List<CementWaterCondense> findByIdIn(List<String> idList);
+
+    /**
+     * 更新试验检测状态
+     * @author houxiaohui
+     * @date 2022/6/13 14:14
+     * @param id	id
+     * @return void
+     */
+    void updatePageNum(String id);
 }

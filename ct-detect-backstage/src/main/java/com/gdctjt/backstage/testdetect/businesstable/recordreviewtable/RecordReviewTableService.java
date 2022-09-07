@@ -103,4 +103,11 @@ public class RecordReviewTableService extends BackService<RecordReviewTable> imp
         }
         return null;
     }
+
+    @Override
+    public void updateStatus(String id, String status)
+    {
+        //作废中间表
+        recordReviewTableRepository.updateStatusById(id, status, Constant.operate.YES);
+    }
 }

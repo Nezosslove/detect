@@ -2,6 +2,9 @@ package com.gdctjt.backstage.testdetect.businesstable.recordreviewtable;
 
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.repository.IBaseRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -46,4 +49,16 @@ public interface RecordReviewTableRepository extends IBaseRepository<RecordRevie
      * @param recordReviewId 试验检测IdList
      */
     List<RecordReviewTable> findByRecordReviewIdAndStatusAndDelFlag(String recordReviewId,String status,String delFlag);
+
+    /**
+     * 设置试验检测的状态
+     * @author qianxinghui
+     * @date 2022/6/13 14:11
+     * @param id	id
+     * @param status 状态
+     * @return void
+     */
+    @Modifying
+    @Query(value = "UPDATE bs_tb_record_review_table SET `status` = :status WHERE obj_id = :id AND del_flag = :delFlag ", nativeQuery = true)
+    void updateStatusById(@Param("id") String id, @Param("status") String status, @Param("delFlag") String delFlag);
 }

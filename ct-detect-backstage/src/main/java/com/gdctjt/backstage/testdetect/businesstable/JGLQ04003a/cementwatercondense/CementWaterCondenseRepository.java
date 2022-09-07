@@ -29,5 +29,5 @@ public interface CementWaterCondenseRepository extends IBaseRepository<CementWat
      * @param idList 试验检测id
      * @return com.gdctjt.backstage.testdetect.businesstable.cementwatercondense.CementWaterCondense
      */
-    List<CementWaterCondense> findByIdInAndDelFlag(List<String> idList, String delFlag);
+    List<CementWaterCondense> findByIdInAndDelFlagOrderByPageNo(List<String> idList, String delFlag);
 }

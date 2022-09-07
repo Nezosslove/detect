@@ -30,5 +30,5 @@ public interface SoilLimitMoistureRepository extends IBaseRepository<SoilLimitMo
      * @param idList 试验检测id
      * @return com.gdctjt.backstage.testdetect.businesstable.cementwatercondense.CementWaterCondense
      */
-    List<SoilLimitMoisture> findByIdInAndDelFlag(List<String> idList, String delFlag);
+    List<SoilLimitMoisture> findByIdInAndDelFlagOrderByPageNo(List<String> idList, String delFlag);
 }

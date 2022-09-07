@@ -29,5 +29,5 @@ public interface BridgeTechnicalStatusRepository extends IBaseRepository<BridgeT
      * @param idList 试验检测id
      * @return com.gdctjt.backstage.testdetect.businesstable.cementwatercondense.CementWaterCondense
      */
-    List<BridgeTechnicalStatus> findByIdInAndDelFlag(List<String> idList, String delFlag);
+    List<BridgeTechnicalStatus> findByIdInAndDelFlagOrderByPageNo(List<String> idList, String delFlag);
 }

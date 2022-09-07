@@ -2,6 +2,7 @@ package com.gdctjt.backstage.testdetect.businesstable.JGLP02005c.bridgetechnical
 
 import com.gdctjt.backstage.basicdata.companyinfo.CompanyInfo;
 import com.gdctjt.backstage.basicdata.companyinfo.ICompanyInfoService;
+import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.BridgeTechnicalCondition;
 import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus.CulvertTechnicalStatus;
@@ -153,5 +154,17 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 		extMap.put("reviewUserVO", reviewUserVO);
 		extMap.put("detectUserVO", detectUserVO);
 		return toAddEditExt(bridgeTechnicalConditionSchedule, extMap);
+	}
+
+	@PostMapping(value = "/cancel")
+	@ApiOperation(value = "作废表")
+	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "表Id", required = true)})
+	public RestResult cancel(@NotBlank @RequestParam(value = "id") String id)
+	{
+		//设置状态为已作废
+		recordReviewTableService.updateStatus(id, DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
+		//重新排序
+		bridgeTechnicalConditionScheduleService.updatePageNum(id);
+		return toOpSuccess();
 	}
 }

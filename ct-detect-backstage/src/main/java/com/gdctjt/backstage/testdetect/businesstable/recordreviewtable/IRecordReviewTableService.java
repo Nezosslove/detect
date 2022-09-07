@@ -65,4 +65,13 @@ public interface IRecordReviewTableService extends IBackService<RecordReviewTabl
      * @param status 状态
      */
     List<Object> findObjList(String recordReviewId,String status);
+    /**
+     * 更新试验检测状态
+     * @author houxiaohui
+     * @date 2022/6/13 14:14
+     * @param id	id
+     * @param status 状态
+     * @return void
+     */
+    void updateStatus(String id, String status);
 }
