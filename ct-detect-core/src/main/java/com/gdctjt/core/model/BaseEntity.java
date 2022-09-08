@@ -5,12 +5,7 @@ import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.util.Date;
 
-import javax.persistence.Column;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.MappedSuperclass;
-import javax.persistence.PrePersist;
-import javax.persistence.PreUpdate;
+import javax.persistence.*;
 import javax.servlet.http.HttpServletRequest;
 
 import com.gdctjt.core.utils.Util;
@@ -37,10 +32,19 @@ public class BaseEntity implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
+	/**
+	 * id生成策略的名称.
+	 */
+	public static final String GENERATOR_NAME = "com.gdctjt.core.model.CustomUUIDGenerator";
+	/**
+	 * id生成策略的方式.
+	 */
+	public static final String GENERATOR_STRATEGY = "custom-uuid";
+
 	@Id
 	@Column(name = "id", nullable = false, length = 36,columnDefinition=("varchar(36) COMMENT '主键id.'"))
-	@GeneratedValue(generator = "system-uuid")
-	@GenericGenerator(name = "system-uuid", strategy = "uuid")
+	@GenericGenerator(name = GENERATOR_STRATEGY, strategy = GENERATOR_NAME)
+	@GeneratedValue(strategy = GenerationType.AUTO, generator = GENERATOR_STRATEGY)
 	protected String id;
 
 	@Column(name="delFlag",columnDefinition=("varchar(1) COMMENT '删除标识.'"))
