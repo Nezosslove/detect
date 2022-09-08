@@ -2,6 +2,7 @@ package com.gdctjt.backstage.core.util;
 
 import org.apache.poi.hssf.usermodel.*;
 import org.apache.poi.ss.usermodel.*;
+import org.apache.poi.ss.util.CellRangeAddress;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 import javax.servlet.http.HttpServletResponse;
@@ -392,4 +393,165 @@ public class ExcelUtils {
         workbook.close();
     }
 
+    /**
+     * 读取包含合并单元格的Excel
+     * @param book Workbook对象
+     * @param page 页码
+     * @return 指定页面数据集合
+     */
+    public static List<List<Object>> readCombineExcel(Workbook book, int page) {
+        List<List<Object>> list = new ArrayList<>();
+        Sheet sheet = book.getSheetAt(page);
+        for (int i = 0; i <= sheet.getLastRowNum(); i++) {
+            Row row = sheet.getRow(i);
+
+            // 如果当前行为空，则加入空，保持行号一致
+            if (null == row) {
+                list.add(null);
+                continue;
+            }
+
+            List<Object> columns = new ArrayList<>();
+            for (int j = 0; j < row.getLastCellNum(); j++)
+            {
+                if (isMergedRegion(sheet,i,j))
+                {
+                    columns.add(getMergedRegionValue(sheet,i,j) + "[合并单元格]");
+                }
+                else
+                {
+                    Cell cell = row.getCell(j);
+                    columns.add(getValue(cell));
+                }
+            }
+
+            list.add(columns);
+        }
+
+        return list;
+    }
+
+    /**
+     * 获取单元格的值
+     * @param cell
+     * @return
+     */
+    public static String getCellValue(Cell cell){
+        if(cell == null) return "";
+        return cell.getStringCellValue();
+    }
+
+
+    /**
+     * 合并单元格处理,获取合并行
+     * @param sheet
+     * @return List<CellRangeAddress>
+     */
+    public List<CellRangeAddress> getCombineCell(Sheet sheet)
+    {
+        List<CellRangeAddress> list = new ArrayList<>();
+        //获得一个 sheet 中合并单元格的数量
+        int sheetmergerCount = sheet.getNumMergedRegions();
+        //遍历所有的合并单元格
+        for(int i = 0; i<sheetmergerCount;i++)
+        {
+            //获得合并单元格保存进list中
+            CellRangeAddress ca = sheet.getMergedRegion(i);
+            list.add(ca);
+        }
+        return list;
+    }
+
+    /**
+     * 判断单元格是否为合并单元格，是的话则将单元格的值返回
+     * @param listCombineCell 存放合并单元格的list
+     * @param cell 需要判断的单元格
+     * @param sheet sheet
+     * @return
+     */
+    public static String isCombineCell(List<CellRangeAddress> listCombineCell,Cell cell,Sheet sheet)
+            throws Exception{
+        int firstC = 0;
+        int lastC = 0;
+        int firstR = 0;
+        int lastR = 0;
+        String cellValue = null;
+        for(CellRangeAddress ca:listCombineCell)
+        {
+            //获得合并单元格的起始行, 结束行, 起始列, 结束列
+            firstC = ca.getFirstColumn();
+            lastC = ca.getLastColumn();
+            firstR = ca.getFirstRow();
+            lastR = ca.getLastRow();
+            if(cell.getRowIndex() >= firstR && cell.getRowIndex() <= lastR)
+            {
+                if(cell.getColumnIndex() >= firstC && cell.getColumnIndex() <= lastC)
+                {
+                    Row fRow = sheet.getRow(firstR);
+                    Cell fCell = fRow.getCell(firstC);
+                    cellValue = getCellValue(fCell);
+                    break;
+                }
+            }
+            else
+            {
+                cellValue = "";
+            }
+        }
+        return cellValue;
+    }
+
+    /**
+     * 获取合并单元格的值
+     * @param sheet
+     * @param row
+     * @param column
+     * @return
+     */
+    public static String getMergedRegionValue(Sheet sheet ,int row , int column){
+        int sheetMergeCount = sheet.getNumMergedRegions();
+
+        for(int i = 0 ; i < sheetMergeCount ; i++){
+            CellRangeAddress ca = sheet.getMergedRegion(i);
+            int firstColumn = ca.getFirstColumn();
+            int lastColumn = ca.getLastColumn();
+            int firstRow = ca.getFirstRow();
+            int lastRow = ca.getLastRow();
+
+            if(row >= firstRow && row <= lastRow){
+                if(column >= firstColumn && column <= lastColumn){
+                    Row fRow = sheet.getRow(firstRow);
+                    Cell fCell = fRow.getCell(firstColumn);
+                    return getCellValue(fCell) ;
+                }
+            }
+        }
+
+        return null ;
+    }
+
+
+    /**
+     * 判断指定的单元格是否是合并单元格
+     * @param sheet
+     * @param row 行下标
+     * @param column 列下标
+     * @return
+     */
+    private static boolean isMergedRegion(Sheet sheet,int row ,int column) {
+        int sheetMergeCount = sheet.getNumMergedRegions();
+        for (int i = 0; i < sheetMergeCount; i++) {
+            CellRangeAddress range = sheet.getMergedRegion(i);
+            int firstColumn = range.getFirstColumn();
+            int lastColumn = range.getLastColumn();
+            int firstRow = range.getFirstRow();
+            int lastRow = range.getLastRow();
+            if(row >= firstRow && row <= lastRow){
+                if(column >= firstColumn && column <= lastColumn){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 }
