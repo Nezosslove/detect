@@ -43,7 +43,7 @@ public class DiseaseTypeService extends BackService<DiseaseType> implements IDis
         for (DiseaseType diseaseType : diseaseTypeList)
         {
             ZtreeEntity ztree = diseaseType.toZtree();
-            if (BaseUtils.blank.isNotBlank(checkId) && checkId.equals(diseaseType.getId()))
+            if (StrUtil.isNotBlank(checkId) && checkId.equals(diseaseType.getId()))
             {
                 ztree.setChecked(true);
             }
@@ -102,6 +102,7 @@ public class DiseaseTypeService extends BackService<DiseaseType> implements IDis
         String oneTabName = String.valueOf(objects0.get(0)).trim();
         if (!"一级".equals(oneTabName))
             return null;
+        Set<String> mergedRegionSet = new HashSet<>();
         //第0行为标题跳过,从第1行开始
         for (int i = 1; i < item.size(); ++i)
         {
@@ -121,7 +122,7 @@ public class DiseaseTypeService extends BackService<DiseaseType> implements IDis
                     isMergedRegion = true;
                     name = StrUtil.removeSuffix(name, "[合并单元格]");
                 }
-                if (BaseUtils.blank.isBlank(name))
+                if (StrUtil.isBlank(name))
                 {
                     // 数据为空跳过
                     preBlank = true;
@@ -140,7 +141,7 @@ public class DiseaseTypeService extends BackService<DiseaseType> implements IDis
                     continue;
                 }
 
-                if (BaseUtils.blank.isBlank(preName))
+                if (StrUtil.isBlank(preName))
                 {
                     preName.append(name);
                 }
@@ -175,6 +176,11 @@ public class DiseaseTypeService extends BackService<DiseaseType> implements IDis
                     idNameMap.put(diseaseType.getId(), diseaseType.getName());
                     fullNameIdMap.put(preName.toString(), diseaseType.getId());
                     existFullNameSet.add(preName.toString());
+                    // 合并单元格记录(当前新增不报重复)
+                    if (isMergedRegion)
+                    {
+                        mergedRegionSet.add(preName.toString());
+                    }
                 }
                 else if (!isMergedRegion)
                 {
@@ -186,6 +192,20 @@ public class DiseaseTypeService extends BackService<DiseaseType> implements IDis
                     importResult.setData(name);
                     importResult.setFailReason(ImportResult.FAIL_REASON_NAME_REPEAT);
                     importResultList.add(importResult);
+                }
+                // 合并单元格重复
+                else if (!mergedRegionSet.contains(preName.toString()))
+                {
+                    // 数据已存在
+                    failNum++;
+                    ImportResult importResult = new ImportResult();
+                    importResult.setColNo(j + 1);
+                    importResult.setLineNo(i + 1);
+                    importResult.setData(name);
+                    importResult.setFailReason(com.gdctjt.backstage.testdetect.componentmanager.ImportResult.FAIL_REASON_NAME_REPEAT);
+                    importResultList.add(importResult);
+                    // 合并单元格第一次报重复
+                    mergedRegionSet.add(preName.toString());
                 }
             }
         }

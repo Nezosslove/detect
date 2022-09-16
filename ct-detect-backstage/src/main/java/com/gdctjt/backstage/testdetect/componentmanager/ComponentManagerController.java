@@ -109,7 +109,7 @@ public class ComponentManagerController extends BackController<ComponentManager>
 
     @PostMapping(value = "/dragDrop")
     @ApiOperation(value = "拖拽构件管理信息")
-    public RestResult<Map<String, Object>> dragDrop(ZtreeEntity ztreeEntity)
+    public RestResult<Map<String, Object>> dragDrop(@RequestBody ZtreeEntity ztreeEntity)
     {
         return RestResult.moveTreeNode(dragDropTree(ztreeEntity));
     }
