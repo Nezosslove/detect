@@ -9,6 +9,10 @@ import com.gdctjt.backstage.core.constant.BusinessTableEnum;
 import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.dept.IDeptService;
+import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.IRecordChartConfigService;
+import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.RecordChartConfig;
+import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.tablecode.ITableCodeService;
+import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.tablecode.TableCode;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUser;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
@@ -34,6 +38,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -56,10 +61,12 @@ public class offlineDetectController extends BackController<ProjectRegister>
     private final IRecordReviewService recordReviewService;
     private final ICompanyInfoService companyInfoService;
     private final IRecordReviewTableService recordReviewTableService;
+    private final IRecordChartConfigService recordChartConfigService;
     private final IDeptService deptService;
     private final IRecordUserService recordUserService;
     private final IDetectUserService detectUserService;
     private final IReviewUserService reviewUserService;
+    private final ITableCodeService tableCodeService;
 
     @GetMapping(value = "/download")
     @ApiOperation(value = "下载数据")
@@ -76,6 +83,21 @@ public class offlineDetectController extends BackController<ProjectRegister>
         // 记录表树
         List<ZtreeEntity> recordTabTree = recordReviewService.getTree(getUserId(), Constant.entity.NO, Constant.entity.YES);
         extMap.put("recordTabTree", recordTabTree);
+        // 记录表编号
+        Map<String, List<String>> tableCodeListMap = new HashMap<>();
+        List<RecordChartConfig> recordChartConfigList = recordChartConfigService.findByIsOffline(Constant.operate.YES);
+        List<String> recordChartConfigIdList = recordChartConfigList.stream().map(RecordChartConfig::getId).collect(Collectors.toList());
+        List<TableCode> tableCodeList = tableCodeService.findByRecordChartConfigIdList(recordChartConfigIdList);
+        if (Util.blank.isNotBlank(tableCodeList))
+        {
+            for (TableCode tableCode : tableCodeList)
+            {
+                List<String> list = tableCodeListMap.getOrDefault(tableCode.getRecordChartConfigId(), new ArrayList<>());
+                list.add(tableCode.getTableCode());
+                tableCodeListMap.put(tableCode.getRecordChartConfigId(), list);
+            }
+        }
+        extMap.put("tableCodeListMap", tableCodeListMap);
         // 员工信息
         List userTree = Convert.toList(this.deptService.getUserTree(null).get("list"));
         extMap.put("userTree", userTree);
