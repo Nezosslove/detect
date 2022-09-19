@@ -81,11 +81,11 @@ public class offlineDetectController extends BackController<ProjectRegister>
         List<TaskRegister> taskRegisterList = this.taskRegisterService.findAllByProjectIdList(projectRegisterIdList);
         extMap.put("taskRegisterList", taskRegisterList);
         // 记录表树
-        List<ZtreeEntity> recordTabTree = recordReviewService.getTree(getUserId(), Constant.entity.NO, Constant.entity.YES);
+        List<ZtreeEntity> recordTabTree = recordReviewService.getTree(getUserId(), Constant.entity.NO, RecordChartConfig.OFFLINE_YES);
         extMap.put("recordTabTree", recordTabTree);
         // 记录表编号
         Map<String, List<String>> tableCodeListMap = new HashMap<>();
-        List<RecordChartConfig> recordChartConfigList = recordChartConfigService.findByIsOffline(Constant.operate.YES);
+        List<RecordChartConfig> recordChartConfigList = recordChartConfigService.findByIsOffline(RecordChartConfig.OFFLINE_YES);
         List<String> recordChartConfigIdList = recordChartConfigList.stream().map(RecordChartConfig::getId).collect(Collectors.toList());
         List<TableCode> tableCodeList = tableCodeService.findByRecordChartConfigIdList(recordChartConfigIdList);
         if (Util.blank.isNotBlank(tableCodeList))
