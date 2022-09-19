@@ -38,6 +38,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -83,10 +84,20 @@ public class offlineDetectController extends BackController<ProjectRegister>
         List<ZtreeEntity> recordTabTree = recordReviewService.getTree(getUserId(), Constant.entity.NO, Constant.entity.YES);
         extMap.put("recordTabTree", recordTabTree);
         // 记录表编号
+        Map<String, List<String>> tableCodeListMap = new HashMap<>();
         List<RecordChartConfig> recordChartConfigList = recordChartConfigService.findByIsOffline(Constant.operate.YES);
         List<String> recordChartConfigIdList = recordChartConfigList.stream().map(RecordChartConfig::getId).collect(Collectors.toList());
         List<TableCode> tableCodeList = tableCodeService.findByRecordChartConfigIdList(recordChartConfigIdList);
-        extMap.put("tableCodeList", tableCodeList);
+        if (Util.blank.isNotBlank(tableCodeList))
+        {
+            for (TableCode tableCode : tableCodeList)
+            {
+                List<String> list = tableCodeListMap.getOrDefault(tableCode.getRecordChartConfigId(), new ArrayList<>());
+                list.add(tableCode.getTableCode());
+                tableCodeListMap.put(tableCode.getRecordChartConfigId(), list);
+            }
+        }
+        extMap.put("tableCodeListMap", tableCodeListMap);
         // 员工信息
         List userTree = Convert.toList(this.deptService.getUserTree(null).get("list"));
         extMap.put("userTree", userTree);
