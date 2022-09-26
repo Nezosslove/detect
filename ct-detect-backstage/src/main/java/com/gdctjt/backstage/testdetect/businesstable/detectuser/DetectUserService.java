@@ -51,6 +51,12 @@ public class DetectUserService extends BackService<DetectUser> implements IDetec
 	}
 
 	@Override
+	public List<DetectUser> getByRecordReviewIdIn(List<String> idList)
+	{
+		return detectUserRepository.findByRecordReviewIdIn(idList);
+	}
+
+	@Override
 	public DetectUserVO getDefaultData()
 	{
 		DetectUserVO detectUserVO = new DetectUserVO();

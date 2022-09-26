@@ -57,6 +57,25 @@ public interface IRecordReviewService extends IBackService<RecordReview>
 	 */
 	List<RecordReview> findByUserIdsLike(String userId);
 
+
+	/**
+	 * 获取列表
+	 * @author zhangke
+	 * @date 2022/4/7 11:19
+	 * @param userId 检测人id
+	 * @return List<RecordReview>
+	 */
+	List<RecordReview> findByReviewUserId(String userId);
+
+	/**
+	 * 获取列表
+	 * @author zhangke
+	 * @date 2022/4/7 11:19
+	 * @param userId 检测人id
+	 * @return List<RecordReview>
+	 */
+	List<RecordReview> findByRecordUserId(String userId);
+
 	/**
 	 * 获取记录表配置树
 	 * @author houxiaohui

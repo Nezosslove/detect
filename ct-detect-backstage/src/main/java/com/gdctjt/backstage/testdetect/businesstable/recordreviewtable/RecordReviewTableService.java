@@ -57,6 +57,11 @@ public class RecordReviewTableService extends BackService<RecordReviewTable> imp
         return recordReviewTableRepository.findByRecordReviewIdIn(recordReviewIdList);
     }
 
+    public List<RecordReviewTable> findByRecordReviewIdInAndStatus(List<String> recordReviewIdList,String status)
+    {
+        return recordReviewTableRepository.findByRecordReviewIdInAndStatusAndDelFlag(recordReviewIdList,status, Constant.operate.YES);
+    }
+
     public List<RecordReviewTable> findByRecordReviewIdAndStatus(String recordReviewId,String status)
     {
         return recordReviewTableRepository.findByRecordReviewIdAndStatusAndDelFlag(recordReviewId,status, Constant.operate.YES);

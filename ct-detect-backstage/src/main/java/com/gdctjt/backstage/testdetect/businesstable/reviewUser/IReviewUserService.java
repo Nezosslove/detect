@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.testdetect.businesstable.reviewUser;
 
 import com.gdctjt.backstage.core.service.IBackService;
+import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
 
 import java.util.List;
 
@@ -28,7 +29,7 @@ public interface IReviewUserService extends IBackService<ReviewUser>
 	 * @param recordReviewId	试验检测Id
 	 * @return com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser
 	 */
-	ReviewUser getByRecordReviewId(String recordReviewId);
+	List<ReviewUser> getByRecordReviewId(String recordReviewId);
 
 	/**
 	 * 获取空数据（用于前端不报错）
@@ -45,4 +46,13 @@ public interface IReviewUserService extends IBackService<ReviewUser>
 	 * @param reviewUserList
 	 */
 	List<ReviewUser> saveAll(List<ReviewUser> reviewUserList);
+	/**
+	 * 获取签名信息
+	 * @author houxiaohui
+	 * @date 2022/6/13 16:00
+	 * @param idList	试验检测Id
+	 * @return com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser
+	 */
+	List<ReviewUser> getByRecordReviewIdIn(List<String> idList);
+
 }

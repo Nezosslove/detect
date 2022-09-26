@@ -3,6 +3,8 @@ package com.gdctjt.backstage.testdetect.businesstable.recorduser;
 import com.gdctjt.core.repository.IBaseRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 /**
  * @author zhangke
  * @date 2022/4/1 14:26
@@ -26,5 +28,14 @@ public interface RecordUserRepository extends IBaseRepository<RecordUser, String
 	 * @param recordReviewId 试验检测Id
 	 * @return com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser
 	 */
-	RecordUser findTopByRecordReviewId(String recordReviewId);
+	List<RecordUser> findByRecordReviewId(String recordReviewId);
+
+	/**
+	 * 获取记录人信息
+	 * @author houxiaohui
+	 * @date 2022/6/13 15:59
+	 * @param recordReviewId 试验检测Id
+	 * @return com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser
+	 */
+	List<RecordUser> findByRecordReviewIdIn(List<String> idList);
 }

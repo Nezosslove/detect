@@ -4,10 +4,13 @@ import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.user.IUserService;
 import com.gdctjt.backstage.sys.bs.user.User;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
 import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
+import com.gdctjt.backstage.testdetect.recordreview.SignVO;
 import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
@@ -15,11 +18,11 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang.StringUtils;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Arrays;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -38,6 +41,7 @@ public class ReviewUserController extends BackController<ReviewUser>
 	private final IUserService userService;
 	private final IRecordUserService recordUserService;
 	private final IReviewUserService reviewUserService;
+	private final IRecordReviewTableService recordReviewTableService;
 
 	@GetMapping(value = "/getOldData")
 	@ApiOperation(value = "获取旧数据")
@@ -45,23 +49,23 @@ public class ReviewUserController extends BackController<ReviewUser>
 	public RestResult add(@RequestParam("recordReviewId") String recordReviewId)
 	{
 		//获取是否存在记录人
-		RecordUser recordUser = recordUserService.getByRecordReviewId(recordReviewId);
+		List<RecordUser> recordUserList = recordUserService.getByRecordReviewId(recordReviewId);
 		//不存在记录人
-		if(Util.blank.isBlank(recordUser))
+		if(Util.blank.isBlank(recordUserList))
 		{
 			return toOpFailure("请先完成试验检测与记录人签名");
 		}
-		ReviewUser reviewUser = reviewUserService.getByRecordReviewId(recordReviewId);
+		List<ReviewUser> reviewUserList = reviewUserService.getByRecordReviewId(recordReviewId);
 		//存在复核人
-		if(Util.blank.isNotBlank(reviewUser))
+		if(Util.blank.isNotBlank(reviewUserList))
 		{
-			return toAddEdit(reviewUser);
+			return toAddEdit(reviewUserList);
 		}
 		//不存在复核人
 		else
 		{
 			RecordReview recordReview = recordReviewService.getOne(recordReviewId);
-			reviewUser = new ReviewUser();
+			ReviewUser reviewUser = new ReviewUser();
 			if(Util.blank.isNotBlank(recordReview))
 			{
 				//获取试验检测检测人
@@ -95,5 +99,45 @@ public class ReviewUserController extends BackController<ReviewUser>
 		recordReviewService.saveOrUpdate(recordReview);
 		revise(reviewUser);
 		return toAddEdit(reviewUser);
+	}
+
+	@GetMapping(value = "/viewList")
+	@ApiOperation(value = "签名列表")
+	@Ignore
+	public RestResult viewList(@RequestParam("userId") String userId)
+	{
+		if(Util.blank.isBlank(userId))
+		{
+			userId = getUserId();
+		}
+		Map<String,RecordReview> map = new HashMap<>();
+		List<RecordReview> recordReviewList = recordReviewService.findByReviewUserId(userId);
+		for(RecordReview recordReview:recordReviewList)
+		{
+			map.put(recordReview.getId(),recordReview);
+		}
+		List<String> idList = recordReviewList.stream().map(RecordReview::getId).collect(Collectors.toList());
+		List<RecordReviewTable> recordReviewTableList = recordReviewTableService.findByRecordReviewIdInAndStatus(idList,"正常");
+		List<ReviewUser> reviewUserList = reviewUserService.getByRecordReviewIdIn(idList);
+		List<String> stringList = reviewUserList.stream().map(ReviewUser::getBusKey).collect(Collectors.toList());
+		String join = StringUtils.join(stringList,",");
+		List<SignVO> signVOList = new ArrayList<>();
+		for(RecordReviewTable recordReviewTable:recordReviewTableList)
+		{
+			if(join.contains(recordReviewTable.getObjId()))
+			{
+				SignVO signVO = new SignVO();
+				RecordReview recordReview = map.getOrDefault(recordReviewTable.getRecordReviewId(),new RecordReview());
+				if(Util.blank.isNotBlank(recordReview.getId()))
+				{
+					signVO.setRecordCode(recordReview.getRecordCode());
+					signVO.setUserName(recordReview.getRecordUserName());
+				}
+				signVO.setReportName(recordReviewTable.getReportName());
+				signVO.setStatus(recordReviewTable.getStatus());
+				signVOList.add(signVO);
+			}
+		}
+		return toAddEdit(signVOList);
 	}
 }

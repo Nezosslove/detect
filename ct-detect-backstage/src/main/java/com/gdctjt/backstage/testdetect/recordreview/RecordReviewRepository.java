@@ -25,6 +25,24 @@ public interface RecordReviewRepository extends IBaseRepository<RecordReview, St
 	List<RecordReview> findByUserIdsLike(String userId);
 
 	/**
+	 * 获取列表
+	 * @author zhangke
+	 * @date 2022/4/7 11:19
+	 * @param userId 检测人id
+	 * @return List<RecordReview>
+	 */
+	List<RecordReview> findByReviewUserId(String userId);
+
+	/**
+	 * 获取列表
+	 * @author zhangke
+	 * @date 2022/4/7 11:19
+	 * @param userId 检测人id
+	 * @return List<RecordReview>
+	 */
+	List<RecordReview> findByRecordUserId(String userId);
+
+	/**
 	 * 获取创建人试验检测数剧更新时间降序
 	 * @author houxiaohui
 	 * @date 2022/6/10 15:28

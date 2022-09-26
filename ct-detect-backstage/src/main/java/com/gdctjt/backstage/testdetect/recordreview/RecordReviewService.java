@@ -131,6 +131,18 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 	}
 
 	@Override
+	public List<RecordReview> findByReviewUserId(String userId)
+	{
+		return recordReviewRepository.findByReviewUserId(userId);
+	}
+
+	@Override
+	public List<RecordReview> findByRecordUserId(String userId)
+	{
+		return recordReviewRepository.findByRecordUserId(userId);
+	}
+
+	@Override
 	public List<ZtreeEntity> getTree(String createUserId, String isIncludeCommonly)
 	{
 		return this.getTree(createUserId, isIncludeCommonly, null);

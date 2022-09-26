@@ -134,8 +134,8 @@ public class WorkbenchController extends BackController<RecordReview>
 		List<RecordReview> recordReviewRecordsNot = new ArrayList<>();
 		for(RecordReview recordReview:recordReviewRecords)
 		{
-			RecordUser recordUser = this.recordUserService.getByRecordReviewId(recordReview.getId());
-			if(Util.blank.isNotBlank(recordUser))
+			List<RecordUser> recordUserList = this.recordUserService.getByRecordReviewId(recordReview.getId());
+			if(Util.blank.isNotBlank(recordUserList))
 			{
 				recordReviewRecordsNot.add(recordReview);
 			}
@@ -143,8 +143,8 @@ public class WorkbenchController extends BackController<RecordReview>
 		List<RecordReview> recordReviewReviewsNot = new ArrayList<>();
 		for(RecordReview recordReview:recordReviewReviews)
 		{
-			ReviewUser reviewUser = this.reviewUserService.getByRecordReviewId(recordReview.getId());
-			if(Util.blank.isNotBlank(reviewUser))
+			List<ReviewUser> reviewUserList = this.reviewUserService.getByRecordReviewId(recordReview.getId());
+			if(Util.blank.isNotBlank(reviewUserList))
 			{
 				recordReviewReviewsNot.add(recordReview);
 			}

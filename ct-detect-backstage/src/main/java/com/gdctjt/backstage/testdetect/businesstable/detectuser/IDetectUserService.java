@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.testdetect.businesstable.detectuser;
 
 import com.gdctjt.backstage.core.service.IBackService;
+import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUserVO;
 
@@ -23,6 +24,15 @@ public interface IDetectUserService extends IBackService<DetectUser>
 	 */
 	DetectUserVO getByBusKey(String busKey);
 
+
+	/**
+	 * 获取签名信息
+	 * @author houxiaohui
+	 * @date 2022/6/13 16:00
+	 * @param idList	试验检测Id
+	 * @return com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser
+	 */
+	List<DetectUser> getByRecordReviewIdIn(List<String> idList);
 	/**
 	 * 获取签名信息
 	 * @author houxiaohui
