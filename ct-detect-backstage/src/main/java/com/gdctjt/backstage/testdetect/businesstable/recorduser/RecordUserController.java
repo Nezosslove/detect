@@ -84,6 +84,24 @@ public class RecordUserController extends BackController<ReviewUser>
 	@ApiOperation(value = "保存记录人签名")
 	public RestResult saveRecordUser(@Validated @RequestBody RecordUser recordUser)
 	{
+		//批量保存
+		if(recordUser.getBusKey().contains(","))
+		{
+			List<String> busKeyList = Arrays.asList(recordUser.getBusKey().split(","));
+			for(String busKey:busKeyList)
+			{
+				RecordUser recordUserNew = new RecordUser();
+				BeanUtils.copyProperties(recordUser,recordUserNew);
+				recordUserNew.setBusKey(busKey);
+				recordUserService.saveOrUpdate(recordUserNew);
+				revise(recordUser);
+			}
+		}
+		else
+		{
+			recordUserService.saveOrUpdate(recordUser);
+		}
+
 		RecordReview recordReview = recordReviewService.getOne(recordUser.getRecordReviewId());
 		recordReview.setReviewUserName(recordUser.getUserName());
 		recordReview.setRecordUserId(recordUser.getUserId());
@@ -96,7 +114,7 @@ public class RecordUserController extends BackController<ReviewUser>
 	@GetMapping(value = "/viewList")
 	@ApiOperation(value = "签名列表")
 	@Ignore
-	public RestResult viewList(@RequestParam("userId") String userId)
+	public RestResult viewList(String userId)
 	{
 		if(Util.blank.isBlank(userId))
 		{
@@ -116,7 +134,7 @@ public class RecordUserController extends BackController<ReviewUser>
 		List<SignVO> signVOList = new ArrayList<>();
 		for(RecordReviewTable recordReviewTable:recordReviewTableList)
 		{
-			if(join.contains(recordReviewTable.getObjId()))
+			if(!join.contains(recordReviewTable.getObjId()))
 			{
 				SignVO signVO = new SignVO();
 				RecordReview recordReview = map.getOrDefault(recordReviewTable.getRecordReviewId(),new RecordReview());
@@ -127,6 +145,10 @@ public class RecordUserController extends BackController<ReviewUser>
 				}
 				signVO.setReportName(recordReviewTable.getReportName());
 				signVO.setStatus(recordReviewTable.getStatus());
+				signVO.setBusKey(recordReviewTable.getObjId());
+				signVO.setType(recordReviewTable.getType());
+				signVO.setRecordReviewId(recordReviewTable.getRecordReviewId());
+				signVO.setUserId(userId);
 				signVOList.add(signVO);
 			}
 		}

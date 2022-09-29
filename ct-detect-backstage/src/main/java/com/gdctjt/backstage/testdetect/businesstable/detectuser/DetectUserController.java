@@ -20,6 +20,7 @@ import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -57,7 +58,23 @@ public class DetectUserController extends BackController<DetectUser>
 	@ApiOperation(value = "保存检测人签名")
 	public RestResult saveDetectUser(@Validated @RequestBody DetectUser detectUser)
 	{
-		revise(detectUser);
+		//批量保存
+		if(detectUser.getBusKey().contains(","))
+		{
+			List<String> busKeyList = Arrays.asList(detectUser.getBusKey().split(","));
+			for(String busKey:busKeyList)
+			{
+				DetectUser detectUserNew = new DetectUser();
+				BeanUtils.copyProperties(detectUser,detectUserNew);
+				detectUserNew.setBusKey(busKey);
+				detectUserService.saveOrUpdate(detectUserNew);
+				revise(detectUser);
+			}
+		}
+		else
+		{
+			detectUserService.saveOrUpdate(detectUser);
+		}
 		return toAddEdit(detectUser);
 	}
 
@@ -65,7 +82,7 @@ public class DetectUserController extends BackController<DetectUser>
 	@GetMapping(value = "/viewList")
 	@ApiOperation(value = "签名列表")
 	@Ignore
-	public RestResult viewList(@RequestParam("userId") String userId)
+	public RestResult viewList(String userId)
 	{
 		if(Util.blank.isBlank(userId))
 		{
@@ -85,7 +102,7 @@ public class DetectUserController extends BackController<DetectUser>
 		List<SignVO> signVOList = new ArrayList<>();
 		for(RecordReviewTable recordReviewTable:recordReviewTableList)
 		{
-			if(join.contains(recordReviewTable.getObjId()))
+			if(!join.contains(recordReviewTable.getObjId()))
 			{
 				SignVO signVO = new SignVO();
 				RecordReview recordReview = map.getOrDefault(recordReviewTable.getRecordReviewId(),new RecordReview());
@@ -96,6 +113,10 @@ public class DetectUserController extends BackController<DetectUser>
 				}
 				signVO.setReportName(recordReviewTable.getReportName());
 				signVO.setStatus(recordReviewTable.getStatus());
+				signVO.setBusKey(recordReviewTable.getObjId());
+				signVO.setType(recordReviewTable.getType());
+				signVO.setRecordReviewId(recordReviewTable.getRecordReviewId());
+				signVO.setUserId(userId);
 				signVOList.add(signVO);
 			}
 		}

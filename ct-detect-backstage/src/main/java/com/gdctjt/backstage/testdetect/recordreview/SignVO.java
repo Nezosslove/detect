@@ -7,7 +7,7 @@ import lombok.Data;
 import java.util.List;
 
 /**
- * @author houxiaohui
+ * @author qianxinghui
  * @date 2022/6/17 10:23
  */
 @Data
@@ -21,4 +21,12 @@ public class SignVO
     private String reportName;
 
     private String userName;
+
+    private String userId;
+
+    private String busKey;
+
+    private String type;
+
+    private String recordReviewId;
 }
