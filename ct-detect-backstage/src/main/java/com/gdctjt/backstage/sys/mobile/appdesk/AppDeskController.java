@@ -201,9 +201,11 @@ public class AppDeskController extends BackController<AppDesk>
 			}
 		}
 		parent.sort(Comparator.comparing(AppDesk::getSortOrder));
+
 		for (AppDesk rootAppMenu : parent)
 		{
 			List<AppDesk> listChildAppMenu = getListChildrenAppMenu(rootAppMenu.getId(), list);
+			listChildAppMenu.sort(Comparator.comparing(AppDesk::getSortOrder));
 			rootAppMenu.setChildrenMenu(listChildAppMenu);
 		}
 		return toList(parent);
