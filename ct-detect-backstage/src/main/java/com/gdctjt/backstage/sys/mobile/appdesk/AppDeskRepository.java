@@ -27,6 +27,15 @@ public interface AppDeskRepository extends IBaseRepository<AppDesk, String> {
 	List<AppDesk> findByAppSystemType(String appSystemType);
 
 	/**
+	 * 根据delFlag和sortOrder顺序查询数据
+	 * @author durenniu
+	 * @date 2020-03-10 13:35:30
+	 * @return List<AppDesk>
+	 */
+	@Query(value = "select * from sys_bs_app_desk where del_flag = ?1  order by sort_order asc", nativeQuery = true)
+	List<AppDesk> findByDelFlag(String delFlag);
+
+	/**
 	 * 查询name和delFlag查询
 	 * @author yefengfan
 	 * @date 2020-09-10
