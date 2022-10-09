@@ -79,8 +79,9 @@ public class MenuController extends BackController<Menu>
 
 	@PostMapping("getOneMenu")
 	@ApiOperation(value = "获取一级菜单列表.")
-	public RestResult<?> getOneMenu(String code)
+	public RestResult<?> getOneMenu()
 	{
+		String code = "admin";
 		return menuService.getOneRoute(code,getUserRole());
 	}
 
