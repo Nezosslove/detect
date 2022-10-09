@@ -77,6 +77,14 @@ public class MenuController extends BackController<Menu>
 		return toOp(new Menu(), map);
 	}
 
+	@PostMapping("getOneMenu")
+	@ApiOperation(value = "获取一级菜单列表.")
+	public RestResult<?> getOneMenu(String code)
+	{
+		return menuService.getOneRoute(code,getUserRole());
+	}
+
+
 	@GetMapping("/show")
 	@ApiOperation(value = "查看菜单信息.")
 	public RestResult<Map<String, Object>> show(@NotBlank String id)

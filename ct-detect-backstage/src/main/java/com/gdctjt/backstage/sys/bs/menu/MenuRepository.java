@@ -114,6 +114,18 @@ public interface MenuRepository extends IBaseRepository<Menu, String>
 	List<Menu> findByDelFlagAndTypeAndIdInAndParentIdsContainingOrderBySortOrderAsc(String delFlag, String type, List<String> menuIds, String systemId);
 
 	/**
+	 * 查询一级模块
+	 * @author chenguang
+	 * @date 2021年7月1日上午11:09:44
+	 * @param delFlag
+	 * @param moduleFlag
+	 * @param menuIds
+	 * @param systemId
+	 * @return
+	 */
+	List<Menu> findByDelFlagAndTypeAndIdInAndParentIdOrderBySortOrderAsc(String delFlag, String type, List<String> menuIds, String systemId);
+
+	/**
 	 * 根据菜单编码及菜单类型查询菜单(菜单编码是唯一的)
 	 * @author chenguang </p>
 	 * @date 2020年11月26日下午3:03:31</p>
