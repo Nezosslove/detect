@@ -118,12 +118,11 @@ public interface MenuRepository extends IBaseRepository<Menu, String>
 	 * @author chenguang
 	 * @date 2021年7月1日上午11:09:44
 	 * @param delFlag
-	 * @param moduleFlag
+	 * @param type
 	 * @param menuIds
-	 * @param systemId
 	 * @return
 	 */
-	List<Menu> findByDelFlagAndTypeAndIdInAndParentIdOrderBySortOrderAsc(String delFlag, String type, List<String> menuIds, String systemId);
+	List<Menu> findByDelFlagAndTypeAndIdInOrderBySortOrderAsc(String delFlag, String type, List<String> menuIds);
 
 	/**
 	 * 根据菜单编码及菜单类型查询菜单(菜单编码是唯一的)

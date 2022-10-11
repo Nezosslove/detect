@@ -46,7 +46,6 @@ public class MenuController extends BackController<Menu>
 	{
 		return menuService.getRoute(code, getUserRole());
 	}
-
 	@GetMapping("/getTree")
 	@ApiOperation(value = "获取菜单树.")
 	public RestResult<Map<String, Object>> getMenu()

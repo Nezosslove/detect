@@ -108,31 +108,16 @@ public class MenuService extends BaseService<Menu> implements IMenuService
 	{
 		Map<String, Object> map = new HashMap<String, Object>();
 		String delFlag = Constant.operate.YES;
-		String type = MenuType.MODULE.getCode();
-		Menu menu = menuRepository.findByCodeAndTypeAndDelFlag(code, MenuType.SYSTEM.getCode(), delFlag);
-		if (ObjectUtil.isNotNull(menu))
-		{
-			List<String> resourceDataIds = permissionRepository.findByDelFlagAndTypeAndRoleIdIn(delFlag,
-					Constant.authority.MODULE, roleIds);
+		String type = MenuType.SYSTEM.getCode();
+
+		List<String> resourceDataIds = permissionRepository.findByDelFlagAndTypeAndRoleIdIn(delFlag,
+				Constant.authority.SYSTEM, roleIds);
 //			List<String> resourceDataIds = permissionRepository.findAll().stream().map(Permission::getResourceDataId).collect(Collectors.toList());
-			List<Menu> list = menuRepository.findByDelFlagAndTypeAndIdInAndParentIdOrderBySortOrderAsc(
-					delFlag, type, resourceDataIds, menu.getId());
+		List<Menu> list = menuRepository.findByDelFlagAndTypeAndIdInOrderBySortOrderAsc(
+				delFlag, type, resourceDataIds);
 //			List<Menu> list = this.list().stream().filter(m -> StrUtil.equals(type,m.getType())).collect(Collectors.toList());
-			list.add(menu);
-			if (list.size() == 1)
-			{
-				return RestResult.failure("当前系统“" + menu.getName() + "”还未录入任何菜单数据");
-			}
-			else
-			{
-				map.put("list", list);
-				return RestResult.ok(map);
-			}
-		}
-		else
-		{
-			return RestResult.failure("未查询到“" + code + "”对应的系统信息,请联系后台查询验证");
-		}
+		map.put("list", list);
+		return RestResult.ok(map);
 	}
 
 
