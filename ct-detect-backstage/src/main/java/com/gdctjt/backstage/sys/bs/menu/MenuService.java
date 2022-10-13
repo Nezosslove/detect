@@ -102,6 +102,27 @@ public class MenuService extends BaseService<Menu> implements IMenuService
 		}
 	}
 
+
+	@Override
+	public RestResult<?> getOneRoute(String code,List<String> roleIds)
+	{
+		Map<String, Object> map = new HashMap<String, Object>();
+		String delFlag = Constant.operate.YES;
+		String type = MenuType.SYSTEM.getCode();
+
+		List<String> resourceDataIds = permissionRepository.findByDelFlagAndTypeAndRoleIdIn(delFlag,
+				Constant.authority.SYSTEM, roleIds);
+//			List<String> resourceDataIds = permissionRepository.findAll().stream().map(Permission::getResourceDataId).collect(Collectors.toList());
+		List<Menu> list = menuRepository.findByDelFlagAndTypeAndIdInOrderBySortOrderAsc(
+				delFlag, type, resourceDataIds);
+//			List<Menu> list = this.list().stream().filter(m -> StrUtil.equals(type,m.getType())).collect(Collectors.toList());
+		map.put("list", list);
+		return RestResult.ok(map);
+	}
+
+
+
+
 	@Override
 	public List<Menu> listEffectiveMenu()
 	{

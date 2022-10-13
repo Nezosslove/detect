@@ -2,6 +2,7 @@ package com.gdctjt.backstage.testdetect.businesstable.reviewUser;
 
 import com.gdctjt.backstage.core.service.BackService;
 import com.gdctjt.backstage.reviseconfig.reviserecord.IReviseRecordService;
+import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -40,9 +41,15 @@ public class ReviewUserService extends BackService<ReviewUser> implements IRevie
 	}
 
 	@Override
-	public ReviewUser getByRecordReviewId(String recordReviewId)
+	public List<ReviewUser> getByRecordReviewId(String recordReviewId)
 	{
-		return reviewUserRepository.findTopByRecordReviewId(recordReviewId);
+		return reviewUserRepository.findByRecordReviewId(recordReviewId);
+	}
+
+	@Override
+	public List<ReviewUser> getByRecordReviewIdIn(List<String> idList)
+	{
+		return reviewUserRepository.findByRecordReviewIdIn(idList);
 	}
 
 	@Override

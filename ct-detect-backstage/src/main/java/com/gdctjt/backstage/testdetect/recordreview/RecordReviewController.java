@@ -6,6 +6,8 @@ import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.user.IUserService;
 import com.gdctjt.backstage.sys.bs.user.UserSimpleVo;
+import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUser;
+import com.gdctjt.backstage.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTableRepository;
@@ -54,6 +56,7 @@ public class RecordReviewController extends BackController<RecordReview>
 	private final IReviewUserService reviewUserService;
 	private final RecordReviewTableRepository recordReviewTableRepository;
 	private final IRecordReviewTableService recordReviewTableService;
+	private final IDetectUserService detectUserService;
 
 	@GetMapping(value = "/listJson")
 	@ApiOperation(value = "列表")
@@ -154,10 +157,12 @@ public class RecordReviewController extends BackController<RecordReview>
 	{
 		Map<String, Object> map = new HashMap<>();
 		//记录人、复核人数据
-		RecordUser recordUser = recordUserService.getByRecordReviewId(id);
-		ReviewUser reviewUser = reviewUserService.getByRecordReviewId(id);
-		map.put("recordUser", recordUser);
-		map.put("reviewUser", reviewUser);
+		List<RecordUser> recordUserList = recordUserService.getByRecordReviewId(id);
+		List<ReviewUser> reviewUserList = reviewUserService.getByRecordReviewId(id);
+		List<DetectUser> detectUserList = detectUserService.getByRecordReviewId(id);
+		map.put("recordUser", recordUserList);
+		map.put("reviewUser", reviewUserList);
+		map.put("detectUserList", detectUserList);
 		return toOpExt(map);
 	}
 

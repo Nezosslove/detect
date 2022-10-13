@@ -6,6 +6,8 @@ import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.userdept.UserDept;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUser;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.IDetectUserService;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTableRepository;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
@@ -17,6 +19,7 @@ import com.gdctjt.backstage.testdetect.projectregister.ProjectRegister;
 import com.gdctjt.backstage.testdetect.taskregister.ITaskRegisterService;
 import com.gdctjt.backstage.testdetect.taskregister.TaskRegister;
 import com.gdctjt.core.annotation.Ignore;
+import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.Api;
@@ -49,6 +52,7 @@ public class WorkbenchController extends BackController<RecordReview>
 	private final IReviewUserService reviewUserService;
 	private final IDetectUserService detectUserService;
 	private final ITaskRegisterService taskRegisterService;
+	private final RecordReviewTableRepository recordReviewTableRepository;
 	/**
 	 * @author zhangke
 	 * @date 2022/3/19 11:41
@@ -99,23 +103,38 @@ public class WorkbenchController extends BackController<RecordReview>
 		// 检测本周已完成数据
 		List<RecordReview> weekListDetect = recordReviewDetects.stream().filter(review -> Util.str.equals(DetectConstant.RECORD_REVIEW_STATUS_COMPLETE, review.getStatus())
 				&& review.getRecordDate().after(weekBegin) && review.getRecordDate().before(weekEnd)).collect(Collectors.toList());
+		List<String> weekListDetectId = weekListDetect.stream().map(RecordReview::getId).collect(Collectors.toList());
+		List<RecordReviewTable> weekListDetectIdTable = this.recordReviewTableRepository.findByRecordReviewIdInAndStatusAndDelFlag(weekListDetectId,"正常",Constant.operate.YES);
+
 		// 检测本月已完成数据
 		List<RecordReview> monthListDetect = recordReviewDetects.stream().filter(review -> Util.str.equals(DetectConstant.RECORD_REVIEW_STATUS_COMPLETE, review.getStatus())
 				&& review.getRecordDate().after(monthBegin) && review.getRecordDate().before(monthEnd)).collect(Collectors.toList());
+		List<String> monthListDetectId = weekListDetect.stream().map(RecordReview::getId).collect(Collectors.toList());
+		List<RecordReviewTable> monthListDetectIdTable = this.recordReviewTableRepository.findByRecordReviewIdInAndStatusAndDelFlag(monthListDetectId,"正常",Constant.operate.YES);
 
 		// 记录本周已完成数据
-		List<RecordReview> weekListRecord = recordReviewDetects.stream().filter(review -> Util.str.equals(DetectConstant.RECORD_REVIEW_STATUS_COMPLETE, review.getStatus())
+		List<RecordReview> weekListRecord = recordReviewRecords.stream().filter(review -> Util.str.equals(DetectConstant.RECORD_REVIEW_STATUS_COMPLETE, review.getStatus())
 				&& review.getRecordDate().after(weekBegin) && review.getRecordDate().before(weekEnd)).collect(Collectors.toList());
+		List<String> weekListRecordId = weekListDetect.stream().map(RecordReview::getId).collect(Collectors.toList());
+		List<RecordReviewTable> weekListRecordIdTable = this.recordReviewTableRepository.findByRecordReviewIdInAndStatusAndDelFlag(weekListRecordId,"正常",Constant.operate.YES);
+
 		// 记录本月已完成数据
-		List<RecordReview> monthListRecord = recordReviewDetects.stream().filter(review -> Util.str.equals(DetectConstant.RECORD_REVIEW_STATUS_COMPLETE, review.getStatus())
+		List<RecordReview> monthListRecord = recordReviewRecords.stream().filter(review -> Util.str.equals(DetectConstant.RECORD_REVIEW_STATUS_COMPLETE, review.getStatus())
 				&& review.getRecordDate().after(monthBegin) && review.getRecordDate().before(monthEnd)).collect(Collectors.toList());
+		List<String> monthListRecordId = weekListDetect.stream().map(RecordReview::getId).collect(Collectors.toList());
+		List<RecordReviewTable> monthListRecordIdTable = this.recordReviewTableRepository.findByRecordReviewIdInAndStatusAndDelFlag(monthListRecordId,"正常",Constant.operate.YES);
 
 		// 复核本周已完成数据
-		List<RecordReview> weekListReview = recordReviewDetects.stream().filter(review -> Util.str.equals(DetectConstant.RECORD_REVIEW_STATUS_COMPLETE, review.getStatus())
+		List<RecordReview> weekListReview = recordReviewReviews.stream().filter(review -> Util.str.equals(DetectConstant.RECORD_REVIEW_STATUS_COMPLETE, review.getStatus())
 				&& review.getRecordDate().after(weekBegin) && review.getRecordDate().before(weekEnd)).collect(Collectors.toList());
+		List<String> weekListReviewId = weekListDetect.stream().map(RecordReview::getId).collect(Collectors.toList());
+		List<RecordReviewTable> weekListReviewIdTable = this.recordReviewTableRepository.findByRecordReviewIdInAndStatusAndDelFlag(weekListReviewId,"正常",Constant.operate.YES);
+
 		// 复核本月已完成数据
-		List<RecordReview> monthListReview = recordReviewDetects.stream().filter(review -> Util.str.equals(DetectConstant.RECORD_REVIEW_STATUS_COMPLETE, review.getStatus())
+		List<RecordReview> monthListReview = recordReviewReviews.stream().filter(review -> Util.str.equals(DetectConstant.RECORD_REVIEW_STATUS_COMPLETE, review.getStatus())
 				&& review.getRecordDate().after(monthBegin) && review.getRecordDate().before(monthEnd)).collect(Collectors.toList());
+		List<String> monthListReviewId = weekListDetect.stream().map(RecordReview::getId).collect(Collectors.toList());
+		List<RecordReviewTable> monthListReviewIdTable = this.recordReviewTableRepository.findByRecordReviewIdInAndStatusAndDelFlag(monthListReviewId,"正常",Constant.operate.YES);
 
 
 		//过滤未完成签名的数据
@@ -131,31 +150,39 @@ public class WorkbenchController extends BackController<RecordReview>
 				}
 			}
 		}
+		List<String> recordReviewDetectsNotId = recordReviewDetectsNot.stream().map(RecordReview::getId).collect(Collectors.toList());
+		List<RecordReviewTable> recordReviewDetectsNotIdTable = this.recordReviewTableRepository.findByRecordReviewIdInAndStatusAndDelFlag(recordReviewDetectsNotId,"正常",Constant.operate.YES);
+
 		List<RecordReview> recordReviewRecordsNot = new ArrayList<>();
 		for(RecordReview recordReview:recordReviewRecords)
 		{
-			RecordUser recordUser = this.recordUserService.getByRecordReviewId(recordReview.getId());
-			if(Util.blank.isNotBlank(recordUser))
+			List<RecordUser> recordUserList = this.recordUserService.getByRecordReviewId(recordReview.getId());
+			if(Util.blank.isNotBlank(recordUserList))
 			{
 				recordReviewRecordsNot.add(recordReview);
 			}
 		}
+		List<String> recordReviewRecordsNotId = recordReviewRecordsNot.stream().map(RecordReview::getId).collect(Collectors.toList());
+		List<RecordReviewTable> recordReviewRecordsNotIdTable = this.recordReviewTableRepository.findByRecordReviewIdInAndStatusAndDelFlag(recordReviewRecordsNotId,"正常",Constant.operate.YES);
+
 		List<RecordReview> recordReviewReviewsNot = new ArrayList<>();
 		for(RecordReview recordReview:recordReviewReviews)
 		{
-			ReviewUser reviewUser = this.reviewUserService.getByRecordReviewId(recordReview.getId());
-			if(Util.blank.isNotBlank(reviewUser))
+			List<ReviewUser> reviewUserList = this.reviewUserService.getByRecordReviewId(recordReview.getId());
+			if(Util.blank.isNotBlank(reviewUserList))
 			{
 				recordReviewReviewsNot.add(recordReview);
 			}
 		}
+		List<String> recordReviewReviewsNotId = recordReviewReviewsNot.stream().map(RecordReview::getId).collect(Collectors.toList());
+		List<RecordReviewTable> recordReviewReviewsNotIdTable = this.recordReviewTableRepository.findByRecordReviewIdInAndStatusAndDelFlag(recordReviewReviewsNotId,"正常",Constant.operate.YES);
 
 		//统计（数目）数据Map
 		Map<String, Object> map = new HashMap<>();
 
-		int notDetectCount =  recordReviewDetectsNot.size()+recordReviewRecordsNot.size()+recordReviewReviewsNot.size();
-		int weekCompleteCount = weekListDetect.size()+weekListRecord.size()+weekListReview.size();
-		int monthCompleteCount = monthListDetect.size()+monthListRecord.size()+monthListReview.size();
+		int notDetectCount =  recordReviewDetectsNotIdTable.size()+recordReviewRecordsNotIdTable.size()+recordReviewReviewsNotIdTable.size();
+		int weekCompleteCount = weekListDetectIdTable.size()+weekListRecordIdTable.size()+weekListReviewIdTable.size();
+		int monthCompleteCount = monthListDetectIdTable.size()+monthListRecordIdTable.size()+monthListReviewIdTable.size();
 //		// 未完成工作数
 //		map.put("notDetectCount",notDetectCount);
 //		// 本周已完成数
@@ -170,25 +197,25 @@ public class WorkbenchController extends BackController<RecordReview>
 			Summary summary = new Summary();
 			summary.setName(DetectConstant.RECORD_REVIEW_STATUS_NOT_WORK);
 			summary.setCount(notDetectCount);
-			if(recordReviewRecordsNot.size()!=0)
+			if(recordReviewRecordsNotIdTable.size()!=0)
 			{
 				Summary summary1 = new Summary();
 				summary1.setName(DetectConstant.RECORD_REVIEW_TYPE_RECORD);
-				summary1.setCount(recordReviewRecordsNot.size());
+				summary1.setCount(recordReviewRecordsNotIdTable.size());
 				typeList.add(summary1);
 			}
-			if(recordReviewDetectsNot.size()!=0)
+			if(recordReviewDetectsNotIdTable.size()!=0)
 			{
 				Summary summary1 = new Summary();
 				summary1.setName(DetectConstant.RECORD_REVIEW_TYPE_DETECT);
-				summary1.setCount(recordReviewDetectsNot.size());
+				summary1.setCount(recordReviewDetectsNotIdTable.size());
 				typeList.add(summary1);
 			}
-			if(recordReviewReviewsNot.size()!=0)
+			if(recordReviewReviewsNotIdTable.size()!=0)
 			{
 				Summary summary1 = new Summary();
 				summary1.setName(DetectConstant.RECORD_REVIEW_TYPE_REVIEW);
-				summary1.setCount(recordReviewReviewsNot.size());
+				summary1.setCount(recordReviewReviewsNotIdTable.size());
 				typeList.add(summary1);
 			}
 			summary.setChildren(typeList);
@@ -199,25 +226,25 @@ public class WorkbenchController extends BackController<RecordReview>
 			Summary summary = new Summary();
 			summary.setName(DetectConstant.RECORD_REVIEW_STATUS_WEEK_COMPLETE);
 			summary.setCount(notDetectCount);
-			if(weekListRecord.size()!=0)
+			if(weekListRecordIdTable.size()!=0)
 			{
 				Summary summary1 = new Summary();
 				summary1.setName(DetectConstant.RECORD_REVIEW_TYPE_RECORD);
-				summary1.setCount(weekListRecord.size());
+				summary1.setCount(weekListRecordIdTable.size());
 				typeList.add(summary1);
 			}
-			if(weekListDetect.size()!=0)
+			if(weekListDetectIdTable.size()!=0)
 			{
 				Summary summary1 = new Summary();
 				summary1.setName(DetectConstant.RECORD_REVIEW_TYPE_DETECT);
-				summary1.setCount(weekListDetect.size());
+				summary1.setCount(weekListDetectIdTable.size());
 				typeList.add(summary1);
 			}
-			if(weekListReview.size()!=0)
+			if(weekListReviewIdTable.size()!=0)
 			{
 				Summary summary1 = new Summary();
 				summary1.setName(DetectConstant.RECORD_REVIEW_TYPE_REVIEW);
-				summary1.setCount(weekListReview.size());
+				summary1.setCount(weekListReviewIdTable.size());
 				typeList.add(summary1);
 			}
 			summary.setChildren(typeList);
@@ -228,25 +255,25 @@ public class WorkbenchController extends BackController<RecordReview>
 			Summary summary = new Summary();
 			summary.setName(DetectConstant.RECORD_REVIEW_STATUS_MONTH_COMPLETE);
 			summary.setCount(notDetectCount);
-			if(monthListRecord.size()!=0)
+			if(monthListRecordIdTable.size()!=0)
 			{
 				Summary summary1 = new Summary();
 				summary1.setName(DetectConstant.RECORD_REVIEW_TYPE_RECORD);
-				summary1.setCount(monthListRecord.size());
+				summary1.setCount(monthListRecordIdTable.size());
 				typeList.add(summary1);
 			}
-			if(monthListDetect.size()!=0)
+			if(monthListDetectIdTable.size()!=0)
 			{
 				Summary summary1 = new Summary();
 				summary1.setName(DetectConstant.RECORD_REVIEW_TYPE_DETECT);
-				summary1.setCount(monthListDetect.size());
+				summary1.setCount(monthListDetectIdTable.size());
 				typeList.add(summary1);
 			}
-			if(monthListReview.size()!=0)
+			if(monthListReviewIdTable.size()!=0)
 			{
 				Summary summary1 = new Summary();
 				summary1.setName(DetectConstant.RECORD_REVIEW_TYPE_REVIEW);
-				summary1.setCount(monthListReview.size());
+				summary1.setCount(monthListReviewIdTable.size());
 				typeList.add(summary1);
 			}
 			summary.setChildren(typeList);
@@ -363,8 +390,11 @@ public class WorkbenchController extends BackController<RecordReview>
 					taskSummary.setTaskRegisterId(taskRegister.getId());
 					//状态
 					taskSummary.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_WORK);
-					sum = sum+recordReviewList.size();
-					taskSummary.setCount(recordReviewList.size());
+					List<String> recordReviewReviewsId = recordReviewList.stream().map(RecordReview::getId).collect(Collectors.toList());
+					List<RecordReviewTable> recordReviewTableList = this.recordReviewTableRepository.findByRecordReviewIdInAndStatusAndDelFlag(recordReviewReviewsId,"正常",Constant.operate.YES);
+					sum = sum+recordReviewTableList.size();
+					taskSummary.setCount(recordReviewTableList.size());
+
 					taskSummaryList.add(taskSummary);
 				}
 				projectSummary.setCount(sum);
@@ -414,8 +444,10 @@ public class WorkbenchController extends BackController<RecordReview>
 					taskSummary.setTaskRegisterId(taskRegister.getId());
 					//状态
 					taskSummary.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_WORK);
-					sum = sum+recordReviewList.size();
-					taskSummary.setCount(recordReviewList.size());
+					List<String> recordReviewReviewsId = recordReviewList.stream().map(RecordReview::getId).collect(Collectors.toList());
+					List<RecordReviewTable> recordReviewTableList = this.recordReviewTableRepository.findByRecordReviewIdInAndStatusAndDelFlag(recordReviewReviewsId,"正常",Constant.operate.YES);
+					sum = sum+recordReviewTableList.size();
+					taskSummary.setCount(recordReviewTableList.size());
 					taskSummaryList.add(taskSummary);
 				}
 				projectSummary.setCount(sum);
@@ -466,8 +498,10 @@ public class WorkbenchController extends BackController<RecordReview>
 					taskSummary.setTaskRegisterId(taskRegister.getId());
 					//状态
 					taskSummary.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_WORK);
-					sum = sum+recordReviewList.size();
-					taskSummary.setCount(recordReviewList.size());
+					List<String> recordReviewReviewsId = recordReviewList.stream().map(RecordReview::getId).collect(Collectors.toList());
+					List<RecordReviewTable> recordReviewTableList = this.recordReviewTableRepository.findByRecordReviewIdInAndStatusAndDelFlag(recordReviewReviewsId,"正常",Constant.operate.YES);
+					sum = sum+recordReviewTableList.size();
+					taskSummary.setCount(recordReviewTableList.size());
 					taskSummaryList.add(taskSummary);
 				}
 				projectSummary.setCount(sum);

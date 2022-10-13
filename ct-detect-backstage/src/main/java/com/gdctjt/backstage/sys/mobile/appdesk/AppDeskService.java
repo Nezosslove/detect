@@ -33,7 +33,7 @@ public class AppDeskService extends BaseService<AppDesk> implements IAppDeskServ
 		List<AppDesk> appDesks;
 		if(Util.blank.isBlank(appSystemType))
 		{
-			appDesks = repository.findAll();
+			appDesks = repository.findByDelFlag(Constant.operate.YES);
 		}
 		else
 		{

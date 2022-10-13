@@ -30,6 +30,14 @@ public interface IRecordReviewTableService extends IBackService<RecordReviewTabl
     List<RecordReviewTable> findByRecordReviewIdIn(List<String> recordReviewIdList);
 
     /**
+     * 根据试验检测IdList获取中间表数据
+     * @author linjianhui
+     * @date 2022/6/21 09:41
+     * @param recordReviewIdList 试验检测IdList
+     */
+    List<RecordReviewTable> findByRecordReviewIdInAndStatus(List<String> recordReviewIdList,String status);
+
+    /**
      * 根据试验检测Id获取表实体Id
      * @author houxiaohui
      * @date 2022/7/6 16:23

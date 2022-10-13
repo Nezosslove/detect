@@ -42,9 +42,15 @@ public class RecordUserService extends BackService<RecordUser> implements IRecor
 	}
 
 	@Override
-	public RecordUser getByRecordReviewId(String recordReviewId)
+	public List<RecordUser> getByRecordReviewId(String recordReviewId)
 	{
-		return recordUserRepository.findTopByRecordReviewId(recordReviewId);
+		return recordUserRepository.findByRecordReviewId(recordReviewId);
+	}
+
+	@Override
+	public List<RecordUser> getByRecordReviewIdIn(List<String> idList)
+	{
+		return recordUserRepository.findByRecordReviewIdIn(idList);
 	}
 
 	@Override

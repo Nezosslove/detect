@@ -46,7 +46,6 @@ public class MenuController extends BackController<Menu>
 	{
 		return menuService.getRoute(code, getUserRole());
 	}
-
 	@GetMapping("/getTree")
 	@ApiOperation(value = "获取菜单树.")
 	public RestResult<Map<String, Object>> getMenu()
@@ -76,6 +75,15 @@ public class MenuController extends BackController<Menu>
 		map.put("dictionary", "commonBtn");
 		return toOp(new Menu(), map);
 	}
+
+	@PostMapping("getOneMenu")
+	@ApiOperation(value = "获取一级菜单列表.")
+	public RestResult<?> getOneMenu()
+	{
+		String code = "admin";
+		return menuService.getOneRoute(code,getUserRole());
+	}
+
 
 	@GetMapping("/show")
 	@ApiOperation(value = "查看菜单信息.")

@@ -28,7 +28,16 @@ public interface IRecordUserService extends IBackService<RecordUser>
 	 * @param recordReviewId	试验检测Id
 	 * @return com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser
 	 */
-	RecordUser getByRecordReviewId(String recordReviewId);
+	List<RecordUser> getByRecordReviewId(String recordReviewId);
+
+	/**
+	 * 获取签名信息
+	 * @author houxiaohui
+	 * @date 2022/6/13 16:00
+	 * @param idList	试验检测Id
+	 * @return com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser
+	 */
+	List<RecordUser> getByRecordReviewIdIn(List<String> idList);
 
 	/**
 	 * 获取空数据（用于前端不报错）

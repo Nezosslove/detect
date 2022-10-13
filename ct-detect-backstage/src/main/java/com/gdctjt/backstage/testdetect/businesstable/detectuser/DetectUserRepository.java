@@ -30,4 +30,13 @@ public interface DetectUserRepository extends IBaseRepository<DetectUser, String
 	 * @return com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser
 	 */
 	List<DetectUser> findByRecordReviewId(String recordReviewId);
+
+	/**
+	 * 获取记录人信息
+	 * @author houxiaohui
+	 * @date 2022/6/13 15:59
+	 * @param idList 试验检测Id
+	 * @return com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser
+	 */
+	List<DetectUser> findByRecordReviewIdIn(List<String> idList);
 }
