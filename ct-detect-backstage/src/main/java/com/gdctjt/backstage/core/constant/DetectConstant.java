@@ -50,4 +50,9 @@ public interface DetectConstant
 	 * 教程默认封面
 	 */
 	String DOCUMENT_MODULAR_JCMRFM = "教程默认封面";
+
+	/**
+	 * 实验检测记录表类-父路径
+	 */
+	String BUSINESS_TABLE_PATH = "com.gdctjt.backstage.testdetect.businesstable";
 }

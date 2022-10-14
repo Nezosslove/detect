@@ -1,6 +1,8 @@
 package com.gdctjt.backstage.testdetect.offlinedetect;
 
 import cn.hutool.core.convert.Convert;
+import cn.hutool.core.util.ClassUtil;
+import cn.hutool.core.util.ReflectUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.extra.spring.SpringUtil;
 import com.gdctjt.backstage.basicdata.companyinfo.CompanyInfo;
@@ -20,6 +22,7 @@ import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserServi
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
+import com.gdctjt.backstage.testdetect.common.CommonService;
 import com.gdctjt.backstage.testdetect.projectregister.IProjectRegisterService;
 import com.gdctjt.backstage.testdetect.projectregister.ProjectRegister;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
@@ -38,10 +41,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -53,7 +53,7 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/offlinedetect")
 @AllArgsConstructor
-@Api(value = "app离线检测模块",tags = "app离线检测模块")
+@Api(value = "app离线检测模块", tags = "app离线检测模块")
 public class offlineDetectController extends BackController<ProjectRegister>
 {
     private final IProjectRegisterService projectRegisterService;
@@ -67,12 +67,16 @@ public class offlineDetectController extends BackController<ProjectRegister>
     private final IDetectUserService detectUserService;
     private final IReviewUserService reviewUserService;
     private final ITableCodeService tableCodeService;
+    private final CommonService commonService;
 
     @GetMapping(value = "/download")
     @ApiOperation(value = "下载数据")
     public RestResult download()
     {
         Map<String, Object> extMap = new HashMap<>();
+        // 检测单位
+        CompanyInfo companyInfo = companyInfoService.getCompanyInfo();
+        extMap.put("companyInfo", companyInfo);
         // 项目数据
         List<ProjectRegister> projectRegisterList = this.projectRegisterService.findAllByRangDeptIdList(this.getDeptIds());
         List<String> projectRegisterIdList = projectRegisterList.stream().map(ProjectRegister::getId).collect(Collectors.toList());
@@ -106,12 +110,30 @@ public class offlineDetectController extends BackController<ProjectRegister>
             recordChartConfigShowMap.put(recordChartConfig.getId(), recordChartConfig);
         }
         extMap.put("recordChartConfigShowMap", recordChartConfigShowMap);
+        // 记录表新增初始化数据
+        Map<String, Object> tableCreateAddMap = new HashMap<>();
+        for (RecordChartConfig recordChartConfig : recordChartConfigList)
+        {
+            Set<Class<?>> classSet = ClassUtil.scanPackageBySuper(DetectConstant.BUSINESS_TABLE_PATH, BackEntity.class);
+            Map<String, Class<?>> classMap = classSet.stream().collect(Collectors.toMap(c -> ClassUtil.getClassName(c, true), c -> c));
+            String entityName = BusinessTableEnum.getEntityName(recordChartConfig.getTemplate());
+            Class<?> aClass = classMap.get(entityName);
+            Object object = ReflectUtil.newInstance(aClass);
+            // 初始化检测单位
+            ReflectUtil.setFieldValue(object, "deptName", companyInfo.getCompanyName());
+            // 设置表编号
+            String tableCodes = commonService.getTableCodes(entityName);
+            ReflectUtil.setFieldValue(object, "tableCodes", tableCodes);
+            // 默认总页数
+            ReflectUtil.setFieldValue(object, "totalPage", 1);
+            // 默认第几页数
+            ReflectUtil.setFieldValue(object, "pageNo", 1);
+            tableCreateAddMap.put(recordChartConfig.getId(), object);
+        }
+        extMap.put("tableCreateAddMap", tableCreateAddMap);
         // 员工信息
         List userTree = Convert.toList(this.deptService.getUserTree(null).get("list"));
         extMap.put("userTree", userTree);
-        // 检测单位
-        CompanyInfo companyInfo = companyInfoService.getCompanyInfo();
-        extMap.put("companyInfo", companyInfo);
         // 需要的数据字典
         Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
         fieldNameAndDictValueMap.put("isOffline", "isOffline");
@@ -124,7 +146,7 @@ public class offlineDetectController extends BackController<ProjectRegister>
     {
         // 实验检测信息
         RecordReview recordReview = offlineDetectUploadDTO.getRecordReview();
-        if(Util.blank.isBlank(recordReview.getCreateUserId()))
+        if (Util.blank.isBlank(recordReview.getCreateUserId()))
         {
             recordReview.setCreateUserId(getUserId());
         }
@@ -144,7 +166,8 @@ public class offlineDetectController extends BackController<ProjectRegister>
             String beanName = StrUtil.lowerFirst(entityName) + "Service";
             BaseService baseService = SpringUtil.getBean(beanName, BaseService.class);
             List<BackEntity> list = Convert.toList(BackEntity.class, baseService.baseRepository.saveAll(tableList));
-            this.recordReviewTableService.batchSave(recordReview.getId(), list.stream().map(BackEntity::getId).collect(Collectors.toList()), entityName);
+            this.recordReviewTableService.batchSave(recordReview.getId(), list.stream().map(BackEntity::getId)
+                    .collect(Collectors.toList()), entityName);
         }
         else
         {
@@ -164,7 +187,7 @@ public class offlineDetectController extends BackController<ProjectRegister>
         // 检测人
         if (Util.blank.isNotBlank(offlineDetectUploadDTO.getDetectUserList()))
         {
-            List<DetectUser> detectUserList =  offlineDetectUploadDTO.getDetectUserList();
+            List<DetectUser> detectUserList = offlineDetectUploadDTO.getDetectUserList();
             for (DetectUser detectUser : detectUserList)
             {
                 detectUser.setRecordReviewId(recordReview.getId());
