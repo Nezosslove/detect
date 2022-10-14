@@ -112,7 +112,10 @@ public class offlineDetectController extends BackController<ProjectRegister>
         // 检测单位
         CompanyInfo companyInfo = companyInfoService.getCompanyInfo();
         extMap.put("companyInfo", companyInfo);
-        return toOpExt(extMap);
+        // 需要的数据字典
+        Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
+        fieldNameAndDictValueMap.put("isOffline", "isOffline");
+        return toOpExt(fieldNameAndDictValueMap, extMap);
     }
 
     @PostMapping(value = "/upload")
