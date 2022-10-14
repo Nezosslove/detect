@@ -170,7 +170,7 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		List<RecordChartConfig> recordChartConfigList;
 		if (Util.blank.isNotBlank(isOffline) && RecordChartConfig.OFFLINE_YES.equals(isOffline))
 		{
-			recordChartConfigList = recordChartConfigService.findByIsOffline(Constant.operate.YES);
+			recordChartConfigList = recordChartConfigService.findByIsOffline(RecordChartConfig.OFFLINE_YES);
 		}
 		else
 		{

@@ -98,13 +98,24 @@ public class offlineDetectController extends BackController<ProjectRegister>
             }
         }
         extMap.put("tableCodeListMap", tableCodeListMap);
+        Map<String, RecordChartConfig> recordChartConfigShowMap = new HashMap<>();
+        for (RecordChartConfig recordChartConfig : recordChartConfigList)
+        {
+            List<String> tableCodes = tableCodeListMap.getOrDefault(recordChartConfig.getId(), null);
+            recordChartConfig.setTableCodeList(tableCodes);
+            recordChartConfigShowMap.put(recordChartConfig.getId(), recordChartConfig);
+        }
+        extMap.put("recordChartConfigShowMap", recordChartConfigShowMap);
         // 员工信息
         List userTree = Convert.toList(this.deptService.getUserTree(null).get("list"));
         extMap.put("userTree", userTree);
         // 检测单位
         CompanyInfo companyInfo = companyInfoService.getCompanyInfo();
         extMap.put("companyInfo", companyInfo);
-        return toOpExt(extMap);
+        // 需要的数据字典
+        Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
+        fieldNameAndDictValueMap.put("isOffline", "isOffline");
+        return toOpExt(fieldNameAndDictValueMap, extMap);
     }
 
     @PostMapping(value = "/upload")
