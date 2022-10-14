@@ -98,6 +98,14 @@ public class offlineDetectController extends BackController<ProjectRegister>
             }
         }
         extMap.put("tableCodeListMap", tableCodeListMap);
+        Map<String, RecordChartConfig> recordChartConfigShowMap = new HashMap<>();
+        for (RecordChartConfig recordChartConfig : recordChartConfigList)
+        {
+            List<String> tableCodes = tableCodeListMap.getOrDefault(recordChartConfig.getId(), null);
+            recordChartConfig.setTableCodeList(tableCodes);
+            recordChartConfigShowMap.put(recordChartConfig.getId(), recordChartConfig);
+        }
+        extMap.put("recordChartConfigShowMap", recordChartConfigShowMap);
         // 员工信息
         List userTree = Convert.toList(this.deptService.getUserTree(null).get("list"));
         extMap.put("userTree", userTree);
