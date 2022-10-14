@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.testdetect.recordreview;
 
 import cn.hutool.core.date.DateUtil;
+import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.constant.BusinessTableEnum;
 import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
@@ -37,6 +38,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * 试验检测Controller
@@ -80,7 +82,9 @@ public class RecordReviewController extends BackController<RecordReview>
 		for(RecordReview bean:page.getContent())
 		{
 			List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdAndStatus(bean.getId(),"正常");
+			String objIds = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.joining(StrUtil.COMMA));
 			bean.setPageNum("共"+recordReviewTableList.size()+"页");
+			bean.setTableRealId(objIds);
 		}
 		//试验检测数据状态数据字典
 		Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
@@ -186,6 +190,13 @@ public class RecordReviewController extends BackController<RecordReview>
 		}
 		//只显示检测人为用户的数据
 		Page<RecordReview> page = recordReviewService.getListJson(search, taskRegisterId, recordCode, status, tableName, userNames, recordDateStart, recordDateEnd, getUserId(), buildPageRequest(gridPageInfo));
+		for(RecordReview bean:page.getContent())
+		{
+			List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdAndStatus(bean.getId(),"正常");
+			String objIds = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.joining(StrUtil.COMMA));
+//			bean.setPageNum("共"+recordReviewTableList.size()+"页");
+			bean.setTableRealId(objIds);
+		}
 		return toList(page);
 	}
 
