@@ -23,6 +23,7 @@ import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
 import com.gdctjt.backstage.testdetect.common.CommonService;
+import com.gdctjt.backstage.testdetect.instrument.IInstrumentService;
 import com.gdctjt.backstage.testdetect.projectregister.IProjectRegisterService;
 import com.gdctjt.backstage.testdetect.projectregister.ProjectRegister;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
@@ -62,6 +63,7 @@ public class offlineDetectController extends BackController<ProjectRegister>
     private final ICompanyInfoService companyInfoService;
     private final IRecordReviewTableService recordReviewTableService;
     private final IRecordChartConfigService recordChartConfigService;
+    private final IInstrumentService instrumentService;
     private final IDeptService deptService;
     private final IRecordUserService recordUserService;
     private final IDetectUserService detectUserService;
@@ -134,6 +136,9 @@ public class offlineDetectController extends BackController<ProjectRegister>
         // 员工信息
         List userTree = Convert.toList(this.deptService.getUserTree(null).get("list"));
         extMap.put("userTree", userTree);
+        // 获取编号名称列表(形式：名称+编号)
+        List<String> instrumentList = instrumentService.getInstrumentList();
+        extMap.put("instrumentList", instrumentList);
         // 需要的数据字典
         Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
         fieldNameAndDictValueMap.put("isOffline", "isOffline");
