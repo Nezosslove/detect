@@ -59,7 +59,7 @@ public class BridgeTechnicalConditionService extends BackService<BridgeTechnical
     public void updatePageNum(String id)
     {
         //重新排页码
-        RecordReviewTable recordReviewTable = this.recordReviewTableRepository.getOne(id);
+        RecordReviewTable recordReviewTable = this.recordReviewTableRepository.findByObjId(id);
         List<RecordReviewTable> recordReviewTableList =this.recordReviewTableRepository.findByRecordReviewIdAndStatusAndDelFlag(recordReviewTable.getRecordReviewId(),"正常",Constant.entity.YES);
         List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
         List<BridgeTechnicalCondition> bridgeTechnicalConditionList = bridgeTechnicalConditionRepository.findByIdInAndDelFlagOrderByPageNo(objIdList, Constant.entity.YES);

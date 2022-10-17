@@ -44,5 +44,5 @@ public class RecordReviewTable extends BaseEntity
 
     @ApiModelProperty(value = "状态")
     @Column(columnDefinition = ("varchar(64) COMMENT '状态'"))
-    private String status;
+    private String status = "正常";
 }
