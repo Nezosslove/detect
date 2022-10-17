@@ -18,11 +18,14 @@ import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.tablecode.Table
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUser;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
 import com.gdctjt.backstage.testdetect.common.CommonService;
+import com.gdctjt.backstage.testdetect.componentmanager.IComponentManagerService;
+import com.gdctjt.backstage.testdetect.diseasetype.IDiseaseTypeService;
 import com.gdctjt.backstage.testdetect.instrument.IInstrumentService;
 import com.gdctjt.backstage.testdetect.projectregister.IProjectRegisterService;
 import com.gdctjt.backstage.testdetect.projectregister.ProjectRegister;
@@ -64,6 +67,8 @@ public class offlineDetectController extends BackController<ProjectRegister>
     private final IRecordReviewTableService recordReviewTableService;
     private final IRecordChartConfigService recordChartConfigService;
     private final IInstrumentService instrumentService;
+    private final IComponentManagerService componentManagerService;
+    private final IDiseaseTypeService diseaseTypeService;
     private final IDeptService deptService;
     private final IRecordUserService recordUserService;
     private final IDetectUserService detectUserService;
@@ -133,12 +138,21 @@ public class offlineDetectController extends BackController<ProjectRegister>
             tableCreateAddMap.put(recordChartConfig.getId(), object);
         }
         extMap.put("tableCreateAddMap", tableCreateAddMap);
+        // 试验检测Id对应业务表Id的中间表
+        RecordReviewTable recordReviewTable = new RecordReviewTable();
+        extMap.put("recordReviewTable", recordReviewTable);
         // 员工信息
         List userTree = Convert.toList(this.deptService.getUserTree(null).get("list"));
         extMap.put("userTree", userTree);
         // 获取编号名称列表(形式：名称+编号)
         List<String> instrumentList = instrumentService.getInstrumentList();
         extMap.put("instrumentList", instrumentList);
+        // 构件管理树
+        List componentManagerTree = componentManagerService.getTree(null);
+        extMap.put("componentManagerTree", componentManagerTree);
+        // 病害类型树
+        List diseaseTypeTree = diseaseTypeService.getTree(null);
+        extMap.put("diseaseTypeTree", diseaseTypeTree);
         // 需要的数据字典
         Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
         fieldNameAndDictValueMap.put("isOffline", "isOffline");
