@@ -83,8 +83,12 @@ public class RecordReviewController extends BackController<RecordReview>
 		{
 			List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdAndStatus(bean.getId(),"正常");
 			String objIds = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.joining(StrUtil.COMMA));
+			String statusIds = recordReviewTableList.stream().map(RecordReviewTable::getStatus).collect(Collectors.joining(StrUtil.COMMA));
+			RecordReviewTable recordReviewTable = recordReviewTableList.get(0);
+			bean.setRecordType(recordReviewTable.getType().toLowerCase());
 			bean.setPageNum("共"+recordReviewTableList.size()+"页");
 			bean.setTableRealId(objIds);
+			bean.setStatusTable(statusIds);
 		}
 		//试验检测数据状态数据字典
 		Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
@@ -193,9 +197,15 @@ public class RecordReviewController extends BackController<RecordReview>
 		for(RecordReview bean:page.getContent())
 		{
 			List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdAndStatus(bean.getId(),"正常");
-			String objIds = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.joining(StrUtil.COMMA));
-//			bean.setPageNum("共"+recordReviewTableList.size()+"页");
-			bean.setTableRealId(objIds);
+			if(Util.blank.isNotBlank(recordReviewTableList))
+			{
+				String objIds = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.joining(StrUtil.COMMA));
+				String statusIds = recordReviewTableList.stream().map(RecordReviewTable::getStatus).collect(Collectors.joining(StrUtil.COMMA));
+				RecordReviewTable recordReviewTable = recordReviewTableList.get(0);
+				bean.setRecordType(recordReviewTable.getType().toLowerCase());
+				bean.setTableRealId(objIds);
+				bean.setStatusTable(statusIds);
+			}
 		}
 		return toList(page);
 	}

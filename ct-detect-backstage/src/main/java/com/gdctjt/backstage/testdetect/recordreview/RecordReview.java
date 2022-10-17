@@ -127,6 +127,15 @@ public class RecordReview extends BackEntity
 	@ApiModelProperty("共几页")
 	private String pageNum;
 
+
+	@Transient
+	@ApiModelProperty(value = "状态拼接")
+	private String statusTable;
+
+	@Transient
+	@ApiModelProperty("路径拼接")
+	private String recordType;
+
 	public ZtreeEntity toZtree()
 	{
 		ZtreeEntity ztree = new ZtreeEntity();
