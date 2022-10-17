@@ -8,14 +8,17 @@ import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.user.IUserService;
 import com.gdctjt.backstage.sys.bs.user.UserSimpleVo;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUser;
+import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTableRepository;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
+import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
+import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.ITunnelTechnicalStatusService;
 import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.TunnelTechnicalStatus;
 import com.gdctjt.core.annotation.Ignore;
@@ -148,9 +151,10 @@ public class RecordReviewController extends BackController<RecordReview>
 		return toAddEdit(recordReview);
 	}
 
+	//弃用
 	@PostMapping(value = "/cancel")
 	@ApiOperation(value = "作废表")
-	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "试验检测id", required = true)})
+	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "试验检测中间表id", required = true)})
 	public RestResult remove(@NotBlank @RequestParam(value = "id") String id)
 	{
 		//设置状态为已作废
@@ -160,17 +164,18 @@ public class RecordReviewController extends BackController<RecordReview>
 
 	@GetMapping(value = "/viewSignature")
 	@ApiOperation(value = "查看签名")
-	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "试验检测id", required = true)})
+	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "试验检测中间表id", required = true)})
 	public RestResult viewSignature(@NotBlank @RequestParam(value = "id") String id)
 	{
 		Map<String, Object> map = new HashMap<>();
 		//记录人、复核人数据
-		List<RecordUser> recordUserList = recordUserService.getByRecordReviewId(id);
-		List<ReviewUser> reviewUserList = reviewUserService.getByRecordReviewId(id);
-		List<DetectUser> detectUserList = detectUserService.getByRecordReviewId(id);
-		map.put("recordUser", recordUserList);
-		map.put("reviewUser", reviewUserList);
-		map.put("detectUserList", detectUserList);
+		RecordReviewTable recordReviewTable = this.recordReviewTableRepository.getOne(id);
+		RecordUserVO recordUser = recordUserService.getByBusKey(recordReviewTable.getObjId());
+		ReviewUserVO reviewUser = reviewUserService.getByBusKey(recordReviewTable.getObjId());
+		DetectUserVO detectUser = detectUserService.getByBusKey(recordReviewTable.getObjId());
+		map.put("recordUser", recordUser);
+		map.put("reviewUser", reviewUser);
+		map.put("detectUserList", detectUser);
 		return toOpExt(map);
 	}
 
