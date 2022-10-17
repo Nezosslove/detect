@@ -38,7 +38,7 @@ public class CementWaterCondenseService extends BackService<CementWaterCondense>
     public void updatePageNum(String id)
     {
         //重新排页码
-        RecordReviewTable recordReviewTable = this.recordReviewTableRepository.findByObjId(id);
+        RecordReviewTable recordReviewTable = this.recordReviewTableRepository.getOne(id);
         List<RecordReviewTable> recordReviewTableList =this.recordReviewTableRepository.findByRecordReviewIdAndStatusAndDelFlag(recordReviewTable.getRecordReviewId(),"正常",Constant.entity.YES);
         List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
         List<CementWaterCondense> cementWaterCondenseList = cementWaterCondenseRepository.findByIdInAndDelFlagOrderByPageNo(objIdList, Constant.entity.YES);
