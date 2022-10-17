@@ -117,10 +117,13 @@ public class offlineDetectController extends BackController<ProjectRegister>
             recordChartConfigShowMap.put(recordChartConfig.getId(), recordChartConfig);
         }
         extMap.put("recordChartConfigShowMap", recordChartConfigShowMap);
+        // 表格类型
+        Map<String, String> tableRecordTypeMap = new HashMap<>();
         // 记录表新增初始化数据
         Map<String, Object> tableCreateAddMap = new HashMap<>();
         for (RecordChartConfig recordChartConfig : recordChartConfigList)
         {
+            tableRecordTypeMap.put(recordChartConfig.getId(), BusinessTableEnum.getEntityName(recordChartConfig.getTemplate()).toLowerCase());
             Set<Class<?>> classSet = ClassUtil.scanPackageBySuper(DetectConstant.BUSINESS_TABLE_PATH, BackEntity.class);
             Map<String, Class<?>> classMap = classSet.stream().collect(Collectors.toMap(c -> ClassUtil.getClassName(c, true), c -> c));
             String entityName = BusinessTableEnum.getEntityName(recordChartConfig.getTemplate());
@@ -153,6 +156,8 @@ public class offlineDetectController extends BackController<ProjectRegister>
         // 病害类型树
         List diseaseTypeTree = diseaseTypeService.getTree(null);
         extMap.put("diseaseTypeTree", diseaseTypeTree);
+        // 获取表格类型
+        extMap.put("tableRecordTypeMap", tableRecordTypeMap);
         // 需要的数据字典
         Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
         fieldNameAndDictValueMap.put("isOffline", "isOffline");
