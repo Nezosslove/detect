@@ -35,6 +35,9 @@ public class ReviseRecord extends DetectEntity
 	@Column(name="type", columnDefinition=("varchar(200) COMMENT '业务类型/类名.'"))
 	private String type;
 
+	@Column(name="operateType", columnDefinition=("varchar(200) COMMENT '操作类型.'"))
+	private String operateType;
+
 	@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", locale = "zh", timezone = "GMT+8")
 	@JSONField(format="yyyy-MM-dd HH:mm:ss")
 	@Column(name = "reviseDate", columnDefinition = ("datetime COMMENT '修订日期'"), nullable = false)
