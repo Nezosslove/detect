@@ -84,12 +84,16 @@ public class RecordReviewController extends BackController<RecordReview>
 		Page<RecordReview> page = recordReviewService.listJson(search, taskRegisterId, recordCode, status, tableName, userNames, recordDateStart, recordDateEnd, buildPageRequest(gridPageInfo));
 		for(RecordReview bean:page.getContent())
 		{
+			List<RecordReviewTable> recordReviewTableListAll = this.recordReviewTableService.findByRecordReviewId(bean.getId());
 			List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdAndStatus(bean.getId(),"正常");
 			if(Util.blank.isNotBlank(recordReviewTableList))
 			{
+				bean.setPageNum("共"+recordReviewTableList.size()+"页");
+			}
+			if(Util.blank.isNotBlank(recordReviewTableListAll))
+			{
 				String objIds = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.joining(StrUtil.COMMA));
 				String statusIds = recordReviewTableList.stream().map(RecordReviewTable::getStatus).collect(Collectors.joining(StrUtil.COMMA));
-				bean.setPageNum("共"+recordReviewTableList.size()+"页");
 				bean.setTableRealId(objIds);
 				bean.setStatusTable(statusIds);
 			}
@@ -205,11 +209,12 @@ public class RecordReviewController extends BackController<RecordReview>
 		Page<RecordReview> page = recordReviewService.getListJson(search, taskRegisterId, recordCode, status, tableName, userNames, recordDateStart, recordDateEnd, getUserId(), buildPageRequest(gridPageInfo));
 		for(RecordReview bean:page.getContent())
 		{
-			List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdAndStatus(bean.getId(),"正常");
-			if(Util.blank.isNotBlank(recordReviewTableList))
+			List<RecordReviewTable> recordReviewTableListAll = this.recordReviewTableService.findByRecordReviewId(bean.getId());
+//			List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdAndStatus(bean.getId(),"正常");
+			if(Util.blank.isNotBlank(recordReviewTableListAll))
 			{
-				String objIds = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.joining(StrUtil.COMMA));
-				String statusIds = recordReviewTableList.stream().map(RecordReviewTable::getStatus).collect(Collectors.joining(StrUtil.COMMA));
+				String objIds = recordReviewTableListAll.stream().map(RecordReviewTable::getObjId).collect(Collectors.joining(StrUtil.COMMA));
+				String statusIds = recordReviewTableListAll.stream().map(RecordReviewTable::getStatus).collect(Collectors.joining(StrUtil.COMMA));
 				bean.setTableRealId(objIds);
 				bean.setStatusTable(statusIds);
 			}

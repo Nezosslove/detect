@@ -58,6 +58,14 @@ public interface RecordReviewTableRepository extends IBaseRepository<RecordRevie
     List<RecordReviewTable> findByRecordReviewIdAndStatusAndDelFlag(String recordReviewId,String status,String delFlag);
 
     /**
+     * 根据试验检测IdList获取中间表数据
+     * @author linjianhui
+     * @date 2022/6/21 09:41
+     * @param recordReviewId 试验检测IdList
+     */
+    List<RecordReviewTable> findByRecordReviewIdAndDelFlag(String recordReviewId,String delFlag);
+
+    /**
      * 设置试验检测的状态
      * @author qianxinghui
      * @date 2022/6/13 14:11
