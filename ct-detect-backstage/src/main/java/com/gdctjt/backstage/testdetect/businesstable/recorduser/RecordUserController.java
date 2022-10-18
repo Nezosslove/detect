@@ -23,6 +23,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.constraints.NotBlank;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -78,6 +79,18 @@ public class RecordUserController extends BackController<ReviewUser>
 			}
 			return toAddEdit(recordUser);
 		}
+	}
+
+	@Ignore
+	@PostMapping(value = "/remove")
+	@ApiOperation(value = "删除")
+	public RestResult remove(@NotBlank String id)
+	{
+		RecordUser recordUser = recordUserService.getOne(id);
+		//留痕
+		revise(recordUser);
+		recordUserService.remove(id);
+		return toOpSuccess();
 	}
 
 	@Ignore

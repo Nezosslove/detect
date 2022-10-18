@@ -172,15 +172,15 @@ public class RecordReviewController extends BackController<RecordReview>
 
 	@GetMapping(value = "/viewSignature")
 	@ApiOperation(value = "查看签名")
-	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "试验检测中间表id", required = true)})
+	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "objId", required = true)})
 	public RestResult viewSignature(@NotBlank @RequestParam(value = "id") String id)
 	{
 		Map<String, Object> map = new HashMap<>();
 		//记录人、复核人数据
-		RecordReviewTable recordReviewTable = this.recordReviewTableRepository.getOne(id);
-		RecordUserVO recordUser = recordUserService.getByBusKey(recordReviewTable.getObjId());
-		ReviewUserVO reviewUser = reviewUserService.getByBusKey(recordReviewTable.getObjId());
-		DetectUserVO detectUser = detectUserService.getByBusKey(recordReviewTable.getObjId());
+//		RecordReviewTable recordReviewTable = this.recordReviewTableRepository.getOne(id);
+		RecordUserVO recordUser = recordUserService.getByBusKey(id);
+		ReviewUserVO reviewUser = reviewUserService.getByBusKey(id);
+		DetectUserVO detectUser = detectUserService.getByBusKey(id);
 		map.put("recordUser", recordUser);
 		map.put("reviewUser", reviewUser);
 		map.put("detectUserList", detectUser);

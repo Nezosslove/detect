@@ -25,6 +25,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.constraints.NotBlank;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -53,6 +54,19 @@ public class DetectUserController extends BackController<DetectUser>
 		List<DetectUser> detectUserList = detectUserService.getByRecordReviewId(recordReviewId);
 		return toList(detectUserList);
 	}
+
+	@Ignore
+	@PostMapping(value = "/remove")
+	@ApiOperation(value = "删除")
+	public RestResult remove(@NotBlank String id)
+	{
+		DetectUser detectUser = detectUserService.getOne(id);
+		//留痕
+		revise(detectUser);
+		detectUserService.remove(id);
+		return toOpSuccess();
+	}
+
 
 	@Ignore
 	@PostMapping(value = "saveDetectUser")

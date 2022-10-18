@@ -17,6 +17,8 @@ import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -25,6 +27,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.constraints.NotBlank;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -88,6 +91,18 @@ public class ReviewUserController extends BackController<ReviewUser>
 			}
 			return toAddEdit(reviewUser);
 		}
+	}
+
+	@Ignore
+	@PostMapping(value = "/remove")
+	@ApiOperation(value = "删除")
+	public RestResult remove(@NotBlank String id)
+	{
+		ReviewUser reviewUser = reviewUserService.getOne(id);
+		//留痕
+		revise(reviewUser);
+		reviewUserService.remove(id);
+		return toOpSuccess();
 	}
 
 	@Ignore
