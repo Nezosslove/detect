@@ -1,5 +1,6 @@
 package com.gdctjt.backstage.testdetect.businesstable.recorduser;
 
+import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.user.IUserService;
@@ -85,14 +86,16 @@ public class RecordUserController extends BackController<ReviewUser>
 	public RestResult saveRecordUser(@Validated @RequestBody RecordUser recordUser)
 	{
 		//批量保存
-		if(recordUser.getBusKey().contains(","))
+		if(recordUser.getBusKey().contains(StrUtil.COMMA))
 		{
-			List<String> busKeyList = Arrays.asList(recordUser.getBusKey().split(","));
-			for(String busKey:busKeyList)
+			List<String> busKeyList = Arrays.asList(recordUser.getBusKey().split(StrUtil.COMMA));
+			List<String> recordReviewIdList = Arrays.asList(recordUser.getRecordReviewId().split(StrUtil.COMMA));
+			for(int i=0;i<busKeyList.size();i++)
 			{
 				RecordUser recordUserNew = new RecordUser();
 				BeanUtils.copyProperties(recordUser,recordUserNew);
-				recordUserNew.setBusKey(busKey);
+				recordUserNew.setBusKey(busKeyList.get(i));
+				recordUserNew.setRecordReviewId(recordReviewIdList.get(i));
 				recordUserService.saveOrUpdate(recordUserNew);
 				revise(recordUser);
 			}
