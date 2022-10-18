@@ -66,6 +66,6 @@ public interface RecordReviewTableRepository extends IBaseRepository<RecordRevie
      * @return void
      */
     @Modifying
-    @Query(value = "UPDATE bs_tb_record_review_table SET `status` = :status WHERE id = :id AND del_flag = :delFlag ", nativeQuery = true)
+    @Query(value = "UPDATE bs_tb_record_review_table SET status = :status WHERE id = :id AND del_flag = :delFlag ", nativeQuery = true)
     void updateStatusById(@Param("id") String id, @Param("status") String status, @Param("delFlag") String delFlag);
 }
