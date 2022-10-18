@@ -29,7 +29,7 @@ public class RecordReviewTableService extends BackService<RecordReviewTable> imp
         if(Util.blank.isNotBlank(recordReviewId))
         {
             RecordReviewTable recordReviewTable;
-            recordReviewTable = recordReviewTableRepository.findTopByRecordReviewId(recordReviewId);
+            recordReviewTable = recordReviewTableRepository.findByObjId(objId);
             //为空插入一条新数据
             if(Util.blank.isBlank(recordReviewTable))
             {
