@@ -155,7 +155,7 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
         return toAddEditExt(bridgeTechnicalStatus, extMap);
     }
 
-    @PostMapping(value = "/cancel")
+    @GetMapping(value = "/cancel")
     @ApiOperation(value = "作废表")
     @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "表Id", required = true)})
     public RestResult cancel(@NotBlank @RequestParam(value = "id") String id)
