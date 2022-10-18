@@ -92,8 +92,8 @@ public class RecordReviewController extends BackController<RecordReview>
 			}
 			if(Util.blank.isNotBlank(recordReviewTableListAll))
 			{
-				String objIds = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.joining(StrUtil.COMMA));
-				String statusIds = recordReviewTableList.stream().map(RecordReviewTable::getStatus).collect(Collectors.joining(StrUtil.COMMA));
+				String objIds = recordReviewTableListAll.stream().map(RecordReviewTable::getObjId).collect(Collectors.joining(StrUtil.COMMA));
+				String statusIds = recordReviewTableListAll.stream().map(RecordReviewTable::getStatus).collect(Collectors.joining(StrUtil.COMMA));
 				bean.setTableRealId(objIds);
 				bean.setStatusTable(statusIds);
 			}

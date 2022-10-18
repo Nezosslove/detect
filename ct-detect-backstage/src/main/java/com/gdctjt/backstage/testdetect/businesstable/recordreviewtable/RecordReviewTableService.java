@@ -1,6 +1,8 @@
 package com.gdctjt.backstage.testdetect.businesstable.recordreviewtable;
 
 import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
+import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
@@ -21,6 +23,7 @@ import java.util.stream.Collectors;
 public class RecordReviewTableService extends BackService<RecordReviewTable> implements IRecordReviewTableService
 {
     private final RecordReviewTableRepository recordReviewTableRepository;
+    private final IRecordReviewService recordReviewService;
 
     @Override
     public void save(String recordReviewId, String objId, String type)
@@ -28,6 +31,7 @@ public class RecordReviewTableService extends BackService<RecordReviewTable> imp
         //只保存一次
         if(Util.blank.isNotBlank(recordReviewId))
         {
+            RecordReview recordReview = this.recordReviewService.getOne(recordReviewId);
             RecordReviewTable recordReviewTable;
             recordReviewTable = recordReviewTableRepository.findByObjId(objId);
             //为空插入一条新数据
@@ -37,6 +41,7 @@ public class RecordReviewTableService extends BackService<RecordReviewTable> imp
                 recordReviewTable.setRecordReviewId(recordReviewId);
                 recordReviewTable.setObjId(objId);
                 recordReviewTable.setType(type);
+                recordReviewTable.setReportName(recordReview.getTableName());
                 saveOrUpdate(recordReviewTable);
             }
             //不为空业务id修改了，更新数据
@@ -44,6 +49,7 @@ public class RecordReviewTableService extends BackService<RecordReviewTable> imp
             {
                 if(!Util.str.equals(recordReviewTable.getObjId(), objId))
                 {
+                    recordReviewTable.setReportName(recordReview.getTableName());
                     recordReviewTable.setObjId(objId);
                     recordReviewTable.setType(type);
                     saveOrUpdate(recordReviewTable);
