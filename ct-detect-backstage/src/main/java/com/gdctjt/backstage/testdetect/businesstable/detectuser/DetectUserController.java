@@ -56,7 +56,7 @@ public class DetectUserController extends BackController<DetectUser>
 	}
 
 	@Ignore
-	@PostMapping(value = "/remove")
+	@GetMapping(value = "/remove")
 	@ApiOperation(value = "删除")
 	public RestResult remove(@NotBlank String id)
 	{
