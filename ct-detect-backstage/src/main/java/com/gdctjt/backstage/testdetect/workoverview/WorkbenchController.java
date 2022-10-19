@@ -83,11 +83,11 @@ public class WorkbenchController extends BackController<RecordReview>
 		List<RecordReview> recordReviewReviews = recordReviewService.findByUserIdsLike(userId);
 
 		//试验检测对应的任务登记Id
-		List<String> idDetects = recordReviewDetects.stream().map(RecordReview::getTaskRegisterId).collect(Collectors.toList());
+		List<String> idDetects = recordReviewDetects.stream().map(RecordReview::getProjectId).collect(Collectors.toList());
 		//试验检测对应的任务登记Id
-		List<String> idRecords = recordReviewRecords.stream().map(RecordReview::getTaskRegisterId).collect(Collectors.toList());
+		List<String> idRecords = recordReviewRecords.stream().map(RecordReview::getProjectId).collect(Collectors.toList());
 		//试验检测对应的任务登记Id
-		List<String> idReviews = recordReviewReviews.stream().map(RecordReview::getTaskRegisterId).collect(Collectors.toList());
+		List<String> idReviews = recordReviewReviews.stream().map(RecordReview::getProjectId).collect(Collectors.toList());
 
 //		Map<String, List<RecordReview>> taskRegisterMapDetect = recordReviewDetects.stream().collect(Collectors.groupingBy(RecordReview::getTaskRegisterId,Collectors.toList()));
 //		Map<String, List<RecordReview>> taskRegisterMapRecord = recordReviewRecords.stream().collect(Collectors.groupingBy(RecordReview::getTaskRegisterId,Collectors.toList()));
@@ -152,7 +152,7 @@ public class WorkbenchController extends BackController<RecordReview>
 		}
 		List<String> recordReviewDetectsNotId = recordReviewDetectsNot.stream().map(RecordReview::getId).collect(Collectors.toList());
 		List<RecordReviewTable> recordReviewDetectsNotIdTable = this.recordReviewTableRepository.findByRecordReviewIdInAndStatusAndDelFlag(recordReviewDetectsNotId,"正常",Constant.operate.YES);
-
+		//没有签名的记录人
 		List<RecordReview> recordReviewRecordsNot = new ArrayList<>();
 		for(RecordReview recordReview:recordReviewRecords)
 		{
@@ -164,7 +164,7 @@ public class WorkbenchController extends BackController<RecordReview>
 		}
 		List<String> recordReviewRecordsNotId = recordReviewRecordsNot.stream().map(RecordReview::getId).collect(Collectors.toList());
 		List<RecordReviewTable> recordReviewRecordsNotIdTable = this.recordReviewTableRepository.findByRecordReviewIdInAndStatusAndDelFlag(recordReviewRecordsNotId,"正常",Constant.operate.YES);
-
+		//没有签名的复核人
 		List<RecordReview> recordReviewReviewsNot = new ArrayList<>();
 		for(RecordReview recordReview:recordReviewReviews)
 		{
