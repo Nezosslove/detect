@@ -1,5 +1,6 @@
 package com.gdctjt.backstage.testdetect.offlinedetect;
 
+import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.convert.Convert;
 import cn.hutool.core.util.ClassUtil;
 import cn.hutool.core.util.ReflectUtil;
@@ -166,70 +167,134 @@ public class offlineDetectController extends BackController<ProjectRegister>
 
     @PostMapping(value = "/upload")
     @ApiOperation(value = "上传数据")
-    public RestResult upload(@RequestBody OfflineDetectUploadDTO offlineDetectUploadDTO)
+    public RestResult upload(@RequestBody List<OfflineDetectUploadDTO> listJsonSaveList)
     {
-        // 实验检测信息
-        RecordReview recordReview = offlineDetectUploadDTO.getRecordReview();
-        if (Util.blank.isBlank(recordReview.getCreateUserId()))
+        if (Util.blank.isBlank(listJsonSaveList))
         {
-            recordReview.setCreateUserId(getUserId());
+            return toOpSuccess();
         }
-        // 记录表信息
-        List<Object> tableList = offlineDetectUploadDTO.getTableList();
-        if (Util.blank.isNotBlank(tableList))
+        for (OfflineDetectUploadDTO offlineDetectUploadDTO : listJsonSaveList)
         {
-            // 获取主要仪器设备名称编号
-            String equipmentNo = Util.reflect.getString(tableList.get(0), "equipmentNo");
-            if (Util.blank.isNotBlank(equipmentNo))
-            {
-                recordReview.setInstrumentCode(equipmentNo);
-            }
+            // 实验检测信息
+            RecordReview recordReview = new RecordReview();
+            BeanUtil.copyProperties(offlineDetectUploadDTO, recordReview);
+            recordReview.setUpdateBy(offlineDetectUploadDTO.getCreateBy());
+            // 第一次创建：未完成检测
+            recordReview.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_DETECT);
             recordReview = this.recordReviewService.saveOrUpdate(recordReview);
-            //改为首字母小写
-            String entityName = BusinessTableEnum.getEntityName(recordReview.getTemplate());
-            String beanName = StrUtil.lowerFirst(entityName) + "Service";
-            BaseService baseService = SpringUtil.getBean(beanName, BaseService.class);
-            List<BackEntity> list = Convert.toList(BackEntity.class, baseService.baseRepository.saveAll(tableList));
-            this.recordReviewTableService.batchSave(recordReview.getId(), list.stream().map(BackEntity::getId)
-                    .collect(Collectors.toList()), entityName);
-        }
-        else
-        {
-            recordReview = this.recordReviewService.saveOrUpdate(recordReview);
-        }
-        // 记录人
-        if (Util.blank.isNotBlank(offlineDetectUploadDTO.getRecordUserList()))
-        {
-            List<RecordUser> recordUserList = offlineDetectUploadDTO.getRecordUserList();
-            for (RecordUser recordUser : recordUserList)
+            // 记录页表信息
+            List<Object> tableList = offlineDetectUploadDTO.getPageSaveList();
+            if (Util.blank.isNotBlank(tableList))
             {
-                recordUser.setRecordReviewId(recordReview.getId());
+                // 获取主要仪器设备名称编号
+                String equipmentNo = Util.reflect.getString(tableList.get(0), "equipmentNo");
+                if (Util.blank.isNotBlank(equipmentNo))
+                {
+                    recordReview.setInstrumentCode(equipmentNo);
+                }
+                //改为首字母小写
+                String entityName = BusinessTableEnum.getEntityName(recordReview.getTemplate());
+                String beanName = StrUtil.lowerFirst(entityName) + "Service";
+                BaseService baseService = SpringUtil.getBean(beanName, BaseService.class);
+                List<BackEntity> list = Convert.toList(BackEntity.class, baseService.baseRepository.saveAll(tableList));
+                this.recordReviewTableService.batchSave(recordReview.getId(), list.stream().map(BackEntity::getId)
+                        .collect(Collectors.toList()), entityName);
             }
-            recordReview.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_REVIEW);
-            this.recordUserService.saveAll(recordUserList);
-        }
-        // 检测人
-        if (Util.blank.isNotBlank(offlineDetectUploadDTO.getDetectUserList()))
-        {
-            List<DetectUser> detectUserList = offlineDetectUploadDTO.getDetectUserList();
-            for (DetectUser detectUser : detectUserList)
+            // 记录人
+            if (Util.blank.isNotBlank(offlineDetectUploadDTO.getSignRecordSaveList()))
             {
-                detectUser.setRecordReviewId(recordReview.getId());
+                // 去掉删除的签名
+                List<RecordUser> recordUserList = offlineDetectUploadDTO.getSignRecordSaveList();
+                if (Util.blank.isNotBlank(offlineDetectUploadDTO.getSignRecordRemoveList()))
+                {
+                    List<String> idList = getOneParameter(offlineDetectUploadDTO.getSignRecordRemoveList(), "id");
+                    if (Util.blank.isNotBlank(idList))
+                    {
+                        recordUserList = recordUserList.stream().filter(r -> !idList.contains(r.getId())).collect(Collectors.toList());
+                    }
+                }
+                if (Util.blank.isNotBlank(recordUserList))
+                {
+                    // 记录人签名后：未完成复核
+                    recordReview.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_REVIEW);
+                    this.recordUserService.saveAll(recordUserList);
+                }
             }
-            this.detectUserService.saveAll(detectUserList);
-        }
-        // 复核人
-        if (Util.blank.isNotBlank(offlineDetectUploadDTO.getReviewUserList()))
-        {
-            List<ReviewUser> reviewUserList = offlineDetectUploadDTO.getReviewUserList();
-            for (ReviewUser reviewUser : reviewUserList)
+            // 检测人
+            if (Util.blank.isNotBlank(offlineDetectUploadDTO.getSignDetectSaveList()))
             {
-                reviewUser.setRecordReviewId(recordReview.getId());
+                // 去掉删除的签名
+                List<DetectUser> detectUserList = offlineDetectUploadDTO.getSignDetectSaveList();
+                if (Util.blank.isNotBlank(offlineDetectUploadDTO.getSignDetectRemoveList()))
+                {
+                    List<String> idList = getOneParameter(offlineDetectUploadDTO.getSignDetectRemoveList(), "id");
+                    if (Util.blank.isNotBlank(idList))
+                    {
+                        detectUserList = detectUserList.stream().filter(d -> !idList.contains(d.getId())).collect(Collectors.toList());
+                    }
+                }
+                if (Util.blank.isNotBlank(detectUserList))
+                {
+                    this.detectUserService.saveAll(detectUserList);
+                }
             }
-            recordReview.setStatus(DetectConstant.RECORD_REVIEW_STATUS_COMPLETE);
-            this.reviewUserService.saveAll(reviewUserList);
+            // 复核人
+            if (Util.blank.isNotBlank(offlineDetectUploadDTO.getSignReviewSaveList()))
+            {
+                // 去掉删除的签名
+                List<ReviewUser> reviewUserList = offlineDetectUploadDTO.getSignReviewSaveList();
+                if (Util.blank.isNotBlank(offlineDetectUploadDTO.getSignReviewRemoveList()))
+                {
+                    List<String> idList = getOneParameter(offlineDetectUploadDTO.getSignReviewRemoveList(), "id");
+                    if (Util.blank.isNotBlank(idList))
+                    {
+                        reviewUserList = reviewUserList.stream().filter(r -> !idList.contains(r.getId())).collect(Collectors.toList());
+                    }
+                }
+                if (Util.blank.isNotBlank(reviewUserList))
+                {
+                    // 复核人签名后：已完成
+                    recordReview.setStatus(DetectConstant.RECORD_REVIEW_STATUS_COMPLETE);
+                    this.reviewUserService.saveAll(reviewUserList);
+                }
+            }
+            this.recordReviewService.saveOrUpdate(recordReview);
+            // 作废页面处理
+            if (Util.blank.isNotBlank(offlineDetectUploadDTO.getPageCancelList()))
+            {
+                List<String> idList = getOneParameter(offlineDetectUploadDTO.getPageCancelList(), "id");
+                for (String id : idList)
+                {
+                    recordReviewTableService.updateStatus(id, DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
+                }
+            }
         }
-        this.recordReviewService.saveOrUpdate(recordReview);
         return toOpSuccess();
+    }
+
+    /**
+     * 批量解析app参数
+     * 类似"id=XXXXXX&recordReviewId=XXXXXX"
+     * @author leiyunhong
+     * @date 2022-10-19 19:19:35
+     * @param contents 参数url列表
+     * @param keyWord 取参
+     */
+    public List<String> getOneParameter(List<String> contents, String keyWord)
+    {
+        List<String> retValueList = new ArrayList<>();
+        for (String content : contents)
+        {
+            String[] keyValues = content.split("&");
+            for (int i = 0; i < keyValues.length; i++) {
+                String key = keyValues[i].substring(0, keyValues[i].indexOf("="));
+                String value = keyValues[i].substring(keyValues[i].indexOf("=") + 1);
+                if (keyWord.equals(key) && Util.blank.isNotBlank(value))
+                {
+                    retValueList.add(value);
+                }
+            }
+        }
+        return retValueList;
     }
 }
