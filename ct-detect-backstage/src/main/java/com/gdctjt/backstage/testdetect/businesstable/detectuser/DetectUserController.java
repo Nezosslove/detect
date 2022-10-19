@@ -83,7 +83,7 @@ public class DetectUserController extends BackController<DetectUser>
 				DetectUser detectUserNew = new DetectUser();
 				BeanUtils.copyProperties(detectUser,detectUserNew);
 				detectUserNew.setBusKey(busKeyList.get(i));
-				detectUserNew.setBusKey(recordReviewIdList.get(i));
+				detectUserNew.setRecordReviewId(recordReviewIdList.get(i));
 				detectUserService.saveOrUpdate(detectUserNew);
 				revise(detectUser);
 			}
