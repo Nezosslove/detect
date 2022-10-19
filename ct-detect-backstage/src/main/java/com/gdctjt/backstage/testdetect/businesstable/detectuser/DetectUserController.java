@@ -61,8 +61,10 @@ public class DetectUserController extends BackController<DetectUser>
 	public RestResult remove(@NotBlank String id)
 	{
 		DetectUser detectUser = detectUserService.getOne(id);
+		DetectUser detectUserNew = new DetectUser();
+		BeanUtils.copyProperties(detectUser,detectUserNew);
 		//留痕
-		revise(detectUser);
+		revise(detectUserNew);
 		detectUserService.remove(id);
 		return toOpSuccess();
 	}

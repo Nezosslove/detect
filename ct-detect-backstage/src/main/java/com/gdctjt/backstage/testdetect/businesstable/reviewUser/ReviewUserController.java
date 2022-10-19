@@ -98,9 +98,11 @@ public class ReviewUserController extends BackController<ReviewUser>
 	@ApiOperation(value = "删除")
 	public RestResult remove(@NotBlank String id)
 	{
+		ReviewUser reviewUserNew = new ReviewUser();
 		ReviewUser reviewUser = reviewUserService.getOne(id);
+		BeanUtils.copyProperties(reviewUser,reviewUserNew);
 		//留痕
-		revise(reviewUser);
+		revise(reviewUserNew);
 		reviewUserService.remove(id);
 		return toOpSuccess();
 	}

@@ -86,9 +86,11 @@ public class RecordUserController extends BackController<ReviewUser>
 	@ApiOperation(value = "删除")
 	public RestResult remove(@NotBlank String id)
 	{
+		RecordUser recordUserNew = new RecordUser();
 		RecordUser recordUser = recordUserService.getOne(id);
+		BeanUtils.copyProperties(recordUser,recordUserNew);
 		//留痕
-		revise(recordUser);
+		revise(recordUserNew);
 		recordUserService.remove(id);
 		return toOpSuccess();
 	}
