@@ -87,7 +87,7 @@ public class DetectUserController extends BackController<DetectUser>
 				detectUserNew.setBusKey(busKeyList.get(i));
 				detectUserNew.setRecordReviewId(recordReviewIdList.get(i));
 				detectUserService.saveOrUpdate(detectUserNew);
-				revise(detectUser);
+				revise(detectUserNew);
 			}
 		}
 		else

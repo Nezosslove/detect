@@ -112,7 +112,7 @@ public class RecordUserController extends BackController<ReviewUser>
 				recordUserNew.setBusKey(busKeyList.get(i));
 				recordUserNew.setRecordReviewId(recordReviewIdList.get(i));
 				recordUserService.saveOrUpdate(recordUserNew);
-				revise(recordUser);
+				revise(recordUserNew);
 			}
 		}
 		else

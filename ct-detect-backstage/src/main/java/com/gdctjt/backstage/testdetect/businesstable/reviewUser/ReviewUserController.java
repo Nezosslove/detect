@@ -124,7 +124,7 @@ public class ReviewUserController extends BackController<ReviewUser>
 				reviewUserNew.setBusKey(busKeyList.get(i));
 				reviewUserNew.setRecordReviewId(recordReviewIdList.get(i));
 				reviewUserService.saveOrUpdate(reviewUserNew);
-				revise(reviewUser);
+				revise(reviewUserNew);
 			}
 		}
 		//保存
