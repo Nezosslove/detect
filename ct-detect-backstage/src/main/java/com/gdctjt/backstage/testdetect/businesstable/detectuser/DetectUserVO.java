@@ -16,7 +16,7 @@ public class DetectUserVO
 {
     private List<DetectUser> detectUserList;
 
-    private String type = RecordUser.TYPE;
+    private String type = DetectUser.TYPE;
 
     private List<String> reviseFieldNames;
 }

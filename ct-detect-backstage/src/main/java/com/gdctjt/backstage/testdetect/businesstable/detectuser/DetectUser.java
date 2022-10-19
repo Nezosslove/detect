@@ -80,5 +80,5 @@ public class DetectUser extends BackEntity
 	private String imgSessionId;
 
 	//类型
-	public static final String TYPE = "ReviewUser";
+	public static final String TYPE = "DetectUser";
 }
