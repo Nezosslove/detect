@@ -6,6 +6,7 @@ import cn.hutool.core.util.ClassUtil;
 import cn.hutool.core.util.ReflectUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.extra.spring.SpringUtil;
+import com.alibaba.fastjson.JSONObject;
 import com.gdctjt.backstage.basicdata.companyinfo.CompanyInfo;
 import com.gdctjt.backstage.basicdata.companyinfo.ICompanyInfoService;
 import com.gdctjt.backstage.core.constant.BusinessTableEnum;
@@ -167,8 +168,9 @@ public class offlineDetectController extends BackController<ProjectRegister>
 
     @PostMapping(value = "/upload")
     @ApiOperation(value = "上传数据")
-    public RestResult upload(@RequestBody List<OfflineDetectUploadDTO> listJsonSaveList)
+    public RestResult upload(@RequestBody OfflineDTO offlineDTO)
     {
+        List<OfflineDetectUploadDTO> listJsonSaveList = offlineDTO.getListJsonSaveList();
         if (Util.blank.isBlank(listJsonSaveList))
         {
             return toOpSuccess();
@@ -196,7 +198,8 @@ public class offlineDetectController extends BackController<ProjectRegister>
                 String entityName = BusinessTableEnum.getEntityName(recordReview.getTemplate());
                 String beanName = StrUtil.lowerFirst(entityName) + "Service";
                 BaseService baseService = SpringUtil.getBean(beanName, BaseService.class);
-                List<BackEntity> list = Convert.toList(BackEntity.class, baseService.baseRepository.saveAll(tableList));
+                List list1 = baseService.baseRepository.saveAll(tableList);
+                List<BackEntity> list = Convert.toList(BackEntity.class, list1);
                 this.recordReviewTableService.batchSave(recordReview.getId(), list.stream().map(BackEntity::getId)
                         .collect(Collectors.toList()), entityName);
             }
@@ -269,7 +272,7 @@ public class offlineDetectController extends BackController<ProjectRegister>
                 }
             }
         }
-        return toOpSuccess();
+        return toOpFailure();
     }
 
     /**
