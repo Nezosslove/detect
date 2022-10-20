@@ -120,7 +120,17 @@ public class OfflineDetectUploadDTO extends BaseEntityVO
      */
     private List<ReviewUser> signReviewRemoveList;
     /**
-     * 页面作废列表（id=XXXXXX&recordReviewId=XXXXXX）
+     * 页面作废列表
      */
-    private List<String> pageCancelList;
+    private List<OfflineTrialCheckTableCancelDTO> pageCancelList;
+
+    @Data
+    public static class OfflineTrialCheckTableCancelDTO
+    {
+        public String id;
+        public String recordReviewId;
+        public String updateBy;
+        public String updateDate;
+
+    }
 }
