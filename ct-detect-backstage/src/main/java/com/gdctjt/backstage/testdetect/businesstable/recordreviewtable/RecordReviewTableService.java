@@ -65,17 +65,17 @@ public class RecordReviewTableService extends BackService<RecordReviewTable> imp
 
     public List<RecordReviewTable> findByRecordReviewIdInAndStatus(List<String> recordReviewIdList,String status)
     {
-        return recordReviewTableRepository.findByRecordReviewIdInAndStatusAndDelFlag(recordReviewIdList,status, Constant.operate.YES);
+        return recordReviewTableRepository.findByRecordReviewIdInAndStatusAndDelFlagOrderBySortOrder(recordReviewIdList,status, Constant.operate.YES);
     }
 
     public List<RecordReviewTable> findByRecordReviewIdAndStatus(String recordReviewId,String status)
     {
-        return recordReviewTableRepository.findByRecordReviewIdAndStatusAndDelFlag(recordReviewId,status, Constant.operate.YES);
+        return recordReviewTableRepository.findByRecordReviewIdAndStatusAndDelFlagOrderBySortOrder(recordReviewId,status, Constant.operate.YES);
     }
 
     public List<RecordReviewTable> findByRecordReviewId(String recordReviewId)
     {
-        return recordReviewTableRepository.findByRecordReviewIdAndDelFlag(recordReviewId, Constant.operate.YES);
+        return recordReviewTableRepository.findByRecordReviewIdAndDelFlagOrderBySortOrder(recordReviewId, Constant.operate.YES);
     }
 
     @Override

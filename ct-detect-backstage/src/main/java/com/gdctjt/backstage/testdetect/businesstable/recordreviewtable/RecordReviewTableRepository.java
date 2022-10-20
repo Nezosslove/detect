@@ -32,7 +32,7 @@ public interface RecordReviewTableRepository extends IBaseRepository<RecordRevie
      * @date 2022/6/21 09:41
      * @param recordReviewIdList 试验检测IdList
      */
-    List<RecordReviewTable> findByRecordReviewIdInAndStatusAndDelFlag(List<String> recordReviewIdList,String status,String delFlag);
+    List<RecordReviewTable> findByRecordReviewIdInAndStatusAndDelFlagOrderBySortOrder(List<String> recordReviewIdList,String status,String delFlag);
     /**
      * 根据试验检测IdList获取中间表数据
      * @author linjianhui
@@ -55,7 +55,7 @@ public interface RecordReviewTableRepository extends IBaseRepository<RecordRevie
      * @date 2022/6/21 09:41
      * @param recordReviewId 试验检测IdList
      */
-    List<RecordReviewTable> findByRecordReviewIdAndStatusAndDelFlag(String recordReviewId,String status,String delFlag);
+    List<RecordReviewTable> findByRecordReviewIdAndStatusAndDelFlagOrderBySortOrder(String recordReviewId,String status,String delFlag);
 
     /**
      * 根据试验检测IdList获取中间表数据
@@ -63,7 +63,7 @@ public interface RecordReviewTableRepository extends IBaseRepository<RecordRevie
      * @date 2022/6/21 09:41
      * @param recordReviewId 试验检测IdList
      */
-    List<RecordReviewTable> findByRecordReviewIdAndDelFlag(String recordReviewId,String delFlag);
+    List<RecordReviewTable> findByRecordReviewIdAndDelFlagOrderBySortOrder(String recordReviewId,String delFlag);
 
     /**
      * 设置试验检测的状态
