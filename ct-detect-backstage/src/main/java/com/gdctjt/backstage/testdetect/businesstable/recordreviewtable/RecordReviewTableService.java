@@ -96,12 +96,14 @@ public class RecordReviewTableService extends BackService<RecordReviewTable> imp
         if(Util.blank.isNotBlank(recordReviewId) && Util.blank.isNotBlank(objIdList))
         {
             List<RecordReviewTable> recordReviewTableList = new ArrayList<>();
+            Long nextSortOrder = this.nextSortOrder();
             for (String objId : objIdList)
             {
                 RecordReviewTable recordReviewTable = new RecordReviewTable();
                 recordReviewTable.setRecordReviewId(recordReviewId);
                 recordReviewTable.setObjId(objId);
                 recordReviewTable.setType(type);
+                recordReviewTable.setSortOrder(nextSortOrder);
                 recordReviewTableList.add(recordReviewTable);
             }
             this.recordReviewTableRepository.saveAll(recordReviewTableList);
