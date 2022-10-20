@@ -38,8 +38,6 @@ import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.BackEntity;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.model.ZtreeEntity;
-import com.gdctjt.core.repository.IBaseRepository;
-import com.gdctjt.core.service.BaseService;
 import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -284,7 +282,7 @@ public class offlineDetectController extends BackController<ProjectRegister>
             // 作废页面处理
             if (Util.blank.isNotBlank(offlineDetectUploadDTO.getPageCancelList()))
             {
-                List<String> idList = getOneParameter(offlineDetectUploadDTO.getPageCancelList(), "id");
+                List<String> idList = offlineDetectUploadDTO.getPageCancelList().stream().map(o -> o.getId()).collect(Collectors.toList());
                 for (String id : idList)
                 {
                     recordReviewTableService.updateStatus(id, DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
@@ -292,31 +290,5 @@ public class offlineDetectController extends BackController<ProjectRegister>
             }
         }
         return toOpSuccess();
-    }
-
-    /**
-     * 批量解析app参数
-     * 类似"id=XXXXXX&recordReviewId=XXXXXX"
-     * @author leiyunhong
-     * @date 2022-10-19 19:19:35
-     * @param contents 参数url列表
-     * @param keyWord 取参
-     */
-    public List<String> getOneParameter(List<String> contents, String keyWord)
-    {
-        List<String> retValueList = new ArrayList<>();
-        for (String content : contents)
-        {
-            String[] keyValues = content.split("&");
-            for (int i = 0; i < keyValues.length; i++) {
-                String key = keyValues[i].substring(0, keyValues[i].indexOf("="));
-                String value = keyValues[i].substring(keyValues[i].indexOf("=") + 1);
-                if (keyWord.equals(key) && Util.blank.isNotBlank(value))
-                {
-                    retValueList.add(value);
-                }
-            }
-        }
-        return retValueList;
     }
 }
