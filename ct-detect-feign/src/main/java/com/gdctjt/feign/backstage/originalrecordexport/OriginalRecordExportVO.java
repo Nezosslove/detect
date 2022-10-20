@@ -25,7 +25,7 @@ public class OriginalRecordExportVO
 	private String reportName;
 
 	@ApiModelProperty(value = "检测时间")
-	private String detectName;
+	private String detectDate;
 
 	@ApiModelProperty(value = "记录页数")
 	private String pages;
