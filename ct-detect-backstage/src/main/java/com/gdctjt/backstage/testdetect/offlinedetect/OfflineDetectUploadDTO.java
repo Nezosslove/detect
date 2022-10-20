@@ -102,7 +102,7 @@ public class OfflineDetectUploadDTO extends BaseEntityVO
     /**
      * 记录人签名删除列表（id=XXXXXX&recordReviewId=XXXXXX）
      */
-    private List<String> signRecordRemoveList;
+    private List<RecordUser> signRecordRemoveList;
     /**
      * 检测人
      */
@@ -110,7 +110,7 @@ public class OfflineDetectUploadDTO extends BaseEntityVO
     /**
      * 检测人签名删除列表（id=XXXXXX&recordReviewId=XXXXXX）
      */
-    private List<String> signDetectRemoveList;
+    private List<DetectUser> signDetectRemoveList;
     /**
      * 复核人
      */
@@ -118,7 +118,7 @@ public class OfflineDetectUploadDTO extends BaseEntityVO
     /**
      * 复核人签名删除列表（id=XXXXXX&recordReviewId=XXXXXX）
      */
-    private List<String> signReviewRemoveList;
+    private List<ReviewUser> signReviewRemoveList;
     /**
      * 页面作废列表（id=XXXXXX&recordReviewId=XXXXXX）
      */

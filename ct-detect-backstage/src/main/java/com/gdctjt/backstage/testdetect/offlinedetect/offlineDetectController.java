@@ -229,7 +229,7 @@ public class offlineDetectController extends BackController<ProjectRegister>
                 List<RecordUser> recordUserList = offlineDetectUploadDTO.getSignRecordSaveList();
                 if (Util.blank.isNotBlank(offlineDetectUploadDTO.getSignRecordRemoveList()))
                 {
-                    List<String> idList = getOneParameter(offlineDetectUploadDTO.getSignRecordRemoveList(), "id");
+                    List<String> idList = offlineDetectUploadDTO.getSignRecordRemoveList().stream().map(RecordUser::getId).collect(Collectors.toList());
                     if (Util.blank.isNotBlank(idList))
                     {
                         recordUserList = recordUserList.stream().filter(r -> !idList.contains(r.getId())).collect(Collectors.toList());
@@ -249,7 +249,7 @@ public class offlineDetectController extends BackController<ProjectRegister>
                 List<DetectUser> detectUserList = offlineDetectUploadDTO.getSignDetectSaveList();
                 if (Util.blank.isNotBlank(offlineDetectUploadDTO.getSignDetectRemoveList()))
                 {
-                    List<String> idList = getOneParameter(offlineDetectUploadDTO.getSignDetectRemoveList(), "id");
+                    List<String> idList = offlineDetectUploadDTO.getSignDetectRemoveList().stream().map(DetectUser::getId).collect(Collectors.toList());
                     if (Util.blank.isNotBlank(idList))
                     {
                         detectUserList = detectUserList.stream().filter(d -> !idList.contains(d.getId())).collect(Collectors.toList());
@@ -267,7 +267,7 @@ public class offlineDetectController extends BackController<ProjectRegister>
                 List<ReviewUser> reviewUserList = offlineDetectUploadDTO.getSignReviewSaveList();
                 if (Util.blank.isNotBlank(offlineDetectUploadDTO.getSignReviewRemoveList()))
                 {
-                    List<String> idList = getOneParameter(offlineDetectUploadDTO.getSignReviewRemoveList(), "id");
+                    List<String> idList = offlineDetectUploadDTO.getSignReviewRemoveList().stream().map(ReviewUser::getId).collect(Collectors.toList());
                     if (Util.blank.isNotBlank(idList))
                     {
                         reviewUserList = reviewUserList.stream().filter(r -> !idList.contains(r.getId())).collect(Collectors.toList());
