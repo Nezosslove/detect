@@ -5,13 +5,12 @@ import cn.hutool.core.convert.Convert;
 import cn.hutool.core.util.ClassUtil;
 import cn.hutool.core.util.ReflectUtil;
 import cn.hutool.core.util.StrUtil;
-import cn.hutool.extra.spring.SpringUtil;
-import com.alibaba.fastjson.JSONObject;
 import com.gdctjt.backstage.basicdata.companyinfo.CompanyInfo;
 import com.gdctjt.backstage.basicdata.companyinfo.ICompanyInfoService;
 import com.gdctjt.backstage.core.constant.BusinessTableEnum;
 import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.core.service.BackService;
 import com.gdctjt.backstage.sys.bs.dept.IDeptService;
 import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.IRecordChartConfigService;
 import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.RecordChartConfig;
@@ -39,11 +38,11 @@ import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.BackEntity;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.model.ZtreeEntity;
-import com.gdctjt.core.service.BaseService;
 import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.AllArgsConstructor;
+import org.springframework.context.ApplicationContext;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -77,6 +76,7 @@ public class offlineDetectController extends BackController<ProjectRegister>
     private final IReviewUserService reviewUserService;
     private final ITableCodeService tableCodeService;
     private final CommonService commonService;
+    private final ApplicationContext applicationContext;
 
     @GetMapping(value = "/download")
     @ApiOperation(value = "下载数据")
@@ -123,11 +123,12 @@ public class offlineDetectController extends BackController<ProjectRegister>
         Map<String, String> tableRecordTypeMap = new HashMap<>();
         // 记录表新增初始化数据
         Map<String, Object> tableCreateAddMap = new HashMap<>();
+        // 获取所有页表类
+        Set<Class<?>> classSet = ClassUtil.scanPackageBySuper(DetectConstant.BUSINESS_TABLE_PATH, BackEntity.class);
+        Map<String, Class<?>> classMap = classSet.stream().collect(Collectors.toMap(c -> ClassUtil.getClassName(c, true), c -> c));
         for (RecordChartConfig recordChartConfig : recordChartConfigList)
         {
             tableRecordTypeMap.put(recordChartConfig.getId(), BusinessTableEnum.getEntityName(recordChartConfig.getTemplate()).toLowerCase());
-            Set<Class<?>> classSet = ClassUtil.scanPackageBySuper(DetectConstant.BUSINESS_TABLE_PATH, BackEntity.class);
-            Map<String, Class<?>> classMap = classSet.stream().collect(Collectors.toMap(c -> ClassUtil.getClassName(c, true), c -> c));
             String entityName = BusinessTableEnum.getEntityName(recordChartConfig.getTemplate());
             Class<?> aClass = classMap.get(entityName);
             Object object = ReflectUtil.newInstance(aClass);
@@ -175,19 +176,49 @@ public class offlineDetectController extends BackController<ProjectRegister>
         {
             return toOpSuccess();
         }
+        // 获取所有页表类
+        Set<Class<?>> classSet = ClassUtil.scanPackageBySuper(DetectConstant.BUSINESS_TABLE_PATH, BackEntity.class);
+        Map<String, Class<?>> classMap = classSet.stream().collect(Collectors.toMap(c -> ClassUtil.getClassName(c, true), c -> c));
         for (OfflineDetectUploadDTO offlineDetectUploadDTO : listJsonSaveList)
         {
             // 实验检测信息
             RecordReview recordReview = new RecordReview();
+            String tableRealId = recordReview.getTableRealId();
             BeanUtil.copyProperties(offlineDetectUploadDTO, recordReview);
             recordReview.setUpdateBy(offlineDetectUploadDTO.getCreateBy());
+            // 对应页表类
+            String entityName = BusinessTableEnum.getEntityName(recordReview.getTemplate());
+            Class<?> aClass = classMap.get(entityName);
             // 第一次创建：未完成检测
             recordReview.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_DETECT);
             recordReview = this.recordReviewService.saveOrUpdate(recordReview);
             // 记录页表信息
-            List<Object> tableList = offlineDetectUploadDTO.getPageSaveList();
-            if (Util.blank.isNotBlank(tableList))
+            List<Object> pageSaveList = offlineDetectUploadDTO.getPageSaveList();
+            if (Util.blank.isNotBlank(pageSaveList))
             {
+                List<Object> tableList = new ArrayList<>();
+                Map<String, Object> tableIdMap = new HashMap<>();
+                for (Object object : pageSaveList)
+                {
+                    Object bean = BeanUtil.toBean(object, aClass);
+                    tableList.add(bean);
+                    String id = (String) ReflectUtil.getFieldValue(object, "id");
+                    tableIdMap.put(id, bean);
+                }
+                // 按照tableRealId排序
+                if (Util.blank.isNotBlank(tableRealId))
+                {
+                    List<Object> sortList = new ArrayList<>();
+                    List<String> tableRealIdList = StrUtil.split(tableRealId, StrUtil.COMMA);
+                    for (String id : tableRealIdList)
+                    {
+                        if (tableIdMap.containsKey(id))
+                        {
+                            sortList.add(tableIdMap.get(id));
+                        }
+                    }
+                    tableList = sortList;
+                }
                 // 获取主要仪器设备名称编号
                 String equipmentNo = Util.reflect.getString(tableList.get(0), "equipmentNo");
                 if (Util.blank.isNotBlank(equipmentNo))
@@ -195,11 +226,15 @@ public class offlineDetectController extends BackController<ProjectRegister>
                     recordReview.setInstrumentCode(equipmentNo);
                 }
                 //改为首字母小写
-                String entityName = BusinessTableEnum.getEntityName(recordReview.getTemplate());
                 String beanName = StrUtil.lowerFirst(entityName) + "Service";
-                BaseService baseService = SpringUtil.getBean(beanName, BaseService.class);
-                List list1 = baseService.baseRepository.saveAll(tableList);
-                List<BackEntity> list = Convert.toList(BackEntity.class, list1);
+                BackService backService = (BackService) applicationContext.getBean(beanName);
+                List<BackEntity> list = new ArrayList<>();
+                for (Object o : tableList)
+                {
+                    BackEntity backEntity = (BackEntity) backService.saveOrUpdate(o);
+                    list.add(backEntity);
+                }
+                // List<BackEntity> list = Convert.toList(BackEntity.class, backService.baseRepository.saveAll(tableList));
                 this.recordReviewTableService.batchSave(recordReview.getId(), list.stream().map(BackEntity::getId)
                         .collect(Collectors.toList()), entityName);
             }
@@ -210,7 +245,7 @@ public class offlineDetectController extends BackController<ProjectRegister>
                 List<RecordUser> recordUserList = offlineDetectUploadDTO.getSignRecordSaveList();
                 if (Util.blank.isNotBlank(offlineDetectUploadDTO.getSignRecordRemoveList()))
                 {
-                    List<String> idList = getOneParameter(offlineDetectUploadDTO.getSignRecordRemoveList(), "id");
+                    List<String> idList = offlineDetectUploadDTO.getSignRecordRemoveList().stream().map(RecordUser::getId).collect(Collectors.toList());
                     if (Util.blank.isNotBlank(idList))
                     {
                         recordUserList = recordUserList.stream().filter(r -> !idList.contains(r.getId())).collect(Collectors.toList());
@@ -230,7 +265,7 @@ public class offlineDetectController extends BackController<ProjectRegister>
                 List<DetectUser> detectUserList = offlineDetectUploadDTO.getSignDetectSaveList();
                 if (Util.blank.isNotBlank(offlineDetectUploadDTO.getSignDetectRemoveList()))
                 {
-                    List<String> idList = getOneParameter(offlineDetectUploadDTO.getSignDetectRemoveList(), "id");
+                    List<String> idList = offlineDetectUploadDTO.getSignDetectRemoveList().stream().map(DetectUser::getId).collect(Collectors.toList());
                     if (Util.blank.isNotBlank(idList))
                     {
                         detectUserList = detectUserList.stream().filter(d -> !idList.contains(d.getId())).collect(Collectors.toList());
@@ -248,7 +283,7 @@ public class offlineDetectController extends BackController<ProjectRegister>
                 List<ReviewUser> reviewUserList = offlineDetectUploadDTO.getSignReviewSaveList();
                 if (Util.blank.isNotBlank(offlineDetectUploadDTO.getSignReviewRemoveList()))
                 {
-                    List<String> idList = getOneParameter(offlineDetectUploadDTO.getSignReviewRemoveList(), "id");
+                    List<String> idList = offlineDetectUploadDTO.getSignReviewRemoveList().stream().map(ReviewUser::getId).collect(Collectors.toList());
                     if (Util.blank.isNotBlank(idList))
                     {
                         reviewUserList = reviewUserList.stream().filter(r -> !idList.contains(r.getId())).collect(Collectors.toList());
@@ -265,39 +300,13 @@ public class offlineDetectController extends BackController<ProjectRegister>
             // 作废页面处理
             if (Util.blank.isNotBlank(offlineDetectUploadDTO.getPageCancelList()))
             {
-                List<String> idList = getOneParameter(offlineDetectUploadDTO.getPageCancelList(), "id");
+                List<String> idList = offlineDetectUploadDTO.getPageCancelList().stream().map(o -> o.getId()).collect(Collectors.toList());
                 for (String id : idList)
                 {
                     recordReviewTableService.updateStatus(id, DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
                 }
             }
         }
-        return toOpFailure();
-    }
-
-    /**
-     * 批量解析app参数
-     * 类似"id=XXXXXX&recordReviewId=XXXXXX"
-     * @author leiyunhong
-     * @date 2022-10-19 19:19:35
-     * @param contents 参数url列表
-     * @param keyWord 取参
-     */
-    public List<String> getOneParameter(List<String> contents, String keyWord)
-    {
-        List<String> retValueList = new ArrayList<>();
-        for (String content : contents)
-        {
-            String[] keyValues = content.split("&");
-            for (int i = 0; i < keyValues.length; i++) {
-                String key = keyValues[i].substring(0, keyValues[i].indexOf("="));
-                String value = keyValues[i].substring(keyValues[i].indexOf("=") + 1);
-                if (keyWord.equals(key) && Util.blank.isNotBlank(value))
-                {
-                    retValueList.add(value);
-                }
-            }
-        }
-        return retValueList;
+        return toOpSuccess();
     }
 }

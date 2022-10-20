@@ -100,27 +100,37 @@ public class OfflineDetectUploadDTO extends BaseEntityVO
      */
     private List<RecordUser> signRecordSaveList;
     /**
-     * 记录人签名删除列表（id=XXXXXX&recordReviewId=XXXXXX）
+     * 记录人签名删除列表
      */
-    private List<String> signRecordRemoveList;
+    private List<RecordUser> signRecordRemoveList;
     /**
      * 检测人
      */
     private List<DetectUser> signDetectSaveList;
     /**
-     * 检测人签名删除列表（id=XXXXXX&recordReviewId=XXXXXX）
+     * 检测人签名删除列表
      */
-    private List<String> signDetectRemoveList;
+    private List<DetectUser> signDetectRemoveList;
     /**
      * 复核人
      */
     private List<ReviewUser> signReviewSaveList;
     /**
-     * 复核人签名删除列表（id=XXXXXX&recordReviewId=XXXXXX）
+     * 复核人签名删除列表
      */
-    private List<String> signReviewRemoveList;
+    private List<ReviewUser> signReviewRemoveList;
     /**
-     * 页面作废列表（id=XXXXXX&recordReviewId=XXXXXX）
+     * 页面作废列表
      */
-    private List<String> pageCancelList;
+    private List<OfflineTrialCheckTableCancelDTO> pageCancelList;
+
+    @Data
+    public static class OfflineTrialCheckTableCancelDTO
+    {
+        public String id;
+        public String recordReviewId;
+        public String updateBy;
+        public String updateDate;
+
+    }
 }
