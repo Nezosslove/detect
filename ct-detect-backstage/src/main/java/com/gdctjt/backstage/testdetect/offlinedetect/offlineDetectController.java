@@ -183,6 +183,7 @@ public class offlineDetectController extends BackController<ProjectRegister>
         {
             // 实验检测信息
             RecordReview recordReview = new RecordReview();
+            String tableRealId = recordReview.getTableRealId();
             BeanUtil.copyProperties(offlineDetectUploadDTO, recordReview);
             recordReview.setUpdateBy(offlineDetectUploadDTO.getCreateBy());
             // 对应页表类
@@ -196,10 +197,27 @@ public class offlineDetectController extends BackController<ProjectRegister>
             if (Util.blank.isNotBlank(pageSaveList))
             {
                 List<Object> tableList = new ArrayList<>();
+                Map<String, Object> tableIdMap = new HashMap<>();
                 for (Object object : pageSaveList)
                 {
                     Object bean = BeanUtil.toBean(object, aClass);
                     tableList.add(bean);
+                    String id = (String) ReflectUtil.getFieldValue(object, "id");
+                    tableIdMap.put(id, bean);
+                }
+                // 按照tableRealId排序
+                if (Util.blank.isNotBlank(tableRealId))
+                {
+                    List<Object> sortList = new ArrayList<>();
+                    List<String> tableRealIdList = StrUtil.split(tableRealId, StrUtil.COMMA);
+                    for (String id : tableRealIdList)
+                    {
+                        if (tableIdMap.containsKey(id))
+                        {
+                            sortList.add(tableIdMap.get(id));
+                        }
+                    }
+                    tableList = sortList;
                 }
                 // 获取主要仪器设备名称编号
                 String equipmentNo = Util.reflect.getString(tableList.get(0), "equipmentNo");
