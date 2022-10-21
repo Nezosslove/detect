@@ -103,7 +103,7 @@ public class RecordReviewTableService extends BackService<RecordReviewTable> imp
                 recordReviewTable.setRecordReviewId(recordReviewId);
                 recordReviewTable.setObjId(objId);
                 recordReviewTable.setType(type);
-                recordReviewTable.setSortOrder(nextSortOrder);
+                recordReviewTable.setSortOrder(nextSortOrder++);
                 recordReviewTableList.add(recordReviewTable);
             }
             this.recordReviewTableRepository.saveAll(recordReviewTableList);
