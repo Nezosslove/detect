@@ -60,7 +60,7 @@ public class BridgeTechnicalStatusService extends BackService<BridgeTechnicalSta
     {
         //重新排页码
         RecordReviewTable recordReviewTable = this.recordReviewTableRepository.findByObjId(id);
-        List<RecordReviewTable> recordReviewTableList =this.recordReviewTableRepository.findByRecordReviewIdAndStatusAndDelFlag(recordReviewTable.getRecordReviewId(),"正常",Constant.entity.YES);
+        List<RecordReviewTable> recordReviewTableList =this.recordReviewTableRepository.findByRecordReviewIdAndStatusAndDelFlagOrderBySortOrder(recordReviewTable.getRecordReviewId(),"正常",Constant.entity.YES);
         List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
         List<BridgeTechnicalStatus> bridgeTechnicalStatusList = bridgeTechnicalStatusRepository.findByIdInAndDelFlagOrderByPageNo(objIdList, Constant.entity.YES);
         int pageNo = 1;
