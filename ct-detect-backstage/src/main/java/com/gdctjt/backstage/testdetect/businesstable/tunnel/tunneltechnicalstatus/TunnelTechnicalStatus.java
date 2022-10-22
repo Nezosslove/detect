@@ -1086,6 +1086,91 @@ public class TunnelTechnicalStatus extends BackEntity
     @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"照片编号", "第17行"})
     private String photoCodeRow17;
 
+    @ApiModelProperty(value="照片附件第1行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '照片附件第1行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"照片附件", "第1行"})
+    private String photoSessionIdRow1;
+
+    @ApiModelProperty(value="照片附件第2行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '照片附件第2行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"照片附件", "第2行"})
+    private String photoSessionIdRow2;
+
+    @ApiModelProperty(value="照片附件第3行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '照片附件第3行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"照片附件", "第3行"})
+    private String photoSessionIdRow3;
+
+    @ApiModelProperty(value="照片附件第4行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '照片附件第4行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"照片附件", "第4行"})
+    private String photoSessionIdRow4;
+
+    @ApiModelProperty(value="照片附件第5行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '照片附件第5行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"照片附件", "第5行"})
+    private String photoSessionIdRow5;
+
+    @ApiModelProperty(value="照片附件第6行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '照片附件第6行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"照片附件", "第6行"})
+    private String photoSessionIdRow6;
+
+    @ApiModelProperty(value="照片附件第7行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '照片附件第7行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"照片附件", "第7行"})
+    private String photoSessionIdRow7;
+
+    @ApiModelProperty(value="照片附件第8行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '照片附件第8行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"照片附件", "第8行"})
+    private String photoSessionIdRow8;
+
+    @ApiModelProperty(value="照片附件第9行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '照片附件第9行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"照片附件", "第9行"})
+    private String photoSessionIdRow9;
+
+    @ApiModelProperty(value="照片附件第10行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '照片附件第10行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"照片附件", "第10行"})
+    private String photoSessionIdRow10;
+
+    @ApiModelProperty(value="照片附件第11行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '照片附件第11行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"照片附件", "第11行"})
+    private String photoSessionIdRow11;
+
+    @ApiModelProperty(value="照片附件第12行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '照片附件第12行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"照片附件", "第12行"})
+    private String photoSessionIdRow12;
+
+    @ApiModelProperty(value="照片附件第13行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '照片附件第13行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"照片附件", "第13行"})
+    private String photoSessionIdRow13;
+
+    @ApiModelProperty(value="照片附件第14行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '照片附件第14行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"照片附件", "第14行"})
+    private String photoSessionIdRow14;
+
+    @ApiModelProperty(value="照片附件第15行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '照片附件第15行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"照片附件", "第15行"})
+    private String photoSessionIdRow15;
+
+    @ApiModelProperty(value="照片附件第16行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '照片附件第16行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"照片附件", "第16行"})
+    private String photoSessionIdRow16;
+
+    @ApiModelProperty(value="照片附件第17行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '照片附件第17行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"照片附件", "第17行"})
+    private String photoSessionIdRow17;
+
     @ApiModelProperty(value="图片编号第1行")
     @Length(max = 20)
     @Column(columnDefinition = ("varchar(50) COMMENT '图片编号第1行'"))
@@ -1187,6 +1272,91 @@ public class TunnelTechnicalStatus extends BackEntity
     @Column(columnDefinition = ("varchar(50) COMMENT '图片编号第17行'"))
     @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"图片编号", "第17行"})
     private String imgCodeRow17;
+
+    @ApiModelProperty(value="图片附件第1行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '图片附件第1行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"图片附件", "第1行"})
+    private String imgSessionIdRow1;
+
+    @ApiModelProperty(value="图片附件第2行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '图片附件第2行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"图片附件", "第2行"})
+    private String imgSessionIdRow2;
+
+    @ApiModelProperty(value="图片附件第3行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '图片附件第3行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"图片附件", "第3行"})
+    private String imgSessionIdRow3;
+
+    @ApiModelProperty(value="图片附件第4行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '图片附件第4行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"图片附件", "第4行"})
+    private String imgSessionIdRow4;
+
+    @ApiModelProperty(value="图片附件第5行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '图片附件第5行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"图片附件", "第5行"})
+    private String imgSessionIdRow5;
+
+    @ApiModelProperty(value="图片附件第6行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '图片附件第6行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"图片附件", "第6行"})
+    private String imgSessionIdRow6;
+
+    @ApiModelProperty(value="图片附件第7行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '图片附件第7行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"图片附件", "第7行"})
+    private String imgSessionIdRow7;
+
+    @ApiModelProperty(value="图片附件第8行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '图片附件第8行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"图片附件", "第8行"})
+    private String imgSessionIdRow8;
+
+    @ApiModelProperty(value="图片附件第9行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '图片附件第9行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"图片附件", "第9行"})
+    private String imgSessionIdRow9;
+
+    @ApiModelProperty(value="图片附件第10行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '图片附件第10行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"图片附件", "第10行"})
+    private String imgSessionIdRow10;
+
+    @ApiModelProperty(value="图片附件第11行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '图片附件第11行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"图片附件", "第11行"})
+    private String imgSessionIdRow11;
+
+    @ApiModelProperty(value="图片附件第12行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '图片附件第12行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"图片附件", "第12行"})
+    private String imgSessionIdRow12;
+
+    @ApiModelProperty(value="图片附件第13行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '图片附件第13行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"图片附件", "第13行"})
+    private String imgSessionIdRow13;
+
+    @ApiModelProperty(value="图片附件第14行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '图片附件第14行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"图片附件", "第14行"})
+    private String imgSessionIdRow14;
+
+    @ApiModelProperty(value="图片附件第15行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '图片附件第15行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"图片附件", "第15行"})
+    private String imgSessionIdRow15;
+
+    @ApiModelProperty(value="图片附件第16行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '图片附件第16行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"图片附件", "第16行"})
+    private String imgSessionIdRow16;
+
+    @ApiModelProperty(value="图片附件第17行")
+    @Column(columnDefinition = ("varchar(50) COMMENT '图片附件第17行'"))
+    @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"图片附件", "第17行"})
+    private String imgSessionIdRow17;
 
     @ApiModelProperty(value="检测人姓名")
     @Column(columnDefinition = ("varchar(1000) COMMENT '检测人姓名'"))
