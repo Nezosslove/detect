@@ -4,6 +4,8 @@ import com.gdctjt.backstage.basicdata.companyinfo.CompanyInfo;
 import com.gdctjt.backstage.basicdata.companyinfo.ICompanyInfoService;
 import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.sys.bs.user.IUserService;
+import com.gdctjt.backstage.sys.bs.user.User;
 import com.gdctjt.backstage.testdetect.businesstable.JGLQ04003a.cementwatercondense.CementWaterCondense;
 import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatusimg.CulvertTechnicalStatusImg;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUserVO;
@@ -28,6 +30,8 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -53,7 +57,7 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 	private final IRecordReviewService recordReviewService;
 	private final ICompanyInfoService companyInfoService;
 	private final CommonService commonService;
-
+	private final IUserService userService;
 
 	@GetMapping(value = "add")
 	@ApiOperation(value = "新增")
@@ -93,6 +97,8 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdAndStatus(recordReviewId,"正常");
 		List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
 		List<SoilLimitMoisture> soilLimitMoistureList = this.soilLimitMoistureService.findByIdIn(objIdList);
+		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyyMMdd");
+		User user = this.userService.getOne(getUserId());
 		if(Util.blank.isNotBlank(soilLimitMoistureList))
 		{
 			SoilLimitMoisture entity = soilLimitMoistureList.get(0);
@@ -104,9 +110,15 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 				bean.setTotalPage(num);
 				this.soilLimitMoistureService.saveOrUpdate(bean);
 			}
+			if(Util.blank.isNotBlank(recordReview)) {
+				soilLimitMoisture.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+String.format("%03",num));
+			}
 		}
 		else
 		{
+			if(Util.blank.isNotBlank(recordReview)) {
+				soilLimitMoisture.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+String.format("%03",1));
+			}
 			soilLimitMoisture.setTotalPage(1);
 			soilLimitMoisture.setPageNo(1);
 		}

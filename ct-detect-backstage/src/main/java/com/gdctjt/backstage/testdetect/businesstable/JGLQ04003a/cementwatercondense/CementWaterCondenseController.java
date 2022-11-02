@@ -4,6 +4,8 @@ import com.gdctjt.backstage.basicdata.companyinfo.CompanyInfo;
 import com.gdctjt.backstage.basicdata.companyinfo.ICompanyInfoService;
 import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.sys.bs.user.IUserService;
+import com.gdctjt.backstage.sys.bs.user.User;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
@@ -26,6 +28,8 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -50,6 +54,7 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 	private final ICompanyInfoService companyInfoService;
 	private final CommonService commonService;
 	private final IDetectUserService detectUserService;
+	private final IUserService userService;
 
 	@GetMapping(value = "add")
 	@ApiOperation(value = "新增")
@@ -89,6 +94,8 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdAndStatus(recordReviewId,"正常");
 		List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
 		List<CementWaterCondense> cementWaterCondenseList = this.cementWaterCondenseService.findByIdIn(objIdList);
+		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyyMMdd");
+		User user = this.userService.getOne(getUserId());
 		if(Util.blank.isNotBlank(cementWaterCondenseList))
 		{
 			CementWaterCondense entity = cementWaterCondenseList.get(0);
@@ -100,9 +107,15 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 				bean.setTotalPage(num);
 				this.cementWaterCondenseService.saveOrUpdate(bean);
 			}
+			if(Util.blank.isNotBlank(recordReview)) {
+				cementWaterCondense.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+String.format("%03",num));
+			}
 		}
 		else
 		{
+			if(Util.blank.isNotBlank(recordReview)) {
+				cementWaterCondense.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+String.format("%03",1));
+			}
 			cementWaterCondense.setTotalPage(1);
 			cementWaterCondense.setPageNo(1);
 		}

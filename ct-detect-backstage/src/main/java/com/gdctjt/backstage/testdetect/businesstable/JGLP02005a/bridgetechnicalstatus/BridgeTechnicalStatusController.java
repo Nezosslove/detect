@@ -4,6 +4,8 @@ import com.gdctjt.backstage.basicdata.companyinfo.CompanyInfo;
 import com.gdctjt.backstage.basicdata.companyinfo.ICompanyInfoService;
 import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.sys.bs.user.IUserService;
+import com.gdctjt.backstage.sys.bs.user.User;
 import com.gdctjt.backstage.testdetect.businesstable.JGLP02005c.bridgetechnicalconditionschedule.BridgeTechnicalConditionSchedule;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.IDetectUserService;
@@ -27,6 +29,8 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -51,6 +55,7 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
     private final IRecordReviewService recordReviewService;
     private final ICompanyInfoService companyInfoService;
     private final CommonService commonService;
+    private final IUserService userService;
 
     @GetMapping(value = "add")
     @ApiOperation(value = "新增")
@@ -89,6 +94,8 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
         List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdAndStatus(recordReviewId,"正常");
         List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
         List<BridgeTechnicalStatus> bridgeTechnicalStatusList = this.bridgeTechnicalStatusService.findByIdIn(objIdList);
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyyMMdd");
+        User user = this.userService.getOne(getUserId());
         if(Util.blank.isNotBlank(bridgeTechnicalStatusList))
         {
             BridgeTechnicalStatus entity = bridgeTechnicalStatusList.get(0);
@@ -100,9 +107,15 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
                 bean.setTotalPage(num);
                 this.bridgeTechnicalStatusService.saveOrUpdate(bean);
             }
+            if(Util.blank.isNotBlank(recordReview)) {
+                bridgeTechnicalStatus.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+String.format("%03",num));
+            }
         }
         else
         {
+            if(Util.blank.isNotBlank(recordReview)) {
+                bridgeTechnicalStatus.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+String.format("%03",1));
+            }
             bridgeTechnicalStatus.setTotalPage(1);
             bridgeTechnicalStatus.setPageNo(1);
         }
