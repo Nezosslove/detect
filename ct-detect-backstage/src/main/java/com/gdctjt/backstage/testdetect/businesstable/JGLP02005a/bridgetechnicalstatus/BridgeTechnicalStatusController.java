@@ -29,6 +29,8 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
+import java.text.DecimalFormat;
+import java.text.Format;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashMap;
@@ -95,6 +97,7 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
         List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
         List<BridgeTechnicalStatus> bridgeTechnicalStatusList = this.bridgeTechnicalStatusService.findByIdIn(objIdList);
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyyMMdd");
+        Format formatCount = new DecimalFormat("000");
         User user = this.userService.getOne(getUserId());
         if(Util.blank.isNotBlank(bridgeTechnicalStatusList))
         {
@@ -108,13 +111,13 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
                 this.bridgeTechnicalStatusService.saveOrUpdate(bean);
             }
             if(Util.blank.isNotBlank(recordReview)) {
-                bridgeTechnicalStatus.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+String.format("%03",num));
+                bridgeTechnicalStatus.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(num));
             }
         }
         else
         {
             if(Util.blank.isNotBlank(recordReview)) {
-                bridgeTechnicalStatus.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+String.format("%03",1));
+                bridgeTechnicalStatus.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(1));
             }
             bridgeTechnicalStatus.setTotalPage(1);
             bridgeTechnicalStatus.setPageNo(1);

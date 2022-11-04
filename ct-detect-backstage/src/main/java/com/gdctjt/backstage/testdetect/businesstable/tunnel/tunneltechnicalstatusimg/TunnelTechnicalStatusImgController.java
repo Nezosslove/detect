@@ -28,6 +28,8 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
+import java.text.DecimalFormat;
+import java.text.Format;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashMap;
@@ -94,6 +96,7 @@ public class TunnelTechnicalStatusImgController extends BackController<TunnelTec
         List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
         List<TunnelTechnicalStatusImg> tunnelTechnicalStatusImgList = this.tunnelTechnicalStatusImgService.findByIdIn(objIdList);
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyyMMdd");
+        Format formatCount = new DecimalFormat("000");
         User user = this.userService.getOne(getUserId());
         if(Util.blank.isNotBlank(tunnelTechnicalStatusImgList))
         {
@@ -107,13 +110,13 @@ public class TunnelTechnicalStatusImgController extends BackController<TunnelTec
                 this.tunnelTechnicalStatusImgService.saveOrUpdate(bean);
             }
             if(Util.blank.isNotBlank(recordReview)) {
-                tunnelTechnicalStatusImg.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+String.format("%03",num));
+                tunnelTechnicalStatusImg.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(num));
             }
         }
         else
         {
             if(Util.blank.isNotBlank(recordReview)) {
-                tunnelTechnicalStatusImg.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+String.format("%03",1));
+                tunnelTechnicalStatusImg.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(1));
             }
             tunnelTechnicalStatusImg.setTotalPage(1);
             tunnelTechnicalStatusImg.setPageNo(1);

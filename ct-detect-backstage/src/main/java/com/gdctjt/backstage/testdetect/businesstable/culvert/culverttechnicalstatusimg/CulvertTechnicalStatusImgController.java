@@ -28,6 +28,8 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
+import java.text.DecimalFormat;
+import java.text.Format;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashMap;
@@ -95,6 +97,7 @@ public class CulvertTechnicalStatusImgController extends BackController<CulvertT
 		List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
 		List<CulvertTechnicalStatusImg> culvertTechnicalStatusImgList = this.culvertTechnicalStatusImgService.findByIdIn(objIdList);
 		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyyMMdd");
+		Format formatCount = new DecimalFormat("000");
 		User user = this.userService.getOne(getUserId());
 		if(Util.blank.isNotBlank(culvertTechnicalStatusImgList))
 		{
@@ -108,13 +111,13 @@ public class CulvertTechnicalStatusImgController extends BackController<CulvertT
 				this.culvertTechnicalStatusImgService.saveOrUpdate(bean);
 			}
 			if(Util.blank.isNotBlank(recordReview)) {
-				culvertTechnicalStatusImg.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+String.format("%03",num));
+				culvertTechnicalStatusImg.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(num));
 			}
 		}
 		else
 		{
 			if(Util.blank.isNotBlank(recordReview)) {
-				culvertTechnicalStatusImg.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+String.format("%03",1));
+				culvertTechnicalStatusImg.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(1));
 			}
 			culvertTechnicalStatusImg.setTotalPage(1);
 			culvertTechnicalStatusImg.setPageNo(1);

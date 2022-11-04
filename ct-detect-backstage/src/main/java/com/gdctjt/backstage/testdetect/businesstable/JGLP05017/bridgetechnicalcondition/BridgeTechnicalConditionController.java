@@ -31,6 +31,8 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
+import java.text.DecimalFormat;
+import java.text.Format;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashMap;
@@ -96,6 +98,7 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 		List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
 		List<BridgeTechnicalCondition> bridgeTechnicalConditionList = this.bridgeTechnicalConditionService.findByIdIn(objIdList);
 		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyyMMdd");
+		Format formatCount = new DecimalFormat("000");
 		User user = this.userService.getOne(getUserId());
 		if(Util.blank.isNotBlank(bridgeTechnicalConditionList))
 		{
@@ -109,13 +112,13 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 				this.bridgeTechnicalConditionService.saveOrUpdate(bean);
 			}
 			if(Util.blank.isNotBlank(recordReview)) {
-				bridgeTechnicalCondition.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+String.format("%03",num));
+				bridgeTechnicalCondition.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(num));
 			}
 		}
 		else
 		{
 			if(Util.blank.isNotBlank(recordReview)) {
-				bridgeTechnicalCondition.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+String.format("%03",1));
+				bridgeTechnicalCondition.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(1));
 			}
 			bridgeTechnicalCondition.setTotalPage(1);
 			bridgeTechnicalCondition.setPageNo(1);

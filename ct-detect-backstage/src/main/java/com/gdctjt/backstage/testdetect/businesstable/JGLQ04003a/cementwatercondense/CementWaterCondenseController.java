@@ -28,6 +28,8 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
+import java.text.DecimalFormat;
+import java.text.Format;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashMap;
@@ -95,6 +97,7 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 		List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
 		List<CementWaterCondense> cementWaterCondenseList = this.cementWaterCondenseService.findByIdIn(objIdList);
 		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyyMMdd");
+		Format formatCount = new DecimalFormat("000");
 		User user = this.userService.getOne(getUserId());
 		if(Util.blank.isNotBlank(cementWaterCondenseList))
 		{
@@ -108,13 +111,13 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 				this.cementWaterCondenseService.saveOrUpdate(bean);
 			}
 			if(Util.blank.isNotBlank(recordReview)) {
-				cementWaterCondense.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+String.format("%03",num));
+				cementWaterCondense.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(num));
 			}
 		}
 		else
 		{
 			if(Util.blank.isNotBlank(recordReview)) {
-				cementWaterCondense.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+String.format("%03",1));
+				cementWaterCondense.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(1));
 			}
 			cementWaterCondense.setTotalPage(1);
 			cementWaterCondense.setPageNo(1);
