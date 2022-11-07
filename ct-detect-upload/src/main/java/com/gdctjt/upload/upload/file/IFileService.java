@@ -93,4 +93,13 @@ public interface IFileService extends IUploadService<File>
 	 */
 	RestResult<?> exist(String identifier);
 
+	/**
+	 * 获取minio下载连接
+	 * @author leiyunhong
+	 * @date 2022-11-07 16:29:16
+	 * @param attachment 附件信息
+	 * @param expires 有效时间
+	 */
+	String getDownloadUrl(Attachment attachment, Integer expires);
+
 }
