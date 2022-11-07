@@ -8,6 +8,7 @@ import com.gdctjt.core.controller.BaseController;
 import com.gdctjt.core.enums.RestCode;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
+import com.gdctjt.upload.base.minio.MinioConfig;
 import com.gdctjt.upload.base.util.FileUtil;
 import com.gdctjt.upload.base.util.TokenUtil;
 import com.gdctjt.upload.upload.attachment.Attachment;
@@ -53,6 +54,10 @@ public class FileController extends BaseController<File>
 	private IAttachmentService attachmentService;
 	@Autowired
 	private MinioClient minioClient;
+	@Autowired
+	private MinioClient intranetMinioClient;
+	@Autowired
+	private MinioConfig minioConfig;
 	@Autowired
 	private TokenUtil tokenUtil;
 	//获取桶为public的桶名
@@ -425,7 +430,37 @@ public class FileController extends BaseController<File>
 		Attachment attachment = attachmentService.getOne(attachmentId);
 		if (attachment.getStatus().equals(Constant.file.FILE_FINISHED))
 		{
-			String url = minioClient.presignedGetObject(attachment.getBucketName(), attachment.getFileName(), 86400); // 默认一天
+			// 判断是否外网访问
+			boolean isHostIp = false;
+			Enumeration<String> headerNames = Util.request.getRequest().getHeaderNames();
+			while (headerNames.hasMoreElements())
+			{
+				String hostIp = headerNames.nextElement();
+				if ("outerip".equalsIgnoreCase(hostIp))
+				{
+					isHostIp = true;
+					break;
+				}
+			}
+			// 内外网标识
+			boolean hostFlag = false;
+			if (isHostIp)
+			{
+				String hostIp = Util.request.getRequest().getHeader("outerIp");
+				if (minioConfig.getIntranetEndpoint().contains(hostIp))
+				{
+					hostFlag = true;
+				}
+			}
+			String url;
+			if (hostFlag)
+			{
+				url = intranetMinioClient.presignedGetObject(attachment.getBucketName(), attachment.getFileName(), 86400); // 默认一天
+			}
+			else
+			{
+				url = minioClient.presignedGetObject(attachment.getBucketName(), attachment.getFileName(), 86400); // 默认一天
+			}
 			Map<String, Object> map = new HashMap<String, Object>();
 			map.put("url", url);
 			map.put("item", attachment);
