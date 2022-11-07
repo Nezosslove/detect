@@ -8,6 +8,7 @@ import com.gdctjt.core.controller.BaseController;
 import com.gdctjt.core.enums.RestCode;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
+import com.gdctjt.upload.base.minio.MinioConfig;
 import com.gdctjt.upload.base.util.FileUtil;
 import com.gdctjt.upload.base.util.TokenUtil;
 import com.gdctjt.upload.upload.attachment.Attachment;
@@ -53,6 +54,10 @@ public class FileController extends BaseController<File>
 	private IAttachmentService attachmentService;
 	@Autowired
 	private MinioClient minioClient;
+	@Autowired
+	private MinioClient intranetMinioClient;
+	@Autowired
+	private MinioConfig minioConfig;
 	@Autowired
 	private TokenUtil tokenUtil;
 	//获取桶为public的桶名
@@ -420,12 +425,12 @@ public class FileController extends BaseController<File>
 	@PostMapping(value = "getPreviewUrl")
 	@ResponseBody
 	@ApiOperation(value = "通过附件id生成预览路径")
-	public RestResult<Map<String, Object>> getPreviewUrl(String attachmentId) throws Exception
+	public RestResult<Map<String, Object>> getPreviewUrl(String attachmentId)
 	{
 		Attachment attachment = attachmentService.getOne(attachmentId);
 		if (attachment.getStatus().equals(Constant.file.FILE_FINISHED))
 		{
-			String url = minioClient.presignedGetObject(attachment.getBucketName(), attachment.getFileName(), 86400); // 默认一天
+			String url = this.fileService.getDownloadUrl(attachment, 86400); // 默认一天
 			Map<String, Object> map = new HashMap<String, Object>();
 			map.put("url", url);
 			map.put("item", attachment);
@@ -481,7 +486,7 @@ public class FileController extends BaseController<File>
 	@PostMapping(value = "/feign/getPreviewUrlMap")
 	@ApiOperation(value = "根据sessionIdList获取urlMap")
 	@ApiIgnore
-	public RestResult<Map<String, List<String>>> getPreviewUrlMap(List<String> sessionIdList) throws Exception
+	public RestResult<Map<String, List<String>>> getPreviewUrlMap(List<String> sessionIdList)
 	{
 		// Map<sessionId, List<url>>
 		Map<String, List<String>> urlMap = new HashMap<>();
@@ -493,7 +498,7 @@ public class FileController extends BaseController<File>
 			{
 				for(Attachment attachment : attachmentList)
 				{
-					String url = minioClient.presignedGetObject(attachment.getBucketName(), attachment.getFileName(), 86400); // 默认一天
+					String url = this.fileService.getDownloadUrl(attachment, 86400); // 默认一天
 					urlList.add(url);
 				}
 				urlMap.put(sessionId, urlList);
@@ -504,12 +509,13 @@ public class FileController extends BaseController<File>
 
 	@GetMapping(value = "/getPublicUrl")
 	@ApiOperation(value = "获取public文件路径")
-	public RestResult getPublicUrl(String id) throws Exception{
+	public RestResult getPublicUrl(String id)
+	{
 		Attachment attachment = attachmentService.getOne(id);
 		if(ObjectUtil.isEmpty(attachment)){
 			return new RestResult(RestCode.FAILURE.getCode(), "文件不存在");
 		}
-		String url = minioClient.presignedGetObject(attachment.getBucketName(), attachment.getFileName(),5*60);
+		String url = this.fileService.getDownloadUrl(attachment, 5*60);
 		return RestResult.ok(url);
 	}
 }
