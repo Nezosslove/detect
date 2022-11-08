@@ -11,6 +11,7 @@ import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTableRepository;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
@@ -58,6 +59,7 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
     private final ICompanyInfoService companyInfoService;
     private final CommonService commonService;
     private final IUserService userService;
+    private final RecordReviewTableRepository recordReviewTableRepository;
 
     @GetMapping(value = "add")
     @ApiOperation(value = "新增")
@@ -176,6 +178,11 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
     @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "表Id", required = true)})
     public RestResult cancel(@NotBlank @RequestParam(value = "id") String id)
     {
+        RecordReviewTable recordReviewTable = recordReviewTableRepository.findByObjId(id);
+        if(Util.blank.isNotBlank(recordReviewTable))
+        {
+            return RestResult.failure("该表未进行编辑过，不会保存到服务器，仅作删除处理。");
+        }
         //设置状态为已作废
         recordReviewTableService.updateStatus(id, DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
         //重新排序
