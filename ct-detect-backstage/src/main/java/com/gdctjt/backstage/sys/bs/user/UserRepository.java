@@ -89,7 +89,7 @@ public interface UserRepository extends IBaseRepository<User, String>
      * @date 2020-06-01 16:21:51 </p>
      */
     @Modifying
-    @Query(value = "UPDATE ct_sys_user SET delFlag = '0' where id IN :userIdList", nativeQuery = true)
+    @Query(value = "UPDATE ct_sys_user SET del_flag = '0' where id IN :userIdList", nativeQuery = true)
     void removeByIdIn(@Param("userIdList") List<String> userIdList);
 
     /**
@@ -162,6 +162,10 @@ public interface UserRepository extends IBaseRepository<User, String>
     @Query(value = "UPDATE ct_sys_user SET `password` = :password where id IN :userIdList", nativeQuery = true)
     void resetPassword(@Param("userIdList") List<String> userIdList, @Param("password") String password);
 
+    @Modifying(clearAutomatically = true)
+    @Query(value = "UPDATE ct_sys_user SET `password` = :password where id = :userIdList", nativeQuery = true)
+    void changePassword(@Param("userIdList") String userId, @Param("password") String password);
+
     @Transactional
     @Modifying(clearAutomatically = true)
     @Query("update User u set u.status=:status where u.id=:userId")
@@ -188,8 +192,28 @@ public interface UserRepository extends IBaseRepository<User, String>
      * @date 2021/8/11 15:31
      */
     @Query(value = "select * from ct_sys_user where if (:search is not null && :search <> '', username like concat('%',:search,'%') " +
-            "or phone like concat('%',:search,'%'), 1 = 1) and delFlag = '1' order by CONVERT(username USING gbk ) COLLATE gbk_chinese_ci ASC ", nativeQuery = true)
+            "or phone like concat('%',:search,'%'), 1 = 1) and del_flag = '1' order by CONVERT(username USING gbk ) COLLATE gbk_chinese_ci ASC ", nativeQuery = true)
     List<User> findByUserNameOrPhone(@Param("search") String search);
 
+    /**
+     * 更新用户电子签名
+     * @author houxiaohui
+     * @date 2022/7/1 14:10
+     * @param userId	用户Id
+     * @param signSessionId	电子签名附件Id
+     * @return void
+     */
+    @Query(value = "UPDATE ct_sys_user SET sign_session_id = :signSessionId WHERE id = :userId AND del_flag = '1' ", nativeQuery = true)
+    @Modifying
+    void updateSignatureSessionId(@Param("userId")String userId, @Param("signSessionId")String signSessionId);
 
+    /**
+     * 获取用户ids
+     * @author zhangke
+     * @date 2021/8/2 14:32
+     * @param userName 用户名
+     * @return List<String>
+     */
+    @Query("select id from User where username like %:userName%")
+    List<String> findIdsByUserNameLike(@Param("userName") String userName);
 }

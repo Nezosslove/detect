@@ -2,6 +2,7 @@ package com.gdctjt.backstage.sys.bs.dept;
 
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.userdept.IUserDeptService;
+import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.model.ZtreeEntity;
 import com.gdctjt.core.utils.Util;
@@ -33,6 +34,7 @@ public class DeptController extends BackController<Dept>
 	@Autowired
 	private IUserDeptService userDeptService;
 
+	@Ignore
     @PostMapping(value = "/getTree")
 	@ApiOperation(value = "获取部门树.")
 	public RestResult<Map<String, Object>> getTree()

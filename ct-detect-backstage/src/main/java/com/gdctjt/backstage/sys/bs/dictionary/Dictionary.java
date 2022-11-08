@@ -3,6 +3,7 @@ package com.gdctjt.backstage.sys.bs.dictionary;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
+import javax.validation.constraints.NotBlank;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
@@ -10,6 +11,7 @@ import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.BaseTreeEntity;
 import com.gdctjt.core.model.ZtreeEntity;
 import com.gdctjt.core.utils.Util;
+import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -28,9 +30,11 @@ public class Dictionary extends BaseTreeEntity
 {
 	private static final long serialVersionUID = 4748415722130324331L;
 	@Column(name="name",columnDefinition=("varchar(60) COMMENT '节点名称.'"))
+	@NotBlank
 	private String name;
 
 	@Column(name="value",columnDefinition=("varchar(50) COMMENT '编码值.'"))
+	@NotBlank
 	private String value;
 
 	@Column(name="displayName",columnDefinition=("varchar(100) COMMENT '显示名称.'"))
@@ -44,6 +48,18 @@ public class Dictionary extends BaseTreeEntity
 
 	@Column(name="type",columnDefinition=("varchar(1) COMMENT '类型.(1:结构节点;0:内容节点)'"))
 	private String type;
+
+	@Column(name = "icon", columnDefinition = ("varchar(255) COMMENT '图标'"))
+	@ApiModelProperty(value = "图标")
+	private String icon;
+
+	@Column(name = "color", columnDefinition = ("varchar(255) COMMENT '颜色'"))
+	@ApiModelProperty(value = "颜色")
+	private String color;
+
+	@Column(name = "memo", columnDefinition = ("varchar(255) COMMENT '备注'"))
+	@ApiModelProperty(value = "备注")
+	private String memo;
 
 	@SuppressWarnings("static-access")
 	@Override

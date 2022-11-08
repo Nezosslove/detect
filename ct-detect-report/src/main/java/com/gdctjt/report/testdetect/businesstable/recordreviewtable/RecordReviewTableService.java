@@ -1,0 +1,54 @@
+package com.gdctjt.report.testdetect.businesstable.recordreviewtable;
+
+import com.gdctjt.core.service.BaseService;
+import com.gdctjt.core.utils.Util;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+/**
+ * @author houxiaohui
+ * @date 2022/6/14 14:43
+ */
+@Service
+@RequiredArgsConstructor
+public class RecordReviewTableService extends BaseService<RecordReviewTable> implements IRecordReviewTableService
+{
+    private final RecordReviewTableRepository recordReviewTableRepository;
+
+    @Override
+    public void save(String recordReviewId, String objId, String type)
+    {
+        //只保存一次
+        if(Util.blank.isNotBlank(recordReviewId))
+        {
+            RecordReviewTable recordReviewTable;
+            recordReviewTable = recordReviewTableRepository.findTopByRecordReviewId(recordReviewId);
+            //为空插入一条新数据
+            if(Util.blank.isBlank(recordReviewTable))
+            {
+                recordReviewTable = new RecordReviewTable();
+                recordReviewTable.setRecordReviewId(recordReviewId);
+                recordReviewTable.setObjId(objId);
+                recordReviewTable.setType(type);
+                saveOrUpdate(recordReviewTable);
+            }
+            //不为空业务id修改了，更新数据
+            else
+            {
+                if(!Util.str.equals(recordReviewTable.getObjId(), objId))
+                {
+                    recordReviewTable.setObjId(objId);
+                    recordReviewTable.setType(type);
+                    saveOrUpdate(recordReviewTable);
+                }
+            }
+        }
+    }
+
+    public List<RecordReviewTable> findByRecordReviewIdIn(List<String> recordReviewIdList)
+    {
+        return recordReviewTableRepository.findByRecordReviewIdInOrderByRecordCode(recordReviewIdList);
+    }
+}

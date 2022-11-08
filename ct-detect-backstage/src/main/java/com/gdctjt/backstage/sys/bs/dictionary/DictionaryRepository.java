@@ -155,5 +155,5 @@ public interface DictionaryRepository extends IBaseRepository<Dictionary, String
 	 * @param value
 	 * @return
 	 */
-	List<Dictionary> findByValueIn(List<String> value);
+	List<Dictionary> findByValueInAndDelFlag(List<String> value, String delFlag);
 }

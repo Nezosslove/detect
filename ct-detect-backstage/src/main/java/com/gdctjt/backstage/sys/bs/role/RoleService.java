@@ -82,15 +82,13 @@ public class RoleService extends BaseService<Role> implements IRoleService
 
 	@Transactional
 	@Override
-	public void removeById(String roleIds)
+	public void removeById(List<String> roleIds)
 	{
-		String[] arr = roleIds.split(StrUtil.COMMA);
-		List<String> idList = Arrays.asList(arr);
-		for(String roleId : arr)
+		for(String roleId : roleIds)
 		{
 			securityResourceInit.removeRolePermit(roleId);
 		}
-		roleRepository.removeByIdIn(idList);
+		roleRepository.removeByIdIn(roleIds);
 	}
 
 	@Override
@@ -107,10 +105,19 @@ public class RoleService extends BaseService<Role> implements IRoleService
 	}
 
 	@Override
+	public List<Role> getAllRoleByNameAsc()
+	{
+		return roleRepository.findByDelFlagOrderByNameAsc(Constant.operate.YES);
+	}
+
+	@Override
 	public Page<Role> listJson(String search, String name, String createBy, String sort, String direction, Pageable pageable)
 	{
+		//生成SQL（因要支持中文排序故使用此方法）
 		List<String> sqls = generateSQL(search, name, createBy, sort, direction);
+		//执行SQL获取结果
 		Page<Object[]> objects = executeSqlForPage(sqls.get(0), sqls.get(1), pageable);
+		//转为相应实体
 		List<Role> resultList = convertToRole(objects.getContent());
 		return new PageImpl<>(resultList, pageable, objects.getTotalElements());
 	}
@@ -128,7 +135,7 @@ public class RoleService extends BaseService<Role> implements IRoleService
 				condition.append(str);
 				condition.append("%' OR ");
 				//创建人名称
-				condition.append(" createBy LIKE '%");
+				condition.append(" create_by LIKE '%");
 				condition.append(str);
 				condition.append("%' OR ");
 			}
@@ -150,7 +157,7 @@ public class RoleService extends BaseService<Role> implements IRoleService
 		}
 		if (Util.blank.isNotBlank(createBy))
 		{
-			stringBuilder.append("createBy LIKE '%");
+			stringBuilder.append("create_by LIKE '%");
 			stringBuilder.append(createBy.trim());
 			stringBuilder.append("%' AND ");
 		}
@@ -166,7 +173,7 @@ public class RoleService extends BaseService<Role> implements IRoleService
 		condition.append(" ORDER BY ");
 		if(Util.blank.isBlank(sort))
 		{
-			condition.append("createDate DESC ");
+			condition.append("create_date DESC ");
 		}
 		else
 		{
@@ -176,7 +183,9 @@ public class RoleService extends BaseService<Role> implements IRoleService
 			}
 			else
 			{
-				condition.append(sort);
+				//驼峰转下划线
+				String sortStr = Util.str.toUnderlineCase(sort);
+				condition.append(sortStr);
 			}
 			condition.append(" ");
 			condition.append(direction);
@@ -187,18 +196,23 @@ public class RoleService extends BaseService<Role> implements IRoleService
 	//生成SQL
 	private List<String> generateSQL(String search, String name, String createBy, String sort, String direction)
 	{
+		//生成SQL过程：SELECT/SELECT COUNT(*) + FROM表名 + 模糊搜索条件 + 高级搜索条件 + 排序条件
 		StringBuilder condition = new StringBuilder(" FROM ct_sys_role WHERE ");
 		//模糊搜索条件
 		String fuzzySearchCondition = generateFuzzySearchCondition(search);
 		condition.append(fuzzySearchCondition);
-		//高级搜索条件
-		String advancedSearchCondition = generateAdvancedSearchCondition(name, createBy);
-		condition.append(advancedSearchCondition);
-		if(fuzzySearchCondition.length() > 0 || advancedSearchCondition.length() > 0)
+		if(fuzzySearchCondition.length() > 0)
 		{
 			condition.append(" AND ");
 		}
-		condition.append(" delFlag = '1' ");
+		//高级搜索条件
+		String advancedSearchCondition = generateAdvancedSearchCondition(name, createBy);
+		condition.append(advancedSearchCondition);
+		if(advancedSearchCondition.length() > 0)
+		{
+			condition.append(" AND ");
+		}
+		condition.append(" del_flag = '1' ");
 		//排序条件
 		String sortCondition = generateSortCondition(sort, direction);
 		//结果查询sql
@@ -238,7 +252,10 @@ public class RoleService extends BaseService<Role> implements IRoleService
 				role.setCode(objects[5].toString());
 			}
 			//名称
-			role.setName(objects[6].toString());
+			if(Util.blank.isNotBlank(objects[6]))
+			{
+				role.setName(objects[6].toString());
+			}
 			//描述
 			if(Util.blank.isNotBlank(objects[7]))
 			{
@@ -269,7 +286,7 @@ public class RoleService extends BaseService<Role> implements IRoleService
 	public Map<String, String> getRoleIdAndNameMap(List<String> roleIdList)
 	{
 		List<Role> roleList = roleRepository.findByIdInAndDelFlag(roleIdList, Constant.operate.YES);
-		Map<String, String> map = roleList.stream().collect(Collectors.toMap(Role::getId, Role::getName));
+		Map<String, String> map = roleList.stream().filter(r -> Util.blank.isNotBlank(r.getName())).collect(Collectors.toMap(Role::getId, Role::getName));
 		return map;
 	}
 

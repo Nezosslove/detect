@@ -4,12 +4,20 @@ import java.util.List;
 
 import com.gdctjt.core.constants.Constant;
 import cn.hutool.core.util.StrUtil;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * ztree实体类
  * @author chenguang
  * @date 2019-06-23 11:12:18
  */
+@Builder
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class ZtreeEntity implements TreeInterface {
 	/**
 	 *
@@ -115,9 +123,19 @@ public class ZtreeEntity implements TreeInterface {
 	private Long sortOrder;
 
 	/**
+	 * 电话.
+	 */
+	private String telephone;
+
+	/**
 	 * 子节点
 	 */
 	private List<ZtreeEntity> children;
+
+	/**
+	 * 层级
+	 */
+	private Long grade;
 
 	/**
 	 * 取得根节点.
@@ -349,6 +367,16 @@ public class ZtreeEntity implements TreeInterface {
 
 	public void setSortOrder(Long sortOrder) {
 		this.sortOrder = sortOrder;
+	}
+
+	public String getTelephone()
+	{
+		return telephone;
+	}
+
+	public void setTelephone(String telephone)
+	{
+		this.telephone = telephone;
 	}
 
 	@SuppressWarnings({ "rawtypes", "unchecked" })

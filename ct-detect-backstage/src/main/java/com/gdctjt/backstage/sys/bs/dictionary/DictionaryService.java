@@ -9,6 +9,8 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -278,9 +280,16 @@ public class DictionaryService extends BaseService<Dictionary> implements IDicti
 
 	@Override
 	public List<Dictionary> getMapByValues(List<String> values)
-	
 	{
-		return dictionaryRepository.findByValueIn(values);
+		return dictionaryRepository.findByValueInAndDelFlag(values, Constant.operate.YES);
     }
+
+
+	@Override
+	public Page<Dictionary> listJson(String value, String search, Pageable pageable)
+	{
+		String condition = "value = '" + value + "' AND ";
+		return fuzzySearch(search, pageable, condition, null, null);
+	}
 	
 }

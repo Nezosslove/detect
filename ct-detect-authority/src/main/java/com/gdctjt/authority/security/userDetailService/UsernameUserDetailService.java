@@ -1,5 +1,6 @@
 package com.gdctjt.authority.security.userDetailService;
 
+import com.gdctjt.core.utils.Util;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,12 +25,28 @@ public class UsernameUserDetailService extends BaseUserDetailService {
 	private IUserService userService;
 
 	@Override
-	protected User getUser(String userAccount) {
-		User user = userService.findByLoginname(userAccount);
-		if(user == null) {
+	protected User getUser(String var1) {
+		//根据账号获取用户
+		User userByLoginname = userService.findByLoginname(var1);
+		//根据手机号获取用户
+		User userByPhone = userService.findByPhone(var1);
+		//都为空抛异常
+		if(Util.blank.isBlank(userByLoginname) && Util.blank.isBlank(userByPhone))
+		{
 			throw new UsernameNotFoundException(RestCode.WRONG_CREDENTIAL.getMessage());
 		}
-		LOGGER.info("用户'" + user.getUsername() + "'登陆成功");
-		return user;
+		else
+		{
+			if(Util.blank.isNotBlank(userByLoginname))
+			{
+				LOGGER.info("用户'" + userByLoginname.getUsername() + "'登陆成功");
+				return userByLoginname;
+			}
+			else
+			{
+				LOGGER.info("用户'" + userByPhone.getUsername() + "'登陆成功");
+				return userByPhone;
+			}
+		}
 	}
 }

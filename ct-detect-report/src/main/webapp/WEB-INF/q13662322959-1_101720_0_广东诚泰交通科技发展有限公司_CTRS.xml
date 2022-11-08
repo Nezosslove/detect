@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><Config>
+<License>
+<product>3</product>
+<productName>"润乾报表V2018"</productName>
+<serialNo>101720000</serialNo>
+<type>3</type>
+<expiration>-1</expiration>
+<expirationDate>"unlimit"</expirationDate>
+<serviceExpiration>1609344000000</serviceExpiration>
+<serviceExpirationDate>"2020-12-31"</serviceExpirationDate>
+<stamp>""</stamp>
+<fps>23</fps>
+<functions>"oooo-oooo-ooox-oxxx"</functions>
+<cpu>1</cpu>
+<IPRange>""</IPRange>
+<host>""</host>
+<vendor>"北京润乾信息系统技术有限公司"</vendor>
+<vendorURL>"http://www.raqsoft.com.cn"</vendorURL>
+<vendorTel>"86-10-51292230"</vendorTel>
+<vendorLogo/>
+<copyright>"2018-2019"</copyright>
+<ISV>"广东诚泰交通科技发展有限公司"</ISV>
+<user>"广东诚泰交通科技发展有限公司"</user>
+<projectName>"CTRS"</projectName>
+<signature>"V+sxtQvxxryJVblaabUI+yXwdBWOxn4zmetb3JAIonoUTRiSVKTB2Ut1I/q2hpcKx83IynOxirwqHfFtcRBxBLnEsXGXrRkcDS5bjLKzTinei9dog+8sjimYvh1ZQMEloac5lAsLI4Glqk8Rzu+NKiaWUnApmgNwh1ey9wlV2uw="</signature>
+</License>
+</Config>

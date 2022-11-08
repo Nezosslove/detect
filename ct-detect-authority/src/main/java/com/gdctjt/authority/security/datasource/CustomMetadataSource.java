@@ -99,7 +99,6 @@ public class CustomMetadataSource implements FilterInvocationSecurityMetadataSou
 		}
 		return false;
 	}
-
 	public void setPermitAll_URI(List<String> permitAll_URI) {
 		this.permitAll_URI = permitAll_URI;
 	}

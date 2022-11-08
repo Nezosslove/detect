@@ -1,22 +1,14 @@
 package com.gdctjt.upload.upload.file;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestPart;
-import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.multipart.MultipartFile;
-
+import cn.hutool.core.util.IdUtil;
+import cn.hutool.core.util.ObjectUtil;
+import cn.hutool.core.util.StrUtil;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.controller.BaseController;
 import com.gdctjt.core.enums.RestCode;
 import com.gdctjt.core.model.RestResult;
+import com.gdctjt.core.utils.Util;
+import com.gdctjt.upload.base.minio.MinioConfig;
 import com.gdctjt.upload.base.util.FileUtil;
 import com.gdctjt.upload.base.util.TokenUtil;
 import com.gdctjt.upload.upload.attachment.Attachment;
@@ -24,30 +16,23 @@ import com.gdctjt.upload.upload.attachment.IAttachmentService;
 import com.gdctjt.upload.upload.chunk.Chunk;
 import com.gdctjt.upload.upload.chunk.IChunkService;
 import com.google.gson.Gson;
-
-import cn.hutool.core.util.IdUtil;
-import cn.hutool.core.util.StrUtil;
-
-import java.io.BufferedOutputStream;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.io.PrintWriter;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
 import io.minio.MinioClient;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+import springfox.documentation.annotations.ApiIgnore;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.*;
 
 /**
  * 文件controller
@@ -70,7 +55,14 @@ public class FileController extends BaseController<File>
 	@Autowired
 	private MinioClient minioClient;
 	@Autowired
+	private MinioClient intranetMinioClient;
+	@Autowired
+	private MinioConfig minioConfig;
+	@Autowired
 	private TokenUtil tokenUtil;
+	//获取桶为public的桶名
+	@Value("${minio.bucketName.public}")
+	private String publicBucketName;
 
 	@PostMapping("exist")
 	@ApiOperation(value = "检测该文件是否已存在")
@@ -416,18 +408,29 @@ public class FileController extends BaseController<File>
 	public RestResult<List<Attachment>> findBySessionId(String sessionId)
 	{
 		List<Attachment> listAttachment = attachmentService.findBySessionId(sessionId);
+		log.info("publicBucketName值为{}", publicBucketName);
+		if(Util.blank.isNotBlank(publicBucketName))
+		{
+			for(Attachment attachment : listAttachment)
+			{
+				if(publicBucketName.equals(attachment.getBucketName()))
+				{
+					attachment.setIsPublic(Constant.entity.YES);
+				}
+			}
+		}
 		return RestResult.ok(listAttachment);
 	}
 
 	@PostMapping(value = "getPreviewUrl")
 	@ResponseBody
 	@ApiOperation(value = "通过附件id生成预览路径")
-	public RestResult<Map<String, Object>> getPreviewUrl(String attachmentId) throws Exception
+	public RestResult<Map<String, Object>> getPreviewUrl(String attachmentId)
 	{
 		Attachment attachment = attachmentService.getOne(attachmentId);
 		if (attachment.getStatus().equals(Constant.file.FILE_FINISHED))
 		{
-			String url = minioClient.presignedGetObject(attachment.getBucketName(), attachment.getFileName(), 86400); // 默认一天
+			String url = this.fileService.getDownloadUrl(attachment, 86400); // 默认一天
 			Map<String, Object> map = new HashMap<String, Object>();
 			map.put("url", url);
 			map.put("item", attachment);
@@ -478,5 +481,41 @@ public class FileController extends BaseController<File>
 	public RestResult<String> token()
 	{
 		return RestResult.ok(RestCode.OK, tokenUtil.getToken());
+	}
+
+	@PostMapping(value = "/feign/getPreviewUrlMap")
+	@ApiOperation(value = "根据sessionIdList获取urlMap")
+	@ApiIgnore
+	public RestResult<Map<String, List<String>>> getPreviewUrlMap(List<String> sessionIdList)
+	{
+		// Map<sessionId, List<url>>
+		Map<String, List<String>> urlMap = new HashMap<>();
+		for(String sessionId : sessionIdList)
+		{
+			List<String> urlList = new ArrayList<>();
+			List<Attachment> attachmentList = attachmentService.findBySessionId(sessionId);
+			if(Util.blank.isNotBlank(attachmentList))
+			{
+				for(Attachment attachment : attachmentList)
+				{
+					String url = this.fileService.getDownloadUrl(attachment, 86400); // 默认一天
+					urlList.add(url);
+				}
+				urlMap.put(sessionId, urlList);
+			}
+		}
+		return RestResult.ok(urlMap);
+	}
+
+	@GetMapping(value = "/getPublicUrl")
+	@ApiOperation(value = "获取public文件路径")
+	public RestResult getPublicUrl(String id)
+	{
+		Attachment attachment = attachmentService.getOne(id);
+		if(ObjectUtil.isEmpty(attachment)){
+			return new RestResult(RestCode.FAILURE.getCode(), "文件不存在");
+		}
+		String url = this.fileService.getDownloadUrl(attachment, 5*60);
+		return RestResult.ok(url);
 	}
 }

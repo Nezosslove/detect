@@ -43,14 +43,16 @@ public class UserDeptService extends BaseService<UserDept> implements IUserDeptS
 	@Override
 	public List<UserDept> findByUserId(String userId)
 	{
-		return userDeptRepository.findByUserId(userId);
+		return userDeptRepository.findByUserIdAndDelFlag(userId, Constant.operate.YES);
 	}
 
 	@Transactional
 	@Override
 	public void saveOrUpdateByUserIdAndDeptIds(String userId, String deptIds)
 	{
+		//先删除旧数据
 		userDeptRepository.removeByUserId(userId);
+		//保存新数据
 		if(Util.blank.isNotBlank(deptIds))
 		{
 			List<UserDept> userDeptList = new ArrayList<>();

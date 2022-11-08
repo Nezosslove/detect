@@ -1,7 +1,6 @@
 package com.gdctjt.backstage.sys.bs.user;
 
 import cn.hutool.core.collection.CollectionUtil;
-import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.dept.Dept;
 import com.gdctjt.backstage.sys.bs.dept.IDeptService;
@@ -9,12 +8,14 @@ import com.gdctjt.backstage.sys.bs.role.IRoleService;
 import com.gdctjt.backstage.sys.bs.userdept.IUserDeptService;
 import com.gdctjt.backstage.sys.bs.userdept.UserDept;
 import com.gdctjt.backstage.sys.bs.userrole.IUserRoleService;
+import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.model.ZtreeEntity;
 import com.gdctjt.core.utils.TreeUtil;
 import com.gdctjt.core.utils.Util;
+import com.gdctjt.feign.upload.file.IFileFeign;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.apache.commons.lang3.StringUtils;
@@ -26,6 +27,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 import java.util.*;
 
 /**
@@ -50,6 +52,8 @@ public class UserController extends BackController<User>
 	private IDeptService deptService;
 	@Autowired
 	private IRoleService roleService;
+	@Autowired
+	private IFileFeign fileFeign;
 
 	@GetMapping(value = "/listJson")
 	@ApiOperation(value = "获取用户列表数据.")
@@ -96,14 +100,11 @@ public class UserController extends BackController<User>
 
 	@PostMapping("/resetPwd")
 	@ApiOperation(value = "重置密码.")
-	public RestResult<String> resetPwd(@NotBlank String userIds, @NotBlank String password)
+	public RestResult<String> resetPwd(@RequestBody @Validated ResetPasswordDTO resetPasswordDTO)
 	{
-		if(Util.blank.isBlank(password))
-		{
-			password = "ca123456";
-		}
+		String password = Util.blank.isNotBlank(resetPasswordDTO.getPassword()) ? Util.rsa.decrypt(resetPasswordDTO.getPassword()) : "ca123456";
 		String newPassword = PasswordEncoderFactories.createDelegatingPasswordEncoder().encode(password);
-		userService.resetPassword(userIds, newPassword);
+		userService.resetPassword(resetPasswordDTO.getUserIds(), newPassword);
 		return toOpSuccess();
 	}
 
@@ -135,11 +136,23 @@ public class UserController extends BackController<User>
 		User user = new User();
 		BeanUtils.copyProperties(u, user);
 		user.setPassword("");
+		//设置角色数据
 		Map<String, String> roleInfoMap = userService.getUserRoleInfo(id);
+		user.setRoleIds(roleInfoMap.get("roleId"));
 		user.setRoleNames(roleInfoMap.get("roleName"));
+		//设置部门数据
 		Map<String, String> deptInfoMap = userService.getUserDeptInfo(id);
+		user.setDeptIds(deptInfoMap.get("deptId"));
 		user.setDeptNames(deptInfoMap.get("deptName"));
-		return toShow(user);
+		//账号状态数据字典
+		Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
+		fieldNameAndDictValueMap.put("accountStatus", "accountStatus");
+		Map<String, Object> extMap = new HashMap<>();
+		//部门信息
+		extMap.putAll(deptService.getTree(deptInfoMap.get("deptId")));
+		//角色信息
+		extMap.put("roleList", roleService.getAllRoleByNameAsc());
+		return toShowExt(user, fieldNameAndDictValueMap, extMap);
 	}
 
 	@GetMapping("/edit")
@@ -150,18 +163,22 @@ public class UserController extends BackController<User>
 		User user = new User();
 		BeanUtils.copyProperties(u, user);
 		user.setPassword("");
+		//设置角色数据
 		Map<String, String> roleInfoMap = userService.getUserRoleInfo(id);
 		user.setRoleIds(roleInfoMap.get("roleId"));
 		user.setRoleNames(roleInfoMap.get("roleName"));
+		//设置部门数据
 		Map<String, String> deptInfoMap = userService.getUserDeptInfo(id);
 		user.setDeptIds(deptInfoMap.get("deptId"));
 		user.setDeptNames(deptInfoMap.get("deptName"));
+		//账号状态数据字典
 		Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
 		fieldNameAndDictValueMap.put("accountStatus", "accountStatus");
 		Map<String, Object> extMap = new HashMap<>();
 		//部门信息
 		extMap.putAll(deptService.getTree(deptInfoMap.get("deptId")));
-		extMap.put("roleList", roleService.listRole());
+		//角色信息
+		extMap.put("roleList", roleService.getAllRoleByNameAsc());
 		return toAddEditExt(user, fieldNameAndDictValueMap, extMap);
 	}
 
@@ -174,7 +191,11 @@ public class UserController extends BackController<User>
 		Map<String, Object> extMap = new HashMap<>();
 		//部门信息
 		extMap.putAll(deptService.getTree(null));
-		return toAddEditExt(new User(), fieldNameAndDictValueMap, extMap);
+		//角色信息
+		extMap.put("roleList", roleService.getAllRoleByNameAsc());
+		User user = new User();
+		user.setPassword("ca123456");
+		return toAddEditExt(user, fieldNameAndDictValueMap, extMap);
 	}
 
 	@PostMapping(value = "/save")
@@ -183,6 +204,17 @@ public class UserController extends BackController<User>
 	{
 		String deptIds = user.getDeptIds();
 		String roleIds = user.getRoleIds();
+		if(Util.blank.isNotBlank(user.getPassword()))
+		{
+			String password = PasswordEncoderFactories.createDelegatingPasswordEncoder().encode(Util.rsa.decrypt(user.getPassword()));
+			user.setPassword(password);
+		}
+		//为空查询密码并设置，防止覆盖
+		else
+		{
+			User userTmp = userService.getOne(user.getId());
+			user.setPassword(userTmp.getPassword());
+		}
 		user = userService.saveOrUpdate(user);
 		userDeptService.saveOrUpdateByUserIdAndDeptIds(user.getId(), deptIds);
 		userRoleService.saveOrUpdateByUserIdAndRoleIds(user.getId(), roleIds);
@@ -228,14 +260,13 @@ public class UserController extends BackController<User>
 
 	@PostMapping(value = "/remove")
 	@ApiOperation(value = "删除用户信息.")
-	public RestResult<String> remove(@NotBlank String userIds)
+	public RestResult remove(@NotNull @RequestBody List<String> userIds)
 	{
 		if (Util.blank.isNotBlank(userIds))
 		{
 			this.userService.removeByIdIn(userIds); // 删除用户数据
-			List<String> userIdList = Arrays.asList(userIds.split(StrUtil.COMMA));
-			this.userRoleService.removeByUserIds(userIdList); // 删除用户角色数据
-			this.userDeptService.removeByUserIds(userIdList); // 删除用户部门数据
+			this.userRoleService.removeByUserIds(userIds); // 删除用户角色数据
+			this.userDeptService.removeByUserIds(userIds); // 删除用户部门数据
 		}
 		return toOpSuccess();
 	}
@@ -248,6 +279,7 @@ public class UserController extends BackController<User>
 		return RestResult.ok(StringUtils.join(userRoleCodes, ","));
 	}
 
+	@Ignore
 	@PostMapping(value = "getUserTree")
 	@ApiOperation(value = "获取用户树")
 	public RestResult<Map<String, Object>> getUserTree(String userIds)
@@ -266,4 +298,41 @@ public class UserController extends BackController<User>
 		return RestResult.ok(map);
 	}
 
+	@Ignore
+	@PostMapping("/changePwd")
+	@ApiOperation(value="修改密码.")
+	public RestResult changePwd(@RequestBody @Validated ChangePasswordDTO changePasswordDTO)
+	{
+		String inputOrignPassword = Util.rsa.decrypt(changePasswordDTO.getOriginPassword());
+		String userId = getUserId();
+		User user = this.userService.getOne(userId);
+		boolean flag = PasswordEncoderFactories.createDelegatingPasswordEncoder().matches(inputOrignPassword, user.getPassword());
+		if(!flag)
+		{
+			return toOpFailure("输入原密码不正确");
+		}
+		String inputNewPassword = PasswordEncoderFactories.createDelegatingPasswordEncoder().encode(Util.rsa.decrypt(changePasswordDTO.getNewPassword()));
+		userService.changePassword(userId, inputNewPassword);
+		return toOpSuccess();
+	}
+
+	@Ignore
+	@PostMapping("/updateSignature")
+	@ApiOperation(value="更新电子签名")
+	public RestResult updateSignature(@RequestBody @Validated SignatureDTO signatureDTO)
+	{
+		userService.updateSignatureSessionId(getUserId(), signatureDTO.getSignSessionId());
+		return toOpSuccess();
+	}
+
+	@Ignore
+	@GetMapping(value = "/getSignatureUrl")
+	@ApiOperation("获取电子签名")
+	RestResult getSignatureUrl()
+	{
+		User user = userService.getOne(getUserId());
+		SignatureDTO signatureDTO = new SignatureDTO();
+		BeanUtils.copyProperties(user, signatureDTO);
+		return toAddEdit(signatureDTO);
+	}
 }

@@ -37,10 +37,10 @@ public interface IRoleService extends IBackService<Role>
 	 *         </p>
 	 * @date 2019-08-16 10:51:50
 	 *       </p>
-	 * @param id
+	 * @param roleIds
 	 *           </p>
 	 */
-	void removeById(String id);
+	void removeById(List<String> roleIds);
 
 	/**
 	 * 根据部门Id统计角色
@@ -66,6 +66,14 @@ public interface IRoleService extends IBackService<Role>
 	 *         </p>
 	 */
 	List<Role> listRole();
+
+	/**
+	 * 按名称顺序获取角色列表
+	 * @author houxiaohui
+	 * @date 2022/5/18 14:35
+	 * @return java.util.List<com.gdctjt.backstage.sys.bs.role.Role>
+	 */
+	List<Role> getAllRoleByNameAsc();
 
 	/**
 	 * 获取角色列表数据

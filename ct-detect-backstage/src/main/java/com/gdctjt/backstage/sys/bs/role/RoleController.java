@@ -19,9 +19,11 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Collectors;
 
 /**
@@ -105,7 +107,7 @@ public class RoleController extends BackController<Role>
 	@PostMapping(value = "/remove")
 	@ResponseBody
 	@ApiOperation(value = "删除角色信息.")
-	public RestResult<String> remove(String roleIds)
+	public RestResult<String> remove(@RequestBody @NotNull List<String> roleIds)
 	{
 		// 删除角色
 		roleService.removeById(roleIds);
@@ -124,11 +126,18 @@ public class RoleController extends BackController<Role>
 	{
 		List<String> userIds = userRoleService.findByRoleId(id).stream().map(UserRole::getUserId).collect(Collectors.toList());
 		List<User> users = userService.findByUserNameOrPhone(search);
-		List<User> allUsers = users.stream().filter(u -> !userIds.contains(u.getId())).collect(Collectors.toList());
-		List<User> selectUsers = users.stream().filter(u -> userIds.contains(u.getId())).collect(Collectors.toList());
+		AtomicLong sort = new AtomicLong(1L);
+		List<User> userList = users.stream().map(u ->
+		{
+			u.setPassword("");
+			u.setSortOrder(sort.getAndIncrement());
+			return u;
+		}).collect(Collectors.toList());
+		List<User> allUsers = userList.stream().filter(u -> !userIds.contains(u.getId())).collect(Collectors.toList());
+		List<User> selectUsers = userList.stream().filter(u -> userIds.contains(u.getId())).collect(Collectors.toList());
 		Map<String, Object> map = new HashMap<>();
 		map.put("allUsers", allUsers);
 		map.put("selectUsers", selectUsers);
-		return toShow(map);
+		return toOpExt(map);
 	}
 }

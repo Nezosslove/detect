@@ -37,7 +37,7 @@ public interface RoleRepository extends IBaseRepository<Role, String>
 	 * 查询所有角色
 	 * @author chenguang </p>
 	 * @date 2020-06-01 10:35:31 </p>
-	 * @param yes
+	 * @param delFlag
 	 * @return </p>
 	 */
 	public List<Role> findByDelFlagOrderBySortOrderAsc(String delFlag);
@@ -79,7 +79,16 @@ public interface RoleRepository extends IBaseRepository<Role, String>
 	List<Role> findByIdInAndDelFlag(List<String> roleIdList, String delFlag);
 
 	@Modifying
-	@Query(value = "UPDATE ct_sys_role SET delFlag = '0' where id IN :idList", nativeQuery = true)
+	@Query(value = "UPDATE ct_sys_role SET del_flag = '0' where id IN :idList", nativeQuery = true)
 	void removeByIdIn(@Param("idList") List<String> idList);
 
+	/**
+	 * 按名称顺序获取角色列表
+	 * @author houxiaohui
+	 * @date 2022/5/18 14:35
+	 * @param delFlag
+	 * @return java.util.List<com.gdctjt.backstage.sys.bs.role.Role>
+	 */
+	@Query(value = "SELECT * FROM ct_sys_role WHERE del_flag = :delFlag ORDER BY CONVERT(`name` USING GBK) ", nativeQuery = true)
+	List<Role> findByDelFlagOrderByNameAsc(@Param("delFlag") String delFlag);
 }

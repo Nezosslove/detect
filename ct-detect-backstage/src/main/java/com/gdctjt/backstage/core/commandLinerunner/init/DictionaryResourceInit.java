@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import com.gdctjt.core.utils.Util;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
@@ -160,7 +161,6 @@ public class DictionaryResourceInit
 	 *         </p>
 	 * @date 2020年12月2日下午3:25:37
 	 *       </p>
-	 * @param listDictionary
 	 * </p>
 	 */
 	public void refreshPublicPrefixUri()
@@ -317,7 +317,8 @@ public class DictionaryResourceInit
 					{ // 删除的是按钮 需要处理menu表 还需要处理permission表(涉及权限，异步处理)
 						try
 						{
-							menuService.clearBtn(e.getValue().stream().map(Dictionary::getDisplayValue)
+							//增加过滤，若为空将匹配所有数据导致误删
+							menuService.clearBtn(e.getValue().stream().filter(d -> Util.blank.isNotBlank(d.getDisplayValue())).map(Dictionary::getDisplayValue)
 									.collect(Collectors.toList()));
 							this.refreshPermitBtn();
 						}

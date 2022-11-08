@@ -3,6 +3,7 @@ package com.gdctjt.backstage.sys.bs.role;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.gdctjt.backstage.core.entity.DetectEntity;
 import com.gdctjt.core.model.PermitDetail;
+import com.gdctjt.core.model.ZtreeEntity;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -10,6 +11,7 @@ import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.persistence.Transient;
+import javax.validation.constraints.NotBlank;
 import java.util.List;
 
 /**
@@ -26,6 +28,7 @@ import java.util.List;
 public class Role extends DetectEntity
 {
 	@Column(name="name",columnDefinition=("varchar(50) COMMENT '角色名称.'"))
+	@NotBlank
 	private String name;
 
 	@Column(name="code",columnDefinition=("varchar(50) COMMENT '角色编码.'"))
@@ -50,5 +53,16 @@ public class Role extends DetectEntity
 	public Object toVO()
 	{
 		return null;
+	}
+
+	public ZtreeEntity toZtree()
+	{
+		ZtreeEntity ztree = new ZtreeEntity();
+		ztree.setId(getId());
+		ztree.setText(getName());
+		ztree.setCode(getCode());
+		ztree.setIconSkin("ct-icon-member-info-green");
+		ztree.setType("Role");
+		return ztree;
 	}
 }

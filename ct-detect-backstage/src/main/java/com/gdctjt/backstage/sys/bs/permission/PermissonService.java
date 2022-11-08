@@ -222,20 +222,17 @@ public class PermissonService extends BaseService<Permission> implements IPermis
 
 	@Transactional
 	@Override
-	public void removeByRoleId(String roleIds)
+	public void removeByRoleId(List<String> roleIds)
 	{
-		String[] arr = roleIds.split(StrUtil.COMMA);
-		//roleId列表
-		List<String> roleIdList = Arrays.asList(arr);
 		//获取roleId列表对应的权限
-		List<Permission> permissionList = permissionRepository.findByRoleIdInAndDelFlag(roleIdList, Constant.operate.YES);
+		List<Permission> permissionList = permissionRepository.findByRoleIdInAndDelFlag(roleIds, Constant.operate.YES);
 		//按roleId分组
 		Map<String, List<Permission>> map = permissionList.stream().collect(Collectors.groupingBy(Permission::getRoleId));
 		for(Map.Entry<String, List<Permission>> entry : map.entrySet())
 		{
 			securityResourceInit.removePermissionRole(entry.getKey(), entry.getValue());
 		}
-		permissionRepository.removeByRoleIdIn(roleIdList);
+		permissionRepository.removeByRoleIdIn(roleIds);
 	}
 
 	private List<Permission> findAllByRoleId(String roleId)
@@ -365,6 +362,10 @@ public class PermissonService extends BaseService<Permission> implements IPermis
 			{
 				if (ztreeEntity.getId().equals(child.getParentId()))
 				{
+					if(Util.blank.isBlank(ztreeEntity.getChildren()))
+					{
+						ztreeEntity.setChildren(new ArrayList<>());
+					}
 					ztreeEntity.setChild(child);
 				}
 			}
@@ -397,29 +398,31 @@ public class PermissonService extends BaseService<Permission> implements IPermis
 		List<ZtreeEntity> list = new ArrayList<ZtreeEntity>();
 		Set<String> btnSet = new HashSet<String>();
 		String url = menu.getRouter();
-		String urlPrefix = menu.getRouter().substring(0, url.lastIndexOf("/") + 1);// 获取链接的前缀
-		if (StrUtil.isNotBlank(menu.getOperateBtns()))
+		if(Util.blank.isNotBlank(url))
 		{
-			btnSet.addAll(Arrays.asList(menu.getOperateBtns().split(",")));
-		}
-		for (Dictionary dictionary : btnList)
-		{
-			if (btnSet.contains(dictionary.getDisplayValue()))
+			String urlPrefix = menu.getRouter().substring(0, url.lastIndexOf("/") + 1);// 获取链接的前缀
+			if (StrUtil.isNotBlank(menu.getOperateBtns()))
 			{
-				String url1 = urlPrefix + dictionary.getDisplayValue();
-				ZtreeEntity ztreeEntity = new ZtreeEntity();
-				String id = menu.getId() + dictionary.getDisplayValue();
-				ztreeEntity.setId(id);
-				ztreeEntity.setParentId(menu.getId());
-				ztreeEntity.setText(dictionary.getDisplayName());
-				ztreeEntity.setType(Constant.authority.BTNS);
-				ztreeEntity.setActionUrl(url1);
-				ztreeEntity.setChildren(new ArrayList<ZtreeEntity>());
-				if (permissionMenuIdList.contains(id))
+				btnSet.addAll(Arrays.asList(menu.getOperateBtns().split(",")));
+			}
+			for (Dictionary dictionary : btnList)
+			{
+				if (btnSet.contains(dictionary.getDisplayValue()))
 				{
-					ztreeEntity.setChecked(true);
+					String url1 = urlPrefix + dictionary.getDisplayValue();
+					ZtreeEntity ztreeEntity = new ZtreeEntity();
+					String id = menu.getId() + dictionary.getDisplayValue();
+					ztreeEntity.setId(id);
+					ztreeEntity.setParentId(menu.getId());
+					ztreeEntity.setText(dictionary.getDisplayName());
+					ztreeEntity.setType(Constant.authority.BTNS);
+					ztreeEntity.setActionUrl(url1);
+					if (permissionMenuIdList.contains(id))
+					{
+						ztreeEntity.setChecked(true);
+					}
+					list.add(ztreeEntity);
 				}
-				list.add(ztreeEntity);
 			}
 		}
 		return list;
@@ -445,7 +448,6 @@ public class PermissonService extends BaseService<Permission> implements IPermis
 		ztreeEntity.setText(menu.getName());
 		ztreeEntity.setActionUrl(menu.getRouter());
 		ztreeEntity.setType(Constant.authority.URL);
-		ztreeEntity.setChildren(new ArrayList<ZtreeEntity>());
 		if (permissionMenuIdList.contains(menu.getId()))
 		{
 			ztreeEntity.setChecked(true);
@@ -476,7 +478,6 @@ public class PermissonService extends BaseService<Permission> implements IPermis
 		ztreeEntity.setActionUrl(menu.getRouter());
 		ztreeEntity.setIconSkin(menu.getIcon());
 		ztreeEntity.setType(menu.getType().equals("1") ? Constant.authority.SYSTEM : Constant.authority.MODULE);
-		ztreeEntity.setChildren(new ArrayList<ZtreeEntity>());
 		if (permissionMenuIdList.contains(menu.getId()))
 		{
 			ztreeEntity.setChecked(true);

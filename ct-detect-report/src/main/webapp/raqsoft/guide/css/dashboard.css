@@ -1,0 +1,23 @@
+@CHARSET "UTF-8";
+.singleArea{
+	height:97%;
+	width:97%;
+	border-style: dotted;
+	border-width: 2px;
+	border-color: gray;
+	position:absolute!important;
+	z-index:999
+}
+.dash_show{
+	display:block!important;
+}
+
+.plus,.del{
+	height:30px;
+	width:30px;
+	position:relative;
+}
+
+.divCell{
+	border-width: 1px;
+}

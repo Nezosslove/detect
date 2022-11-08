@@ -2,10 +2,10 @@ package com.gdctjt.upload.upload.file;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
 
+import cn.hutool.core.collection.CollectionUtil;
+import com.gdctjt.upload.base.minio.MinioConfig;
 import org.apache.http.HttpEntity;
 import org.apache.http.client.methods.CloseableHttpResponse;
 import org.apache.http.client.methods.HttpGet;
@@ -47,6 +47,10 @@ public class FileService extends BaseService<File> implements IFileService
 	private FileRepository fileRepository;
 	@Autowired
 	private MinioClient minioClient;
+	@Autowired
+	private MinioClient intranetMinioClient;
+	@Autowired
+	private MinioConfig minioConfig;
 	@Autowired
 	private IAttachmentService attachmentService;
 	@Autowired
@@ -172,6 +176,50 @@ public class FileService extends BaseService<File> implements IFileService
 	}
 
 	@Override
+	public String getDownloadUrl(Attachment attachment, Integer expires)
+	{
+		// 判断是否外网访问
+		boolean isHostIp = false;
+		Enumeration<String> headerNames = Util.request.getRequest().getHeaderNames();
+		while (headerNames.hasMoreElements())
+		{
+			String hostIp = headerNames.nextElement();
+			if ("outerip".equalsIgnoreCase(hostIp))
+			{
+				isHostIp = true;
+				break;
+			}
+		}
+		// 内外网标识
+		boolean hostFlag = false;
+		if (isHostIp)
+		{
+			String hostIp = Util.request.getRequest().getHeader("outerIp");
+			if (minioConfig.getIntranetEndpoint().contains(hostIp))
+			{
+				hostFlag = true;
+			}
+		}
+		String url = null;
+		try
+		{
+			if (hostFlag)
+			{
+				url = intranetMinioClient.presignedGetObject(attachment.getBucketName(), attachment.getFileName(), expires);
+			}
+			else
+			{
+				url = minioClient.presignedGetObject(attachment.getBucketName(), attachment.getFileName(), expires);
+			}
+		}
+		catch (Exception e)
+		{
+			e.printStackTrace();
+		}
+		return url;
+	}
+
+	@Override
 	public String MergeAndCheck(Chunk chunk, String confirmFlag, String sessionId, String bucket, String objectName)
 			throws Exception
 	{
@@ -211,4 +259,5 @@ public class FileService extends BaseService<File> implements IFileService
 				bucket, objectName, chunk.getUniqueId());
 		return attachment.getId();
 	}
+
 }

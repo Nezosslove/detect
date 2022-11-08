@@ -31,11 +31,30 @@ public interface IReviseRecordRepository extends IBaseRepository<ReviseRecord, S
 	 * 获取修订记录信息.
 	 * @author liyuci
 	 * @date 2022-03-20 18:11:39
-	 * @param clazzName
-	 * @param id
+	 * @param type
+	 * @param objId
 	 * @param fieldName
 	 * @param delFlag
 	 * @return
 	 */
 	List<ReviseRecord> findByTypeAndObjIdAndFieldNameAndDelFlagOrderByReviseDateDesc(String type, String objId, String fieldName, String delFlag);
+
+	/**
+	 * 获取指定类的Id的全部修订数据（用于记录人和复核人）
+	 * @author houxiaohui
+	 * @date 2022/6/17 13:52
+	 * @param type
+	 * @param objId
+	 * @param delFlag
+	 * @return java.util.List<com.gdctjt.backstage.reviseconfig.reviserecord.ReviseRecord>
+	 */
+	List<ReviseRecord> findByTypeAndObjIdAndDelFlagOrderByReviseDateDesc(String type, String objId, String delFlag);
+
+	/**
+	 * 根据objIdList获取修订数据
+	 * @author linjianhui
+	 * @date 2022/6/21 10:10
+	 */
+	List<ReviseRecord> findByDelFlagAndObjIdIn(String delFlag, List<String> objIdList);
+
 }

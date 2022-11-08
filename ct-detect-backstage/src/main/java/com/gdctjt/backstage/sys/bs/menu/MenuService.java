@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import com.gdctjt.core.utils.TreeUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.scheduling.annotation.Async;
@@ -58,7 +59,7 @@ public class MenuService extends BaseService<Menu> implements IMenuService
 		menu.setName("菜单配置");
 		menu.setParentId("");
 		list.add(menu);
-		map.put("list", list);
+		map.put("list", TreeUtil.toTree(list));
 		return map;
 	}
 
@@ -80,8 +81,10 @@ public class MenuService extends BaseService<Menu> implements IMenuService
 		{
 			List<String> resourceDataIds = permissionRepository.findByDelFlagAndTypeAndRoleIdIn(delFlag,
 					Constant.authority.MODULE, roleIds);
+//			List<String> resourceDataIds = permissionRepository.findAll().stream().map(Permission::getResourceDataId).collect(Collectors.toList());
 			List<Menu> list = menuRepository.findByDelFlagAndTypeAndIdInAndParentIdsContainingOrderBySortOrderAsc(
 					delFlag, type, resourceDataIds, menu.getId());
+//			List<Menu> list = this.list().stream().filter(m -> StrUtil.equals(type,m.getType())).collect(Collectors.toList());
 			list.add(menu);
 			if (list.size() == 1)
 			{
@@ -98,6 +101,27 @@ public class MenuService extends BaseService<Menu> implements IMenuService
 			return RestResult.failure("未查询到“" + code + "”对应的系统信息,请联系后台查询验证");
 		}
 	}
+
+
+	@Override
+	public RestResult<?> getOneRoute(String code,List<String> roleIds)
+	{
+		Map<String, Object> map = new HashMap<String, Object>();
+		String delFlag = Constant.operate.YES;
+		String type = MenuType.SYSTEM.getCode();
+
+		List<String> resourceDataIds = permissionRepository.findByDelFlagAndTypeAndRoleIdIn(delFlag,
+				Constant.authority.SYSTEM, roleIds);
+//			List<String> resourceDataIds = permissionRepository.findAll().stream().map(Permission::getResourceDataId).collect(Collectors.toList());
+		List<Menu> list = menuRepository.findByDelFlagAndTypeAndIdInOrderBySortOrderAsc(
+				delFlag, type, resourceDataIds);
+//			List<Menu> list = this.list().stream().filter(m -> StrUtil.equals(type,m.getType())).collect(Collectors.toList());
+		map.put("list", list);
+		return RestResult.ok(map);
+	}
+
+
+
 
 	@Override
 	public List<Menu> listEffectiveMenu()

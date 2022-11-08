@@ -1,0 +1,22 @@
+package com.gdctjt.report.testdetect.businesstable.culvert.culverttechnicalstatusimg;
+
+import com.gdctjt.core.repository.IBaseRepository;
+import org.springframework.stereotype.Repository;
+
+/**
+ * 涵洞技术状况试验检测记录表(附图）
+ * @author zhangke
+ * @date 2022/4/1 14:26
+ */
+@Repository
+public interface CulvertTechnicalStatusImgRepository extends IBaseRepository<CulvertTechnicalStatusImg, String>
+{
+    /**
+     * 根据Id获取实体数据
+     * @author houxiaohui
+     * @date 2022/8/5 8:43
+     * @param id	id
+     * @return com.gdctjt.report.testdetect.businesstable.culvert.culverttechnicalstatusimg.CulvertTechnicalStatusImg
+     */
+    CulvertTechnicalStatusImg findTopById(String id);
+}

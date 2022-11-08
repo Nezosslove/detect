@@ -25,9 +25,13 @@ public class CustomOAuth2ExceptionSerializer extends StdSerializer<CustomOAuth2E
 	public void serialize(CustomOAuth2Exception exception, JsonGenerator gen, SerializerProvider provider) throws IOException {
 		exception.printStackTrace();
 		System.err.println(exception.getMessage());
-		if(exception.getMessage().equals(RestCode.WRONG_PASSWORD.getMessage()))
+		if(exception.getMessage().equals(RestCode.WRONG_PASSWORD.getMessage()) || exception.getMessage().equals(RestCode.WRONG_CREDENTIAL.getMessage()))
 		{
 			gen.writeObject(RestResult.failure(RestCode.WRONG_PASSWORD));
+		}
+		else if(exception.getMessage().equals(RestCode.USER_DEACTIVATE.getMessage()))
+		{
+			gen.writeObject(RestResult.failure(RestCode.USER_DEACTIVATE));
 		}
 		else
 		{

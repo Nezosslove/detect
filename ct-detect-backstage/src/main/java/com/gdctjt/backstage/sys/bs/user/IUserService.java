@@ -58,7 +58,7 @@ public interface IUserService extends IBackService<User>
 	 * @date 2020-06-01 16:19:21 </p>
 	 * @param userIds </p>
 	 */
-	void removeByIdIn(String userIds);
+	void removeByIdIn(List<String> userIds);
 
 	/**
 	 * 验证用户名唯一性
@@ -121,7 +121,7 @@ public interface IUserService extends IBackService<User>
 	 * @param userIds
 	 * @param password
 	 */
-	void resetPassword(String userIds, String password);
+	void resetPassword(List<String> userIds, String password);
 
 	/**
 	 * 账户锁定/解除锁定
@@ -217,4 +217,49 @@ public interface IUserService extends IBackService<User>
 	 */
 	List<User> findByUserNameOrPhone(String search);
 
+	/**
+	 * 修改密码
+	 * @author houxiaohui
+	 * @date 2022/4/7 16:57
+	 * @param userId	用户Id
+	 * @param password	密码
+	 * @return void
+	 */
+	void changePassword(String userId, String password);
+
+	/**
+	 * 根据用户idList查询对应的用户签名sessionId
+	 * @author linjianhui
+	 * @date 2022/6/24 14:09
+	 * @param idList	用户IdList
+	 */
+	Map<String, String> getSignatureMap(List<String> idList);
+
+	/**
+	 * 获取指定用户简短信息
+	 * @author houxiaohui
+	 * @date 2022/6/30 16:30
+	 * @param idList	用户IdList
+	 * @return java.util.List<com.gdctjt.backstage.sys.bs.user.UserSimpleVo>
+	 */
+	List<UserSimpleVo> getUserSimpleVoList(List<String> idList);
+
+	/**
+	 * 更新用户电子签名
+	 * @author houxiaohui
+	 * @date 2022/7/1 14:10
+	 * @param userId	用户Id
+	 * @param signSessionId	电子签名附件Id
+	 * @return void
+	 */
+	void updateSignatureSessionId(String userId, String signSessionId);
+
+	/**
+	 * 获取用户ids
+	 * @author zhangke
+	 * @date 2021/8/2 14:32
+	 * @param userName 用户名
+	 * @return List<String>
+	 */
+	List<String> findIdsByUserNameLike(String userName);
 }

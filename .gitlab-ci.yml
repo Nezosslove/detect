@@ -13,8 +13,8 @@ cache:
 
 stages:
   - build
-  - test_package #没有打tag标签的时候执行 
-  - test_deploy  #没有打tag标签的时候执行
+  - test_package
+  - test_deploy
   - tag_build    #打tag标签的时候执行
   - tag_package  #打tag标签的时候执行 
   - tag_deploy   #打tag标签的时候执行
@@ -36,6 +36,7 @@ maven-build:
     - cat deploy.sh
     - chmod -R 777 deploy.sh
     - sh deploy.sh "mavenBuild" "192.1.80.36" $REF_SHA $envVal $systemList
+    - cp -R ct-detect-report/src/main/webapp/WEB-INF/reportFiles deploy_config/report/
   artifacts:
     paths:
       - deploy_config
@@ -86,12 +87,12 @@ test_k8s-deploy:
 
 tag_maven-build:
   variables:
-    DOCKER_HOST: tcp://192.1.80.36:2375/
+    DOCKER_HOST: tcp://192.1.80.102:2375/
   only:
     variables:
       - $RUN_FLAG == "tag"
   tags:
-    - ct-detect
+    - ct-detect-102
   image: maven:3-jdk-8
   stage: tag_build
   script:
@@ -100,20 +101,23 @@ tag_maven-build:
     - sed -i "s/shName/bash/" deploy.sh
     - cat deploy.sh
     - chmod -R 777 deploy.sh
-    - sh deploy.sh "mavenBuild" "192.1.80.36" $COMMIT_TAG $envVal $systemList
+    - sh deploy.sh "mavenBuild" "192.1.80.102" $COMMIT_TAG $envVal $systemList
+    - cp -R ct-detect-report/src/main/webapp/WEB-INF/reportFiles deploy_config/report/
   artifacts:
     paths:
       - deploy_config
     expire_in: 40min
 
 tag_docker-build:
+  before_script:
+    - docker login http://192.1.80.102:5000 -u "admin" -p "chengtai123.com"
   variables:
-    DOCKER_HOST: tcp://192.1.80.36:2375/
+    DOCKER_HOST: tcp://192.1.80.102:2375/
   only:
     variables:
       - $RUN_FLAG == "tag"
   tags:
-    - ct-detect
+    - ct-detect-102
   stage: tag_package
   script:
     #- echo -e "http://mirrors.aliyun.com/alpine/latest-stable/main/" > /etc/apk/repositories
@@ -124,4 +128,22 @@ tag_docker-build:
     - sed -i "s/shName/bash/" deploy.sh
     - cat deploy.sh
     - chmod -R 777 deploy.sh
-    - sh deploy.sh "dockerBuild" "192.1.80.36" $COMMIT_TAG $envVal $systemList
+    - sh deploy.sh "dockerBuild" "192.1.80.102" $COMMIT_TAG $envVal $systemList
+
+tag_k8s-deploy:
+  when: manual
+  variables:
+    DOCKER_HOST: tcp://192.1.80.102:2375/
+  only:
+    variables:
+      - $RUN_FLAG == "tag"
+  tags:
+    - ct-detect-102
+  stage: tag_deploy
+  image: bitnami/kubectl:1.14
+  script:
+    - mkdir -p ~.kube
+    - echo ${CI_JOB_KUBE_CONFIG} | base64 -d > ~.kube/config
+    - sed -i "s/shName/bash/" deploy.sh
+    - cat deploy.sh
+    - bash deploy.sh "deploy" "192.1.80.102" $COMMIT_TAG $envVal $systemList

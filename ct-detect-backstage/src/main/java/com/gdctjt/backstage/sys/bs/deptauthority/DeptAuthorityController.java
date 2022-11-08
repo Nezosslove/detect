@@ -8,10 +8,7 @@ import io.swagger.annotations.ApiOperation;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
 import java.util.List;
@@ -38,7 +35,7 @@ public class DeptAuthorityController extends BackController<DeptAuthority>
     public RestResult<Map<String, Object>> getTree()
     {
         Map<String, Object> map = deptService.getTree(null);
-        return toShow(map);
+        return toOpExt(map);
     }
 
     @GetMapping(value = "/getSubTree")
@@ -48,14 +45,14 @@ public class DeptAuthorityController extends BackController<DeptAuthority>
         List<String> subDeptIdList = deptAuthorityService.findByParentDeptId(parentDeptId);
         String subDeptIds = subDeptIdList.stream().collect(Collectors.joining(","));
         Map<String, Object> map = deptService.getTree(subDeptIds);
-        return toShow(map);
+        return toOpExt(map);
     }
 
     @PostMapping("/save")
     @ApiOperation(value = "保存")
-    public RestResult save(String parentDeptId, String deptIds)
+    public RestResult save(@RequestBody @Validated DeptAuthorityDTO deptAuthorityDTO)
     {
-        deptAuthorityService.batchSave(parentDeptId, deptIds);
+        deptAuthorityService.batchSave(deptAuthorityDTO.parentDeptId, deptAuthorityDTO.getDeptIds());
         return toOpSuccess();
     }
 }

@@ -13,6 +13,7 @@ import javax.servlet.annotation.WebFilter;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import com.gdctjt.core.constants.Constant;
 import org.springframework.core.annotation.Order;
 
 import com.gdctjt.core.enums.RestCode;
@@ -42,6 +43,7 @@ public class CustomFilter implements Filter {
 		HttpServletRequest request = (HttpServletRequest)servletRequest;
 		HttpServletResponse response = (HttpServletResponse)servletResponse;
 		String securityHeader = request.getHeader("gateway");
+		String feignHeader = request.getHeader(Constant.authority.FEIGN_FLAG);
 		RestResult<String> result = null;
 		String uri = request.getRequestURI();
 		if(uri.contains("swagger") || uri.contains("api-docs") || uri.contains("actuator")
@@ -50,7 +52,7 @@ public class CustomFilter implements Filter {
 		{
 			System.err.println("doFilter" + uri);
 		}
-		if(Util.blank.isBlank(securityHeader))
+		if(Util.blank.isBlank(securityHeader) && Util.blank.isBlank(feignHeader))
 		{//如果请求不是来源于网关、服务内部、swagger，则全部禁止访问
 			result = new RestResult<String>(RestCode.UNAUTHORIZED.getCode(), RestCode.UNAUTHORIZED.getMessage());
 			response.setContentType("application/json");

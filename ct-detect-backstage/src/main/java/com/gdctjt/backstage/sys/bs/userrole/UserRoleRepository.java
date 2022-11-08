@@ -56,7 +56,7 @@ public interface UserRoleRepository extends IBaseRepository<UserRole, String>
 	 * @return void
 	 */
 	@Modifying
-	@Query(value = "UPDATE ct_sys_user_role SET delFlag = '0' WHERE userId = :userId AND delFlag = '1'", nativeQuery = true)
+	@Query(value = "UPDATE ct_sys_user_role SET del_flag = '0' WHERE user_id = :userId AND del_flag = '1'", nativeQuery = true)
 	void removeByUserId(@Param("userId") String userId);
 
 	/**
@@ -144,7 +144,7 @@ public interface UserRoleRepository extends IBaseRepository<UserRole, String>
 	 * @param delFlag	删除标识
 	 * @return java.util.List<java.lang.String>
 	 */
-	@Query(value = "SELECT userId FROM ct_sys_user_role WHERE roleId IN :roleIdList AND delFlag = :delFlag ", nativeQuery = true)
+	@Query(value = "SELECT user_id FROM ct_sys_user_role WHERE role_id IN :roleIdList AND del_flag = :delFlag ", nativeQuery = true)
 	List<String> findUserIdByRoleIdInAndDelFlag(@Param("roleIdList") List<String> roleIdList, @Param("delFlag") String delFlag);
 
 	/**
@@ -158,13 +158,14 @@ public interface UserRoleRepository extends IBaseRepository<UserRole, String>
 	List<UserRole> findByUserIdInAndDelFlag(List<String> userIdList, String delFlag);
 
 	/**
-	 * 删除指定roleId数据
+	 * 删除指定roleIdList数据
 	 * @author houxiaohui
 	 * @date 2022/3/28 16:48
-	 * @param
+	 * @param roleIdList
 	 * @return void
 	 */
-	@Query(value = "UPDATE ct_sys_user_role SET delFlag = '0' where roleId IN :roleIdList", nativeQuery = true)
+	@Modifying
+	@Query(value = "UPDATE ct_sys_user_role SET del_flag = '0' where role_id IN :roleIdList AND del_flag = '1'", nativeQuery = true)
 	void removeByRoleIdIn(@Param("roleIdList") List<String> roleIdList);
 
 	/**
@@ -175,6 +176,6 @@ public interface UserRoleRepository extends IBaseRepository<UserRole, String>
 	 * @return void
 	 */
 	@Modifying
-	@Query(value = "UPDATE ct_sys_user_role SET delFlag = '0' WHERE roleId = :roleId AND delFlag = '1'", nativeQuery = true)
+	@Query(value = "UPDATE ct_sys_user_role SET del_flag = '0' WHERE role_id = :roleId AND del_flag = '1'", nativeQuery = true)
 	void removeByRoleId(@Param("roleId") String roleId);
 }

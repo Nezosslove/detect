@@ -1,9 +1,11 @@
 package com.gdctjt.backstage.basicdata.companyinfo;
 
-import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.service.BaseService;
+import com.gdctjt.core.utils.Util;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 /**
  * @author houxiaohui
@@ -15,8 +17,14 @@ public class CompanyInfoService extends BaseService<CompanyInfo> implements ICom
     @Autowired
     private CompanyInfoRepository companyInfoRepository;
 
+    @Override
     public CompanyInfo getCompanyInfo()
     {
-        return companyInfoRepository.findByDelFlag(Constant.operate.YES);
+        List<CompanyInfo> list = list();
+        if(Util.blank.isNotBlank(list))
+        {
+            return list.get(0);
+        }
+        return new CompanyInfo();
     }
 }

@@ -108,7 +108,7 @@ public class AuthorizationServerConfig extends AuthorizationServerConfigurerAdap
 		BaseClientDetails browser = new BaseClientDetails();
 		browser.setClientId("browser");//浏览器端
 		browser.setAuthorizedGrantTypes(Arrays.asList("password","refresh_token","mobile"));//支持认证方式1、密码;2、刷新令牌;3、手机验证码
-		browser.setAccessTokenValiditySeconds(1800); // 30分钟 1800
+		browser.setAccessTokenValiditySeconds(3600); // 1小时 3600
 		browser.setRefreshTokenValiditySeconds(7200); // 二小时
 		browser.setClientSecret(PasswordEncoderFactories.createDelegatingPasswordEncoder().encode("browser"));
 		browser.setScope(Arrays.asList("browser"));
@@ -119,16 +119,16 @@ public class AuthorizationServerConfig extends AuthorizationServerConfigurerAdap
 		pcDestop.setRefreshTokenValiditySeconds(86400); // 一天
 		pcDestop.setClientSecret(PasswordEncoderFactories.createDelegatingPasswordEncoder().encode("pc"));
 		pcDestop.setScope(Arrays.asList("pc"));
-		BaseClientDetails tokenBrowser = new BaseClientDetails();
-		tokenBrowser.setClientId("tb");//桌面端
-		tokenBrowser.setAuthorizedGrantTypes(Arrays.asList("token","refresh_token"));//支持认证方式1、验证码;2、刷新令牌
-		tokenBrowser.setAccessTokenValiditySeconds(43200); // 12小时
-		tokenBrowser.setRefreshTokenValiditySeconds(604800); // 7天
-		tokenBrowser.setClientSecret(PasswordEncoderFactories.createDelegatingPasswordEncoder().encode("tb"));
-		tokenBrowser.setScope(Arrays.asList("tokenBrowser"));
+		BaseClientDetails app = new BaseClientDetails();
+		app.setClientId("app");//app
+		app.setAuthorizedGrantTypes(Arrays.asList("password","refresh_token","mobile"));//支持认证方式1、密码;2、刷新令牌;3、手机验证码
+		app.setAccessTokenValiditySeconds(604800); // 7天
+		app.setRefreshTokenValiditySeconds(31104000); // 1年
+		app.setClientSecret(PasswordEncoderFactories.createDelegatingPasswordEncoder().encode("app"));
+		app.setScope(Arrays.asList("app"));
 		map.put("browser", browser);
 		map.put("pc", pcDestop);
-		map.put("tokenBrowser", pcDestop);
+		map.put("app", app);
 		clientDetailsService.setClientDetailsStore(map);
 		return clientDetailsService;
 	}

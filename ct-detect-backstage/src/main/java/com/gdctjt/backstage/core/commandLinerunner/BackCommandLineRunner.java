@@ -85,6 +85,8 @@ public class BackCommandLineRunner implements CommandLineRunner
 
 		securityResourceInit.storePermissions();
 
+		securityResourceInit.storeIgnorePermissions();
+
 		securityResourceInit.storeMenu();
 
 		LOGGER.info("权限数据初始化完成。");

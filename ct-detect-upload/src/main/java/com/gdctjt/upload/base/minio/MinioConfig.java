@@ -19,16 +19,24 @@ public class MinioConfig
 
 	@Value("${minio.endpoint}")
 	private String endpoint;
+	@Value("${minio.intranetEndpoint}")
+	private String intranetEndpoint;
 	@Value("${minio.accessKey}")
 	private String accessKey;
 	@Value("${minio.secretKey}")
 	private String secretKey;
-	@Value("${minio.bucketName}")
+	@Value("${minio.bucketName.default}")
 	private String bucketName;
 
 	@Bean
 	public MinioClient minioClient() throws Exception
 	{
 		return new MinioClient(endpoint, accessKey, secretKey);
+	}
+
+	@Bean
+	public MinioClient intranetMinioClient() throws Exception
+	{
+		return new MinioClient(intranetEndpoint,accessKey,secretKey);
 	}
 }

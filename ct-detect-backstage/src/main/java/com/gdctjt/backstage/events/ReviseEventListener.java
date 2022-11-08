@@ -280,6 +280,15 @@ public class ReviseEventListener implements ApplicationListener<ReviseEvent>
 				reviseRecord.setReviseBefore(oldValue);
 				reviseRecord.setReviseAfter(newValue);
 				reviseInfo.setReviseRecord(reviseRecord);
+				if(Util.blank.isNotBlank(oldValue))
+				{
+					reviseRecord.setOperateType("修改");
+				}
+				else
+				{
+					reviseRecord.setOperateType("新增");
+				}
+
 			}
 		}
 		return reviseInfo;

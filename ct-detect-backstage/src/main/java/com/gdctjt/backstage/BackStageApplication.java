@@ -1,8 +1,7 @@
 package com.gdctjt.backstage;
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.ThreadPoolExecutor;
-
+import com.github.xiaoymin.knife4j.spring.annotations.EnableKnife4j;
+import io.micrometer.core.instrument.MeterRegistry;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.actuate.autoconfigure.metrics.MeterRegistryCustomizer;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -12,11 +11,10 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
-
-import com.github.xiaoymin.knife4j.spring.annotations.EnableKnife4j;
-
-import io.micrometer.core.instrument.MeterRegistry;
 import springfox.documentation.swagger2.annotations.EnableSwagger2;
+
+import java.util.concurrent.Executor;
+import java.util.concurrent.ThreadPoolExecutor;
 
 /**
  * 后台管理系统启动类
@@ -27,9 +25,9 @@ import springfox.documentation.swagger2.annotations.EnableSwagger2;
 @EnableKnife4j
 @EnableSwagger2
 @EnableAsync
-@EnableFeignClients(basePackages = {"com.gdctjt.feign.activiti"})
+@EnableFeignClients(basePackages = { "com.gdctjt.feign.upload"})
 @SpringBootApplication(scanBasePackages = { "com.gdctjt.backstage", "com.gdctjt.feign.config",
-		"com.gdctjt.core", "com.gdctjt.redis", "com.gdctjt.feign.activiti"})
+		"com.gdctjt.core", "com.gdctjt.redis", "com.gdctjt.feign.upload"})
 // 开启日志记录功能
 @ServletComponentScan(basePackages = {"com.gdctjt.core.filter"})
 public class BackStageApplication

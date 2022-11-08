@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.sys.bs.user;
 
 import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.date.DateTime;
 import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.commandLinerunner.init.SecurityResourceInit;
@@ -64,9 +65,13 @@ public class UserService extends BaseService<User> implements IUserService
 	@Override
 	public Page<User> listJson(String search, UserRequest userRequest, String sort, String direction, Pageable pageable)
 	{
+		//生成SQL(因存在多表数据查询故使用此方法)
 		List<String> sqls = generateSQL(search, userRequest, sort, direction);
+		//执行SQL获取结果
 		Page<Object[]> objects = executeSqlForPage(sqls.get(0), sqls.get(1), pageable);
+		//转为相应实体
 		List<User> userList = convertToUser(objects.getContent());
+		//拼接属性
 		processList(userList);
 		return new PageImpl<>(userList, pageable, objects.getTotalElements());
 	}
@@ -80,7 +85,9 @@ public class UserService extends BaseService<User> implements IUserService
 		List<String> roleIdList = userRoleList.stream().map(UserRole::getRoleId).collect(Collectors.toList());
 		//角色Id-名称Map
 		Map<String, String> roleIdAndNameMap = roleService.getRoleIdAndNameMap(roleIdList);
+		//用户-角色列表Map
 		Map<String, List<UserRole>> userRoleListMap = userRoleList.stream().collect(Collectors.groupingBy(UserRole::getUserId));
+		//用户-角色Id列表Map
 		Map<String, List<String>> userIdRoleIdListMap = new HashMap<>();
 		for(Map.Entry<String, List<UserRole>> entry : userRoleListMap.entrySet())
 		{
@@ -92,28 +99,45 @@ public class UserService extends BaseService<User> implements IUserService
 		List<String> deptIdList = userDeptList.stream().map(UserDept::getDeptId).collect(Collectors.toList());
 		//部门Id-名称Map
 		Map<String, String> deptIdAndNameMap = deptService.getDeptIdAndNameMap(deptIdList);
+		//用户-部门列表Map
 		Map<String, List<UserDept>> userDeptListMap = userDeptList.stream().collect(Collectors.groupingBy(UserDept::getUserId));
+		//用户-部门Id列表Map
 		Map<String, List<String>> userIdDeptIdListMap = new HashMap<>();
 		for(Map.Entry<String, List<UserDept>> entry : userDeptListMap.entrySet())
 		{
 			userIdDeptIdListMap.put(entry.getKey(), entry.getValue().stream().map(UserDept::getDeptId).collect(Collectors.toList()));
 		}
+		//循环处理每一个用户，拼接上相应的角色名和部门名
 		for(User user : list)
 		{
+			//设置用户角色名
 			List<String> roleIds = userIdRoleIdListMap.get(user.getId());
-			List<String> roleNames = new ArrayList<>();
-			for(String roleId : roleIds)
+			if(Util.blank.isNotBlank(roleIds))
 			{
-				roleNames.add(roleIdAndNameMap.get(roleId));
+				List<String> roleNames = new ArrayList<>();
+				for(String roleId : roleIds)
+				{
+					if(Util.blank.isNotBlank(roleIdAndNameMap.get(roleId)))
+					{
+						roleNames.add(roleIdAndNameMap.get(roleId));
+					}
+				}
+				user.setRoleNames(roleNames.stream().collect(Collectors.joining(",")));
 			}
-			user.setRoleNames(roleNames.stream().collect(Collectors.joining(",")));
+			//设置用户部门名
 			List<String> deptIds = userIdDeptIdListMap.get(user.getId());
-			List<String> deptNames = new ArrayList<>();
-			for(String deptId : deptIds)
+			if(Util.blank.isNotBlank(deptIds))
 			{
-				deptNames.add(deptIdAndNameMap.get(deptId));
+				List<String> deptNames = new ArrayList<>();
+				for(String deptId : deptIds)
+				{
+					if(Util.blank.isNotBlank(deptIdAndNameMap.get(deptId)))
+					{
+						deptNames.add(deptIdAndNameMap.get(deptId));
+					}
+				}
+				user.setDeptNames(deptNames.stream().collect(Collectors.joining(",")));
 			}
-			user.setDeptNames(deptNames.stream().collect(Collectors.joining(",")));
 		}
 	}
 
@@ -122,8 +146,8 @@ public class UserService extends BaseService<User> implements IUserService
 	{
 		//每个字符串前后补”’“
 		List<String> tmp = list.stream().map(s-> "'" + s + "'").collect(Collectors.toList());
-		//把集合平铺前后补圆括号
-		String res = tmp.stream().collect(Collectors.joining(",", "(", ")"));
+		//把集合平铺前后补圆括号(如若为空返回空集合)
+		String res = Util.blank.isNotBlank(tmp) ? tmp.stream().collect(Collectors.joining(",", "(", ")")) : "('')";
 		return res;
 	}
 
@@ -145,7 +169,7 @@ public class UserService extends BaseService<User> implements IUserService
 				userCondition.append(str);
 				userCondition.append("%' OR ");
 				//员工号
-				userCondition.append(" employeeNumber LIKE '%");
+				userCondition.append(" employee_number LIKE '%");
 				userCondition.append(str);
 				userCondition.append("%' OR ");
 				//账号
@@ -239,7 +263,7 @@ public class UserService extends BaseService<User> implements IUserService
 			//员工号
 			if(Util.blank.isNotBlank(userRequest.getEmployeeNumber()))
 			{
-				condition.append(" employeeNumber LIKE '%");
+				condition.append(" employee_number LIKE '%");
 				condition.append(userRequest.getEmployeeNumber());
 				condition.append("%' AND ");
 			}
@@ -309,7 +333,7 @@ public class UserService extends BaseService<User> implements IUserService
 		condition.append(" ORDER BY ");
 		if(Util.blank.isBlank(sort))
 		{
-			condition.append("createDate DESC ");
+			condition.append("create_date DESC ");
 		}
 		else
 		{
@@ -319,7 +343,8 @@ public class UserService extends BaseService<User> implements IUserService
 			}
 			else
 			{
-				condition.append(sort);
+				String sortStr = Util.str.toUnderlineCase(sort);
+				condition.append(sortStr);
 			}
 			condition.append(" ");
 			condition.append(direction);
@@ -330,18 +355,23 @@ public class UserService extends BaseService<User> implements IUserService
 	//生成SQL
 	private List<String> generateSQL(String search, UserRequest userRequest, String sort, String direction)
 	{
+		//生成SQL过程：SELECT/SELECT COUNT(*) + FROM表名 + 模糊搜索条件 + 高级搜索条件 + 排序条件
 		StringBuilder condition = new StringBuilder(" FROM ct_sys_user WHERE ");
 		//模糊搜索条件
 		String fuzzySearchCondition = generateFuzzySearchCondition(search);
 		condition.append(fuzzySearchCondition);
+        if(fuzzySearchCondition.length() > 0)
+        {
+            condition.append(" AND ");
+        }
 		//高级搜索条件
 		String advancedSearchCondition = generateAdvancedSearchCondition(userRequest);
 		condition.append(advancedSearchCondition);
-		if(fuzzySearchCondition.length() > 0 || advancedSearchCondition.length() > 0)
+		if(advancedSearchCondition.length() > 0)
 		{
 			condition.append(" AND ");
 		}
-		condition.append(" delFlag = '1' ");
+		condition.append(" del_flag = '1' ");
 		//排序条件
 		String sortCondition = generateSortCondition(sort, direction);
 		//结果查询sql
@@ -384,7 +414,10 @@ public class UserService extends BaseService<User> implements IUserService
 			//7：密码
 			user.setPassword("");
 			//8：手机号
-			user.setPhone(objects[8].toString());
+			if(Util.blank.isNotBlank(objects[8]))
+			{
+				user.setPhone(objects[8].toString());
+			}
 			//9：性别
 			if(Util.blank.isNotBlank(objects[9]))
 			{
@@ -416,7 +449,10 @@ public class UserService extends BaseService<User> implements IUserService
 				user.setUpdateBy(objects[17].toString());
 			}
 			//18：员工号
-			user.setEmployeeNumber(objects[18].toString());
+			if(Util.blank.isNotBlank(objects[18]))
+			{
+				user.setEmployeeNumber(objects[18].toString());
+			}
 			resultList.add(user);
 		}
 		return resultList;
@@ -425,17 +461,15 @@ public class UserService extends BaseService<User> implements IUserService
 	@Override
 	public List<User> findAll()
 	{
-		return userRepository.findByDelFlagAndStatus(Constant.operate.YES, "激活");
+		return userRepository.findByDelFlagAndStatus(Constant.operate.YES, Constant.user.ACCOUNT_STATUS_ENABLE);
 	}
 
 	@Transactional
 	@Override
-	public void removeByIdIn(String userIds)
+	public void removeByIdIn(List<String> userIds)
 	{
-		String[] arr = userIds.split(StrUtil.COMMA);
-		List<String> userIdList = Arrays.asList(arr);
-		userRepository.removeByIdIn(userIdList);
-		for (String userId : arr)
+		userRepository.removeByIdIn(userIds);
+		for (String userId : userIds)
 		{
 			securityResourceInit.removeRoleUser(userId);// 移除redis用户角色数据
 		}
@@ -524,11 +558,9 @@ public class UserService extends BaseService<User> implements IUserService
 	}
 
 	@Override
-	public void resetPassword(String userIds, String password)
+	public void resetPassword(List<String> userIds, String password)
 	{
-		String[] arr = userIds.split(",");
-		List<String> userIdList = Arrays.asList(arr);
-		userRepository.resetPassword(userIdList, password);
+		userRepository.resetPassword(userIds, password);
 	}
 
 	@Override
@@ -694,5 +726,57 @@ public class UserService extends BaseService<User> implements IUserService
 	public List<User> findByUserNameOrPhone(String search)
 	{
 		return this.userRepository.findByUserNameOrPhone(search);
+	}
+
+	@Override
+	public void changePassword(String userId, String password)
+	{
+		userRepository.changePassword(userId, password);
+	}
+
+	@Override
+	public Map<String, String> getSignatureMap(List<String> idList)
+	{
+		Map<String, String> map = new HashMap<>();
+		List<User> userList = userRepository.findByIdInAndDelFlag(idList, Constant.operate.YES);
+		for(User user : userList)
+		{
+			if(Util.blank.isNotBlank(user.getSignSessionId()))
+			{
+				map.put(user.getId(), user.getSignSessionId());
+			}
+		}
+		return map;
+	}
+
+	@Override
+	public List<UserSimpleVo> getUserSimpleVoList(List<String> idList)
+	{
+		List<UserSimpleVo> userSimpleVoList = new ArrayList<>();
+		if(CollectionUtil.isNotEmpty(idList))
+		{
+			List<User> userList = userRepository.findByIdInAndDelFlag(idList, Constant.operate.YES);
+			userSimpleVoList = userList.stream().map(
+					user -> {
+						UserSimpleVo userSimpleVo = new UserSimpleVo();
+						userSimpleVo.setId(user.getId());
+						userSimpleVo.setName(user.getUsername());
+						return userSimpleVo;
+					}
+			).collect(Collectors.toList());
+		}
+		return userSimpleVoList;
+	}
+
+	@Override
+	public void updateSignatureSessionId(String userId, String signSessionId)
+	{
+		userRepository.updateSignatureSessionId(userId, signSessionId);
+	}
+
+	@Override
+	public List<String> findIdsByUserNameLike(String userName)
+	{
+		return this.userRepository.findIdsByUserNameLike(userName);
 	}
 }

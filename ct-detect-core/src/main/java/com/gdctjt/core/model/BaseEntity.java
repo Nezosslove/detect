@@ -1,15 +1,15 @@
 package com.gdctjt.core.model;
 
 import java.io.Serializable;
+import java.io.UnsupportedEncodingException;
+import java.net.URLDecoder;
 import java.util.Date;
 
-import javax.persistence.Column;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.MappedSuperclass;
-import javax.persistence.PrePersist;
-import javax.persistence.PreUpdate;
+import javax.persistence.*;
+import javax.servlet.http.HttpServletRequest;
 
+import com.gdctjt.core.utils.Util;
+import io.swagger.annotations.ApiModelProperty;
 import org.hibernate.annotations.GenericGenerator;
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -32,15 +32,27 @@ public class BaseEntity implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
+	/**
+	 * id生成策略的名称.
+	 */
+	public static final String GENERATOR_NAME = "com.gdctjt.core.model.CustomUUIDGenerator";
+	/**
+	 * id生成策略的方式.
+	 */
+	public static final String GENERATOR_STRATEGY = "custom-uuid";
+
 	@Id
 	@Column(name = "id", nullable = false, length = 36,columnDefinition=("varchar(36) COMMENT '主键id.'"))
-	@GeneratedValue(generator = "system-uuid")
-	@GenericGenerator(name = "system-uuid", strategy = "uuid")
+	@GenericGenerator(name = GENERATOR_STRATEGY, strategy = GENERATOR_NAME)
+	@GeneratedValue(strategy = GenerationType.AUTO, generator = GENERATOR_STRATEGY)
 	protected String id;
 
-	//删除标示
 	@Column(name="delFlag",columnDefinition=("varchar(1) COMMENT '删除标识.'"))
 	protected String delFlag = Constant.operate.YES;
+
+	@Column(name = "createBy", columnDefinition = ("varchar(255) COMMENT '创建人'"))
+	@ApiModelProperty(value="创建人")
+	public String createBy;
 
 	/**
 	 * 创建日期.
@@ -64,6 +76,17 @@ public class BaseEntity implements Serializable {
 	{
 		this.createDate = new Date();
 		this.updateDate = new Date();
+		HttpServletRequest request = Util.request.getRequest();
+		try
+		{
+			if (Util.blank.isNotBlank(request) && Util.blank.isNotBlank(request.getHeader("originalName")))
+			{
+				this.createBy = URLDecoder.decode(request.getHeader("originalName"), "UTF-8");
+			}
+		} catch (UnsupportedEncodingException e)
+		{
+
+		}
 	}
 
 	@PreUpdate

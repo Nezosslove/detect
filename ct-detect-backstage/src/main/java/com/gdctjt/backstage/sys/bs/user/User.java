@@ -1,22 +1,19 @@
 package com.gdctjt.backstage.sys.bs.user;
 
-import java.util.List;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.gdctjt.backstage.core.entity.DetectEntity;
+import com.gdctjt.core.model.ZtreeEntity;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import org.hibernate.validator.constraints.Length;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.persistence.Transient;
 import javax.validation.constraints.NotBlank;
-
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-
-import com.gdctjt.backstage.core.entity.DetectEntity;
-import com.gdctjt.core.model.BaseEntity;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-import org.hibernate.validator.constraints.Length;
 
 /**
  * 用户实体类
@@ -44,7 +41,6 @@ public class User extends DetectEntity implements Cloneable
 	private String loginname;
 
 	@Column(name="password",columnDefinition=("varchar(100) COMMENT '密码.'"))
-	@NotBlank
 	private String password;
 
 	@Column(name="username",columnDefinition=("varchar(255) COMMENT '用户名.'"))
@@ -77,6 +73,14 @@ public class User extends DetectEntity implements Cloneable
 	@Length(max = 255, message = "员工号过长")
 	private String employeeNumber;
 
+	@Column(name="signSessionId", columnDefinition=("varchar(255) COMMENT '签名sessionId.'"))
+	@ApiModelProperty(value = "签名sessionId.")
+	private String signSessionId;
+
+	@ApiModelProperty(value = "电子签名url")
+	@Column(name="signUrl", columnDefinition=("varchar(255) COMMENT '签名Url'"))
+	private String signUrl;
+
 	@ApiModelProperty(value = "部门Ids")
 	@Transient
 	private String deptIds;
@@ -96,6 +100,10 @@ public class User extends DetectEntity implements Cloneable
 	@Transient
 	private boolean isCheck;
 
+	@ApiModelProperty(value = "排序字段")
+	@Transient
+	private Long sortOrder;
+
 	/**
 	 * 是否启用
 	 */
@@ -106,6 +114,19 @@ public class User extends DetectEntity implements Cloneable
 	protected Object clone() throws CloneNotSupportedException
 	{
 		return super.clone();
+	}
+
+	public ZtreeEntity toZtree()
+	{
+		ZtreeEntity ztree = new ZtreeEntity();
+		ztree.setId(getId());
+		ztree.setText(getUsername());
+		ztree.setCode(getUsername());
+		ztree.setIconSkin("ct-icon-user-manage1-dark-orange");
+		ztree.setType("User");
+		ztree.setTelephone(getPhone());
+		ztree.setSortOrder(getSortOrder());
+		return ztree;
 	}
 
 	@Override

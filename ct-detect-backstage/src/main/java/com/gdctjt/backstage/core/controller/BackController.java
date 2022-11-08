@@ -1,21 +1,8 @@
 package com.gdctjt.backstage.core.controller;
 
-import java.lang.reflect.Field;
-import java.lang.reflect.ParameterizedType;
-import java.lang.reflect.Type;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.stream.Collectors;
-
-import javax.persistence.EntityManager;
-import javax.persistence.PersistenceContext;
-
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.collection.CollectionUtil;
+import cn.hutool.core.util.ObjectUtil;
 import com.gdctjt.backstage.core.entity.RevisePosition;
 import com.gdctjt.backstage.core.util.BaseUtils;
 import com.gdctjt.backstage.events.ReviseEvent;
@@ -23,26 +10,35 @@ import com.gdctjt.backstage.reviseconfig.fieldmetadata.FieldMetadata;
 import com.gdctjt.backstage.reviseconfig.fieldmetadata.IFieldMetadataService;
 import com.gdctjt.backstage.reviseconfig.reviserecord.IReviseRecordService;
 import com.gdctjt.backstage.reviseconfig.reviserecord.ReviseRecord;
-import com.gdctjt.core.service.IService;
-import org.hibernate.proxy.HibernateProxy;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.ApplicationEventPublisher;
-import org.springframework.data.domain.Page;
-
 import com.gdctjt.backstage.sys.bs.dictionary.Dictionary;
 import com.gdctjt.backstage.sys.bs.dictionary.IDictionaryService;
+import com.gdctjt.backstage.sys.bs.user.IUserService;
+import com.gdctjt.backstage.sys.bs.user.User;
+import com.gdctjt.backstage.sys.bs.userdept.IUserDeptService;
+import com.gdctjt.backstage.sys.bs.userdept.UserDept;
 import com.gdctjt.core.annotation.Dict;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.controller.BaseController;
 import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.model.ZtreeEntity;
+import com.gdctjt.core.service.IService;
 import com.gdctjt.core.utils.Util;
 import com.gdctjt.redis.util.RedisDictionaryUtil;
 import com.gdctjt.redis.util.RedisUtil;
+import lombok.extern.slf4j.Slf4j;
+import org.hibernate.proxy.HibernateProxy;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.data.domain.Page;
 
-import cn.hutool.core.collection.CollectionUtil;
-import cn.hutool.core.util.ObjectUtil;
+import javax.persistence.EntityManager;
+import javax.persistence.PersistenceContext;
+import java.lang.reflect.Field;
+import java.lang.reflect.ParameterizedType;
+import java.lang.reflect.Type;
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * ct-base模块的基础控制器.
@@ -50,10 +46,9 @@ import cn.hutool.core.util.ObjectUtil;
  * @author chenguang
  * @date 2018-10-16 13:59:38
  */
+@Slf4j
 public abstract class BackController<T> extends BaseController<T>
 {
-	@PersistenceContext
-	private EntityManager entityManager;
 	@Autowired
 	public RedisDictionaryUtil redisDictionaryUtil;
 	@Autowired
@@ -65,8 +60,10 @@ public abstract class BackController<T> extends BaseController<T>
 	@Autowired
 	private IReviseRecordService reviseRecordService;
 	@Autowired
+	private IUserDeptService userDeptService;
+	@Autowired
 	private ApplicationEventPublisher applicationEventPublisher;
-	
+
 	/**
 	 *
 	 * @author yekuncai
@@ -89,7 +86,7 @@ public abstract class BackController<T> extends BaseController<T>
 			}
 		}
 	}
-	
+
 	/**
 	 * 返回新增编辑数据.
 	 * @author liyuci
@@ -102,7 +99,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getAddEditShowMap(entity, false, null, null);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 返回新增编辑数据.
 	 * @author liyuci
@@ -116,7 +113,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getAddEditShowMap(entity, false, fieldNameAndDictValueMap, null);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 返回新增编辑数据.
 	 * @author liyuci
@@ -130,7 +127,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getAddEditShowMap(entity, false, null, extMap);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 返回新增编辑数据.
 	 * @author liyuci
@@ -158,7 +155,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getListMap(list, null, null);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 返回列表数据.
 	 * @author liyuci
@@ -172,13 +169,13 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getAddEditShowMap(list, false, fieldNameAndDictValueMap, null);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 返回列表数据.
 	 * @author liyuci
 	 * @date 2022-03-10 12:48:32
 	 * @param list			（可选）List实体列表，默认为Controller的泛型类.
-	 * @param extMap			
+	 * @param extMap
 	 * @return
 	 */
 	public RestResult<Map<String, Object>> toListExt(List<?> list, Map<String, Object> extMap)
@@ -186,7 +183,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getListMap(list, null, extMap);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 返回列表数据.
 	 * @author liyuci
@@ -201,7 +198,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getListMap(list, fieldNameAndDictValueMap, extMap);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 返回分页数据.
 	 * @author liyuci
@@ -219,7 +216,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return RestPageResult.ok(page);
 	}
-	
+
 	/**
 	 * 返回分页数据.
 	 * @author liyuci
@@ -238,7 +235,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return RestPageResult.ok(page);
 	}
-	
+
 	/**
 	 * 返回分页数据.
 	 * @author liyuci
@@ -257,7 +254,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return RestPageResult.ok(page);
 	}
-	
+
 	/**
 	 * 返回分页数据.
 	 * @author liyuci
@@ -277,7 +274,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return RestPageResult.ok(page);
 	}
-	
+
 	/**
 	 * 返回分页数据.
 	 * @author liyuci
@@ -296,7 +293,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return RestPageResult.ok(page);
 	}
-	
+
 	/**
 	 * 返回分页数据.
 	 * @author liyuci
@@ -316,7 +313,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return RestPageResult.ok(page);
 	}
-	
+
 	/**
 	 * 返回分页数据.
 	 * @author liyuci
@@ -337,7 +334,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return RestPageResult.ok(page);
 	}
-	
+
 	/**
 	 * 返回查看数据.
 	 * @author liyuci
@@ -350,7 +347,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getAddEditShowMap(entity, true, null, null);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 返回查看数据.
 	 * @author liyuci
@@ -364,7 +361,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getAddEditShowMap(entity, true, fieldNameAndDictValueMap, null);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 返回查看数据.
 	 * @author liyuci
@@ -378,7 +375,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getAddEditShowMap(entity, true, null, extMap);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 返回查看数据.
 	 * @author liyuci
@@ -393,7 +390,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getAddEditShowMap(entity, true, fieldNameAndDictValueMap, extMap);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 操作成功.
 	 * @author liyuci
@@ -404,7 +401,7 @@ public abstract class BackController<T> extends BaseController<T>
 	{
 		return RestResult.ok();
 	}
-	
+
 	/**
 	 * 操作成功.
 	 * @author liyuci
@@ -420,7 +417,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return RestResult.ok(msg);
 	}
-	
+
 	/**
 	 * 操作失败.
 	 * @author liyuci
@@ -431,7 +428,7 @@ public abstract class BackController<T> extends BaseController<T>
 	{
 		return RestResult.failure();
 	}
-	
+
 	/**
 	 * 操作失败.
 	 * @author liyuci
@@ -447,7 +444,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return RestResult.failure(msg);
 	}
-	
+
 	/**
 	 * 操作成功/失败.
 	 * @author liyuci
@@ -463,7 +460,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return toOpFailure();
 	}
-	
+
 	/**
 	 * 操作成功/失败.
 	 * @author liyuci
@@ -480,7 +477,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return toOpFailure(msg);
 	}
-	
+
 	/**
 	 * 操作返回数据.
 	 * @author liyuci
@@ -493,7 +490,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getOpMap(entity, false, null, null);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 操作返回数据.
 	 * @author liyuci
@@ -507,7 +504,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getOpMap(entity, false, fieldNameAndDictValueMap, null);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 操作返回数据.
 	 * @author liyuci
@@ -520,7 +517,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getOpMap(entity, true, null, null);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 操作返回数据.
 	 * @author liyuci
@@ -534,7 +531,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getOpMap(entity, false, null, extMap);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 操作返回数据.
 	 * @author liyuci
@@ -549,7 +546,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getOpMap(entity, false, fieldNameAndDictValueMap, extMap);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 操作返回数据.
 	 * @author liyuci
@@ -563,7 +560,7 @@ public abstract class BackController<T> extends BaseController<T>
 		Map<String, Object> map = getOpMap(entity, true, null, extMap);
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 操作返回数据.
 	 * @author liyuci
@@ -580,7 +577,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 操作返回数据.
 	 * @author liyuci
@@ -603,7 +600,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return RestResult.ok(map);
 	}
-	
+
 	/**
 	 * 返回树形信息.
 	 * @author liyuci
@@ -664,7 +661,7 @@ public abstract class BackController<T> extends BaseController<T>
 
 	/**
 	 * 增改查操作对应的数据字典和扩展信息封装成Map.
-	 * 
+	 *
 	 * @author liyuci
 	 * @date 2022-03-03 13:43:12
 	 * @param entity
@@ -715,7 +712,7 @@ public abstract class BackController<T> extends BaseController<T>
 		}
 		return map;
 	}
-	
+
 	/**
 	 * 获取类或者代理类的Class
 	 * @author leiyunhong
@@ -746,7 +743,7 @@ public abstract class BackController<T> extends BaseController<T>
 
 	/**
 	 * 其它操作对应的数据字典和扩展信息封装成Map.
-	 * 
+	 *
 	 * @author liyuci
 	 * @date 2022-03-04 08:48:32
 	 * @param entity
@@ -813,7 +810,7 @@ public abstract class BackController<T> extends BaseController<T>
 
 	/**
 	 * 获取相关的扩展数据信息.
-	 * 
+	 *
 	 * @author liyuci
 	 * @date 2022-03-02 16:33:29
 	 * @param page
@@ -845,7 +842,7 @@ public abstract class BackController<T> extends BaseController<T>
 
 	/**
 	 * 获取数据对应的泛型信息.
-	 * 
+	 *
 	 * @author liyuci
 	 * @date 2022-03-02 14:26:29
 	 * @param page
@@ -879,7 +876,7 @@ public abstract class BackController<T> extends BaseController<T>
 
 	/**
 	 * 获取相关的数据字典信息.
-	 * 
+	 *
 	 * @author liyuci
 	 * @date 2022-03-02 14:40:58
 	 * @param entityClass
@@ -906,7 +903,7 @@ public abstract class BackController<T> extends BaseController<T>
 
 	/**
 	 * 获取字段名称与数据字典列表的对应信息.
-	 * 
+	 *
 	 * @author liyuci
 	 * @date 2022-03-02 15:01:50
 	 * @param fieldNameAndDictValueMap
@@ -946,7 +943,7 @@ public abstract class BackController<T> extends BaseController<T>
 
 	/**
 	 * 获取所有的相关的数据字典信息.
-	 * 
+	 *
 	 * @author liyuci
 	 * @date 2022-03-03 08:17:13
 	 * @param valueSet
@@ -986,6 +983,32 @@ public abstract class BackController<T> extends BaseController<T>
 		return map;
 	}
 
+	protected void setParentIds(Object entity)
+	{
+		String parentIds = "";
+		Class<T> clazz = (Class<T>) ((ParameterizedType) getClass().getGenericSuperclass()).getActualTypeArguments()[0];
+		if (Util.reflect.isExistField(clazz, Constant.entity.FIELD_PARENTIDS))
+		{
+			try
+			{
+				String parentId = Util.reflect.getString(entity, Constant.entity.FIELD_PARENTID);
+				parentIds = service.getParentIds(parentId);
+				if(Util.blank.isNotBlank(parentIds))
+				{
+					parentIds += "," + parentId;
+				}
+				else
+				{
+					parentIds = parentId;
+				}
+				Util.reflect.setProperty(entity, Constant.entity.FIELD_PARENTIDS, parentIds);
+			} catch (Exception e)
+			{
+				log.error(e.getMessage());
+			}
+		}
+	}
+
 // ---------------------痕迹处理Start-----------------------
 	/**
 	 * 获取带默认值的实体信息.
@@ -1000,14 +1023,13 @@ public abstract class BackController<T> extends BaseController<T>
 		Class<?> clazz = getEntityClass(null, null, false);
 		if(BaseUtils.blank.isNotBlank(clazz))
 		{
-			// 获取有默认值的元数据信息
-			Map<String, String> fieldNameAndDefaultValueMap = getMetadataFieldNameAndDefaultValueMap(clazz.getSimpleName());
-			if(BaseUtils.blank.isNotBlank(fieldNameAndDefaultValueMap))
+			try
 			{
-				try
+				// 实例化对象信息
+				obj = clazz.newInstance();
+				Map<String, String> fieldNameAndDefaultValueMap = getMetadataFieldNameAndDefaultValueMap(clazz.getSimpleName());
+				if(BaseUtils.blank.isNotBlank(fieldNameAndDefaultValueMap))
 				{
-					// 实例化对象信息
-					obj = clazz.newInstance();
 					// 通过反射设置对象字段的默认值信息
 					for(Map.Entry<String, String> map : fieldNameAndDefaultValueMap.entrySet())
 					{
@@ -1018,10 +1040,10 @@ public abstract class BackController<T> extends BaseController<T>
 						}
 					}
 				}
-				catch(Exception e)
-				{
-					e.printStackTrace();
-				}
+			}
+			catch(Exception e)
+			{
+				e.printStackTrace();
 			}
 		}
 		return (T)obj;
@@ -1239,5 +1261,14 @@ public abstract class BackController<T> extends BaseController<T>
 
 	// ---------------------痕迹处理End-----------------------
 
-
+	/**
+	 * 获取单位ids
+	 * @author zhangke
+	 * @date 2022/5/6 16:07
+	 */
+	public List<String> getDeptIds()
+	{
+		String userId = getUserId();
+		return userDeptService.findByUserId(userId).stream().map(UserDept::getDeptId).collect(Collectors.toList());
+	}
 }

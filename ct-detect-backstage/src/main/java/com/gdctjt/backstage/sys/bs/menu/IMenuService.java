@@ -33,6 +33,14 @@ public interface IMenuService extends IBackService<Menu>
 	RestResult<?> getRoute(String code, List<String> roleIds);
 
 	/**
+	 * 获取一层路由
+	 * @author chenguang </p>
+	 * @date 2020年11月26日下午2:55:05</p>
+	 * @return</p>
+	 */
+	RestResult<?> getOneRoute(String code,List<String> roleIds);
+
+	/**
 	 * 查询所有有效菜单
 	 * @author chenguang </p>
 	 * @date 2019-10-03 18:25:46 </p>
