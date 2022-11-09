@@ -55,7 +55,7 @@ public class BackStageApplication
 	@Bean
 	MeterRegistryCustomizer<MeterRegistry> metricesCommonTags()
 	{
-		return registry -> registry.config().commonTags("application", "ct-template-backstage");
+		return registry -> registry.config().commonTags("application", "ct-detect-backstage");
 	}
 
 }
