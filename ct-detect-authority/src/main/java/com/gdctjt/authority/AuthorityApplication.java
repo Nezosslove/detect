@@ -54,7 +54,7 @@ public class AuthorityApplication
 	@Bean
 	MeterRegistryCustomizer<MeterRegistry> metricesCommonTags()
 	{
-		return registry -> registry.config().commonTags("application", "supervision-authority");
+		return registry -> registry.config().commonTags("application", "ct-detect-authority");
 	}
 
 	/**
