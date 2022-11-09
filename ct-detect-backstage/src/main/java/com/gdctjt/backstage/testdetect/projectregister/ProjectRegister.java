@@ -58,7 +58,7 @@ public class ProjectRegister extends BackEntity
 
 	@ApiModelProperty(value = "所属机构名称")
 	@Transient
-	@SearchField(mappingField = "id", tableName = "ProjectRegisterDept", searchField = "deptName", resultField = "ProjectRegisterId")
+	@SearchField(mappingField = "id", tableName = "ProjectRegisterDept", searchField = "deptName", resultField = "projectId")
 	private String deptNames;
 
 	@ApiModelProperty(value = "任务列表")
