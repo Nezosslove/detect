@@ -3,7 +3,9 @@ package com.gdctjt.upload;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ThreadPoolExecutor;
 
+import io.micrometer.core.instrument.MeterRegistry;
 import org.springframework.boot.SpringApplication;
+import org.springframework.boot.actuate.autoconfigure.metrics.MeterRegistryCustomizer;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.openfeign.EnableFeignClients;
 import org.springframework.context.annotation.Bean;
@@ -36,5 +38,11 @@ public class UploadApplication
 		executor.setRejectedExecutionHandler(new ThreadPoolExecutor.CallerRunsPolicy()); // 采用CallerRunsPolicy策略,当线程池没有处理能力的时候,该策略会直接在execute方法的调用线程中运行被拒绝的任务;如果执行程序已关闭,则会丢弃该任务
 		executor.initialize();
 		return executor;
+	}
+
+	@Bean
+	MeterRegistryCustomizer<MeterRegistry> metricesCommonTags()
+	{
+		return registry -> registry.config().commonTags("application", "ct-detect-upload");
 	}
 }

@@ -61,7 +61,7 @@ public class GatewayApplication
 	@Bean
 	MeterRegistryCustomizer<MeterRegistry> metricesCommonTags()
 	{
-		return registry -> registry.config().commonTags("application", "ct-oa-gateway");
+		return registry -> registry.config().commonTags("application", "ct-detect-gateway");
 	}
 
 }

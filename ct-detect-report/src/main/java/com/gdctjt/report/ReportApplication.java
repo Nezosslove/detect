@@ -26,7 +26,7 @@ public class ReportApplication
 	@Bean
 	MeterRegistryCustomizer<MeterRegistry> metricesCommonTags()
 	{
-		return registry -> registry.config().commonTags("application", "ct-measure-report");
+		return registry -> registry.config().commonTags("application", "ct-detect-report");
 	}
 	
 	@SuppressWarnings({"rawtypes", "unchecked"})
