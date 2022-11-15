@@ -106,8 +106,8 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 		User user = this.userService.getOne(getUserId());
 		if(Util.blank.isNotBlank(soilLimitMoistureList))
 		{
-			SoilLimitMoisture entity = soilLimitMoistureList.get(0);
-			int num = entity.getTotalPage()+1;
+//			SoilLimitMoisture entity = soilLimitMoistureList.get(0);
+			int num = soilLimitMoistureList.size();
 			soilLimitMoisture.setTotalPage(num);
 			soilLimitMoisture.setPageNo(num);
 			for(SoilLimitMoisture bean:soilLimitMoistureList)

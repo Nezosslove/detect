@@ -104,8 +104,8 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 		User user = this.userService.getOne(getUserId());
 		if(Util.blank.isNotBlank(bridgeTechnicalConditionScheduleList))
 		{
-			BridgeTechnicalConditionSchedule entity = bridgeTechnicalConditionScheduleList.get(0);
-			int num = entity.getTotalPage()+1;
+//			BridgeTechnicalConditionSchedule entity = bridgeTechnicalConditionScheduleList.get(0);
+			int num =bridgeTechnicalConditionScheduleList.size();
 			bridgeTechnicalConditionSchedule.setTotalPage(num);
 			bridgeTechnicalConditionSchedule.setPageNo(num);
 			for(BridgeTechnicalConditionSchedule bean:bridgeTechnicalConditionScheduleList)

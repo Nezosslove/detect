@@ -101,8 +101,8 @@ public class CulvertTechnicalStatusImgController extends BackController<CulvertT
 		User user = this.userService.getOne(getUserId());
 		if(Util.blank.isNotBlank(culvertTechnicalStatusImgList))
 		{
-			CulvertTechnicalStatusImg entity = culvertTechnicalStatusImgList.get(0);
-			int num = entity.getTotalPage()+1;
+//			CulvertTechnicalStatusImg entity = culvertTechnicalStatusImgList.get(0);
+			int num = culvertTechnicalStatusImgList.size();
 			culvertTechnicalStatusImg.setTotalPage(num);
 			culvertTechnicalStatusImg.setPageNo(num);
 			for(CulvertTechnicalStatusImg bean:culvertTechnicalStatusImgList)

@@ -103,8 +103,7 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
         User user = this.userService.getOne(getUserId());
         if(Util.blank.isNotBlank(bridgeTechnicalStatusList))
         {
-            BridgeTechnicalStatus entity = bridgeTechnicalStatusList.get(0);
-            int num = entity.getTotalPage()+1;
+            int num = bridgeTechnicalStatusList.size();
             bridgeTechnicalStatus.setTotalPage(num);
             bridgeTechnicalStatus.setPageNo(num);
             for(BridgeTechnicalStatus bean:bridgeTechnicalStatusList)

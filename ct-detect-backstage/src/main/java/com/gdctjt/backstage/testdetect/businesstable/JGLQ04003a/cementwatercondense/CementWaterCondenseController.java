@@ -103,8 +103,8 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 		User user = this.userService.getOne(getUserId());
 		if(Util.blank.isNotBlank(cementWaterCondenseList))
 		{
-			CementWaterCondense entity = cementWaterCondenseList.get(0);
-			int num = entity.getTotalPage()+1;
+//			CementWaterCondense entity = cementWaterCondenseList.get(0);
+			int num = cementWaterCondenseList.size();
 			cementWaterCondense.setTotalPage(num);
 			cementWaterCondense.setPageNo(num);
 			for(CementWaterCondense bean:cementWaterCondenseList)

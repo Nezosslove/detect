@@ -104,7 +104,7 @@ public class CulvertTechnicalStatusController extends BackController<CulvertTech
 		if(Util.blank.isNotBlank(culvertTechnicalStatusList))
 		{
 			CulvertTechnicalStatus entity = culvertTechnicalStatusList.get(0);
-			int num = entity.getTotalPage()+1;
+			int num = culvertTechnicalStatusList.size();
 			culvertTechnicalStatus.setTotalPage(num);
 			culvertTechnicalStatus.setPageNo(num);
 			for(CulvertTechnicalStatus bean:culvertTechnicalStatusList)

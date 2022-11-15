@@ -105,8 +105,7 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 		User user = this.userService.getOne(getUserId());
 		if(Util.blank.isNotBlank(bridgeTechnicalConditionList))
 		{
-			BridgeTechnicalCondition entity = bridgeTechnicalConditionList.get(0);
-			int num = entity.getTotalPage()+1;
+			int num = bridgeTechnicalConditionList.size();
 			bridgeTechnicalCondition.setTotalPage(num);
 			bridgeTechnicalCondition.setPageNo(num);
 			for(BridgeTechnicalCondition bean:bridgeTechnicalConditionList)
