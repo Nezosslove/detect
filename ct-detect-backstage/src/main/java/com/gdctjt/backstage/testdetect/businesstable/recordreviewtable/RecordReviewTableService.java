@@ -118,10 +118,6 @@ public class RecordReviewTableService extends BackService<RecordReviewTable> imp
             RecordReviewTable recordReviewTable = recordReviewTableList.get(0);
             List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
             List<Object> objList = this.findByClassNameAndRecordReviewIdIn(recordReviewTable.getType(),objIdList);
-            if(Util.blank.isNotBlank(objList))
-            {
-                this.updateByClassNameAndRecordReviewId(recordReviewTable.getType(),objIdList,String.valueOf(objList.size()));
-            }
             return objList;
         }
         return null;
@@ -133,4 +129,5 @@ public class RecordReviewTableService extends BackService<RecordReviewTable> imp
         //作废中间表
         recordReviewTableRepository.updateStatusById(id, status, Constant.operate.YES);
     }
+
 }

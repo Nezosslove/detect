@@ -88,7 +88,15 @@ public class RecordReviewController extends BackController<RecordReview>
 			List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdAndStatus(bean.getId(),"正常");
 			if(Util.blank.isNotBlank(recordReviewTableList))
 			{
-				bean.setPageNum("共"+recordReviewTableList.size()+"页");
+				List<Object> objectList = this.recordReviewTableService.findObjList(bean.getId(),"正常");
+				if(Util.blank.isNotBlank(objectList))
+				{
+					bean.setPageNum("共"+objectList.size()+"页");
+				}
+				else
+				{
+					bean.setPageNum("共1页");
+				}
 			}
 			if(Util.blank.isNotBlank(recordReviewTableListAll))
 			{
