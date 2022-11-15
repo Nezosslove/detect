@@ -179,9 +179,9 @@ public class TunnelTechnicalStatusController extends BackController<TunnelTechni
     public RestResult cancel(@NotBlank @RequestParam(value = "id") String id)
     {
         RecordReviewTable recordReviewTable = recordReviewTableRepository.findByObjId(id);
-        if(Util.blank.isNotBlank(recordReviewTable))
+        if(Util.blank.isBlank(recordReviewTable))
         {
-            return RestResult.failure("该表未进行编辑过，不会保存到服务器，仅作删除处理。");
+            return RestResult.ok("该表未进行编辑过，不会保存到服务器，仅作删除处理。");
         }
         //设置状态为已作废
         recordReviewTableService.updateStatus(id, DetectConstant.RECORD_REVIEW_STATUS_CANCEL);

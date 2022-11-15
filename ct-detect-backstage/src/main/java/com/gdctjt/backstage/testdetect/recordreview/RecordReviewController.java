@@ -129,7 +129,7 @@ public class RecordReviewController extends BackController<RecordReview>
 	public RestResult save(@Validated @RequestBody RecordReview recordReview)
 	{
 		//设置记录时间
-		recordReview.setRecordDate(DateUtil.date());
+//		recordReview.setRecordDate(DateUtil.date());
 		if(Util.blank.isBlank(recordReview.getCreateUserId()))
 		{
 			recordReview.setCreateUserId(getUserId());
