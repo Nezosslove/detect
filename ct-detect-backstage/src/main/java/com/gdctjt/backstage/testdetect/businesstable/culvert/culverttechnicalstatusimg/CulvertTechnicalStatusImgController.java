@@ -124,7 +124,7 @@ public class CulvertTechnicalStatusImgController extends BackController<CulvertT
 		}
 		this.culvertTechnicalStatusImgService.saveOrUpdate(culvertTechnicalStatusImg);
 		//保存中间表数据
-		recordReviewTableService.save(culvertTechnicalStatusImg.getRecordReviewId(), culvertTechnicalStatusImg.getId(), CulvertTechnicalStatusImg.class.getSimpleName());
+		recordReviewTableService.save(recordReviewId, culvertTechnicalStatusImg.getId(), CulvertTechnicalStatusImg.class.getSimpleName());
 		return toAddEditExt(culvertTechnicalStatusImg, extMap);
 	}
 

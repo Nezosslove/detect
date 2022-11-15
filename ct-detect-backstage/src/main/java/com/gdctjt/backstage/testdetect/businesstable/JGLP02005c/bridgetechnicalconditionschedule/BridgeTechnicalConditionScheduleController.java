@@ -128,7 +128,7 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 		}
 		this.bridgeTechnicalConditionScheduleService.saveOrUpdate(bridgeTechnicalConditionSchedule);
 		//保存中间表数据
-		recordReviewTableService.save(bridgeTechnicalConditionSchedule.getRecordReviewId(), bridgeTechnicalConditionSchedule.getId(), BridgeTechnicalConditionSchedule.class.getSimpleName());
+		recordReviewTableService.save(recordReviewId, bridgeTechnicalConditionSchedule.getId(), BridgeTechnicalConditionSchedule.class.getSimpleName());
 		return toAddEditExt(bridgeTechnicalConditionSchedule, extMap);
 	}
 

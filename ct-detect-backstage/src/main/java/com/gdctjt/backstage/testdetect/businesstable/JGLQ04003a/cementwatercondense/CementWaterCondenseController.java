@@ -126,7 +126,7 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 		}
 		this.cementWaterCondenseService.saveOrUpdate(cementWaterCondense);
 		//保存中间表数据
-		recordReviewTableService.save(cementWaterCondense.getRecordReviewId(), cementWaterCondense.getId(), CementWaterCondense.class.getSimpleName());
+		recordReviewTableService.save(recordReviewId, cementWaterCondense.getId(), CementWaterCondense.class.getSimpleName());
 		return toAddEditExt(cementWaterCondense, extMap);
 	}
 

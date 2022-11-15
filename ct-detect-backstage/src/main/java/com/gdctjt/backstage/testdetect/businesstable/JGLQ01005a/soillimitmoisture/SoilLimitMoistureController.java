@@ -129,7 +129,7 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 		}
 		this.soilLimitMoistureService.saveOrUpdate(soilLimitMoisture);
 		//保存中间表数据
-		recordReviewTableService.save(soilLimitMoisture.getRecordReviewId(), soilLimitMoisture.getId(), SoilLimitMoisture.class.getSimpleName());
+		recordReviewTableService.save(recordReviewId, soilLimitMoisture.getId(), SoilLimitMoisture.class.getSimpleName());
 		return toAddEditExt(soilLimitMoisture, extMap);
 	}
 

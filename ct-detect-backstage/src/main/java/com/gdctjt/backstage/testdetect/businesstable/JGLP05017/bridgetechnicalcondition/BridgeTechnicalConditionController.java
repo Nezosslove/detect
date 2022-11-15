@@ -128,7 +128,7 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 		}
 		this.bridgeTechnicalConditionService.saveOrUpdate(bridgeTechnicalCondition);
 		//保存中间表数据
-		recordReviewTableService.save(bridgeTechnicalCondition.getRecordReviewId(), bridgeTechnicalCondition.getId(), BridgeTechnicalCondition.class.getSimpleName());
+		recordReviewTableService.save(recordReviewId, bridgeTechnicalCondition.getId(), BridgeTechnicalCondition.class.getSimpleName());
 		return toAddEditExt(bridgeTechnicalCondition, extMap);
 	}
 
