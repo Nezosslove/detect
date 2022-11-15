@@ -8,8 +8,8 @@ spec:
   type: ClusterIP
   ports:
   - protocol: TCP
-    port: 39030
-    targetPort: 39030
+    port: 38030
+    targetPort: 38030
     #nodePort: 30812
   selector:
     app: ct-detect-report
@@ -31,7 +31,7 @@ spec:
         app: ct-detect-report
       annotations:
         prometheus.io/path: '/actuator/prometheus'
-        prometheus.io/port: '39030'
+        prometheus.io/port: '38030'
         prometheus.io/scrape: 'true'
     spec:
       containers:
@@ -39,7 +39,7 @@ spec:
         image: server_ip:5000/ct-detect/ct-detect-report:IMAGE_TAG
         imagePullPolicy: IfNotPresent
         ports:
-        - containerPort: 39030
+        - containerPort: 38030
         resources:
           limits:
             cpu: 2
