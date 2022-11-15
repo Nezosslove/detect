@@ -103,8 +103,8 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 		User user = this.userService.getOne(getUserId());
 		if(Util.blank.isNotBlank(cementWaterCondenseList))
 		{
-//			CementWaterCondense entity = cementWaterCondenseList.get(0);
-			int num = cementWaterCondenseList.size();
+			CementWaterCondense entity = cementWaterCondenseList.get(0);
+			int num = entity.getTotalPage()+1;
 			cementWaterCondense.setTotalPage(num);
 			cementWaterCondense.setPageNo(num);
 			for(CementWaterCondense bean:cementWaterCondenseList)
@@ -125,6 +125,8 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 			cementWaterCondense.setPageNo(1);
 		}
 		this.cementWaterCondenseService.saveOrUpdate(cementWaterCondense);
+		//保存中间表数据
+		recordReviewTableService.save(cementWaterCondense.getRecordReviewId(), cementWaterCondense.getId(), CementWaterCondense.class.getSimpleName());
 		return toAddEditExt(cementWaterCondense, extMap);
 	}
 
@@ -190,4 +192,25 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 		cementWaterCondenseService.updatePageNum(id);
 		return toOpSuccess();
 	}
+
+//	@GetMapping(value = "updateOrder")
+//	@ApiOperation(value = "编辑")
+//	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
+//	public RestResult updateOrder(@NotBlank @RequestParam("recordReviewId") String recordReviewId)
+//	{
+//		//修改第几页共几页
+//		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdAndStatus(recordReviewId,"正常");
+//		List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
+//		List<CementWaterCondense> cementWaterCondenseList = this.cementWaterCondenseService.findByIdIn(objIdList);
+//		if(Util.blank.isNotBlank(cementWaterCondenseList))
+//		{
+//			int num = cementWaterCondenseList.size();
+//			for(CementWaterCondense bean:cementWaterCondenseList)
+//			{
+//				bean.setTotalPage(num);
+//				this.cementWaterCondenseService.saveOrUpdate(bean);
+//			}
+//		}
+//		return RestResult.ok();
+//	}
 }

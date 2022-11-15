@@ -103,7 +103,8 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
         User user = this.userService.getOne(getUserId());
         if(Util.blank.isNotBlank(bridgeTechnicalStatusList))
         {
-            int num = bridgeTechnicalStatusList.size();
+            BridgeTechnicalStatus entity = bridgeTechnicalStatusList.get(0);
+            int num = entity.getTotalPage()+1;
             bridgeTechnicalStatus.setTotalPage(num);
             bridgeTechnicalStatus.setPageNo(num);
             for(BridgeTechnicalStatus bean:bridgeTechnicalStatusList)
@@ -124,6 +125,8 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
             bridgeTechnicalStatus.setPageNo(1);
         }
         this.bridgeTechnicalStatusService.saveOrUpdate(bridgeTechnicalStatus);
+        //保存中间表数据
+        recordReviewTableService.save(bridgeTechnicalStatus.getRecordReviewId(), bridgeTechnicalStatus.getId(), BridgeTechnicalStatus.class.getSimpleName());
         return toAddEditExt(bridgeTechnicalStatus, extMap);
     }
 

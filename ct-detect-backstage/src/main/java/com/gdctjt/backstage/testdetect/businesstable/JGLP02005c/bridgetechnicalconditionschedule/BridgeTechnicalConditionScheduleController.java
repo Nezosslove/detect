@@ -104,8 +104,8 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 		User user = this.userService.getOne(getUserId());
 		if(Util.blank.isNotBlank(bridgeTechnicalConditionScheduleList))
 		{
-//			BridgeTechnicalConditionSchedule entity = bridgeTechnicalConditionScheduleList.get(0);
-			int num =bridgeTechnicalConditionScheduleList.size();
+			BridgeTechnicalConditionSchedule entity = bridgeTechnicalConditionScheduleList.get(0);
+			int num = entity.getTotalPage()+1;
 			bridgeTechnicalConditionSchedule.setTotalPage(num);
 			bridgeTechnicalConditionSchedule.setPageNo(num);
 			for(BridgeTechnicalConditionSchedule bean:bridgeTechnicalConditionScheduleList)
@@ -127,6 +127,8 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 			bridgeTechnicalConditionSchedule.setPageNo(1);
 		}
 		this.bridgeTechnicalConditionScheduleService.saveOrUpdate(bridgeTechnicalConditionSchedule);
+		//保存中间表数据
+		recordReviewTableService.save(bridgeTechnicalConditionSchedule.getRecordReviewId(), bridgeTechnicalConditionSchedule.getId(), BridgeTechnicalConditionSchedule.class.getSimpleName());
 		return toAddEditExt(bridgeTechnicalConditionSchedule, extMap);
 	}
 

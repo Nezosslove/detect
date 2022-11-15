@@ -106,8 +106,8 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 		User user = this.userService.getOne(getUserId());
 		if(Util.blank.isNotBlank(soilLimitMoistureList))
 		{
-//			SoilLimitMoisture entity = soilLimitMoistureList.get(0);
-			int num = soilLimitMoistureList.size();
+			SoilLimitMoisture entity = soilLimitMoistureList.get(0);
+			int num = entity.getTotalPage()+1;
 			soilLimitMoisture.setTotalPage(num);
 			soilLimitMoisture.setPageNo(num);
 			for(SoilLimitMoisture bean:soilLimitMoistureList)
@@ -128,6 +128,8 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 			soilLimitMoisture.setPageNo(1);
 		}
 		this.soilLimitMoistureService.saveOrUpdate(soilLimitMoisture);
+		//保存中间表数据
+		recordReviewTableService.save(soilLimitMoisture.getRecordReviewId(), soilLimitMoisture.getId(), SoilLimitMoisture.class.getSimpleName());
 		return toAddEditExt(soilLimitMoisture, extMap);
 	}
 

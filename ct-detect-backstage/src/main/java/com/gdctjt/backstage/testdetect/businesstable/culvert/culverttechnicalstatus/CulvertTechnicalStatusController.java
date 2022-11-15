@@ -104,7 +104,7 @@ public class CulvertTechnicalStatusController extends BackController<CulvertTech
 		if(Util.blank.isNotBlank(culvertTechnicalStatusList))
 		{
 			CulvertTechnicalStatus entity = culvertTechnicalStatusList.get(0);
-			int num = culvertTechnicalStatusList.size();
+			int num = entity.getTotalPage()+1;
 			culvertTechnicalStatus.setTotalPage(num);
 			culvertTechnicalStatus.setPageNo(num);
 			for(CulvertTechnicalStatus bean:culvertTechnicalStatusList)
@@ -125,6 +125,8 @@ public class CulvertTechnicalStatusController extends BackController<CulvertTech
 			culvertTechnicalStatus.setPageNo(1);
 		}
 		this.culvertTechnicalStatusService.saveOrUpdate(culvertTechnicalStatus);
+		//保存中间表数据
+		recordReviewTableService.save(culvertTechnicalStatus.getRecordReviewId(), culvertTechnicalStatus.getId(), CulvertTechnicalStatus.class.getSimpleName());
 		return toAddEditExt(culvertTechnicalStatus, extMap);
 	}
 

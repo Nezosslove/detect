@@ -101,8 +101,8 @@ public class CulvertTechnicalStatusImgController extends BackController<CulvertT
 		User user = this.userService.getOne(getUserId());
 		if(Util.blank.isNotBlank(culvertTechnicalStatusImgList))
 		{
-//			CulvertTechnicalStatusImg entity = culvertTechnicalStatusImgList.get(0);
-			int num = culvertTechnicalStatusImgList.size();
+			CulvertTechnicalStatusImg entity = culvertTechnicalStatusImgList.get(0);
+			int num = entity.getTotalPage()+1;
 			culvertTechnicalStatusImg.setTotalPage(num);
 			culvertTechnicalStatusImg.setPageNo(num);
 			for(CulvertTechnicalStatusImg bean:culvertTechnicalStatusImgList)
@@ -123,6 +123,8 @@ public class CulvertTechnicalStatusImgController extends BackController<CulvertT
 			culvertTechnicalStatusImg.setPageNo(1);
 		}
 		this.culvertTechnicalStatusImgService.saveOrUpdate(culvertTechnicalStatusImg);
+		//保存中间表数据
+		recordReviewTableService.save(culvertTechnicalStatusImg.getRecordReviewId(), culvertTechnicalStatusImg.getId(), CulvertTechnicalStatusImg.class.getSimpleName());
 		return toAddEditExt(culvertTechnicalStatusImg, extMap);
 	}
 
