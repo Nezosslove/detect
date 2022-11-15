@@ -84,6 +84,8 @@ public class CulvertTechnicalStatusImgController extends BackController<CulvertT
 			culvertTechnicalStatusImg.setRecordCode(recordReview.getRecordCode());
 			culvertTechnicalStatusImg.setDetectUserIds(recordReview.getUserIds());
 			culvertTechnicalStatusImg.setDetectUserNames(recordReview.getUserNames());
+			culvertTechnicalStatusImg.setRecordReviewId(recordReviewId);
+			culvertTechnicalStatusImg.setRecordDate(recordReview.getRecordDate());
 		}
 		Map<String, Object> extMap = new HashMap<>();
 		RecordUserVO recordUserVO = recordService.getDefaultData();

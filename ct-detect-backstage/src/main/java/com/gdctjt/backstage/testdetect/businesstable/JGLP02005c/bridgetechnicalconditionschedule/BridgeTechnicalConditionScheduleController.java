@@ -87,6 +87,8 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 		{
 			bridgeTechnicalConditionSchedule.setDetectUserIds(recordReview.getUserIds());
 			bridgeTechnicalConditionSchedule.setDetectUserNames(recordReview.getUserNames());
+			bridgeTechnicalConditionSchedule.setRecordReviewId(recordReviewId);
+			bridgeTechnicalConditionSchedule.setRecordDate(recordReview.getRecordDate());
 		}
 		RecordUserVO recordUserVO = recordService.getDefaultData();
 		ReviewUserVO reviewUserVO = reviewService.getDefaultData();

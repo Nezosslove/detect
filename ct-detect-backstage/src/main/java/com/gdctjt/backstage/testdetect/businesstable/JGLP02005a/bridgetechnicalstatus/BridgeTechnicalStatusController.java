@@ -86,6 +86,8 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
             bridgeTechnicalStatus.setRecordCode(recordReview.getRecordCode());
             bridgeTechnicalStatus.setDetectUserIds(recordReview.getUserIds());
             bridgeTechnicalStatus.setDetectUserNames(recordReview.getUserNames());
+            bridgeTechnicalStatus.setRecordReviewId(recordReviewId);
+            bridgeTechnicalStatus.setRecordDate(recordReview.getRecordDate());
         }
         Map<String, Object> extMap = new HashMap<>();
         RecordUserVO recordUserVO = recordService.getDefaultData();

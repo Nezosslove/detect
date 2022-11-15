@@ -86,6 +86,8 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 			cementWaterCondense.setProjectName(recordReview.getProjectName());
 			cementWaterCondense.setDetectUserIds(recordReview.getUserIds());
 			cementWaterCondense.setDetectUserNames(recordReview.getUserNames());
+			cementWaterCondense.setRecordReviewId(recordReviewId);
+			cementWaterCondense.setRecordDate(recordReview.getRecordDate());
 		}
 		Map<String, Object> extMap = new HashMap<>();
 		RecordUserVO recordUserVO = recordService.getDefaultData();
@@ -193,24 +195,4 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 		return toOpSuccess();
 	}
 
-//	@GetMapping(value = "updateOrder")
-//	@ApiOperation(value = "编辑")
-//	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
-//	public RestResult updateOrder(@NotBlank @RequestParam("recordReviewId") String recordReviewId)
-//	{
-//		//修改第几页共几页
-//		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdAndStatus(recordReviewId,"正常");
-//		List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
-//		List<CementWaterCondense> cementWaterCondenseList = this.cementWaterCondenseService.findByIdIn(objIdList);
-//		if(Util.blank.isNotBlank(cementWaterCondenseList))
-//		{
-//			int num = cementWaterCondenseList.size();
-//			for(CementWaterCondense bean:cementWaterCondenseList)
-//			{
-//				bean.setTotalPage(num);
-//				this.cementWaterCondenseService.saveOrUpdate(bean);
-//			}
-//		}
-//		return RestResult.ok();
-//	}
 }

@@ -89,6 +89,8 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 			soilLimitMoisture.setProjectName(recordReview.getProjectName());
 			soilLimitMoisture.setDetectUserIds(recordReview.getUserIds());
 			soilLimitMoisture.setDetectUserNames(recordReview.getUserNames());
+			soilLimitMoisture.setRecordReviewId(recordReviewId);
+			soilLimitMoisture.setRecordDate(recordReview.getRecordDate());
 		}
 		Map<String, Object> extMap = new HashMap<>();
 		RecordUserVO recordUserVO = recordService.getDefaultData();
