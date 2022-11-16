@@ -17,6 +17,8 @@ import com.gdctjt.report.testdetect.businesstable.recordreviewtable.IRecordRevie
 import com.gdctjt.report.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.report.testdetect.originalrecordexport.IOriginalRecordExportService;
 import com.gdctjt.report.testdetect.originalrecordexport.OriginalRecordExport;
+import com.gdctjt.report.testdetect.taskregister.ITaskRegisterService;
+import com.gdctjt.report.testdetect.taskregister.TaskRegister;
 import com.raqsoft.report.model.ReportDefine;
 import com.raqsoft.report.usermodel.Context;
 import com.raqsoft.report.usermodel.Engine;
@@ -61,6 +63,7 @@ public class reportSetController
 	private final IRecordReviewTableService recordReviewTableService;
 	private final IRecordReviewService recordReviewService;
 	private final IOriginalRecordExportService originalRecordExportService;
+	private final ITaskRegisterService taskRegisterService;
 
 	@GetMapping(value = "/generalPdfFile")
 	@ApiOperation(value = "生成pdf文件")
@@ -75,6 +78,17 @@ public class reportSetController
 		List<String> recordReviewIdList = recordReviewList.stream().map(RecordReview::getId).collect(Collectors.toList());
 		List<RecordReviewTable> recordReviewTableList =  recordReviewTableService.findByRecordReviewIdIn(recordReviewIdList);
 		List<String> filePaths = new ArrayList<>();
+		String fileName = "";
+		if(Util.blank.isNotBlank(recordReviewList))
+		{
+			TaskRegister taskRegister = this.taskRegisterService.getOne(recordReviewList.get(0).getTaskRegisterId());
+			fileName = recordReviewList.get(0).getProjectName() + taskRegister.getTaskRegisterName();
+		}
+		else
+		{
+			//无数据
+			fileName = "工程质量检测原始记录_" + DateUtil.format(new Date(), "yyyyMMddHHmmssSSS");
+		}
 		// 临时路径
 		String tmpPath = pathProperties.getTmpPath() + File.separator + id;
 		File dir = new File(tmpPath);
@@ -158,7 +172,7 @@ public class reportSetController
 			}
 		}
 
-		String fileName = "工程质量检测原始记录_" + DateUtil.format(new Date(), "yyyyMMddHHmmssSSS");
+		//String fileName = "工程质量检测原始记录_" + DateUtil.format(new Date(), "yyyyMMddHHmmssSSS");
 		if (CollectionUtil.isNotEmpty(filePaths))
 		{
 			ExpertUtil.pdfUtil.mergePDF(tmpPath + File.separator, fileName, filePaths);
