@@ -16,10 +16,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -54,7 +51,20 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
         //全部编码集合
         Set<String> codeSet = list.stream().map(Instrument::getCode).collect(Collectors.toSet());
         //编码和实体集合
-        Map<String, Instrument> map = list.stream().collect(Collectors.toMap(Instrument::getCode, Function.identity()));
+        Map<String, Instrument> map = new HashMap<>();
+        try{
+            map = list.stream().collect(Collectors.toMap(Instrument::getCode, Function.identity()));
+        }catch (Exception e)
+        {
+            ImportResult importResult = new ImportResult();
+            //设置失败原因：编号为空
+            importResult.setFailReason(ImportResult.FAIL_REASON_CODE_REPART);
+            resultList.add(importResult);
+            //导入失败的原因
+            importResultVo.setImportResultList(resultList);
+            return importResultVo;
+        }
+
         //统计数据：成功数、失败数和总数
         int successNum = 0, failNum = 0, num = 1;
         for (MultipartFile multipartFile : files) {
