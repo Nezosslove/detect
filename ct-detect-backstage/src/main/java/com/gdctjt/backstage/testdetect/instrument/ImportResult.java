@@ -23,5 +23,5 @@ public class ImportResult
     //失败原因：编号为空
     public static final String FAIL_REASON_CODE_EMPTY = "编号为空";
     //失败原因：编号为空
-    public static final String FAIL_REASON_CODE_REPART = "编号重复";
+    public static final String FAIL_REASON_CODE_REPEAT = "编号重复";
 }

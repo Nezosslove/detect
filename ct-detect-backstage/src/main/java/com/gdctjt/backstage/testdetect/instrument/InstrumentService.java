@@ -58,7 +58,7 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
         {
             ImportResult importResult = new ImportResult();
             //设置失败原因：编号为空
-            importResult.setFailReason(ImportResult.FAIL_REASON_CODE_REPART);
+            importResult.setFailReason(ImportResult.FAIL_REASON_CODE_REPEAT);
             resultList.add(importResult);
             //导入失败的原因
             importResultVo.setImportResultList(resultList);
