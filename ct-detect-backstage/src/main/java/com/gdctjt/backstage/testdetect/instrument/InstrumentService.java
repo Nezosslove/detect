@@ -51,19 +51,7 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
         //全部编码集合
         Set<String> codeSet = list.stream().map(Instrument::getCode).collect(Collectors.toSet());
         //编码和实体集合
-        Map<String, Instrument> map = new HashMap<>();
-        try{
-            map = list.stream().collect(Collectors.toMap(Instrument::getCode, Function.identity()));
-        }catch (Exception e)
-        {
-            ImportResult importResult = new ImportResult();
-            //设置失败原因：编号为空
-            importResult.setFailReason(ImportResult.FAIL_REASON_CODE_REPEAT);
-            resultList.add(importResult);
-            //导入失败的原因
-            importResultVo.setImportResultList(resultList);
-            return importResultVo;
-        }
+        Map<String, Instrument> map = list.stream().collect(Collectors.toMap(Instrument::getCode, Function.identity()));
 
         //统计数据：成功数、失败数和总数
         int successNum = 0, failNum = 0, num = 1;
@@ -110,9 +98,20 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
                             if(Util.blank.isNotBlank(code) && codeSet.contains(code))
                             {
                                 ++successNum;
-                                Instrument instrument = map.get(code);
-                                instrument.setName(name);
-                                instrumentList.add(instrument);
+                                Instrument instrument = map.getOrDefault(code,new Instrument());
+                                if(Util.blank.isNotBlank(instrument.getId()))
+                                {
+                                    instrument.setName(name);
+                                    instrumentList.add(instrument);
+                                }
+                                else
+                                {
+                                    instrumentList.remove(instrument);
+                                    Instrument instrumentNew = new Instrument();
+                                    instrumentNew.setName(name);
+                                    instrumentNew.setCode(code);
+                                    instrumentList.add(instrumentNew);
+                                }
                             }
                             //编码不存在：插入新仪器
                             else
@@ -124,6 +123,7 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
                                 instrumentList.add(instrument);
                                 //编号加入已存在编号
                                 codeSet.add(code);
+                                map.put(code,instrument);
                             }
                         }
                         //编码为空：生成失败消息
