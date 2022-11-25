@@ -65,7 +65,7 @@ public class CulvertTechnicalStatusService extends BackService<CulvertTechnicalS
         List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
         List<CulvertTechnicalStatus> culvertTechnicalStatusList = culvertTechnicalStatusRepository.findByIdInAndDelFlagOrderByPageNo(objIdList, Constant.entity.YES);
         int pageNo = 1;
-        //todo 重新设置记录编号
+        //重新设置记录编号
         for(CulvertTechnicalStatus culvertTechnicalStatus:culvertTechnicalStatusList)
         {
             culvertTechnicalStatus.setPageNo(pageNo++);

@@ -2,6 +2,7 @@ package com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstat
 
 import com.gdctjt.backstage.basicdata.companyinfo.CompanyInfo;
 import com.gdctjt.backstage.basicdata.companyinfo.ICompanyInfoService;
+import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.user.IUserService;
 import com.gdctjt.backstage.sys.bs.user.User;
@@ -9,6 +10,7 @@ import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTableRepository;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
@@ -57,6 +59,7 @@ public class TunnelTechnicalStatusImgController extends BackController<TunnelTec
     private final IRecordReviewService recordReviewService;
     private final IDetectUserService detectUserService;
     private final IUserService userService;
+    private final RecordReviewTableRepository recordReviewTableRepository;
 
     @GetMapping(value = "add")
     @ApiOperation(value = "新增")
@@ -166,5 +169,22 @@ public class TunnelTechnicalStatusImgController extends BackController<TunnelTec
         extMap.put("reviewUserVO", reviewUserVO);
         extMap.put("detectUserVO", detectUserVO);
         return toAddEditExt(tunnelTechnicalStatusImg, extMap);
+    }
+
+    @GetMapping(value = "/cancel")
+    @ApiOperation(value = "作废表")
+    @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "表Id", required = true)})
+    public RestResult cancel(@NotBlank @RequestParam(value = "id") String id)
+    {
+        RecordReviewTable recordReviewTable = recordReviewTableRepository.findByObjId(id);
+        if(Util.blank.isBlank(recordReviewTable))
+        {
+            return RestResult.ok("该表未进行编辑过，不会保存到服务器，仅作删除处理。");
+        }
+        //设置状态为已作废
+        recordReviewTableService.updateStatus(id, DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
+        //作废重新排序
+        tunnelTechnicalStatusImgService.updatePageNum(id);
+        return toOpSuccess();
     }
 }
