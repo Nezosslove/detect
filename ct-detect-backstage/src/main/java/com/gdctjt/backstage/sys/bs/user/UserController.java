@@ -89,6 +89,7 @@ public class UserController extends BackController<User>
 			deptName = Objects.isNull(dept) ? "" : dept.getName();
 		}
 		map.put("userId", getUserId());
+		map.put("employeeNumber", user.getEmployeeNumber());
 		map.put("deptId", deptId);
 		map.put("deptName", deptName);
 		map.put("loginName", user.getLoginname());
