@@ -78,9 +78,9 @@ public class WorkbenchController extends BackController<RecordReview>
 		//获取检测人为指定用户的试验检测数据
 		List<RecordReview> recordReviewDetects = recordReviewService.findByUserIdsLike(userId);
 		//获取记录人为指定用户的试验检测数据
-		List<RecordReview> recordReviewRecords = recordReviewService.findByUserIdsLike(userId);
+		List<RecordReview> recordReviewRecords = recordReviewService.findByRecordUserId(userId);
 		//获取复核人为指定用户的试验检测数据
-		List<RecordReview> recordReviewReviews = recordReviewService.findByUserIdsLike(userId);
+		List<RecordReview> recordReviewReviews = recordReviewService.findByReviewUserId(userId);
 
 		//试验检测对应的任务登记Id
 		List<String> idDetects = recordReviewDetects.stream().map(RecordReview::getProjectId).collect(Collectors.toList());
@@ -142,9 +142,26 @@ public class WorkbenchController extends BackController<RecordReview>
 		for(RecordReview recordReview:recordReviewDetects)
 		{
 			List<DetectUser> detectUserList = this.detectUserService.getByRecordReviewId(recordReview.getId());
-			for(DetectUser detectUser:detectUserList)
+			if(Util.blank.isBlank(detectUserList))
 			{
-				if(detectUser.getUserName().equals(userName))
+				recordReviewDetectsNot.add(recordReview);
+			}
+			else
+			{
+				boolean flag = false;
+				for(DetectUser detectUser:detectUserList)
+				{
+					if(detectUser.getUserId().equals(userId))
+					{
+						flag = true;
+						break;
+					}
+					else
+					{
+						flag = false;
+					}
+				}
+				if(!flag)
 				{
 					recordReviewDetectsNot.add(recordReview);
 				}
@@ -157,7 +174,7 @@ public class WorkbenchController extends BackController<RecordReview>
 		for(RecordReview recordReview:recordReviewRecords)
 		{
 			List<RecordUser> recordUserList = this.recordUserService.getByRecordReviewId(recordReview.getId());
-			if(Util.blank.isNotBlank(recordUserList))
+			if(Util.blank.isBlank(recordUserList))
 			{
 				recordReviewRecordsNot.add(recordReview);
 			}
@@ -169,7 +186,7 @@ public class WorkbenchController extends BackController<RecordReview>
 		for(RecordReview recordReview:recordReviewReviews)
 		{
 			List<ReviewUser> reviewUserList = this.reviewUserService.getByRecordReviewId(recordReview.getId());
-			if(Util.blank.isNotBlank(reviewUserList))
+			if(Util.blank.isBlank(reviewUserList))
 			{
 				recordReviewReviewsNot.add(recordReview);
 			}
