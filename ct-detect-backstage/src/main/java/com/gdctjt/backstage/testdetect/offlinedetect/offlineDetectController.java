@@ -200,7 +200,7 @@ public class offlineDetectController extends BackController<ProjectRegister>
                 Map<String, Object> tableIdMap = new HashMap<>();
                 for (Object object : pageSaveList)
                 {
-                    Object bean = BeanUtil.toBean(object, aClass);
+                    Object bean = BeanUtil.toBeanIgnoreError(object, aClass);
                     tableList.add(bean);
                     String id = (String) ReflectUtil.getFieldValue(object, "id");
                     tableIdMap.put(id, bean);
