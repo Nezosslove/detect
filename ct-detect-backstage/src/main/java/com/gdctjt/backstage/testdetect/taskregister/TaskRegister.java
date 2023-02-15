@@ -3,6 +3,7 @@ package com.gdctjt.backstage.testdetect.taskregister;
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.entity.BackEntity;
 import com.gdctjt.core.annotation.Dict;
 import com.gdctjt.core.constants.Constant;
@@ -59,7 +60,7 @@ public class TaskRegister extends BackEntity
     @Dict("taskRegisterStatus")
     @ApiModelProperty(value="任务完成状态")
     @Column(columnDefinition = ("varchar(64) COMMENT '任务完成状态'"))
-    private String status;
+    private String status = DetectConstant.TASK_REGISTER_STATUS_NOTCOMPLETE;
 
     @NotBlank
     @Dict("isBridgeDetect")

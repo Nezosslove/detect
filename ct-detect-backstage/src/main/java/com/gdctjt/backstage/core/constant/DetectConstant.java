@@ -55,4 +55,13 @@ public interface DetectConstant
 	 * 实验检测记录表类-父路径
 	 */
 	String BUSINESS_TABLE_PATH = "com.gdctjt.backstage.testdetect.businesstable";
+
+	/**
+	 * 任务状态：未完成
+	 */
+	String TASK_REGISTER_STATUS_NOTCOMPLETE = "0";
+	/**
+	 * 任务状态：已完成
+	 */
+	String TASK_REGISTER_STATUS_COMPLETED = "1";
 }
