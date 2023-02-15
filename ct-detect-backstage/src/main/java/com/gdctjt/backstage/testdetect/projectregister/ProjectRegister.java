@@ -13,11 +13,13 @@ import lombok.EqualsAndHashCode;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.SQLDeleteAll;
 import org.hibernate.annotations.Where;
+import org.hibernate.validator.constraints.Length;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.persistence.Transient;
+import javax.validation.constraints.NotBlank;
 import java.util.Date;
 import java.util.List;
 
@@ -44,10 +46,14 @@ public class ProjectRegister extends BackEntity
 	@ApiModelProperty(value="委托日期")
 	public Date trustDate;
 
+	@NotBlank
+	@Length(max = 50)
 	@ApiModelProperty(value="工程名称")
 	@Column(columnDefinition = ("varchar(255) COMMENT '工程名称'"))
 	private String projectName;
 
+	@NotBlank
+	@Length(max = 20)
 	@ApiModelProperty(value="委托单位")
 	@Column(columnDefinition = ("varchar(255) COMMENT '委托单位'"))
 	private String trustDept;
