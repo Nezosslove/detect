@@ -97,6 +97,12 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
     }
 
     @Override
+    public Page<TaskRegister> listByUserIdAndStatus(String userId, String status, Pageable pageable)
+    {
+        return taskRegisterRepository.findByUserIdLikeAndStatusOrderByTaskDateStartAsc(userId, status, Constant.operate.YES, pageable);
+    }
+
+    @Override
     public void deleteByProjectRegisterIds(List<String> projectIds) {
         this.taskRegisterRepository.deleteByProjectRegisterIds(projectIds);
         // 删除关联记录表

@@ -58,6 +58,16 @@ public interface ITaskRegisterService extends IBackService<TaskRegister>
     TaskRegister findById(String id);
 
     /**
+     * 根据检测人id和任务状态查询任务列表
+     * @author leiyunhong
+     * @date 2023-02-15 13:59:34
+     * @param userId 检测人id
+     * @param status 任务状态
+     * @param pageable 分页信息
+     */
+    Page<TaskRegister> listByUserIdAndStatus(String userId, String status, Pageable pageable);
+
+    /**
      * 根据项目id删除任务及关联数据
      * @author liuxuxin
      * @date 2023-02-15 14:33:07

@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.testdetect.taskregister;
 
 import cn.hutool.core.util.StrUtil;
+import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
 import com.gdctjt.core.constants.Constant;
@@ -111,5 +112,23 @@ public class TaskRegisterController extends BackController<TaskRegister>
 //        }
         taskRegisterService.removeByIds(ids);
         return toOpSuccess();
+    }
+
+    /**
+     * 在选择任务的时候，显示满足以下条件的任务：
+     * （1）指派的检测人含有我的任务。
+     * （2）任务完成状态=未完成。
+     * （3）按任务日期的开始日期进行升序排序。
+     * @author leiyunhong
+     * @date 2023-02-15 13:55:47
+     * @param
+     */
+    @GetMapping(value = "/listDetectTask")
+    @ApiOperation(value = "实验检测-任务列表")
+    @ApiImplicitParams({})
+    public RestPageResult listDetectTask(GridPageInfo gridPageInfo)
+    {
+        Page<TaskRegister> taskRegisterPage = taskRegisterService.listByUserIdAndStatus(this.getUserId(), DetectConstant.TASK_REGISTER_STATUS_NOTCOMPLETE, buildPageRequest(gridPageInfo));
+        return toList(taskRegisterPage);
     }
 }
