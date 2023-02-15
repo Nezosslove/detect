@@ -92,7 +92,9 @@ public class TaskRegisterController extends BackController<TaskRegister>
     @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "任务登记id", required = true, paramType = "query")})
     public RestResult edit(@NotBlank String id)
     {
-        TaskRegister taskRegister = taskRegisterService.getOne(id);
+        // 注：使用getOne会导致数据字典不返回，getOne获取到的clazz对象不是TaskRegister
+//        TaskRegister taskRegister = taskRegisterService.getOne(id);
+        TaskRegister taskRegister = taskRegisterService.findById(id);
         return toAddEdit(taskRegister);
     }
 

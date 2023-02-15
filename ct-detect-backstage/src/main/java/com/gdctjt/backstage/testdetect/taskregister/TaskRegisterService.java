@@ -89,4 +89,9 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
     public List<TaskRegister> findByProjectIdAndTaskRegisterName(String projectId, String taskRegisterName) {
         return taskRegisterRepository.findByProjectIdAndTaskRegisterNameLike(projectId,taskRegisterName, Constant.operate.YES);
     }
+
+    @Override
+    public TaskRegister findById(String id) {
+        return this.taskRegisterRepository.findById(id).orElse(null);
+    }
 }

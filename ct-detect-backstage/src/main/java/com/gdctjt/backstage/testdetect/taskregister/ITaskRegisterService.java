@@ -55,4 +55,6 @@ public interface ITaskRegisterService extends IBackService<TaskRegister>
      * @param taskRegisterName 任务名称搜索关键字
      */
     List<TaskRegister> findByProjectIdAndTaskRegisterName(String projectId,String taskRegisterName);
+
+    TaskRegister findById(String id);
 }
