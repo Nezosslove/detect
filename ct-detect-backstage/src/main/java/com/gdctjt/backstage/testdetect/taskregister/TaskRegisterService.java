@@ -94,4 +94,10 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
     public TaskRegister findById(String id) {
         return this.taskRegisterRepository.findById(id).orElse(null);
     }
+
+    @Override
+    public Page<TaskRegister> listByUserIdAndStatus(String userId, String status, Pageable pageable)
+    {
+        return taskRegisterRepository.findByUserIdLikeAndStatusOrderByTaskDateStartAsc(userId, status, Constant.operate.YES, pageable);
+    }
 }

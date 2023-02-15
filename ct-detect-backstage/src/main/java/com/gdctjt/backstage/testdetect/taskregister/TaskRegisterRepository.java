@@ -1,6 +1,8 @@
 package com.gdctjt.backstage.testdetect.taskregister;
 
 import com.gdctjt.core.repository.IBaseRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
@@ -42,4 +44,16 @@ public interface TaskRegisterRepository extends IBaseRepository<TaskRegister, St
      */
     @Query(value = "select * from bs_task_register where project_id=?1 and if(?2 !=''&&?2 is not null, task_register_name like CONCAT('%',?2,'%'),1=1) and del_flag=?3 ", nativeQuery = true)
     List<TaskRegister> findByProjectIdAndTaskRegisterNameLike(String projectId, String taskRegisterName,String delFlag);
+
+    /**
+     * 根据检测人id和任务状态查询任务列表
+     * @author leiyunhong
+     * @date 2023-02-15 14:01:31
+     * @param userId 检测人id
+     * @param status 任务状态
+     * @param delFlag 删除标识
+     * @param pageable 分页信息
+     */
+    @Query(value = "select * from bs_task_register where user_ids like CONCAT('%',?1,'%') and status=?2 and del_flag=?3 order by task_date_start asc", nativeQuery = true)
+    Page<TaskRegister> findByUserIdLikeAndStatusOrderByTaskDateStartAsc(String userId, String status, String delFlag, Pageable pageable);
 }
