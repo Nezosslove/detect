@@ -1,7 +1,6 @@
 package com.gdctjt.backstage.testdetect.taskregister;
 
 import com.gdctjt.backstage.core.service.IBackService;
-import com.gdctjt.backstage.testdetect.projectregister.ProjectRegister;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -57,4 +56,11 @@ public interface ITaskRegisterService extends IBackService<TaskRegister>
     List<TaskRegister> findByProjectIdAndTaskRegisterName(String projectId,String taskRegisterName);
 
     TaskRegister findById(String id);
+
+    /**
+     * 根据项目id删除任务及关联数据
+     * @author liuxuxin
+     * @date 2023-02-15 14:33:07
+     */
+    void deleteByProjectRegisterIds(List<String> projectIds);
 }

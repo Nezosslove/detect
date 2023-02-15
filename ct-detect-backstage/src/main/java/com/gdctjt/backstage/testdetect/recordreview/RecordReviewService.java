@@ -511,5 +511,8 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		return this.recordReviewRepository.saveAll(recordReviewList);
 	}
 
-
+	@Override
+	public void deleteByProjectRegisterIds(List<String> projectIds) {
+		this.recordReviewRepository.deleteByProjectRegisterIds(projectIds);
+	}
 }

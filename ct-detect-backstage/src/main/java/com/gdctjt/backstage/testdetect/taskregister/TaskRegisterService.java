@@ -1,8 +1,8 @@
 package com.gdctjt.backstage.testdetect.taskregister;
 
 import com.gdctjt.backstage.core.service.BackService;
-import com.gdctjt.backstage.testdetect.projectregister.ProjectRegister;
-import com.gdctjt.backstage.testdetect.projectregister.ProjectRegisterService;
+import com.gdctjt.backstage.testdetect.projectregister.IProjectRegisterService;
+import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
@@ -23,7 +23,8 @@ import java.util.List;
 public class TaskRegisterService extends BackService<TaskRegister> implements ITaskRegisterService
 {
     private final TaskRegisterRepository taskRegisterRepository;
-    private final ProjectRegisterService projectRegisterService;
+    private final IProjectRegisterService projectRegisterService;
+    private final IRecordReviewService recordReviewService;
 
     @Override
     public boolean isExistTaskRegister(List<String> projectRegisterIdList)
@@ -93,5 +94,12 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
     @Override
     public TaskRegister findById(String id) {
         return this.taskRegisterRepository.findById(id).orElse(null);
+    }
+
+    @Override
+    public void deleteByProjectRegisterIds(List<String> projectIds) {
+        this.taskRegisterRepository.deleteByProjectRegisterIds(projectIds);
+        // 删除关联记录表
+        this.recordReviewService.deleteByProjectRegisterIds(projectIds);
     }
 }

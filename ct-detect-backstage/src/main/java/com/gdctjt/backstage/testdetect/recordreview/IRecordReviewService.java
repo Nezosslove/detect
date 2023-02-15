@@ -174,4 +174,12 @@ public interface IRecordReviewService extends IBackService<RecordReview>
 	 * @param recordReviewList
 	 */
 	List<RecordReview> saveAll(List<RecordReview> recordReviewList);
+
+	/**
+	 * 根据项目id删除
+	 * @author liuxuxin
+	 * @date 2023-02-15 14:39:26
+	 * @param projectIds 项目id
+	 */
+	void deleteByProjectRegisterIds(List<String> projectIds);
 }

@@ -109,4 +109,8 @@ public interface RecordReviewRepository extends IBaseRepository<RecordReview, St
 	 * @return java.util.List<com.gdctjt.backstage.testdetect.recordreview.RecordReview>
 	 */
 	List<RecordReview> findByTaskRegisterIdIn(List<String> taskRegisterIdList);
+
+	@Modifying
+	@Query(value = "update RecordReview set delFlag = 0 where projectId in (?1)")
+	void deleteByProjectRegisterIds(List<String> projectIds);
 }

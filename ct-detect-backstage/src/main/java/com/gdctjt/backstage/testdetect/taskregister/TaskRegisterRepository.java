@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.testdetect.taskregister;
 
 import com.gdctjt.core.repository.IBaseRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
@@ -42,4 +43,8 @@ public interface TaskRegisterRepository extends IBaseRepository<TaskRegister, St
      */
     @Query(value = "select * from bs_task_register where project_id=?1 and if(?2 !=''&&?2 is not null, task_register_name like CONCAT('%',?2,'%'),1=1) and del_flag=?3 ", nativeQuery = true)
     List<TaskRegister> findByProjectIdAndTaskRegisterNameLike(String projectId, String taskRegisterName,String delFlag);
+
+    @Modifying
+    @Query(value = "update TaskRegister set delFlag = 0 where projectId in (?1)")
+    void deleteByProjectRegisterIds(List<String> projectIds);
 }
