@@ -194,4 +194,11 @@ public interface IDictionaryService extends IBackService<Dictionary>
 	 * @return org.springframework.data.domain.Page<com.gdctjt.backstage.sys.bs.dictionary.Dictionary>
 	 */
 	Page<Dictionary> listJson(String value, String search, Pageable pageable);
+
+	/**
+	 * 根据value查询Map<displayValue,displayName>
+	 * @author liuxuxin
+	 * @date 2023-02-15 16:22:58
+	 */
+	Map<String,String> getMapByValue(String value);
 }

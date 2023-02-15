@@ -241,4 +241,9 @@ public class ProjectRegisterService extends BackService<ProjectRegister> impleme
 		List<ProjectRegister> projectRegisterList = this.findByIds(projectRegisterIdList);
 		return projectRegisterList;
 	}
+
+	@Override
+	public String getNameById(String id) {
+		return projectRegisterRepository.getNameById(id);
+	}
 }

@@ -99,4 +99,12 @@ public interface IProjectRegisterService extends IBackService<ProjectRegister>
 	 * @param  rangDeptIdList 用户所属部门s
 	 */
 	List<ProjectRegister> findAllByRangDeptIdList(List<String> rangDeptIdList);
+
+	/**
+	 * 根据项目id获取名称
+	 * @author liuxuxin
+	 * @date 2023-02-15 15:57:54
+	 * @param id 项目id
+	 */
+    String getNameById(String id);
 }

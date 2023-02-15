@@ -44,4 +44,7 @@ public interface ProjectRegisterRepository extends IBaseRepository<ProjectRegist
 	 * @return void
 	 */
 	void removeByIdIn(List<String> idList);
+
+	@Query(value = "select projectName from ProjectRegister where id = ?1")
+    String getNameById(String id);
 }

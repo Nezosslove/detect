@@ -1,6 +1,10 @@
 package com.gdctjt.backstage.testdetect.taskregister;
 
+import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.date.DateUtil;
 import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.backstage.core.util.BaseUtils;
+import com.gdctjt.backstage.sys.bs.dictionary.IDictionaryService;
 import com.gdctjt.backstage.testdetect.projectregister.IProjectRegisterService;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
 import com.gdctjt.core.constants.Constant;
@@ -11,7 +15,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author houxiaohui
@@ -25,6 +31,7 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
     private final TaskRegisterRepository taskRegisterRepository;
     private final IProjectRegisterService projectRegisterService;
     private final IRecordReviewService recordReviewService;
+    private final IDictionaryService dictionaryService;
 
     @Override
     public boolean isExistTaskRegister(List<String> projectRegisterIdList)
@@ -107,5 +114,28 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
         this.taskRegisterRepository.deleteByProjectRegisterIds(projectIds);
         // 删除关联记录表
         this.recordReviewService.deleteByProjectRegisterIds(projectIds);
+    }
+
+    @Override
+    public List<TaskRegisterExcelForm> getExcelFormByProjectId(String projectId) {
+        List<TaskRegisterExcelForm> excelFormList = new ArrayList<>();
+        // 数据字典
+        Map<String, String> taskRegisterStatusMap = this.dictionaryService.getMapByValue("taskRegisterStatus");
+        Map<String, String> isBridgeDetectMap = this.dictionaryService.getMapByValue("isBridgeDetect");
+        // 任务数据
+        List<TaskRegister> list = this.taskRegisterRepository.findByProjectId(projectId);
+        for (TaskRegister taskRegister : list) {
+            TaskRegisterExcelForm excelForm = new TaskRegisterExcelForm();
+            BeanUtil.copyProperties(taskRegister, excelForm);
+            // 设置任务日期
+            if (BaseUtils.blank.isNotBlank(taskRegister.getTaskDateStart()) && BaseUtils.blank.isNotBlank(taskRegister.getTaskDateEnd())) {
+                excelForm.setTaskDate(DateUtil.formatDate(taskRegister.getTaskDateStart())+"至"+DateUtil.formatDate(taskRegister.getTaskDateEnd()));
+            }
+            // 匹配数据字典
+            excelForm.setStatus(taskRegisterStatusMap.getOrDefault(taskRegister.getStatus(), ""));
+            excelForm.setIsBridgeDetect(isBridgeDetectMap.getOrDefault(taskRegister.getIsBridgeDetect(), ""));
+            excelFormList.add(excelForm);
+        }
+        return excelFormList;
     }
 }

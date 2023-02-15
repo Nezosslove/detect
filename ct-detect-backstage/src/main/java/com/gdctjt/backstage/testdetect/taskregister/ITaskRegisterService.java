@@ -73,4 +73,11 @@ public interface ITaskRegisterService extends IBackService<TaskRegister>
      * @date 2023-02-15 14:33:07
      */
     void deleteByProjectRegisterIds(List<String> projectIds);
+
+    /**
+     * 获取任务导出实体
+     * @author liuxuxin
+     * @date 2023-02-15 16:08:09
+     */
+    List<TaskRegisterExcelForm> getExcelFormByProjectId(String projectId);
 }

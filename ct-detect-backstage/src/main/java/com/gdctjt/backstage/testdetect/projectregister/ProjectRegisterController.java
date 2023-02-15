@@ -1,10 +1,14 @@
 package com.gdctjt.backstage.testdetect.projectregister;
 
+import cn.afterturn.easypoi.excel.ExcelExportUtil;
+import cn.afterturn.easypoi.excel.entity.ExportParams;
+import com.gdctjt.backstage.core.config.ExcelExportStylerColor;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.dept.IDeptService;
 import com.gdctjt.backstage.testdetect.originalrecordexport.IOriginalRecordExportService;
 import com.gdctjt.backstage.testdetect.projectregisterdept.IProjectRegisterDeptService;
 import com.gdctjt.backstage.testdetect.taskregister.ITaskRegisterService;
+import com.gdctjt.backstage.testdetect.taskregister.TaskRegisterExcelForm;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
@@ -15,15 +19,19 @@ import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import lombok.AllArgsConstructor;
+import org.apache.poi.ss.usermodel.Workbook;
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.net.URLEncoder;
+import java.util.*;
 
 /**
  * app项目登记Controller
@@ -150,5 +158,30 @@ public class ProjectRegisterController extends BackController<ProjectRegister>
 	{
 		List<String> trustDeptList = projectRegisterService.searchTrustDept(trustDept);
 		return toList(trustDeptList);
+	}
+
+	@PostMapping("/exportTask")
+	@ApiOperation(value = "导出任务")
+	public ResponseEntity<byte[]> exportTask(String projectId) throws IOException
+	{
+		// 导出项目任务数据
+		Workbook workbook;
+		String title = projectRegisterService.getNameById(projectId) + "任务列表";
+		ExportParams exportParams = new ExportParams(title, null, title);
+		exportParams.setStyle(ExcelExportStylerColor.class);
+		List<TaskRegisterExcelForm> list = taskRegisterService.getExcelFormByProjectId(projectId);
+		workbook = ExcelExportUtil.exportExcel(exportParams, TaskRegisterExcelForm.class, list);
+		ByteArrayOutputStream os = new ByteArrayOutputStream();
+		workbook.write(os);
+		byte[] b = os.toByteArray();
+		String fileName = URLEncoder.encode(title + ".xls", "UTF-8");
+		HttpHeaders headers = new HttpHeaders();
+		// 任务模版
+		headers.add("filename", fileName);
+		List<String> exposeHeaders = new ArrayList<>();
+		exposeHeaders.add("filename");
+		headers.setAccessControlExposeHeaders(exposeHeaders);
+		HttpStatus httpStatus = HttpStatus.OK;
+		return new ResponseEntity<>(b, headers, httpStatus);
 	}
 }
