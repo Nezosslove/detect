@@ -132,10 +132,11 @@ public class ProjectRegisterController extends BackController<ProjectRegister>
 	{
 		String[] idArr = ids.split(Util.str.COMMA);
 		List<String> idList = Arrays.asList(idArr);
-		if(taskRegisterService.isExistTaskRegister(idList))
-		{
-			return toOpFailure("项目已关联任务，不能删除。");
-		}
+		// T023143 优化项目登记，去除限制条件
+//		if(taskRegisterService.isExistTaskRegister(idList))
+//		{
+//			return toOpFailure("项目已关联任务，不能删除。");
+//		}
 		projectRegisterService.removeByIds(ids);
 		projectRegisterDeptService.removeByProjectRegisterIdIn(idList);
 		return toOpSuccess();
