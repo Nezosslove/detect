@@ -1,6 +1,8 @@
 package com.gdctjt.backstage.testdetect.taskregister;
 
 import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.backstage.testdetect.projectregister.ProjectRegister;
+import com.gdctjt.backstage.testdetect.projectregister.ProjectRegisterService;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
@@ -21,6 +23,7 @@ import java.util.List;
 public class TaskRegisterService extends BackService<TaskRegister> implements ITaskRegisterService
 {
     private final TaskRegisterRepository taskRegisterRepository;
+    private final ProjectRegisterService projectRegisterService;
 
     @Override
     public boolean isExistTaskRegister(List<String> projectRegisterIdList)
@@ -29,13 +32,45 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
     }
 
     @Override
-    public Page<TaskRegister> listJson(String search, String projectId, Pageable pageable)
+    public Page<TaskRegister> listJson(List<String> deptIds, String search, String projectName, String taskRegisterName, String taskDateStart, String taskDateEnd,
+                                       String userName, String status, Pageable pageable)
     {
         //生成查询条件
         StringBuilder condition = new StringBuilder();
-        condition.append("projectId = '").append(projectId).append("' and ");
-        Page<TaskRegister> page = fuzzySearch(search, pageable, condition.toString(), null, null);
-        return page;
+        //查询条件：用户所能看到的部门的任务登记Id
+        String taskRegisterIdStr = projectRegisterService.getProjectRegisterIdStrByDeptIds(deptIds);
+        condition.append("projectId in ").append(taskRegisterIdStr).append(" and ");
+        //查询条件：工程名称
+        if (Util.blank.isNotBlank(projectName))
+        {
+            condition.append("projectName like '%").append(projectName.trim()).append("%' and ");
+        }
+        //查询条件：任务名称
+        if (Util.blank.isNotBlank(taskRegisterName))
+        {
+            condition.append("taskRegisterName like '%").append(taskRegisterName.trim()).append("%' and ");
+        }
+        //查询条件：委托日期-开始
+        if (Util.blank.isNotBlank(taskDateStart))
+        {
+            condition.append("taskDateStart >= '").append(taskDateStart).append(" 00:00:00' and ");
+        }
+        //查询条件：委托日期-结束
+        if (Util.blank.isNotBlank(taskDateEnd))
+        {
+            condition.append("taskDateEnd <= '").append(taskDateEnd).append(" 23:59:59' and ");
+        }
+        //查询条件：检测人名称
+        if (Util.blank.isNotBlank(userName))
+        {
+            condition.append("userNames like '%").append(userName.trim()).append("%' and ");
+        }
+        //查询条件：任务状态
+        if (Util.blank.isNotBlank(status))
+        {
+            condition.append("status = '").append(status).append("' and ");
+        }
+        return fuzzySearch(search, pageable, condition.toString(), null, null);
     }
 
     @Override

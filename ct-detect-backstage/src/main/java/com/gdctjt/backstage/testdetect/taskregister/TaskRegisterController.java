@@ -1,5 +1,6 @@
 package com.gdctjt.backstage.testdetect.taskregister;
 
+import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
 import com.gdctjt.core.constants.Constant;
@@ -17,7 +18,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
-import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -36,14 +36,22 @@ public class TaskRegisterController extends BackController<TaskRegister>
 
     @GetMapping(value = "/listJson")
     @ApiOperation(value = "列表")
-    public RestPageResult listJson(String search, String projectId, GridPageInfo gridPageInfo)
+    @ApiImplicitParams({@ApiImplicitParam(name = "search", value = "模糊查询"),
+            @ApiImplicitParam(name = "projectName", value = "项目名称"),
+            @ApiImplicitParam(name = "taskRegisterName", value = "任务名称"),
+            @ApiImplicitParam(name = "taskDateStart", value = "任务日期-起"),
+            @ApiImplicitParam(name = "taskDateEnd", value = "任务日期-止"),
+            @ApiImplicitParam(name = "userName", value = "指派检测人"),
+            @ApiImplicitParam(name = "status", value = "任务完成状态")})
+    public RestPageResult listJson(String search, String projectName, String taskRegisterName, String taskDateStart, String taskDateEnd,
+                                   String userName, String status, GridPageInfo gridPageInfo)
     {
         if(Util.blank.isBlank(gridPageInfo.getSort()))
         {
             gridPageInfo.setSort("createDate");
             gridPageInfo.setDirection(Constant.sortDirection.DESC);
         }
-        Page<TaskRegister> page = taskRegisterService.listJson(search, projectId, buildPageRequest(gridPageInfo));
+        Page<TaskRegister> page = taskRegisterService.listJson(getDeptIds(), search, projectName, taskRegisterName, taskDateStart, taskDateEnd, userName, status, buildPageRequest(gridPageInfo));
         return toList(page);
     }
 
@@ -93,12 +101,12 @@ public class TaskRegisterController extends BackController<TaskRegister>
     @ApiImplicitParams({@ApiImplicitParam(name = "ids", value = "任务登记ids", required = true, paramType = "query")})
     public RestResult remove(@NotBlank String ids)
     {
-        String[] idArr = ids.split(Util.str.COMMA);
-        List<String> idList = Arrays.asList(idArr);
-        if(recordReviewService.isExistRecordReview(idList))
-        {
-            return toOpFailure("任务已关联记录表，不能删除。");
-        }
+        List<String> idList = StrUtil.split(ids, ',');
+        // T023144 任务登记优化，去除删除限制条件
+//        if(recordReviewService.isExistRecordReview(idList))
+//        {
+//            return toOpFailure("任务已关联记录表，不能删除。");
+//        }
         taskRegisterService.removeByIds(ids);
         return toOpSuccess();
     }

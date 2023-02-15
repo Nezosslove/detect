@@ -54,18 +54,9 @@ public class ProjectRegisterService extends BackService<ProjectRegister> impleme
 	public Page<ProjectRegister> listProjectRegister(String search, List<String> rangDeptIdList, Pageable pageable) {
 
 		StringBuilder condition = new StringBuilder();
-		//获取用户可以查看的（下属）机构Id
-		List<String> rangDeptIdOriginList = deptAuthorityService.findByParentDeptIdIn(rangDeptIdList);
-		//加入本身的所在机构Id
-		rangDeptIdOriginList.addAll(rangDeptIdList);
-		//去重
-		List<String> rangDeptIdProcessedList = rangDeptIdOriginList.stream().distinct().collect(Collectors.toList());
-		//获取机构Id对应的任务登记Id
-		List<String> projectRegisterIdList = taskRegisterDeptService.findByDeptIdIn(rangDeptIdProcessedList);
-		String projectRegisterIdStr = listConvertToString(projectRegisterIdList);
+		String projectRegisterIdStr = getProjectRegisterIdStrByDeptIds(rangDeptIdList);
 		//查询条件：用户所能看到的部门的任务登记Id
 		condition.append("id IN ").append(projectRegisterIdStr).append(" and ");
-
 
 		Page<ProjectRegister> page = fuzzySearch(search, pageable, condition.toString(), null, null);
 		return page;
@@ -97,17 +88,9 @@ public class ProjectRegisterService extends BackService<ProjectRegister> impleme
 									 String trustDateStart, String trustDateEnd, String createBy, List<String> rangDeptIdList)
 	{
 		StringBuilder condition = new StringBuilder();
-		//获取用户可以查看的（下属）机构Id
-		List<String> rangDeptIdOriginList = deptAuthorityService.findByParentDeptIdIn(rangDeptIdList);
-		//加入本身的所在机构Id
-		rangDeptIdOriginList.addAll(rangDeptIdList);
-		//去重
-		List<String> rangDeptIdProcessedList = rangDeptIdOriginList.stream().distinct().collect(Collectors.toList());
-		//获取机构Id对应的任务登记Id
-		List<String> taskRegisterIdList = taskRegisterDeptService.findByDeptIdIn(rangDeptIdProcessedList);
-		String taskRegisterIdStr = listConvertToString(taskRegisterIdList);
 		//查询条件：用户所能看到的部门的任务登记Id
-		condition.append("id IN ").append(taskRegisterIdStr).append(" and ");
+		String taskRegisterIdStr = getProjectRegisterIdStrByDeptIds(rangDeptIdList);
+		condition.append("id in ").append(taskRegisterIdStr).append(" and ");
 		//查询条件：工程名称
 		if (Util.blank.isNotBlank(projectName))
 		{
@@ -144,6 +127,19 @@ public class ProjectRegisterService extends BackService<ProjectRegister> impleme
 			condition.append("createBy like '%").append(createBy.trim()).append("%' and ");
 		}
 		return condition.toString();
+	}
+
+	@Override
+	public String getProjectRegisterIdStrByDeptIds(List<String> deptIds) {
+		//获取用户可以查看的（下属）机构Id
+		List<String> rangDeptIdOriginList = deptAuthorityService.findByParentDeptIdIn(deptIds);
+		//加入本身的所在机构Id
+		rangDeptIdOriginList.addAll(deptIds);
+		//去重
+		List<String> rangDeptIdProcessedList = rangDeptIdOriginList.stream().distinct().collect(Collectors.toList());
+		//获取机构Id对应的任务登记Id
+		List<String> taskRegisterIdList = taskRegisterDeptService.findByDeptIdIn(rangDeptIdProcessedList);
+		return listConvertToString(taskRegisterIdList);
 	}
 
 	//集合平铺

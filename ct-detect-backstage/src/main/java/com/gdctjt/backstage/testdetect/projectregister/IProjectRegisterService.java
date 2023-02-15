@@ -33,6 +33,14 @@ public interface IProjectRegisterService extends IBackService<ProjectRegister>
 								   String trustDateStart, String trustDateEnd, String createBy, List<String> rangDeptIdList, Pageable pageable);
 
 	/**
+	 * 获取用户允许查看的项目登记id字符串
+	 * @author liuxuxin
+	 * @date 2023-02-15 11:17:54
+	 * @param deptIds 部门ids
+	 */
+	String getProjectRegisterIdStrByDeptIds(List<String> deptIds);
+
+	/**
 	 * 查询项目注册分页列表
 	 * @author yeguanhong
 	 * @date 2022-08-30 10:09:49
