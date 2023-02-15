@@ -67,14 +67,12 @@ public class TaskRegister extends BackEntity
     @Column(columnDefinition = ("varchar(1) COMMENT '是否桥梁检测，0-否，1-是'"))
     private String isBridgeDetect = Constant.operate.YES;
 
-    @NotNull
     @JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
     @JSONField(format="yyyy-MM-dd")
     @Column(columnDefinition = ("datetime COMMENT '任务日期起始日期'"))
     @ApiModelProperty(value="任务日期起始日期")
     public Date taskDateStart;
 
-    @NotNull
     @JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
     @JSONField(format="yyyy-MM-dd")
     @Column(columnDefinition = ("datetime COMMENT '任务日期截止日期'"))
