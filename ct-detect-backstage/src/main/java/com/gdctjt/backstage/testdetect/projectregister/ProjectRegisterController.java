@@ -162,6 +162,7 @@ public class ProjectRegisterController extends BackController<ProjectRegister>
 
 	@PostMapping("/exportTask")
 	@ApiOperation(value = "导出任务")
+	@ApiImplicitParams({@ApiImplicitParam(name = "projectId", value = "项目id", paramType = "string")})
 	public ResponseEntity<byte[]> exportTask(String projectId) throws IOException
 	{
 		// 导出项目任务数据
