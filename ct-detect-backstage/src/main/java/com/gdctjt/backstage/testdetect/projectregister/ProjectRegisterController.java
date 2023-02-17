@@ -130,7 +130,9 @@ public class ProjectRegisterController extends BackController<ProjectRegister>
 		Map<String, String> taskRegisterDeptInfoMap = projectRegisterDeptService.getProjcetRegisterDeptInfo(id);
 		projectRegister.setDeptIds(taskRegisterDeptInfoMap.get("deptIds"));
 		projectRegister.setDeptNames(taskRegisterDeptInfoMap.get("deptNames"));
-		return toAddEdit(projectRegister);
+		//机构数据
+		Map<String, Object> extMap = new HashMap<>(deptService.getTree(null));
+		return toAddEditExt(projectRegister, extMap);
 	}
 
 	@PostMapping(value = "/remove")
