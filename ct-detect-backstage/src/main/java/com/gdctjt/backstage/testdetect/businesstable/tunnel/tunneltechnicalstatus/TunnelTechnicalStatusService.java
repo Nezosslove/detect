@@ -53,7 +53,7 @@ public class TunnelTechnicalStatusService extends BackService<TunnelTechnicalSta
     @Override
     public List<TunnelTechnicalStatus> findByIdIn(List<String> idList)
     {
-        return tunnelTechnicalStatusRepository.findByIdInAndDelFlagOrderByPageNo(idList, Constant.entity.YES);
+        return tunnelTechnicalStatusRepository.findByIdInAndDelFlag(idList, Constant.entity.YES);
     }
 
     @Override
@@ -63,12 +63,12 @@ public class TunnelTechnicalStatusService extends BackService<TunnelTechnicalSta
         RecordReviewTable recordReviewTable = this.recordReviewTableRepository.findByObjId(id);
         List<RecordReviewTable> recordReviewTableList =this.recordReviewTableRepository.findByRecordReviewIdAndStatusAndDelFlagOrderBySortOrder(recordReviewTable.getRecordReviewId(),"正常",Constant.entity.YES);
         List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
-        List<TunnelTechnicalStatus> tunnelTechnicalStatusList = tunnelTechnicalStatusRepository.findByIdInAndDelFlagOrderByPageNo(objIdList, Constant.entity.YES);
+        List<TunnelTechnicalStatus> tunnelTechnicalStatusList = tunnelTechnicalStatusRepository.findByIdInAndDelFlag(objIdList, Constant.entity.YES);
         int pageNo = 1;
         //todo 重新设置记录编号
         for(TunnelTechnicalStatus tunnelTechnicalStatus:tunnelTechnicalStatusList)
         {
-            tunnelTechnicalStatus.setPageNo(pageNo++);
+            // tunnelTechnicalStatus.setPageNo(pageNo++);
             tunnelTechnicalStatus.setTotalPage(tunnelTechnicalStatus.getTotalPage()-1);
         }
         this.tunnelTechnicalStatusRepository.saveAll(tunnelTechnicalStatusList);

@@ -29,5 +29,5 @@ public interface TunnelTechnicalStatusRepository extends IBaseRepository<TunnelT
      * @param idList 试验检测id
      * @return com.gdctjt.backstage.testdetect.businesstable.cementwatercondense.CementWaterCondense
      */
-    List<TunnelTechnicalStatus> findByIdInAndDelFlagOrderByPageNo(List<String> idList, String delFlag);
+    List<TunnelTechnicalStatus> findByIdInAndDelFlag(List<String> idList, String delFlag);
 }

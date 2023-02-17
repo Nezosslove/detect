@@ -52,7 +52,7 @@ public class BridgeTechnicalConditionService extends BackService<BridgeTechnical
     @Override
     public List<BridgeTechnicalCondition> findByIdIn(List<String> idList)
     {
-        return bridgeTechnicalConditionRepository.findByIdInAndDelFlagOrderByPageNo(idList, Constant.entity.YES);
+        return bridgeTechnicalConditionRepository.findByIdInAndDelFlag(idList, Constant.entity.YES);
     }
 
     @Override
@@ -62,12 +62,12 @@ public class BridgeTechnicalConditionService extends BackService<BridgeTechnical
         RecordReviewTable recordReviewTable = this.recordReviewTableRepository.findByObjId(id);
         List<RecordReviewTable> recordReviewTableList =this.recordReviewTableRepository.findByRecordReviewIdAndStatusAndDelFlagOrderBySortOrder(recordReviewTable.getRecordReviewId(),"正常",Constant.entity.YES);
         List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
-        List<BridgeTechnicalCondition> bridgeTechnicalConditionList = bridgeTechnicalConditionRepository.findByIdInAndDelFlagOrderByPageNo(objIdList, Constant.entity.YES);
+        List<BridgeTechnicalCondition> bridgeTechnicalConditionList = bridgeTechnicalConditionRepository.findByIdInAndDelFlag(objIdList, Constant.entity.YES);
         int pageNo = 1;
         //todo 重新设置记录编号
         for(BridgeTechnicalCondition bridgeTechnicalCondition:bridgeTechnicalConditionList)
         {
-            bridgeTechnicalCondition.setPageNo(pageNo++);
+            // bridgeTechnicalCondition.setPageNo(pageNo++);
             bridgeTechnicalCondition.setTotalPage(bridgeTechnicalCondition.getTotalPage()-1);
         }
         this.bridgeTechnicalConditionRepository.saveAll(bridgeTechnicalConditionList);

@@ -1,0 +1,56 @@
+package com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.tunneltechnicalstatusrow;
+
+import com.gdctjt.backstage.core.constant.BusinessTableEnum;
+import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.ITunnelTechnicalStatusService;
+import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.TunnelTechnicalStatus;
+import com.gdctjt.core.utils.Util;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+/**
+ * @author houxiaohui
+ * @date 2022/6/20 10:16
+ */
+@Service
+@RequiredArgsConstructor
+public class TunnelTechnicalStatusRowService extends BackService<TunnelTechnicalStatusRow> implements ITunnelTechnicalStatusRowService
+{
+    private final TunnelTechnicalStatusRowRepository tunnelTechnicalStatusRowRepository;
+    private final ITunnelTechnicalStatusService tunnelTechnicalStatusService;
+
+    @Override
+    public TunnelTechnicalStatusRow addRow(String recordReviewId, String tableId)
+    {
+        List<TunnelTechnicalStatusRow> tunnelTechnicalStatusRowList = this.tunnelTechnicalStatusRowRepository.findByRecordReviewIdAndTableIdOrderBySortOrder(recordReviewId, tableId);
+        TunnelTechnicalStatusRow tunnelTechnicalStatusRow = new TunnelTechnicalStatusRow();
+        tunnelTechnicalStatusRow.setRecordReviewId(recordReviewId);
+        tunnelTechnicalStatusRow.setTableId(tableId);
+        if (Util.blank.isNotBlank(tunnelTechnicalStatusRowList))
+        {
+            int size = tunnelTechnicalStatusRowList.size();
+            int pageNo = size / BusinessTableEnum.TUNNELTECHNICALSTATUS.getRowTotal() + 1;
+            tunnelTechnicalStatusRow.setPageNo(pageNo);
+            int rowNo = size - (size / BusinessTableEnum.TUNNELTECHNICALSTATUS.getRowTotal()) * BusinessTableEnum.TUNNELTECHNICALSTATUS.getRowTotal();
+            tunnelTechnicalStatusRow.setRowNo(rowNo + 1);
+            // 设置总页数
+            TunnelTechnicalStatus tunnelTechnicalStatus = this.tunnelTechnicalStatusService.getOne(tableId);
+            tunnelTechnicalStatus.setTotalPage(tunnelTechnicalStatusRow.getPageNo());
+            this.tunnelTechnicalStatusService.saveOrUpdate(tunnelTechnicalStatus);
+        }
+        else
+        {
+            tunnelTechnicalStatusRow.setPageNo(1);
+            tunnelTechnicalStatusRow.setRowNo(1);
+        }
+        return this.saveOrUpdate(tunnelTechnicalStatusRow);
+    }
+
+    @Override
+    public List<TunnelTechnicalStatusRow> findByRecordReviewIdAndTableId(String recordReviewId, String tableId)
+    {
+        return this.tunnelTechnicalStatusRowRepository.findByRecordReviewIdAndTableIdOrderBySortOrder(recordReviewId, tableId);
+    }
+}

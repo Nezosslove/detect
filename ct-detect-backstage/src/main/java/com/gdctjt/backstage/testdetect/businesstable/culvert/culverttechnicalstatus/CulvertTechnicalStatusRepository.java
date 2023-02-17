@@ -30,5 +30,5 @@ public interface CulvertTechnicalStatusRepository extends IBaseRepository<Culver
      * @param idList 试验检测id
      * @return com.gdctjt.backstage.testdetect.businesstable.cementwatercondense.CementWaterCondense
      */
-    List<CulvertTechnicalStatus> findByIdInAndDelFlagOrderByPageNo(List<String> idList, String delFlag);
+    List<CulvertTechnicalStatus> findByIdInAndDelFlag(List<String> idList, String delFlag);
 }
