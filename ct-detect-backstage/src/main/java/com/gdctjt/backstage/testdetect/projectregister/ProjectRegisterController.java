@@ -167,14 +167,14 @@ public class ProjectRegisterController extends BackController<ProjectRegister>
 	{
 		// 导出项目任务数据
 		Workbook workbook;
-		String title = projectRegisterService.getNameById(projectId) + "任务列表";
-		ExportParams exportParams = new ExportParams(title, null, title);
+		ExportParams exportParams = new ExportParams();
 		exportParams.setStyle(ExcelExportStylerColor.class);
 		List<TaskRegisterExcelForm> list = taskRegisterService.getExcelFormByProjectId(projectId);
 		workbook = ExcelExportUtil.exportExcel(exportParams, TaskRegisterExcelForm.class, list);
 		ByteArrayOutputStream os = new ByteArrayOutputStream();
 		workbook.write(os);
 		byte[] b = os.toByteArray();
+		String title = projectRegisterService.getNameById(projectId) + "任务列表";
 		String fileName = URLEncoder.encode(title + ".xls", "UTF-8");
 		HttpHeaders headers = new HttpHeaders();
 		// 任务模版

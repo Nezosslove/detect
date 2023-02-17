@@ -133,7 +133,7 @@ public class ExcelExportStylerColor implements IExcelExportStyler {
 	     */
 	    private CellStyle initStyles(Workbook workbook) {
 	        CellStyle style = getBaseCellStyle(workbook);
-	        style.setFont(getFont(workbook, FONT_SIZE_TEN, false));
+	        style.setFont(getFont(workbook, FONT_SIZE_ELEVEN, false));
 	        style.setDataFormat(STRING_FORMAT);
 	        return style;
 	    }
