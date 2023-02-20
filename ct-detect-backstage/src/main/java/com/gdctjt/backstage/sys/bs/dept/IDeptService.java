@@ -92,6 +92,8 @@ public interface IDeptService extends IBackService<Dept>
 	 */
 	Map<String, String> getDeptIdAndNameMap(List<String> deptIdList);
 
+	Map<String, String> getNameAndDeptIdMap(List<String> deptNameList);
+
 	/**
 	 * 获取指定部门信息
 	 * @author houxiaohui
@@ -119,4 +121,20 @@ public interface IDeptService extends IBackService<Dept>
 	 * @return java.util.List<java.lang.String>
 	 */
 	List<String> getAllSubId(List<String> idList);
+
+	/**
+	 * 根据部门名称查询
+	 * @author liuxuxin
+	 * @date 2023-02-20 11:05:54
+	 * @param deptName 部门名称
+	 */
+	List<String> findIdListByNameLike(String deptName);
+
+	/**
+	 * 获取部门名称
+	 * @author liuxuxin
+	 * @date 2023-02-20 15:10:38
+	 * @param id
+	 */
+    String getNameById(String id);
 }

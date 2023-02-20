@@ -14,9 +14,11 @@ import java.util.List;
 @ApiModel("导入结果汇总")
 public class ImportResultVo
 {
+    @ApiModelProperty(value="更新数")
+    int addNum = 0;
 
-    @ApiModelProperty(value="成功数")
-    int successNum = 0;
+    @ApiModelProperty(value="更新数")
+    int updateNum = 0;
 
     @ApiModelProperty(value="失败数")
     int failNum = 0;

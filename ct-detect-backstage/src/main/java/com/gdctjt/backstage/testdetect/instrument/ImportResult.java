@@ -18,10 +18,8 @@ public class ImportResult
     @ApiModelProperty(value="失败原因")
     private String failReason;
 
-    //失败原因：名称为空
-    public static final String FAIL_REASON_NAME_EMPTY = "名称为空";
-    //失败原因：编号为空
-    public static final String FAIL_REASON_CODE_EMPTY = "编号为空";
-    //失败原因：编号为空
-    public static final String FAIL_REASON_CODE_REPEAT = "编号重复";
+    //失败原因：必填项不能为空
+    public static final String FAIL_REASON_EMPTY = "必填项不能为空";
+    //失败原因：部门不存在
+    public static final String FAIL_REASON_DEPT_NOT_EXIST = "管理部门名称在系统中不存在";
 }
