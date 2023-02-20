@@ -13,6 +13,7 @@ import org.hibernate.annotations.Where;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 import javax.validation.constraints.NotBlank;
 
 /**
@@ -40,4 +41,13 @@ public class Instrument extends BackEntity
     @ApiModelProperty(value="编号")
     @Column(columnDefinition = ("varchar(64) COMMENT '编号'"))
     private String code;
+
+    @NotBlank
+    @ApiModelProperty(value="管理部门id")
+    @Column(columnDefinition = ("varchar(64) COMMENT '管理部门id'"))
+    private String deptId;
+
+    @Transient
+    @ApiModelProperty(value = "所属机构名称")
+    private String deptName;
 }

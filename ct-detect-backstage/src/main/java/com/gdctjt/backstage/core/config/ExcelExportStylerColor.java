@@ -62,7 +62,7 @@ public class ExcelExportStylerColor implements IExcelExportStyler {
 	     */
 	    @Override
 	    public CellStyle getTitleStyle(short color) {
-	    	titleStyle.setAlignment(HorizontalAlignment.CENTER);
+	    	titleStyle.setAlignment(HorizontalAlignment.LEFT);
 	        //上下居中
 	    	titleStyle.setVerticalAlignment(VerticalAlignment.CENTER);
 	        //设置自动换行
@@ -152,7 +152,7 @@ public class ExcelExportStylerColor implements IExcelExportStyler {
 	        //右边框
 	        style.setBorderRight(BorderStyle.THIN);
 	        //水平居中
-	        style.setAlignment(HorizontalAlignment.CENTER);
+	        style.setAlignment(HorizontalAlignment.LEFT);
 	        //上下居中
 	        style.setVerticalAlignment(VerticalAlignment.CENTER);
 	        //设置自动换行

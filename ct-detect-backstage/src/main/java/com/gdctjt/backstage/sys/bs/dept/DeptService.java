@@ -196,6 +196,22 @@ public class DeptService extends BaseService<Dept> implements IDeptService
 	}
 
 	@Override
+	public Map<String, String> getNameAndDeptIdMap(List<String> deptNameList) {
+		List<Dept> deptList;
+		if (Util.blank.isNotBlank(deptNameList)) {
+			deptList = deptRepository.findByNameIn(deptNameList, Constant.operate.YES);
+		}
+		else {
+			deptList = deptRepository.findAll();
+		}
+		Map<String, String> map = new HashMap<>();
+		for (Dept dept : deptList) {
+			map.put(dept.getName(), dept.getId());
+		}
+		return map;
+	}
+
+	@Override
 	public List<Dept> findByDeptIdIn(List<String> deptIdList)
 	{
 		List<Dept> deptList = deptRepository.findByIdInAndDelFlag(deptIdList, Constant.operate.YES);
@@ -225,4 +241,16 @@ public class DeptService extends BaseService<Dept> implements IDeptService
 		return listId;
 	}
 
+	@Override
+	public List<String> findIdListByNameLike(String deptName) {
+		return this.deptRepository.findIdListByNameLike(deptName, Constant.operate.YES);
+	}
+
+	@Override
+	public String getNameById(String id) {
+		if (Util.blank.isNotBlank(id)) {
+			return this.deptRepository.getNameById(id);
+		}
+		return null;
+	}
 }
