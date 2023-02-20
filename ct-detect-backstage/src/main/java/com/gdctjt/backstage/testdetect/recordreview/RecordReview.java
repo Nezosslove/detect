@@ -119,6 +119,13 @@ public class RecordReview extends BackEntity
 	@Column(columnDefinition = ("text COMMENT '复核id'"))
 	private String reviewUserId;
 
+	/*******************************/
+	@ApiModelProperty(value = "更新人用户id")
+	@Column(name = "updateUserId", columnDefinition = ("varchar(64) COMMENT '更新人用户id'"))
+	private String updateUserId;
+	/*****************************/
+
+
 	@Transient
 	@ApiModelProperty("对应的业务表表实体Id")
 	private String tableRealId;

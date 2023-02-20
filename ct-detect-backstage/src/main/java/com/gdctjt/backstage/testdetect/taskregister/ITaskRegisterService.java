@@ -80,4 +80,14 @@ public interface ITaskRegisterService extends IBackService<TaskRegister>
      * @date 2023-02-15 16:08:09
      */
     List<TaskRegisterExcelForm> getExcelFormByProjectId(String projectId);
+
+    /**
+      * 根据检测人id和任务状态查询任务列表
+      * @author: yekuncai
+      * @date: 2023/2/17 10:50
+      * @param userId
+      * @param status
+      * @return:
+      */
+    List<TaskRegister> findByUserIdAndStatus(String userId, String status);
 }
