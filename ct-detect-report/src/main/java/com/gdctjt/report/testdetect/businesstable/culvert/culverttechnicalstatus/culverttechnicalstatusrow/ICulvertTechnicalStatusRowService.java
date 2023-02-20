@@ -1,0 +1,23 @@
+package com.gdctjt.report.testdetect.businesstable.culvert.culverttechnicalstatus.culverttechnicalstatusrow;
+
+import com.gdctjt.core.service.IService;
+
+import java.util.List;
+
+/**
+ * 涵洞技术状况试验检测记录表
+ * @author zhangke 
+ * @date 2022/4/1 14:09
+ */
+public interface ICulvertTechnicalStatusRowService extends IService<CulvertTechnicalStatusRow>
+{
+
+    /**
+     * 查询行数据
+     * @author leiyunhong
+     * @date 2023-02-17 10:36:40
+     * @param recordReviewId
+     * @param tableId
+     */
+    List<CulvertTechnicalStatusRow> findByRecordReviewIdAndTableIdAndPageNo(String recordReviewId, String tableId, Integer pageNo);
+}
