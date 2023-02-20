@@ -6,6 +6,7 @@ import cn.hutool.core.date.DateUtil;
 import com.gdctjt.backstage.core.config.ExcelExportStylerColor;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.dept.IDeptService;
+import com.gdctjt.backstage.sys.bs.deptauthority.IDeptAuthorityService;
 import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
@@ -46,6 +47,7 @@ public class InstrumentController extends BackController<Instrument>
 {
     private final IInstrumentService instrumentService;
     private final IDeptService deptService;
+    private final IDeptAuthorityService deptAuthorityService;
 
     @GetMapping(value = "/add")
     @ApiOperation(value = "新增")
@@ -158,13 +160,21 @@ public class InstrumentController extends BackController<Instrument>
         return toList(nameList);
     }
 
+    @Ignore
     @GetMapping(value = "/getInstrumentList")
     @ApiOperation(value = "获取编号名称列表")
-    @Ignore
     public RestResult getInstrumentList()
     {
         //形式：名称+编号
         List<String> list = instrumentService.getInstrumentList();
         return toOp(list);
+    }
+
+    @GetMapping(value = "/getTree")
+    @ApiOperation(value = "获取树")
+    @ApiImplicitParams({@ApiImplicitParam(name = "choiceDeptIds", value = "默认勾选的节点id，逗号拼接，可不传", paramType = "query")})
+    public RestResult getTree(String choiceDeptIds)
+    {
+        return toList(deptAuthorityService.getDeptAuthorityTree(getDeptIds(), choiceDeptIds));
     }
 }
