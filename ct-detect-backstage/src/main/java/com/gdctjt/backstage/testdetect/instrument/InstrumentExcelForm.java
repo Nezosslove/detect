@@ -14,12 +14,12 @@ public class InstrumentExcelForm implements Serializable
 {
     private static final long serialVersionUID = 1L;
 
-    @Excel(name = "仪器编号", width = 20)
+    @Excel(name = "仪器编号(必填)", width = 20)
     private String code;
 
-    @Excel(name = "仪器名称", width = 20)
+    @Excel(name = "仪器名称(必填)", width = 20)
     private String name;
 
-    @Excel(name = "管理部门", width = 30)
+    @Excel(name = "管理部门(必填)", width = 30)
     private String deptName;
 }

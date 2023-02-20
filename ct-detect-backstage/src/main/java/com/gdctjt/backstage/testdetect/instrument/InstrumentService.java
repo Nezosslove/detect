@@ -94,7 +94,7 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
                 String code = String.valueOf(objects0.get(1)).trim();
                 String deptName = String.valueOf(objects0.get(2)).trim();
                 //字段名称不为仪器名称或仪器编号,即返回模板错误
-                if(!"仪器名称".equals(name) || !"仪器编号".equals(code) || !"管理部门".equals(deptName))
+                if(!"仪器名称(必填)".equals(name) || !"仪器编号(必填)".equals(code) || !"管理部门(必填)".equals(deptName))
                 {
                     resultCode = 400;
                     resultMsg = "模板错误";
