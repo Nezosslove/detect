@@ -1,7 +1,9 @@
 package com.gdctjt.backstage.events;
 
+import com.gdctjt.backstage.core.entity.BaseRowEntity;
 import com.gdctjt.backstage.core.entity.ReviseInfo;
 import com.gdctjt.backstage.core.util.BaseUtils;
+import com.gdctjt.backstage.reviseconfig.fieldmetadata.FieldMetadata;
 import com.gdctjt.backstage.reviseconfig.fieldmetadata.IFieldMetadataService;
 import com.gdctjt.backstage.reviseconfig.revisefield.IReviseFieldService;
 import com.gdctjt.backstage.reviseconfig.reviserecord.IReviseRecordService;
@@ -14,10 +16,7 @@ import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 /**
  * 修订痕迹事件处理.
@@ -64,12 +63,13 @@ public class ReviseEventListener implements ApplicationListener<ReviseEvent>
 			List<ReviseInfo> listReviseInfo = new ArrayList<>(); 
 			if(Util.blank.isNotBlank(fieldNameSet) && Util.blank.isNotBlank(objId))
 			{
+				Map<String, Map<String, String>> fieldNameMap = getFieldNameMap(clazzName);
 				for(String fieldName : fieldNameSet)
 				{
 					if(Util.reflect.isExistField(newObj.getClass(), fieldName))
 					{
 						// 生成修订记录信息
-						ReviseInfo reviseInfo = getReviseInfo(newObj, oldObj, objId, clazzName, fieldName, userId, userName, reviseDate, filledFieldNameSet);
+						ReviseInfo reviseInfo = getReviseInfo(newObj, oldObj, objId, clazzName, fieldName, userId, userName, reviseDate, filledFieldNameSet, fieldNameMap.getOrDefault(fieldName, new HashMap<>()));
 						listReviseInfo.add(reviseInfo);
 					}
 				}
@@ -189,6 +189,25 @@ public class ReviseEventListener implements ApplicationListener<ReviseEvent>
 		}
 		return reviseFieldNameSet;
 	}
+
+	/**
+	 * 获取注解注释字段信息
+	 * @author leiyunhong
+	 * @date 2023-02-17 11:55:14
+	 * @param type
+	 */
+	private Map<String, Map<String, String>> getFieldNameMap(String type)
+	{
+		Map<String, Map<String, String>> map = new HashMap<>();
+		List<FieldMetadata> fieldMetadataList = this.fieldMetadataService.listByType(type);
+		for (FieldMetadata fieldMetadata : fieldMetadataList)
+		{
+			Map<String, String> map1 = map.getOrDefault(fieldMetadata.getFieldName(), new HashMap<>());
+			map1.put(fieldMetadata.getFieldKey(), fieldMetadata.getFieldValue());
+			map.put(fieldMetadata.getFieldName(), map1);
+		}
+		return map;
+	}
 	
 	/**
 	 * 保存修订信息.
@@ -257,7 +276,7 @@ public class ReviseEventListener implements ApplicationListener<ReviseEvent>
 	 * @return
 	 */
 	private ReviseInfo getReviseInfo(Object newObj, Object oldObj, String objId, String type, String fieldName, 
-			String userId, String userName, LocalDateTime reviseDate, Set<String> filledFieldNameSet)
+			String userId, String userName, LocalDateTime reviseDate, Set<String> filledFieldNameSet, Map<String, String> fieldNameMap)
 	{
 		ReviseInfo reviseInfo = new ReviseInfo();
 		// 获取字段类型信息简称
@@ -272,6 +291,23 @@ public class ReviseEventListener implements ApplicationListener<ReviseEvent>
 				// 1、设置修订记录信息
 				ReviseRecord reviseRecord = new ReviseRecord();
 				reviseRecord.setFieldName(fieldName);
+				if (fieldNameMap.containsKey("字段名称"))
+				{
+					reviseRecord.setFieldChineseName(fieldNameMap.get("字段名称"));
+				}
+				// 单元格位置
+				String cellLocation = "";
+				// 行数据类型
+				if (BaseRowEntity.class.isAssignableFrom(newObj.getClass()))
+				{
+					BaseRowEntity baseRowEntity = (BaseRowEntity) newObj;
+					cellLocation = "第" + baseRowEntity.getRowNo() + "行" + fieldNameMap.getOrDefault("单元格位置", "");
+				}
+				else
+				{
+					cellLocation = fieldNameMap.getOrDefault("单元格位置", "");
+				}
+				reviseRecord.setCellLocation(cellLocation);
 				reviseRecord.setObjId(objId);
 				reviseRecord.setType(type);
 				reviseRecord.setReviseDate(reviseDate);

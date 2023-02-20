@@ -11,21 +11,22 @@ import java.util.stream.Stream;
 public enum BusinessTableEnum
 {
 
-    CULVERTTECHNICALSTATUS("CulvertTechnicalStatus","TableCulvertTechnicalConditions","涵洞技术状况试验检测记录表"),
-    CULVERTTECHNICALSTATUSIMG("CulvertTechnicalStatusImg", "TableCulvertTechnicalConditionsFigure", "涵洞技术状况试验检测记录表（附图）"),
-    BRIDGETECHNICALSTATUS("BridgeTechnicalStatus", "TableBridgeTechnicalConditionsFirst", "JGLP02005a桥梁技术状况试验检测记录表"),
-    BRIDGETECHNICALCONDITIONSCHEDULE("BridgeTechnicalConditionSchedule","TableBridgeTechnicalConditionsFigure", "JGLP02005c桥梁技术状况试验检测记录表（附图）"),
-    BRIDGETECHNICALCONDITION("BridgeTechnicalCondition", "TableBridgeTechnicalConditionsSecond", "JGLP05017桥梁技术状况试验检测记录表"),
-    SOILLIMITMOISTURE("SoilLimitMoisture", "TableSoilLimitMoisture", "土的界限含水率试验检测记录表（液塑限联合测定仪法）"),
-    CEMENTWATERCONDENSE("CementWaterCondense", "TableCementStandardConsistency", "水泥标准稠度用水量、凝结时间试验检测记录表"),
-    TUNNELTECHNICALSTATUS("TunnelTechnicalStatus", "TableTunnelTechnicalConditions", "隧道技术状况试验检测记录表"),
-    TUNNELTECHNICALSTATUSIMG("TunnelTechnicalStatusImg", "TableTunnelTechnicalConditionsFigure", "隧道技术状况试验检测记录表（附图）");
+    CULVERTTECHNICALSTATUS("CulvertTechnicalStatus","TableCulvertTechnicalConditions","涵洞技术状况试验检测记录表", 17),
+    CULVERTTECHNICALSTATUSIMG("CulvertTechnicalStatusImg", "TableCulvertTechnicalConditionsFigure", "涵洞技术状况试验检测记录表（附图）", null),
+    BRIDGETECHNICALSTATUS("BridgeTechnicalStatus", "TableBridgeTechnicalConditionsFirst", "JGLP02005a桥梁技术状况试验检测记录表", null),
+    BRIDGETECHNICALCONDITIONSCHEDULE("BridgeTechnicalConditionSchedule","TableBridgeTechnicalConditionsFigure", "JGLP02005c桥梁技术状况试验检测记录表（附图）", null),
+    BRIDGETECHNICALCONDITION("BridgeTechnicalCondition", "TableBridgeTechnicalConditionsSecond", "JGLP05017桥梁技术状况试验检测记录表", 16),
+    SOILLIMITMOISTURE("SoilLimitMoisture", "TableSoilLimitMoisture", "土的界限含水率试验检测记录表（液塑限联合测定仪法）", null),
+    CEMENTWATERCONDENSE("CementWaterCondense", "TableCementStandardConsistency", "水泥标准稠度用水量、凝结时间试验检测记录表", null),
+    TUNNELTECHNICALSTATUS("TunnelTechnicalStatus", "TableTunnelTechnicalConditions", "隧道技术状况试验检测记录表", 17),
+    TUNNELTECHNICALSTATUSIMG("TunnelTechnicalStatusImg", "TableTunnelTechnicalConditionsFigure", "隧道技术状况试验检测记录表（附图）", null);
 
-    BusinessTableEnum(String entityName, String template, String description)
+    BusinessTableEnum(String entityName, String template, String description, Integer rowTotal)
     {
         this.entityName = entityName;
         this.template = template;
         this.description = description;
+        this.rowTotal = rowTotal;
     }
     //业务表实体名称
     private final String entityName;
@@ -33,6 +34,8 @@ public enum BusinessTableEnum
     private final String template;
     //业务表名称
     private final String description;
+    //业务表页行数
+    private final Integer rowTotal;
 
     public static String getTemplate(String entityName)
     {
@@ -52,6 +55,12 @@ public enum BusinessTableEnum
         return map.get(template);
     }
 
+    public static Integer getRowTotal(String entityName)
+    {
+        Map<String, Integer> map = Stream.of(values()).collect(Collectors.toMap(BusinessTableEnum::getEntityName, BusinessTableEnum::getRowTotal));
+        return map.get(entityName);
+    }
+
     public String getEntityName()
     {
         return entityName;
@@ -64,5 +73,9 @@ public enum BusinessTableEnum
     public String getDescription()
     {
         return description;
+    }
+    public Integer getRowTotal()
+    {
+        return rowTotal;
     }
 }

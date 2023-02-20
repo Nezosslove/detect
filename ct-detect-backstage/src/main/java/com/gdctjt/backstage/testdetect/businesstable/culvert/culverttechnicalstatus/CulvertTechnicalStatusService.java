@@ -53,7 +53,7 @@ public class CulvertTechnicalStatusService extends BackService<CulvertTechnicalS
     @Override
     public List<CulvertTechnicalStatus> findByIdIn(List<String> idList)
     {
-        return culvertTechnicalStatusRepository.findByIdInAndDelFlagOrderByPageNo(idList, Constant.entity.YES);
+        return culvertTechnicalStatusRepository.findByIdInAndDelFlag(idList, Constant.entity.YES);
     }
 
     @Override
@@ -63,12 +63,12 @@ public class CulvertTechnicalStatusService extends BackService<CulvertTechnicalS
         RecordReviewTable recordReviewTable = this.recordReviewTableRepository.findByObjId(id);
         List<RecordReviewTable> recordReviewTableList =this.recordReviewTableRepository.findByRecordReviewIdAndStatusAndDelFlagOrderBySortOrder(recordReviewTable.getRecordReviewId(),"正常",Constant.entity.YES);
         List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
-        List<CulvertTechnicalStatus> culvertTechnicalStatusList = culvertTechnicalStatusRepository.findByIdInAndDelFlagOrderByPageNo(objIdList, Constant.entity.YES);
+        List<CulvertTechnicalStatus> culvertTechnicalStatusList = culvertTechnicalStatusRepository.findByIdInAndDelFlag(objIdList, Constant.entity.YES);
         int pageNo = 1;
         //重新设置记录编号
         for(CulvertTechnicalStatus culvertTechnicalStatus:culvertTechnicalStatusList)
         {
-            culvertTechnicalStatus.setPageNo(pageNo++);
+            // culvertTechnicalStatus.setPageNo(pageNo++);
             culvertTechnicalStatus.setTotalPage(culvertTechnicalStatus.getTotalPage()-1);
         }
         this.culvertTechnicalStatusRepository.saveAll(culvertTechnicalStatusList);

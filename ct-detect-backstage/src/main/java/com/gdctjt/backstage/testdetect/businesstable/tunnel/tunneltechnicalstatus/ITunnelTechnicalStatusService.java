@@ -1,7 +1,6 @@
 package com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus;
 
 import com.gdctjt.backstage.core.service.IBackService;
-import com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.BridgeTechnicalCondition;
 
 import java.util.List;
 

@@ -34,4 +34,10 @@ public class TableCodeService extends BackService<TableCode> implements ITableCo
     {
         return tableCodeRepository.findByRecordChartConfigIdIn(recordChartConfigIdList);
     }
+
+    @Override
+    public List<TableCode> findAll()
+    {
+        return this.tableCodeRepository.findAll();
+    }
 }
