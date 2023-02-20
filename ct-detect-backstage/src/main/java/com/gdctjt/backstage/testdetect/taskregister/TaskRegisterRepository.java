@@ -61,4 +61,14 @@ public interface TaskRegisterRepository extends IBaseRepository<TaskRegister, St
     @Modifying
     @Query(value = "update TaskRegister set delFlag = 0 where projectId in (?1)")
     void deleteByProjectRegisterIds(List<String> projectIds);
+
+    /**
+      * 根据检测人id和任务状态查询任务列表
+      * @author: yekuncai
+      * @date: 2023/2/17 10:51
+      * @param userId
+      * @param status
+      * @return:
+      */
+    List<TaskRegister> findByUserIdsLikeAndStatusOrderByTaskDateStartAsc(String userId, String status);
 }

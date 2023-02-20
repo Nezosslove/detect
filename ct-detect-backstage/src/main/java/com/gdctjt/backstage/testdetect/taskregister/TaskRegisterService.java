@@ -138,4 +138,10 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
         }
         return excelFormList;
     }
+
+    @Override
+    public List<TaskRegister> findByUserIdAndStatus(String userId, String status)
+    {
+        return this.taskRegisterRepository.findByUserIdsLikeAndStatusOrderByTaskDateStartAsc("%" + userId + "%", status);
+    }
 }

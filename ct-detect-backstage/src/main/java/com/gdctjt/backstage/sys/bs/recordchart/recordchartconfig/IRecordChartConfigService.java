@@ -48,4 +48,13 @@ public interface IRecordChartConfigService extends IBackService<RecordChartConfi
      * @param isOffline 是否离线
      */
     List<RecordChartConfig> findByIsOffline(String isOffline);
+
+    /**
+      * 获取所有记录表.
+      * @author: yekuncai
+      * @date: 2023/2/17 11:41
+      * @param
+      * @return:
+      */
+    List<RecordChartConfig> findAll();
 }
