@@ -6,6 +6,8 @@ import com.gdctjt.core.utils.Util;
 import com.gdctjt.report.core.constants.BusinessTableEnum;
 import com.gdctjt.report.core.entity.BaseDataSet;
 import com.gdctjt.report.testdetect.businesstable.detectuser.IDetectUserService;
+import com.gdctjt.report.testdetect.businesstable.recordreview.IRecordReviewService;
+import com.gdctjt.report.testdetect.businesstable.recordreview.RecordReview;
 import com.gdctjt.report.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.report.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.gdctjt.report.testdetect.businesstable.tunnel.tunneltechnicalstatus.ITunnelTechnicalStatusService;
@@ -19,8 +21,11 @@ import com.raqsoft.report.usermodel.DataSetConfig;
 import org.springframework.context.ApplicationContext;
 import org.springframework.web.context.support.WebApplicationContextUtils;
 
+import java.text.DecimalFormat;
+import java.text.Format;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -72,6 +77,7 @@ public class TunnelTechnicalStatusDataSet extends BaseDataSet implements IDataSe
         //获取参数
         String id = getParamValue(context, "id");
         Integer pageNo = Convert.toInt(getParamValue(context, "pageNo"));
+        Integer employeeNumber = Convert.toInt(getParamValue(context, "employeeNumber"));
         String saveAsName = getParamValue(context, "saveAsName");
 
         ApplicationContext applicationContext = WebApplicationContextUtils.getRequiredWebApplicationContext(context.getApplication());
@@ -80,6 +86,8 @@ public class TunnelTechnicalStatusDataSet extends BaseDataSet implements IDataSe
         ITunnelTechnicalStatusRowService tunnelTechnicalStatusRowService = applicationContext.getBean(ITunnelTechnicalStatusRowService.class);
         List<TunnelTechnicalStatusRow> tunnelTechnicalStatusRowList = tunnelTechnicalStatusRowService.findByRecordReviewIdAndTableIdAndPageNo(tunnelTechnicalStatus.getRecordReviewId(), tunnelTechnicalStatus.getId(), pageNo);
         List<TunnelTechnicalStatusRow> tunnelTechnicalStatusRows = Util.blank.isNotBlank(tunnelTechnicalStatusRowList) ? tunnelTechnicalStatusRowList : new ArrayList<>();
+        IRecordReviewService recordReviewService = applicationContext.getBean(IRecordReviewService.class);
+        RecordReview recordReview = recordReviewService.getOne(tunnelTechnicalStatus.getRecordReviewId());
         IRecordUserService recordUserService = applicationContext.getBean(IRecordUserService.class);
         IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
         IDetectUserService detectUserService = applicationContext.getBean(IDetectUserService.class);
@@ -94,7 +102,14 @@ public class TunnelTechnicalStatusDataSet extends BaseDataSet implements IDataSe
             // 检测单位
             stringList.add(Util.blank.isNotBlank(tunnelTechnicalStatus.getDeptName()) ? tunnelTechnicalStatus.getDeptName() : "");
             // 记录编号
-            stringList.add(Util.blank.isNotBlank(tunnelTechnicalStatus.getRecordCode()) ? tunnelTechnicalStatus.getRecordCode() : "");
+            String recordCode = "";
+            if(CollectionUtil.isNotEmpty(recordUserService.getSignData(tunnelTechnicalStatus.getId())) && Util.blank.isNotBlank(tunnelTechnicalStatus.getRecordDate()))
+            {
+                SimpleDateFormat sf = new SimpleDateFormat("yyyyMMdd");
+                Format formatCount = new DecimalFormat("000");
+                recordCode = recordReview.getRecordCode() +"-"+ sf.format(new Date())+"-"+employeeNumber+formatCount.format(pageNo);
+            }
+            stringList.add(Util.blank.isNotBlank(recordCode) ? recordCode : "");
             // 隧道名称
             stringList.add(Util.blank.isNotBlank(tunnelTechnicalStatus.getTunnelName()) ? tunnelTechnicalStatus.getTunnelName() : "");
             // 路线名称

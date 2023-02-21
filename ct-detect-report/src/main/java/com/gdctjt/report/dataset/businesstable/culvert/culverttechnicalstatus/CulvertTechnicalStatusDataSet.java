@@ -10,6 +10,8 @@ import com.gdctjt.report.testdetect.businesstable.culvert.culverttechnicalstatus
 import com.gdctjt.report.testdetect.businesstable.culvert.culverttechnicalstatus.culverttechnicalstatusrow.CulvertTechnicalStatusRow;
 import com.gdctjt.report.testdetect.businesstable.culvert.culverttechnicalstatus.culverttechnicalstatusrow.ICulvertTechnicalStatusRowService;
 import com.gdctjt.report.testdetect.businesstable.detectuser.IDetectUserService;
+import com.gdctjt.report.testdetect.businesstable.recordreview.IRecordReviewService;
+import com.gdctjt.report.testdetect.businesstable.recordreview.RecordReview;
 import com.gdctjt.report.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.report.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.raqsoft.report.dataset.DataSet;
@@ -19,8 +21,11 @@ import com.raqsoft.report.usermodel.DataSetConfig;
 import org.springframework.context.ApplicationContext;
 import org.springframework.web.context.support.WebApplicationContextUtils;
 
+import java.text.DecimalFormat;
+import java.text.Format;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -72,6 +77,7 @@ public class CulvertTechnicalStatusDataSet extends BaseDataSet implements IDataS
         //获取参数
         String id = getParamValue(context, "id");
         Integer pageNo = Convert.toInt(getParamValue(context, "pageNo"));
+        Integer employeeNumber = Convert.toInt(getParamValue(context, "employeeNumber"));
         String saveAsName = getParamValue(context, "saveAsName");
 
         ApplicationContext applicationContext = WebApplicationContextUtils.getRequiredWebApplicationContext(context.getApplication());
@@ -80,6 +86,8 @@ public class CulvertTechnicalStatusDataSet extends BaseDataSet implements IDataS
         ICulvertTechnicalStatusRowService culvertTechnicalStatusRowService = applicationContext.getBean(ICulvertTechnicalStatusRowService.class);
         List<CulvertTechnicalStatusRow> culvertTechnicalStatusRowList = culvertTechnicalStatusRowService.findByRecordReviewIdAndTableIdAndPageNo(culvertTechnicalStatus.getRecordReviewId(), culvertTechnicalStatus.getId(), pageNo);
         List<CulvertTechnicalStatusRow> culvertTechnicalStatusRows = Util.blank.isNotBlank(culvertTechnicalStatusRowList) ? culvertTechnicalStatusRowList : new ArrayList<>();
+        IRecordReviewService recordReviewService = applicationContext.getBean(IRecordReviewService.class);
+        RecordReview recordReview = recordReviewService.getOne(culvertTechnicalStatus.getRecordReviewId());
         IRecordUserService recordUserService = applicationContext.getBean(IRecordUserService.class);
         IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
         IDetectUserService detectUserService = applicationContext.getBean(IDetectUserService.class);
@@ -94,7 +102,14 @@ public class CulvertTechnicalStatusDataSet extends BaseDataSet implements IDataS
             // 检测单位
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDeptName()) ? culvertTechnicalStatus.getDeptName() : "");
             // 记录编号
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getRecordCode()) ? culvertTechnicalStatus.getRecordCode() : "");
+            String recordCode = "";
+            if(CollectionUtil.isNotEmpty(recordUserService.getSignData(culvertTechnicalStatus.getId())) && Util.blank.isNotBlank(culvertTechnicalStatus.getRecordDate()))
+            {
+                SimpleDateFormat sf = new SimpleDateFormat("yyyyMMdd");
+                Format formatCount = new DecimalFormat("000");
+                recordCode = recordReview.getRecordCode() +"-"+ sf.format(new Date())+"-"+employeeNumber+formatCount.format(pageNo);
+            }
+            stringList.add(Util.blank.isNotBlank(recordCode) ? recordCode : "");
             // 涵洞名称
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getCulvertName()) ? culvertTechnicalStatus.getCulvertName() : "");
             // 路线名称
