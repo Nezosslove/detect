@@ -26,6 +26,7 @@ import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.ITunnelTechnicalStatusService;
 import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.TunnelTechnicalStatus;
+import com.gdctjt.backstage.testdetect.instrument.ImportResultVo;
 import com.gdctjt.backstage.testdetect.projectregister.IProjectRegisterService;
 import com.gdctjt.backstage.testdetect.taskregister.ITaskRegisterService;
 import com.gdctjt.backstage.testdetect.taskregister.TaskRegister;
@@ -43,6 +44,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.constraints.NotBlank;
 import java.text.Collator;
@@ -278,8 +280,8 @@ public class RecordReviewController extends BackController<RecordReview>
 
 	@GetMapping(value = "/web/listJson")
 	@ApiOperation(value = "web端-列表")
-	@ApiImplicitParams(@ApiImplicitParam(name = "taskRegisterId", value = "任务登记id"))
-	public RestPageResult listJsonWeb(String taskRegisterId, GridPageInfo gridPageInfo)
+	@ApiImplicitParams(@ApiImplicitParam(name = "taskRegisterId", value = "任务登记id", required = true))
+	public RestPageResult listJsonWeb(@NotBlank @RequestParam(value = "taskRegisterId")String taskRegisterId, GridPageInfo gridPageInfo)
 	{
 		// 默认排序：按创建时间降序，最新的在前面。
 		if(Util.blank.isBlank(gridPageInfo.getSort()))
@@ -294,7 +296,8 @@ public class RecordReviewController extends BackController<RecordReview>
 
 	@GetMapping(value = "/web/add")
 	@ApiOperation(value = "web端-新增")
-	public RestResult addWeb(String taskRegisterId)
+	@ApiImplicitParams(@ApiImplicitParam(name = "taskRegisterId", value = "任务登记id", required = true))
+	public RestResult addWeb(@NotBlank @RequestParam(value = "taskRegisterId")String taskRegisterId)
 	{
 		Map<String, Object> map = new HashMap<>();
 		RecordReview recordReview = new RecordReview();
@@ -348,6 +351,18 @@ public class RecordReviewController extends BackController<RecordReview>
 		return toOpSuccess();
 	}
 
+	@PostMapping(value = "/web/import")
+	@ApiOperation(value = "导入excel文件")
+	@ApiImplicitParams(@ApiImplicitParam(name = "recordReviewId", value = "试验检测id", required = true))
+	public RestResult importFile(@NotBlank @RequestParam(value = "recordReviewId")String recordReviewId, MultipartFile multipartFile)
+	{
+		ImportResultVo importResultVo = this.recordReviewService.importExcel(recordReviewId, multipartFile);
+		if(Util.blank.isBlank(importResultVo))
+		{
+			return toOpFailure("该表不支持导入");
+		}
+		return toOpSuccess();
+	}
 
 	/*******************************/
 

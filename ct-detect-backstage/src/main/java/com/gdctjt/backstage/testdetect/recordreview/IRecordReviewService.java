@@ -1,9 +1,11 @@
 package com.gdctjt.backstage.testdetect.recordreview;
 
 import com.gdctjt.backstage.core.service.IBackService;
+import com.gdctjt.backstage.testdetect.instrument.ImportResultVo;
 import com.gdctjt.core.model.ZtreeEntity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -182,4 +184,19 @@ public interface IRecordReviewService extends IBackService<RecordReview>
 	 * @param projectIds 项目id
 	 */
 	void deleteByProjectRegisterIds(List<String> projectIds);
+	
+	/** 
+	  * 导入excel表格数据.
+	 * 只有指定的表可以进行导入数据。点击其他表的【导入数据】时，提示：该表不支持导入。
+	 * 可以导入数据的表有：
+	 * JGLP05017 JGLP02005b JGLP02007c桥梁技术状况试验检测记录表
+	 * 隧道技术状况试验检测记录表
+	 * 涵洞技术状况试验检测记录表
+	  * @author: yekuncai
+	  * @date: 2023/2/20 11:43
+	  * @param recordReviewId
+	  * @param multipartFile
+	  * @return:
+	  */
+	ImportResultVo importExcel(String recordReviewId, MultipartFile multipartFile);
 }
