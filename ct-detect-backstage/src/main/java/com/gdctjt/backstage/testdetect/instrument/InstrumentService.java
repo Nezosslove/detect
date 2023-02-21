@@ -66,7 +66,7 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
         Map<String, String> deptNameAndDeptIdMap = this.deptService.getNameAndDeptIdMap(null);
         //获取用户可以查看的（下属）机构Id
         List<String> rangDeptIdOriginList = deptAuthorityService.findByParentDeptIdIn(deptIds);
-        Map<String, String> rangDeptIdOriginMap = rangDeptIdOriginList.stream().collect(Collectors.toMap(Function.identity(), null));
+        Map<String, String> rangDeptIdOriginMap = rangDeptIdOriginList.stream().collect(Collectors.toMap(Function.identity(), Function.identity()));
         //统计数据：成功数、失败数和总数
         int addNum = 0, updateNum = 0, failNum = 0, num = 1;
         for (MultipartFile multipartFile : files) {
@@ -144,7 +144,7 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
                     ImportResult importResult = new ImportResult();
                     //设置行号
                     importResult.setLineNo(num);
-                    //设置失败原因：编号为空
+                    //设置失败原因：必填项为空
                     importResult.setFailReason(ImportResult.FAIL_REASON_EMPTY);
                     errorList.add(importResult);
                     //跳过
@@ -153,6 +153,19 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
                 String name = String.valueOf(objects.get(0)).trim();
                 String code = String.valueOf(objects.get(1)).trim();
                 String deptName = String.valueOf(objects.get(2)).trim();
+                //必填项长度大于50
+                if(name.length()>50 || code.length()>50)
+                {
+                    failNum++;
+                    ImportResult importResult = new ImportResult();
+                    //设置行号
+                    importResult.setLineNo(num);
+                    //设置失败原因：必填项长度限50字内
+                    importResult.setFailReason(ImportResult.FAIL_REASON_LENGTH);
+                    errorList.add(importResult);
+                    //跳过
+                    continue;
+                }
                 //管理部门不存在
                 if (!deptNameAndDeptIdMap.containsKey(deptName))
                 {

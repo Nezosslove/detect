@@ -18,6 +18,8 @@ public class ImportResult
     @ApiModelProperty(value="失败原因")
     private String failReason;
 
+    //失败原因：必填项长度限50字内
+    public static final String FAIL_REASON_LENGTH = "必填项长度限50字内";
     //失败原因：必填项不能为空
     public static final String FAIL_REASON_EMPTY = "必填项不能为空";
     //失败原因：部门不存在
