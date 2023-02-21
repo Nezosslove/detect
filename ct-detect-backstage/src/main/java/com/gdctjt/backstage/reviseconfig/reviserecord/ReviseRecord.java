@@ -60,6 +60,9 @@ public class ReviseRecord extends DetectEntity
 
 	@Column(name="cellLocation", columnDefinition=("varchar(200) COMMENT '单元格位置.'"))
 	private String cellLocation;
+
+	@Column(columnDefinition = ("integer(5) COMMENT '第几页'"))
+	private Integer pageNo;
 	
 	@Override
 	public Object toVO()

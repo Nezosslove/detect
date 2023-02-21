@@ -276,7 +276,7 @@ public class ReviseEventListener implements ApplicationListener<ReviseEvent>
 	 * @return
 	 */
 	private ReviseInfo getReviseInfo(Object newObj, Object oldObj, String objId, String type, String fieldName, 
-			String userId, String userName, LocalDateTime reviseDate, Set<String> filledFieldNameSet, Map<String, String> fieldNameMap)
+			String userId, String userName, LocalDateTime reviseDate, Set<String> filledFieldNameSet, Map<String, String> fieldNameMap) throws Exception
 	{
 		ReviseInfo reviseInfo = new ReviseInfo();
 		// 获取字段类型信息简称
@@ -302,10 +302,17 @@ public class ReviseEventListener implements ApplicationListener<ReviseEvent>
 				{
 					BaseRowEntity baseRowEntity = (BaseRowEntity) newObj;
 					cellLocation = "第" + baseRowEntity.getRowNo() + "行" + fieldNameMap.getOrDefault("单元格位置", "");
+					reviseRecord.setPageNo(baseRowEntity.getPageNo());
 				}
 				else
 				{
 					cellLocation = fieldNameMap.getOrDefault("单元格位置", "");
+					Integer pageNo = null;
+					if (Util.reflect.isExistField(newObj.getClass(), "pageNo"))
+					{
+						pageNo = Util.reflect.getInt(newObj.getClass(), "pageNo");
+					}
+					reviseRecord.setPageNo(pageNo);
 				}
 				reviseRecord.setCellLocation(cellLocation);
 				reviseRecord.setObjId(objId);
