@@ -577,24 +577,25 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			RecordReview recordReview = this.getOne(recordReviewId);
 			RecordChartConfig recordChartConfig = this.recordChartConfigService.getOne(recordReview.getRecordChartConfigId());
 			String entityName = BusinessTableEnum.getEntityName(recordChartConfig.getTemplate());
+			Integer rowTotal = BusinessTableEnum.getRowTotal(entityName);
 			// 分三类：
 			switch(entityName)
 			{
 				// 桥梁
 				case "BridgeTechnicalCondition":
-					BridgeTechnicalCondition bridgeTechnicalCondition = this.saveBridgeTechnicalCondition(recordReviewId, lineList);
+					BridgeTechnicalCondition bridgeTechnicalCondition = this.saveBridgeTechnicalCondition(recordReviewId, rowTotal, lineList);
 					objId = bridgeTechnicalCondition.getId();
 					type = BridgeTechnicalCondition.class.getSimpleName();
 					break;
 				// 隧道
 				case "TunnelTechnicalStatus":
-					TunnelTechnicalStatus tunnelTechnicalStatus = this.saveTunnelTechnicalStatus(recordReviewId, lineList);
+					TunnelTechnicalStatus tunnelTechnicalStatus = this.saveTunnelTechnicalStatus(recordReviewId, rowTotal, lineList);
 					objId = tunnelTechnicalStatus.getId();
 					type = TunnelTechnicalStatus.class.getSimpleName();
 					break;
 				// 涵洞
 				case "CulvertTechnicalStatus":
-					CulvertTechnicalStatus culvertTechnicalStatus = this.saveCulvertTechnicalStatus(recordReviewId, lineList);
+					CulvertTechnicalStatus culvertTechnicalStatus = this.saveCulvertTechnicalStatus(recordReviewId, rowTotal, lineList);
 					objId = culvertTechnicalStatus.getId();
 					type = CulvertTechnicalStatus.class.getSimpleName();
 					break;
@@ -628,7 +629,7 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 	  * @param lineList excel数据
 	  * @return:
 	  */
-	private BridgeTechnicalCondition saveBridgeTechnicalCondition(String recordReviewId, List<List<Object>> lineList)
+	private BridgeTechnicalCondition saveBridgeTechnicalCondition(String recordReviewId, Integer rowTotal, List<List<Object>> lineList)
 	{
 		BridgeTechnicalCondition bridgeTechnicalCondition = new BridgeTechnicalCondition();
 		bridgeTechnicalCondition.setRecordReviewId(recordReviewId);
@@ -665,6 +666,8 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		{
 			numAndcolumnHeadMap.put(len, String.valueOf(columnHeadLine.get(len)));
 		}
+		Integer pageNo = 1;
+		Integer rowNo = 1;
 		// 遍历数据行
 		for(int len=8; len < lineList.size(); len++)
 		{
@@ -711,6 +714,18 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			bridgeTechnicalConditionRow.setPhotoNo(this.parseObjectToString(columnList.get(16)));
 			// 图片编号
 			bridgeTechnicalConditionRow.setPictureNo(this.parseObjectToString(columnList.get(17)));
+			bridgeTechnicalConditionRow.setPageNo(pageNo);
+			bridgeTechnicalConditionRow.setRowNo(rowNo);
+			// 满一页要换行
+			if(rowNo == rowTotal)
+			{
+				pageNo++;
+				rowNo = 1;
+			}
+			else
+			{
+				rowNo++;
+			}
 			this.bridgeTechnicalConditionRowService.saveOrUpdate(bridgeTechnicalConditionRow);
 		}
 		return bridgeTechnicalCondition;
@@ -724,7 +739,7 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 	  * @param lineList excel数据
 	  * @return:
 	  */
-	private TunnelTechnicalStatus saveTunnelTechnicalStatus(String recordReviewId, List<List<Object>> lineList)
+	private TunnelTechnicalStatus saveTunnelTechnicalStatus(String recordReviewId, Integer rowTotal, List<List<Object>> lineList)
 	{
 		TunnelTechnicalStatus tunnelTechnicalStatus = new TunnelTechnicalStatus();
 		tunnelTechnicalStatus.setRecordReviewId(recordReviewId);
@@ -761,6 +776,8 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		{
 			numAndcolumnHeadMap.put(len, String.valueOf(columnHeadLine.get(len)));
 		}
+		Integer pageNo = 1;
+		Integer rowNo = 1;
 		// 遍历数据行
 		for(int len=8; len < lineList.size(); len++)
 		{
@@ -807,6 +824,19 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			tunnelTechnicalStatusRow.setPhotoCode(this.parseObjectToString(columnList.get(16)));
 			// 图片编号
 			tunnelTechnicalStatusRow.setImgCode(this.parseObjectToString(columnList.get(17)));
+			// 页数和行号
+			tunnelTechnicalStatusRow.setPageNo(pageNo);
+			tunnelTechnicalStatusRow.setRowNo(rowNo);
+			// 满一页要换行
+			if(rowNo == rowTotal)
+			{
+				pageNo++;
+				rowNo = 1;
+			}
+			else
+			{
+				rowNo++;
+			}
 			this.tunnelTechnicalStatusRowService.saveOrUpdate(tunnelTechnicalStatusRow);
 		}
 		return tunnelTechnicalStatus;
@@ -820,7 +850,7 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 	  * @param lineList excel数据
 	  * @return:
 	  */
-	private CulvertTechnicalStatus saveCulvertTechnicalStatus(String recordReviewId, List<List<Object>> lineList)
+	private CulvertTechnicalStatus saveCulvertTechnicalStatus(String recordReviewId, Integer rowTotal, List<List<Object>> lineList)
 	{
 		CulvertTechnicalStatus culvertTechnicalStatus = new CulvertTechnicalStatus();
 		culvertTechnicalStatus.setRecordReviewId(recordReviewId);
@@ -857,6 +887,8 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		{
 			numAndcolumnHeadMap.put(len, String.valueOf(columnHeadLine.get(len)));
 		}
+		Integer pageNo = 1;
+		Integer rowNo = 1;
 		// 遍历数据行
 		for(int len=8; len < lineList.size(); len++)
 		{
@@ -903,6 +935,19 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			culvertTechnicalStatusRow.setPhotoCode(this.parseObjectToString(columnList.get(16)));
 			// 图片编号
 			culvertTechnicalStatusRow.setImgCode(this.parseObjectToString(columnList.get(17)));
+			// 页数和行号
+			culvertTechnicalStatusRow.setPageNo(pageNo);
+			culvertTechnicalStatusRow.setRowNo(rowNo);
+			// 满一页要换行
+			if(rowNo == rowTotal)
+			{
+				pageNo++;
+				rowNo = 1;
+			}
+			else
+			{
+				rowNo++;
+			}
 			this.culvertTechnicalStatusRowService.saveOrUpdate(culvertTechnicalStatusRow);
 		}
 		return culvertTechnicalStatus;
