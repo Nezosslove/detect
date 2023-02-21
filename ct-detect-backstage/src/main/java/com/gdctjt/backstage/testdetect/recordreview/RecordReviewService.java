@@ -1,22 +1,49 @@
 package com.gdctjt.backstage.testdetect.recordreview;
 
+import cn.hutool.core.date.DateTime;
 import cn.hutool.core.util.StrUtil;
+import com.gdctjt.backstage.core.constant.BusinessTableEnum;
 import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.backstage.core.util.BaseUtils;
+import com.gdctjt.backstage.core.util.ExcelInUtils;
+import com.gdctjt.backstage.core.util.ExcelUtils;
 import com.gdctjt.backstage.sys.bs.recordchart.recordchartclassify.RecordChartClassify;
 import com.gdctjt.backstage.sys.bs.recordchart.recordchartclassify.RecordChartClassifyRepository;
 import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.IRecordChartConfigService;
 import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.RecordChartConfig;
 import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.tablecode.TableCode;
 import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.tablecode.TableCodeRepository;
+import com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.BridgeTechnicalCondition;
+import com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.IBridgeTechnicalConditionService;
+import com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.bridgetechnicalconditionrow.BridgeTechnicalConditionRow;
+import com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.bridgetechnicalconditionrow.IBridgeTechnicalConditionRowService;
+import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus.CulvertTechnicalStatus;
+import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus.ICulvertTechnicalStatusService;
+import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus.culverttechnicalstatusrow.CulvertTechnicalStatusRow;
+import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus.culverttechnicalstatusrow.ICulvertTechnicalStatusRowService;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
+import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.ITunnelTechnicalStatusService;
+import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.TunnelTechnicalStatus;
+import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.tunneltechnicalstatusrow.ITunnelTechnicalStatusRowService;
+import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.tunneltechnicalstatusrow.TunnelTechnicalStatusRow;
+import com.gdctjt.backstage.testdetect.instrument.ImportResult;
+import com.gdctjt.backstage.testdetect.instrument.ImportResultVo;
+import com.gdctjt.backstage.testdetect.instrument.Instrument;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.ZtreeEntity;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -34,6 +61,14 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 	private final RecordChartClassifyRepository recordChartClassifyRepository;
 	private final IRecordChartConfigService recordChartConfigService;
 	private final TableCodeRepository tableCodeRepository;
+	private final IBridgeTechnicalConditionService bridgeTechnicalConditionService;
+	private final IBridgeTechnicalConditionRowService bridgeTechnicalConditionRowService;
+	private final ITunnelTechnicalStatusService tunnelTechnicalStatusService;
+	private final ITunnelTechnicalStatusRowService tunnelTechnicalStatusRowService;
+	private final ICulvertTechnicalStatusService culvertTechnicalStatusService;
+	private final ICulvertTechnicalStatusRowService culvertTechnicalStatusRowService;
+	@Autowired
+	private IRecordReviewTableService recordReviewTableService;
 
 	@Override
 	public Page<RecordReview> listJson(String search, String taskRegisterId, String recordCode, String status, String tableName, String userNames,
@@ -514,5 +549,412 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 	@Override
 	public void deleteByProjectRegisterIds(List<String> projectIds) {
 		this.recordReviewRepository.deleteByProjectRegisterIds(projectIds);
+	}
+
+	@Override
+	public ImportResultVo importExcel(String recordReviewId, MultipartFile multipartFile)
+	{
+		//导入结果汇总
+		ImportResultVo importResultVo = new ImportResultVo();
+		//导入失败行号和原因列表
+		List<ImportResult> resultList = new ArrayList<>();
+		// lineList是获取到的每一行的值(每个list里面包含了一行所有列的数据)
+		List<List<Object>> lineList = new ArrayList<>();
+		try
+		{
+			lineList = ExcelUtils.readExcel(ExcelInUtils.getWorkbookFromExcel(multipartFile), 0);
+		}
+		catch (Exception e)
+		{
+			e.printStackTrace();
+		}
+		// 符合最少8行，且从第8行开始有18列的表格才能导入，否则提示"该表不支持导入"
+		if(BaseUtils.blank.isNotBlank(lineList) && lineList.size() >= 8 && lineList.get(7).size() == 18)
+		{
+			String objId = "";
+			String type = "";
+			// 根据BusinessTableEnum类中template值(记录配置表中的表模板字段)
+			RecordReview recordReview = this.getOne(recordReviewId);
+			RecordChartConfig recordChartConfig = this.recordChartConfigService.getOne(recordReview.getRecordChartConfigId());
+			String entityName = BusinessTableEnum.getEntityName(recordChartConfig.getTemplate());
+			// 分三类：
+			switch(entityName)
+			{
+				// 桥梁
+				case "BridgeTechnicalCondition":
+					BridgeTechnicalCondition bridgeTechnicalCondition = this.saveBridgeTechnicalCondition(recordReviewId, lineList);
+					objId = bridgeTechnicalCondition.getId();
+					type = BridgeTechnicalCondition.class.getSimpleName();
+					break;
+				// 隧道
+				case "TunnelTechnicalStatus":
+					TunnelTechnicalStatus tunnelTechnicalStatus = this.saveTunnelTechnicalStatus(recordReviewId, lineList);
+					objId = tunnelTechnicalStatus.getId();
+					type = TunnelTechnicalStatus.class.getSimpleName();
+					break;
+				// 涵洞
+				case "CulvertTechnicalStatus":
+					CulvertTechnicalStatus culvertTechnicalStatus = this.saveCulvertTechnicalStatus(recordReviewId, lineList);
+					objId = culvertTechnicalStatus.getId();
+					type = CulvertTechnicalStatus.class.getSimpleName();
+					break;
+				default:
+					return null;
+			}
+			if(BaseUtils.blank.isNotBlank(objId) && BaseUtils.blank.isNotBlank(type))
+			{
+				// 检测记录和数据表关联
+				RecordReviewTable recordReviewTable = new RecordReviewTable();
+				recordReviewTable.setRecordReviewId(recordReviewId);
+				recordReviewTable.setObjId(objId);
+				recordReviewTable.setType(type);
+				this.recordReviewTableService.saveOrUpdate(recordReviewTable);
+			}
+			//导入失败行号和原因
+			importResultVo.setImportResultList(resultList);
+			return importResultVo;
+		}
+		else
+		{
+			return null;
+		}
+	}
+
+	/**
+	  * 保存BridgeTechnicalCondition
+	  * @author: yekuncai
+	  * @date: 2023/2/20 15:35
+	  * @param recordReviewId 检测记录id
+	  * @param lineList excel数据
+	  * @return:
+	  */
+	private BridgeTechnicalCondition saveBridgeTechnicalCondition(String recordReviewId, List<List<Object>> lineList)
+	{
+		BridgeTechnicalCondition bridgeTechnicalCondition = new BridgeTechnicalCondition();
+		bridgeTechnicalCondition.setRecordReviewId(recordReviewId);
+		// 桥梁名称
+		bridgeTechnicalCondition.setBridgeName(this.parseObjectToString(lineList.get(1).get(1)));
+		// 线路名称
+		bridgeTechnicalCondition.setRouteName(this.parseObjectToString(lineList.get(2).get(1)));
+		// 委托/任务编号
+		bridgeTechnicalCondition.setTaskNumber(this.parseObjectToString(lineList.get(3).get(1)));
+		// 仪器编号会存在多个
+		List<Object> instrumentNameList = lineList.get(4);
+		String instrumentName = "";
+		String instrumentNameTmp = "";
+		for(int len=1; len < instrumentNameList.size(); len++)
+		{
+			instrumentNameTmp = this.parseObjectToString(instrumentNameList.get(len));
+			if(BaseUtils.blank.isNotBlank(instrumentNameTmp))
+			{
+				instrumentName += instrumentNameTmp + ",";
+			}
+		}
+		// 仪器名称及编号
+		bridgeTechnicalCondition.setInstrumentName(instrumentName.substring(0, instrumentName.length() - 1));
+		// 检测环境
+		bridgeTechnicalCondition.setDetectEnvironment(this.parseObjectToString(lineList.get(5).get(1)));
+		// 检测日期
+		bridgeTechnicalCondition.setDetectDate(this.parseDate(String.valueOf(lineList.get(6).get(1))));
+		bridgeTechnicalCondition = this.bridgeTechnicalConditionService.saveOrUpdate(bridgeTechnicalCondition);
+
+		// 列表头
+		List<Object> columnHeadLine = lineList.get(7);
+		Map<Integer, String> numAndcolumnHeadMap = new HashMap<>();
+		for(int len=0; len < columnHeadLine.size(); len++)
+		{
+			numAndcolumnHeadMap.put(len, String.valueOf(columnHeadLine.get(len)));
+		}
+		// 遍历数据行
+		for(int len=8; len < lineList.size(); len++)
+		{
+			List<Object> columnList = lineList.get(len);
+			BridgeTechnicalConditionRow bridgeTechnicalConditionRow = new BridgeTechnicalConditionRow();
+			bridgeTechnicalConditionRow.setRecordReviewId(recordReviewId);
+			bridgeTechnicalConditionRow.setTableId(bridgeTechnicalCondition.getId());
+			// 构件名称
+			bridgeTechnicalConditionRow.setComponentName(this.parseObjectToString(columnList.get(1)));
+			// 构件编号
+			bridgeTechnicalConditionRow.setComponentNo(this.parseObjectToString(columnList.get(2)));
+			// 病害类型
+			bridgeTechnicalConditionRow.setDiseaseType(this.parseObjectToString(columnList.get(3)));
+			// 位置及描述
+			bridgeTechnicalConditionRow.setPosition(this.parseObjectToString(columnList.get(4)));
+			// 从第6-12行，选择有值的两个设置特征参数1,2；面积、长度、宽度、高差、角度、厚度、深度、重要性，如果它值为"/"，忽略
+			for(int columnLen=5; columnLen < 12; columnLen++)
+			{
+				String columnValue = this.parseObjectToString(columnList.get(columnLen));
+				if(BaseUtils.blank.isNotBlank(columnValue) && BaseUtils.blank.isBlank(bridgeTechnicalConditionRow.getFeatureOne()))
+				{
+					// 特征参数1
+					bridgeTechnicalConditionRow.setFeatureOne(numAndcolumnHeadMap.get(columnLen));
+					// 值1
+					bridgeTechnicalConditionRow.setValueOne(columnValue);
+				}
+				else if(BaseUtils.blank.isNotBlank(columnValue) && BaseUtils.blank.isBlank(bridgeTechnicalConditionRow.getFeatureTwo()))
+				{
+					// 特征参数2
+					bridgeTechnicalConditionRow.setFeatureTwo(numAndcolumnHeadMap.get(columnLen));
+					// 值2
+					bridgeTechnicalConditionRow.setValueTwo(columnValue);
+				}
+			}
+			// 重要性
+			bridgeTechnicalConditionRow.setImportance(this.parseObjectToString(columnList.get(12)));
+			// 标度
+			bridgeTechnicalConditionRow.setScale(this.parseObjectToString(columnList.get(13)));
+			// 趋势
+			bridgeTechnicalConditionRow.setTrend(this.parseObjectToString(columnList.get(14)));
+			// 是否新增
+			bridgeTechnicalConditionRow.setIsAdd(this.parseObjectToString(columnList.get(15)));
+			// 照片编号
+			bridgeTechnicalConditionRow.setPhotoNo(this.parseObjectToString(columnList.get(16)));
+			// 图片编号
+			bridgeTechnicalConditionRow.setPictureNo(this.parseObjectToString(columnList.get(17)));
+			this.bridgeTechnicalConditionRowService.saveOrUpdate(bridgeTechnicalConditionRow);
+		}
+		return bridgeTechnicalCondition;
+	}
+
+	/**
+	  * 保存TunnelTechnicalStatus
+	  * @author: yekuncai
+	  * @date: 2023/2/20 15:35
+	  * @param recordReviewId 检测记录id
+	  * @param lineList excel数据
+	  * @return:
+	  */
+	private TunnelTechnicalStatus saveTunnelTechnicalStatus(String recordReviewId, List<List<Object>> lineList)
+	{
+		TunnelTechnicalStatus tunnelTechnicalStatus = new TunnelTechnicalStatus();
+		tunnelTechnicalStatus.setRecordReviewId(recordReviewId);
+		// 桥梁名称
+		tunnelTechnicalStatus.setTunnelName(this.parseObjectToString(lineList.get(1).get(1)));
+		// 线路名称
+		tunnelTechnicalStatus.setLineName(this.parseObjectToString(lineList.get(2).get(1)));
+		// 委托/任务编号
+		tunnelTechnicalStatus.setTaskCode(this.parseObjectToString(lineList.get(3).get(1)));
+		// 仪器编号会存在多个
+		List<Object> instrumentCodeList = lineList.get(4);
+		String instrumentCode = "";
+		String instrumentCodeTmp = "";
+		for(int len=1; len < instrumentCodeList.size(); len++)
+		{
+			instrumentCodeTmp = this.parseObjectToString(instrumentCodeList.get(len));
+			if(BaseUtils.blank.isNotBlank(instrumentCodeTmp))
+			{
+				instrumentCode += instrumentCodeTmp + ",";
+			}
+		}
+		// 仪器名称及编号
+		tunnelTechnicalStatus.setInstrumentCode(instrumentCode.substring(0, instrumentCode.length() - 1));
+		// 检测环境
+		tunnelTechnicalStatus.setDetectInstrument(this.parseObjectToString(lineList.get(5).get(1)));
+		// 检测日期
+		tunnelTechnicalStatus.setDetectDate(this.parseDate(String.valueOf(lineList.get(6).get(1))));
+		tunnelTechnicalStatus = this.tunnelTechnicalStatusService.saveOrUpdate(tunnelTechnicalStatus);
+
+		// 列表头
+		List<Object> columnHeadLine = lineList.get(7);
+		Map<Integer, String> numAndcolumnHeadMap = new HashMap<>();
+		for(int len=0; len < columnHeadLine.size(); len++)
+		{
+			numAndcolumnHeadMap.put(len, String.valueOf(columnHeadLine.get(len)));
+		}
+		// 遍历数据行
+		for(int len=8; len < lineList.size(); len++)
+		{
+			List<Object> columnList = lineList.get(len);
+			TunnelTechnicalStatusRow tunnelTechnicalStatusRow = new TunnelTechnicalStatusRow();
+			tunnelTechnicalStatusRow.setRecordReviewId(recordReviewId);
+			tunnelTechnicalStatusRow.setTableId(tunnelTechnicalStatus.getId());
+			// 部件名称
+			tunnelTechnicalStatusRow.setPartName(this.parseObjectToString(columnList.get(1)));
+			// 里程桩号
+			tunnelTechnicalStatusRow.setMileage(this.parseObjectToString(columnList.get(2)));
+			// 病害类型
+			tunnelTechnicalStatusRow.setDiseaseType(this.parseObjectToString(columnList.get(3)));
+			// 位置及描述
+			tunnelTechnicalStatusRow.setPosition(this.parseObjectToString(columnList.get(4)));
+			// 从第6-12行，选择有值的两个设置特征参数1,2；面积、长度、宽度、高差、角度、厚度、深度、重要性，如果它值为"/"，忽略
+			for(int columnLen=5; columnLen < 12; columnLen++)
+			{
+				String columnValue = this.parseObjectToString(columnList.get(columnLen));
+				if(BaseUtils.blank.isNotBlank(columnValue) && BaseUtils.blank.isBlank(tunnelTechnicalStatusRow.getFeatureOne()))
+				{
+					// 特征参数1
+					tunnelTechnicalStatusRow.setFeatureOne(numAndcolumnHeadMap.get(columnLen));
+					// 值1
+					tunnelTechnicalStatusRow.setValueOne(columnValue);
+				}
+				else if(BaseUtils.blank.isNotBlank(columnValue) && BaseUtils.blank.isBlank(tunnelTechnicalStatusRow.getFeatureTwo()))
+				{
+					// 特征参数2
+					tunnelTechnicalStatusRow.setFeatureTwo(numAndcolumnHeadMap.get(columnLen));
+					// 值2
+					tunnelTechnicalStatusRow.setValueTwo(columnValue);
+				}
+			}
+			// 重要性
+			tunnelTechnicalStatusRow.setImportance(this.parseObjectToString(columnList.get(12)));
+			// 标度
+			tunnelTechnicalStatusRow.setScale(this.parseObjectToString(columnList.get(13)));
+			// 趋势
+			tunnelTechnicalStatusRow.setTrend(this.parseObjectToString(columnList.get(14)));
+			// 是否新增
+			tunnelTechnicalStatusRow.setIsAdd(this.parseObjectToString(columnList.get(15)));
+			// 照片编号
+			tunnelTechnicalStatusRow.setPhotoCode(this.parseObjectToString(columnList.get(16)));
+			// 图片编号
+			tunnelTechnicalStatusRow.setImgCode(this.parseObjectToString(columnList.get(17)));
+			this.tunnelTechnicalStatusRowService.saveOrUpdate(tunnelTechnicalStatusRow);
+		}
+		return tunnelTechnicalStatus;
+	}
+
+	/**
+	  * 保存saveCulvertTechnicalStatus
+	  * @author: yekuncai
+	  * @date: 2023/2/20 15:35
+	  * @param recordReviewId 检测记录id
+	  * @param lineList excel数据
+	  * @return:
+	  */
+	private CulvertTechnicalStatus saveCulvertTechnicalStatus(String recordReviewId, List<List<Object>> lineList)
+	{
+		CulvertTechnicalStatus culvertTechnicalStatus = new CulvertTechnicalStatus();
+		culvertTechnicalStatus.setRecordReviewId(recordReviewId);
+		// 涵洞名称
+		culvertTechnicalStatus.setCulvertName(this.parseObjectToString(lineList.get(1).get(1)));
+		// 线路名称
+		culvertTechnicalStatus.setLineName(this.parseObjectToString(lineList.get(2).get(1)));
+		// 委托/任务编号
+		culvertTechnicalStatus.setTaskCode(this.parseObjectToString(lineList.get(3).get(1)));
+		// 仪器编号会存在多个
+		List<Object> instrumentCodeList = lineList.get(4);
+		String instrumentCode = "";
+		String instrumentCodeTmp = "";
+		for(int len=1; len < instrumentCodeList.size(); len++)
+		{
+			instrumentCodeTmp = this.parseObjectToString(instrumentCodeList.get(len));
+			if(BaseUtils.blank.isNotBlank(instrumentCodeTmp))
+			{
+				instrumentCode += instrumentCodeTmp + ",";
+			}
+		}
+		// 仪器名称及编号
+		culvertTechnicalStatus.setInstrumentCode(instrumentCode.substring(0, instrumentCode.length() - 1));
+		// 检测环境
+		culvertTechnicalStatus.setDetectInstrument(this.parseObjectToString(lineList.get(5).get(1)));
+		// 检测日期
+		culvertTechnicalStatus.setDetectDate(this.parseDate(String.valueOf(lineList.get(6).get(1))));
+		culvertTechnicalStatus = this.culvertTechnicalStatusService.saveOrUpdate(culvertTechnicalStatus);
+
+		// 列表头
+		List<Object> columnHeadLine = lineList.get(7);
+		Map<Integer, String> numAndcolumnHeadMap = new HashMap<>();
+		for(int len=0; len < columnHeadLine.size(); len++)
+		{
+			numAndcolumnHeadMap.put(len, String.valueOf(columnHeadLine.get(len)));
+		}
+		// 遍历数据行
+		for(int len=8; len < lineList.size(); len++)
+		{
+			List<Object> columnList = lineList.get(len);
+			CulvertTechnicalStatusRow culvertTechnicalStatusRow = new CulvertTechnicalStatusRow();
+			culvertTechnicalStatusRow.setRecordReviewId(recordReviewId);
+			culvertTechnicalStatusRow.setTableId(culvertTechnicalStatus.getId());
+			// 构件名称
+			culvertTechnicalStatusRow.setComponentName(this.parseObjectToString(columnList.get(1)));
+			// 构件编号
+			culvertTechnicalStatusRow.setComponentCode(this.parseObjectToString(columnList.get(2)));
+			// 病害类型
+			culvertTechnicalStatusRow.setDiseaseType(this.parseObjectToString(columnList.get(3)));
+			// 病害位置及描述
+			culvertTechnicalStatusRow.setPosition(this.parseObjectToString(columnList.get(4)));
+			// 从第6-12行，选择有值的两个设置特征参数1,2；面积、长度、宽度、高差、角度、厚度、深度、重要性，如果它值为"/"，忽略
+			for(int columnLen=5; columnLen < 12; columnLen++)
+			{
+				String columnValue = this.parseObjectToString(columnList.get(columnLen));
+				if(BaseUtils.blank.isNotBlank(columnValue) && BaseUtils.blank.isBlank(culvertTechnicalStatusRow.getFeatureOne()))
+				{
+					// 特征参数1
+					culvertTechnicalStatusRow.setFeatureOne(numAndcolumnHeadMap.get(columnLen));
+					// 值1
+					culvertTechnicalStatusRow.setValueOne(columnValue);
+				}
+				else if(BaseUtils.blank.isNotBlank(columnValue) && BaseUtils.blank.isBlank(culvertTechnicalStatusRow.getFeatureTwo()))
+				{
+					// 特征参数2
+					culvertTechnicalStatusRow.setFeatureTwo(numAndcolumnHeadMap.get(columnLen));
+					// 值2
+					culvertTechnicalStatusRow.setValueTwo(columnValue);
+				}
+			}
+			// 重要性
+			culvertTechnicalStatusRow.setImportance(this.parseObjectToString(columnList.get(12)));
+			// 标度
+			culvertTechnicalStatusRow.setScale(this.parseObjectToString(columnList.get(13)));
+			// 趋势
+			culvertTechnicalStatusRow.setTrend(this.parseObjectToString(columnList.get(14)));
+			// 是否新增
+			culvertTechnicalStatusRow.setIsAdd(this.parseObjectToString(columnList.get(15)));
+			// 照片编号
+			culvertTechnicalStatusRow.setPhotoCode(this.parseObjectToString(columnList.get(16)));
+			// 图片编号
+			culvertTechnicalStatusRow.setImgCode(this.parseObjectToString(columnList.get(17)));
+			this.culvertTechnicalStatusRowService.saveOrUpdate(culvertTechnicalStatusRow);
+		}
+		return culvertTechnicalStatus;
+	}
+
+	/**
+	  * string转date
+	  * @author: yekuncai
+	  * @date: 2023/2/20 15:55
+	  * @param dateStr
+	  * @return:
+	  */
+	private Date parseDate(String dateStr)
+	{
+		try
+		{
+			SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+			if(dateStr.contains("-"))
+			{
+				return sdf.parse(dateStr);
+			}
+			else if(dateStr.contains("."))
+			{
+				sdf = new SimpleDateFormat("yyyy.MM.dd");
+				return sdf.parse(dateStr);
+			}
+		}
+		catch (ParseException e)
+		{
+			e.printStackTrace();
+		}
+		return null;
+	}
+
+	/**
+	  * 将object转为string
+	  * 如果是/、空字符串、null，则返回""
+	  * @author: yekuncai
+	  * @date: 2023/2/21 9:14
+	  * @param object
+	  * @return:
+	  */
+	private String parseObjectToString(Object object)
+	{
+		String str = String.valueOf(object);
+		if("/".equals(str) || BaseUtils.blank.isBlank(str) || "null".equals(str))
+		{
+			return "";
+		}
+		else
+		{
+			return str;
+		}
 	}
 }
