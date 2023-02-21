@@ -10,6 +10,8 @@ import com.gdctjt.report.testdetect.businesstable.JGLP05017.bridgetechnicalcondi
 import com.gdctjt.report.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.bridgetechnicalconditionrow.BridgeTechnicalConditionRow;
 import com.gdctjt.report.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.bridgetechnicalconditionrow.IBridgeTechnicalConditionRowService;
 import com.gdctjt.report.testdetect.businesstable.detectuser.IDetectUserService;
+import com.gdctjt.report.testdetect.businesstable.recordreview.IRecordReviewService;
+import com.gdctjt.report.testdetect.businesstable.recordreview.RecordReview;
 import com.gdctjt.report.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.report.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.raqsoft.report.dataset.DataSet;
@@ -21,8 +23,11 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.ApplicationContext;
 import org.springframework.web.context.support.WebApplicationContextUtils;
 
+import java.text.DecimalFormat;
+import java.text.Format;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -67,12 +72,18 @@ public class BridgeTechnicalConditionDataSet extends BaseDataSet implements IDat
         ApplicationContext applicationContext = WebApplicationContextUtils.getRequiredWebApplicationContext(ctx.getApplication());
         IBridgeTechnicalConditionService bridgeTechnicalConditionService = applicationContext.getBean(IBridgeTechnicalConditionService.class);
         IBridgeTechnicalConditionRowService bridgeTechnicalConditionRowService = applicationContext.getBean(IBridgeTechnicalConditionRowService.class);
+        IRecordReviewService recordReviewService = applicationContext.getBean(IRecordReviewService.class);
+
+        //获取参数
         String id = getParamValue(ctx, "id");
         Integer pageNo = Convert.toInt(getParamValue(ctx, "pageNo"));
+        Integer employeeNumber = Convert.toInt(getParamValue(ctx, "employeeNumber"));
+
         BridgeTechnicalCondition bridgeTechnicalCondition = bridgeTechnicalConditionService.findTopById(id);
         List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowList = bridgeTechnicalConditionRowService.
                 findByRecordReviewIdAndTableIdAndPageNo(bridgeTechnicalCondition.getRecordReviewId(), bridgeTechnicalCondition.getId(), pageNo);
         List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRows = Util.blank.isNotBlank(bridgeTechnicalConditionRowList) ? bridgeTechnicalConditionRowList : new ArrayList<>();
+        RecordReview recordReview = recordReviewService.getOne(bridgeTechnicalCondition.getRecordReviewId());
         IRecordUserService recordUserService = applicationContext.getBean(IRecordUserService.class);
         IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
         IDetectUserService detectUserService = applicationContext.getBean(IDetectUserService.class);
@@ -84,7 +95,15 @@ public class BridgeTechnicalConditionDataSet extends BaseDataSet implements IDat
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getTableCodes()) ? bridgeTechnicalCondition.getTableCodes() : "");
         rowData.add("桥梁技术状况试验检测记录表");
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getDeptName()) ? bridgeTechnicalCondition.getDeptName() : "");
-        rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getRecordCode()) ? bridgeTechnicalCondition.getRecordCode() : "");
+        // 记录编号
+        String recordCode = "";
+        if(CollectionUtil.isNotEmpty(recordUserService.getSignData(bridgeTechnicalCondition.getId())) && Util.blank.isNotBlank(bridgeTechnicalCondition.getRecordDate()))
+        {
+            SimpleDateFormat sf = new SimpleDateFormat("yyyyMMdd");
+            Format formatCount = new DecimalFormat("000");
+            recordCode = recordReview.getRecordCode() +"-"+ sf.format(new Date())+"-"+employeeNumber+formatCount.format(pageNo);
+        }
+        rowData.add(Util.blank.isNotBlank(recordCode) ? recordCode : "");
 
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getBridgeName()) ? bridgeTechnicalCondition.getBridgeName() : "");
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getRouteName()) ? bridgeTechnicalCondition.getRouteName() : "");
