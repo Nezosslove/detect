@@ -173,11 +173,27 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 
 	@PostMapping(value = "/feign/getReviseRecord")
 	@ApiOperation(value = "获取修改痕迹")
-	@ApiImplicitParams({@ApiImplicitParam(name = "taskRegisterId", value = "任务登记id", required = true)})
+	@ApiImplicitParams({@ApiImplicitParam(name = "taskRegisterId", value = "任务登记id或者试验检测id", required = true)})
     @ApiIgnore
-	public RestResult<?> getReviseRecord(@NotBlank String taskRegisterId)
+	public RestResult<?> getReviseRecord(@NotBlank String id)
 	{
-		List<RecordReview> recordReviewList = recordReviewService.findByTaskRegisterId(taskRegisterId);
+		List<RecordReview> recordReviewList;
+		TaskRegister taskRegister = taskRegisterService.findById(id);
+		// id为任务登记id
+		if(Util.blank.isNotBlank(taskRegister))
+		{
+			recordReviewList = recordReviewService.findByTaskRegisterId(id);
+		}
+		else
+		{
+			recordReviewList = new ArrayList<>();
+			RecordReview recordReview = recordReviewService.getOne(id);
+			if(Util.blank.isNotBlank(recordReview))
+			{
+				recordReviewList.add(recordReview);
+			}
+		}
+
 //		List<RecordReview> recordReviewList = Collections.singletonList(recordReviewService.getOne("8a80cb8180f931b90180f93409bb0011"));
 		// 试验检测数据
 		List<String> recordReviewIdList = recordReviewList.stream().map(RecordReview::getId).collect(Collectors.toList());
@@ -226,9 +242,11 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 						{
 							ReviseRecordVO reviseRecordVO = new ReviseRecordVO();
                             reviseRecordVO.setSort(sort++ + "");
+							reviseRecordVO.setPageNo(reviseRecord.getPageNo());
 							reviseRecordVO.setRecordCode(recordReview.getRecordCode());
 							reviseRecordVO.setReviseDate(reviseRecord.getReviseDate());
 							reviseRecordVO.setFieldName(reviseRecord.getFieldName());
+							reviseRecordVO.setFieldValue(reviseRecord.getCellLocation());
 							reviseRecordVO.setReviseBefore(reviseRecord.getReviseBefore());
 							reviseRecordVO.setReviseAfter(reviseRecord.getReviseAfter());
 							reviseRecordVO.setReviseUserName(reviseRecord.getReviseUserName());

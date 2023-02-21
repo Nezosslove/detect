@@ -80,6 +80,25 @@ public class RecordReviewViewService  implements IRecordReviewViewService
 		return new PageImpl<>(resultList, pageable, page.getTotalElements());
 	}
 
+	@Override
+	public Page<RecordReviewView> listRecordReviewTable(String projectName, String deptName, String taskRegisterName, String tableName, String recordCode, String recordDateStart, String recordDateEnd, String equipmentNo, String userNames, Pageable pageable) {
+		if (Util.blank.isNotBlank(recordDateStart))
+		{
+			recordDateStart = recordDateStart + " 00:00:00";
+		}
+		//查询条件：记录日期-止
+		if (Util.blank.isNotBlank(recordDateEnd))
+		{
+			recordDateEnd = recordDateEnd + " 23:59:59";
+		}
+
+		Page<Object[]> page = recordReviewViewRepository.listRecordReviewTable(projectName, deptName, taskRegisterName, tableName, recordCode, recordDateStart, recordDateEnd, equipmentNo, userNames, pageable);
+
+		//转为相应实体
+		List<RecordReviewView> resultList = convertToRecordReviewView(page.getContent());
+		return new PageImpl<>(resultList, pageable, page.getTotalElements());
+	}
+
 	//集合平铺
 	private String listConvertToString(List<String> list)
 	{
@@ -107,50 +126,65 @@ public class RecordReviewViewService  implements IRecordReviewViewService
 			{
 				recordReviewView.setProjectName(objects[2].toString());
 			}
-			//任务登记名称
+			//项目id
 			if(Util.blank.isNotBlank(objects[3]))
 			{
-				recordReviewView.setTaskRegisterName(objects[3].toString());
+				recordReviewView.setProjectId(objects[3].toString());
 			}
 			//任务登记名称
 			if(Util.blank.isNotBlank(objects[4]))
 			{
-				recordReviewView.setTaskRegisterId(objects[4].toString());
+				recordReviewView.setTaskRegisterName(objects[4].toString());
 			}
-			//记录编号
+			//任务登记名称
 			if(Util.blank.isNotBlank(objects[5]))
 			{
-				recordReviewView.setRecordCode(objects[5].toString());
+				recordReviewView.setTaskRegisterId(objects[5].toString());
 			}
-			//表名称
+			//记录编号
 			if(Util.blank.isNotBlank(objects[6]))
 			{
-				recordReviewView.setTableName(objects[6].toString());
+				recordReviewView.setRecordCode(objects[6].toString());
 			}
-			//主要仪器
+			//表名称
 			if(Util.blank.isNotBlank(objects[7]))
 			{
-				recordReviewView.setEquipmentNo(objects[7].toString());
+				recordReviewView.setTableName(objects[7].toString());
 			}
-			//记录日期
+			//主要仪器
 			if(Util.blank.isNotBlank(objects[8]))
 			{
-				recordReviewView.setRecordDate(DateTime.of(objects[8].toString(), format));
+				recordReviewView.setEquipmentNo(objects[8].toString());
 			}
-			//记录
+			//记录日期
 			if(Util.blank.isNotBlank(objects[9]))
 			{
-				recordReviewView.setRecord(objects[9].toString());
+				recordReviewView.setRecordDate(DateTime.of(objects[9].toString(), format));
 			}
-			//复核
+			//创建时间
 			if(Util.blank.isNotBlank(objects[10]))
 			{
-				recordReviewView.setReview(objects[10].toString());
+				recordReviewView.setCreateDate(DateTime.of(objects[10].toString(), format));
 			}
-			//检测人
+			//记录
 			if(Util.blank.isNotBlank(objects[11]))
 			{
-				recordReviewView.setUserNames(objects[11].toString());
+				recordReviewView.setRecord(objects[11].toString());
+			}
+			//复核
+			if(Util.blank.isNotBlank(objects[12]))
+			{
+				recordReviewView.setReview(objects[12].toString());
+			}
+			//检测人
+			if(Util.blank.isNotBlank(objects[13]))
+			{
+				recordReviewView.setUserNames(objects[13].toString());
+			}
+			//所属机构
+			if(Util.blank.isNotBlank(objects[14]))
+			{
+				recordReviewView.setDeptName(objects[14].toString());
 			}
 			resultList.add(recordReviewView);
 		}

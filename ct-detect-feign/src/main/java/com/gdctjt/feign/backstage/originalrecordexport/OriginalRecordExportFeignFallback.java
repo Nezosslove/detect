@@ -24,7 +24,7 @@ public class OriginalRecordExportFeignFallback implements FallbackFactory<IOrigi
 			}
 
 			@Override
-			public RestResult<List<ReviseRecordVO>> getReviseRecord(String taskRegisterId)
+			public RestResult<List<ReviseRecordVO>> getReviseRecord(String id)
 			{
 				log.error("获取修改痕迹：", arg0);
 				return RestResult.failure(RestCode.FEIGN_FAILURE);

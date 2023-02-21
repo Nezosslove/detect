@@ -1,24 +1,13 @@
 package com.gdctjt.backstage.testdetect.view;
 
-import cn.hutool.core.date.DateUtil;
 import com.gdctjt.backstage.core.constant.BusinessTableEnum;
 import com.gdctjt.backstage.core.constant.DetectConstant;
-import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.core.controller.SimpleController;
-import com.gdctjt.backstage.sys.bs.user.IUserService;
-import com.gdctjt.backstage.sys.bs.user.UserSimpleVo;
-import com.gdctjt.backstage.sys.bs.userdept.IUserDeptService;
-import com.gdctjt.backstage.sys.bs.userdept.UserDept;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
-import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTableRepository;
-import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
-import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
-import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
-import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
 import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
-import com.gdctjt.core.annotation.Ignore;
+import com.gdctjt.backstage.testdetect.taskregister.TaskRegister;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
@@ -29,15 +18,16 @@ import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import lombok.AllArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import javax.validation.constraints.NotBlank;
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -56,6 +46,9 @@ import java.util.stream.Collectors;
 public class RecordReviewViewController extends SimpleController
 {
 	private final IRecordReviewViewService recordReviewViewService;
+	private final IRecordReviewService recordReviewService;
+	private final IRecordReviewTableService recordReviewTableService;
+
 	@GetMapping(value = "/listJsonTable")
 	@ApiOperation(value = "原始记录查重列表")
 	@ApiImplicitParams({
@@ -84,5 +77,65 @@ public class RecordReviewViewController extends SimpleController
 		return RestPageResult.ok(page);
 	}
 
+	@GetMapping(value = "/recordReviewListJsonTable")
+	@ApiOperation(value = "记录表查询模块列表")
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "projectName", value = "项目名称"),
+			@ApiImplicitParam(name = "deptName", value = "所属机构"),
+			@ApiImplicitParam(name = "taskRegisterName", value = "任务名称"),
+			@ApiImplicitParam(name = "tableName", value = "表名称"),
+			@ApiImplicitParam(name = "recordCode", value = "使用的表编号"),
+			@ApiImplicitParam(name = "recordDateStart", value = "试验检测日期-起"),
+			@ApiImplicitParam(name = "recordDateEnd", value = "试验检测日期-止"),
+			@ApiImplicitParam(name = "equipmentNo", value = "仪器设备"),
+			@ApiImplicitParam(name = "userNames", value = "检测人")})
+	public RestPageResult recordReviewListJsonTable(String projectName, String deptName, String taskRegisterName, String tableName,
+										String recordCode, String recordDateStart, String recordDateEnd, String equipmentNo, String userNames, GridPageInfo gridPageInfo)
+	{
+		// 排序的方向
+		String direction = gridPageInfo.getDirection();
+		Sort.Direction sortDirection = Sort.Direction.DESC;
+		if (Util.blank.isNotBlank(direction) && direction.equals(Constant.operate.ASC))
+		{
+			sortDirection = Sort.Direction.ASC;
+		}
+		Sort sort = Sort.by(sortDirection, "create_date");
+
+		Page<RecordReviewView> page = recordReviewViewService.listRecordReviewTable(projectName, deptName, taskRegisterName, tableName,
+				recordCode, recordDateStart, recordDateEnd, equipmentNo, userNames,PageRequest.of(gridPageInfo.getPageNum() - 1, gridPageInfo.getPageSize(), sort));
+		return RestPageResult.ok(page);
+	}
+
+	@GetMapping(value = "/show")
+	@ApiOperation(value = "记录表查询模块查看记录表")
+	@ApiImplicitParams({@ApiImplicitParam(name = "recordReviewId", value = "recordReviewId", required = true)})
+	public RestResult<?> export(@NotBlank String recordReviewId)
+	{
+		RecordReview recordReview = recordReviewService.getOne(recordReviewId);
+		List<String> recordReviewIds = new ArrayList<>();
+		recordReviewIds.add(recordReview.getId());
+		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdIn(recordReviewIds);
+		List<Map<String, Object>> mapList = new ArrayList<>();
+
+		for(RecordReviewTable bean:recordReviewTableList)
+		{
+			Map<String, Object> map = new HashMap<>();
+			Object object = recordReviewService.findByClassNameAndId(bean.getType(),bean.getObjId());
+			if(Util.blank.isNotBlank(object))
+			{
+				map.put("object", object);
+			}
+			String description = BusinessTableEnum.getDescription(bean.getType());
+			map.put("description", description);
+			mapList.add(map);
+		}
+		//修改痕迹
+		Map<String, Object> mapReviseRecord = new HashMap<>();
+		mapReviseRecord.put("object", recordReview);
+		mapReviseRecord.put("description", "修改痕迹");
+		mapList.add(mapReviseRecord);
+
+		return RestResult.ok(mapList);
+	}
 
 }
