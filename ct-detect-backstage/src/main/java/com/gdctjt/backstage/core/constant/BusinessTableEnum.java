@@ -1,5 +1,7 @@
 package com.gdctjt.backstage.core.constant;
 
+import com.gdctjt.core.utils.Util;
+
 import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -57,7 +59,7 @@ public enum BusinessTableEnum
 
     public static Integer getRowTotal(String entityName)
     {
-        Map<String, Integer> map = Stream.of(values()).collect(Collectors.toMap(BusinessTableEnum::getEntityName, BusinessTableEnum::getRowTotal));
+        Map<String, Integer> map = Stream.of(values()).filter(a -> Util.blank.isNotBlank(a.getRowTotal())).collect(Collectors.toMap(BusinessTableEnum::getEntityName, BusinessTableEnum::getRowTotal));
         return map.get(entityName);
     }
 
