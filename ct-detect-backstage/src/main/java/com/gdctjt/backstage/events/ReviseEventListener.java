@@ -1,5 +1,7 @@
 package com.gdctjt.backstage.events;
 
+import cn.hutool.core.convert.Convert;
+import cn.hutool.core.util.ReflectUtil;
 import com.gdctjt.backstage.core.entity.BaseRowEntity;
 import com.gdctjt.backstage.core.entity.ReviseInfo;
 import com.gdctjt.backstage.core.util.BaseUtils;
@@ -276,7 +278,7 @@ public class ReviseEventListener implements ApplicationListener<ReviseEvent>
 	 * @return
 	 */
 	private ReviseInfo getReviseInfo(Object newObj, Object oldObj, String objId, String type, String fieldName, 
-			String userId, String userName, LocalDateTime reviseDate, Set<String> filledFieldNameSet, Map<String, String> fieldNameMap) throws Exception
+			String userId, String userName, LocalDateTime reviseDate, Set<String> filledFieldNameSet, Map<String, String> fieldNameMap)
 	{
 		ReviseInfo reviseInfo = new ReviseInfo();
 		// 获取字段类型信息简称
@@ -308,9 +310,9 @@ public class ReviseEventListener implements ApplicationListener<ReviseEvent>
 				{
 					cellLocation = fieldNameMap.getOrDefault("单元格位置", "");
 					Integer pageNo = null;
-					if (Util.reflect.isExistField(newObj.getClass(), "pageNo"))
+					if (ReflectUtil.hasField(newObj.getClass(), "pageNo"))
 					{
-						pageNo = Util.reflect.getInt(newObj.getClass(), "pageNo");
+						pageNo = Convert.toInt(ReflectUtil.getFieldValue(newObj.getClass(), "pageNo"));
 					}
 					reviseRecord.setPageNo(pageNo);
 				}
