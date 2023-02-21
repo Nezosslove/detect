@@ -6,6 +6,7 @@ import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,7 +24,8 @@ import java.util.stream.Collectors;
 public class RecordReviewTableService extends BackService<RecordReviewTable> implements IRecordReviewTableService
 {
     private final RecordReviewTableRepository recordReviewTableRepository;
-    private final IRecordReviewService recordReviewService;
+    @Autowired
+    private IRecordReviewService recordReviewService;
 
     @Override
     public void save(String recordReviewId, String objId, String type)
