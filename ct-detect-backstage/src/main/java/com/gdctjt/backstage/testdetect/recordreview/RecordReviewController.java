@@ -364,8 +364,9 @@ public class RecordReviewController extends BackController<RecordReview>
 		return toOpSuccess();
 	}
 
+	@Ignore
 	@GetMapping(value = "/web/remove")
-	@ApiOperation(value = "web端-删除")
+	@ApiOperation(value = "删除(web端，App公用)")
 	@ApiImplicitParams(@ApiImplicitParam(name = "ids", value = "ids", required = true))
 	public RestResult<String> removeWeb(@NotBlank @RequestParam(value = "ids")String ids)
 	{
