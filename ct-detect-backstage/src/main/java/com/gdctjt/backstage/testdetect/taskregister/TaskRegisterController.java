@@ -131,4 +131,24 @@ public class TaskRegisterController extends BackController<TaskRegister>
         Page<TaskRegister> taskRegisterPage = taskRegisterService.listByUserIdAndStatus(this.getUserId(), DetectConstant.TASK_REGISTER_STATUS_NOTCOMPLETE, buildPageRequest(gridPageInfo));
         return toList(taskRegisterPage);
     }
+
+    /**
+     * APP提交完成
+     * @author qianxinghui
+     * @date 2023-02-22 13:55:47
+     * @param
+     */
+    @GetMapping(value = "/submit")
+    @ApiOperation(value = "提交完成")
+    @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "任务登记id", required = true, paramType = "query")})
+    public RestResult submit(@NotBlank String id)
+    {
+        TaskRegister taskRegister = taskRegisterService.findById(id);
+        if(Util.blank.isNotBlank(taskRegister))
+        {
+            taskRegister.setStatus(DetectConstant.TASK_REGISTER_STATUS_COMPLETED);
+            taskRegisterService.saveOrUpdate(taskRegister);
+        }
+        return toAddEdit(taskRegister);
+    }
 }
