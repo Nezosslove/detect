@@ -27,7 +27,7 @@ public interface IReviseRecordRepository extends IBaseRepository<ReviseRecord, S
 	@Query(value="select distinct fieldName from ReviseRecord where type=:type and objId=:objId and delFlag=:delFlag and fieldName is not null")
 	List<String> listFieldName(@Param("type") String type, @Param("objId") String objId, @Param("delFlag") String delFlag);
 
-	@Query(value="select ReviseRecord from ReviseRecord where type=:type and objId=:objId and delFlag=:delFlag and fieldName is not null")
+	@Query(value="from ReviseRecord where type=:type and objId=:objId and delFlag=:delFlag and fieldName is not null")
 	List<ReviseRecord> listField(@Param("type") String type, @Param("objId") String objId, @Param("delFlag") String delFlag);
 	
 	/**
