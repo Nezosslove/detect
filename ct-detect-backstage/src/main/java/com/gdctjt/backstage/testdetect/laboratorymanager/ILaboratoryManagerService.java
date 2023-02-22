@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.testdetect.laboratorymanager;
 
 import com.gdctjt.backstage.core.service.IBackService;
+import com.gdctjt.core.model.DictionaryData;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -23,4 +24,12 @@ public interface ILaboratoryManagerService extends IBackService<LaboratoryManage
      * @date 2023-02-20 13:41:42
      */
     Page<LaboratoryManager> listJson(String deptName, String location, List<String> deptIds, Pageable pageable);
+
+    /**
+     * 实验室下拉框列表
+     * @author leiyunhong
+     * @date 2023-02-21 10:40:23
+     * @param deptIds 有权查看的实验室机构ids
+     */
+    List<DictionaryData> dictList(List<String> deptIds);
 }

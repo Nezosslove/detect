@@ -61,7 +61,8 @@ public class LaboratoryManagerController extends BackController<LaboratoryManage
         Map<String, Object> map = new HashMap<>();
         //获取用户可以查看的（下属）机构Id
         List<String> rangDeptIdOriginList = deptAuthorityService.findByParentDeptIdIn(this.getDeptIds());
-        this.deptAuthorityService.getDeptAuthorityTree(rangDeptIdOriginList, null);
+        List deptAuthorityTree = this.deptAuthorityService.getDeptAuthorityTree(rangDeptIdOriginList, null);
+        map.put("deptAuthorityTree", deptAuthorityTree);
         return toAddEditExt(laboratoryManager, map);
     }
 
@@ -74,7 +75,8 @@ public class LaboratoryManagerController extends BackController<LaboratoryManage
         Map<String, Object> map = new HashMap<>();
         //获取用户可以查看的（下属）机构Id
         List<String> rangDeptIdOriginList = deptAuthorityService.findByParentDeptIdIn(this.getDeptIds());
-        this.deptAuthorityService.getDeptAuthorityTree(rangDeptIdOriginList, laboratoryManager.getDeptId());
+        List deptAuthorityTree = this.deptAuthorityService.getDeptAuthorityTree(rangDeptIdOriginList, null);
+        map.put("deptAuthorityTree", deptAuthorityTree);
         return toAddEditExt(laboratoryManager, map);
     }
 
@@ -87,7 +89,8 @@ public class LaboratoryManagerController extends BackController<LaboratoryManage
         Map<String, Object> map = new HashMap<>();
         //获取用户可以查看的（下属）机构Id
         List<String> rangDeptIdOriginList = deptAuthorityService.findByParentDeptIdIn(this.getDeptIds());
-        this.deptAuthorityService.getDeptAuthorityTree(rangDeptIdOriginList, laboratoryManager.getDeptId());
+        List deptAuthorityTree = this.deptAuthorityService.getDeptAuthorityTree(rangDeptIdOriginList, null);
+        map.put("deptAuthorityTree", deptAuthorityTree);
         return toAddEditExt(laboratoryManager, map);
     }
 
