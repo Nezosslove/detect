@@ -305,6 +305,7 @@ public class ReviseEventListener implements ApplicationListener<ReviseEvent>
 					BaseRowEntity baseRowEntity = (BaseRowEntity) newObj;
 					cellLocation = "第" + baseRowEntity.getRowNo() + "行" + fieldNameMap.getOrDefault("单元格位置", "");
 					reviseRecord.setPageNo(baseRowEntity.getPageNo());
+					reviseRecord.setRowNo(baseRowEntity.getRowNo());
 				}
 				else
 				{
