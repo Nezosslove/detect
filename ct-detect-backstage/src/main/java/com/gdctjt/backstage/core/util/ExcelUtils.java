@@ -1,5 +1,6 @@
 package com.gdctjt.backstage.core.util;
 
+import com.gdctjt.core.utils.Util;
 import org.apache.poi.hssf.usermodel.*;
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.ss.util.CellRangeAddress;
@@ -283,7 +284,7 @@ public class ExcelUtils {
             // 数值类型
             else {
                 // 默认返回double，创建BigDecimal返回准确值
-                value = new BigDecimal(cell.getNumericCellValue());
+                value = BigDecimal.valueOf(cell.getNumericCellValue());
             }
             break;
 
