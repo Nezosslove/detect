@@ -150,10 +150,10 @@ public class TaskRegisterController extends BackController<TaskRegister>
      * @param
      */
     @Ignore
-    @GetMapping(value = "/submit")
+    @GetMapping(value = "/updateStatus")
     @ApiOperation(value = "提交完成")
     @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "任务登记id", required = true, paramType = "query")})
-    public RestResult submit(@NotBlank String id)
+    public RestResult updateStatus(@NotBlank String id)
     {
         TaskRegister taskRegister = taskRegisterService.findById(id);
         if(Util.blank.isNotBlank(taskRegister))
