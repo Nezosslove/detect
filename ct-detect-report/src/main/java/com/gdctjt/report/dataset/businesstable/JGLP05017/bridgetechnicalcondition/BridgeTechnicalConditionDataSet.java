@@ -111,7 +111,7 @@ public class BridgeTechnicalConditionDataSet extends BaseDataSet implements IDat
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getInstrumentName()) ? bridgeTechnicalCondition.getInstrumentName() : "");
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getDetectEnvironment()) ? bridgeTechnicalCondition.getDetectEnvironment() : "");
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getDetectBasis()) ? bridgeTechnicalCondition.getDetectBasis() : "");
-        rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getDetectDate()) ? bridgeTechnicalCondition.getDetectDate() : "");
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getDetectDate()) ? simpleDateFormat.format(bridgeTechnicalCondition.getDetectDate()) : "");
 
         // 构件名称
         for (int i = 0; i < BusinessTableEnum.BRIDGETECHNICALCONDITION.getRowTotal(); i++)

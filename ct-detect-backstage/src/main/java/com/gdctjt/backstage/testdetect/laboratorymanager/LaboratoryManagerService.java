@@ -2,11 +2,14 @@ package com.gdctjt.backstage.testdetect.laboratorymanager;
 
 import com.gdctjt.backstage.core.service.BackService;
 import com.gdctjt.core.constants.Constant;
+import com.gdctjt.core.model.DictionaryData;
+import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -24,5 +27,23 @@ public class LaboratoryManagerService extends BackService<LaboratoryManager> imp
     public Page<LaboratoryManager> listJson(String deptName, String location, List<String> deptIds, Pageable pageable)
     {
         return laboratoryManagerRepository.findByDeptNameAndLocationAndDeptIdInAndDelFlag(deptName, location, deptIds, Constant.operate.YES, pageable);
+    }
+
+    @Override
+    public List<DictionaryData> dictList(List<String> deptIds)
+    {
+        List<DictionaryData> dictionaryDataList = new ArrayList<>();
+        List<LaboratoryManager> laboratoryManagerList = laboratoryManagerRepository.findByDeptIdInAndDelFlagOrderByCreateDateDesc(deptIds, Constant.operate.YES);
+        if (Util.blank.isNotBlank(laboratoryManagerList))
+        {
+            for (LaboratoryManager laboratoryManager : laboratoryManagerList)
+            {
+                DictionaryData dictionaryData = new DictionaryData();
+                dictionaryData.setDisplayName(laboratoryManager.getDeptName());
+                dictionaryData.setDisplayValue(laboratoryManager.getDeptId());
+                dictionaryDataList.add(dictionaryData);
+            }
+        }
+        return dictionaryDataList;
     }
 }

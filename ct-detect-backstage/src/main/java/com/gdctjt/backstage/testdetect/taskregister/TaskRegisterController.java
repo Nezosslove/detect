@@ -6,6 +6,7 @@ import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.testdetect.projectregister.IProjectRegisterService;
 import com.gdctjt.backstage.testdetect.projectregister.ProjectRegister;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
+import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
@@ -140,5 +141,26 @@ public class TaskRegisterController extends BackController<TaskRegister>
     {
         Page<TaskRegister> taskRegisterPage = taskRegisterService.listByUserIdAndStatus(this.getUserId(), DetectConstant.TASK_REGISTER_STATUS_NOTCOMPLETE, buildPageRequest(gridPageInfo));
         return toList(taskRegisterPage);
+    }
+
+    /**
+     * APP提交完成
+     * @author qianxinghui
+     * @date 2023-02-22 13:55:47
+     * @param
+     */
+    @Ignore
+    @GetMapping(value = "/submit")
+    @ApiOperation(value = "提交完成")
+    @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "任务登记id", required = true, paramType = "query")})
+    public RestResult submit(@NotBlank String id)
+    {
+        TaskRegister taskRegister = taskRegisterService.findById(id);
+        if(Util.blank.isNotBlank(taskRegister))
+        {
+            taskRegister.setStatus(DetectConstant.TASK_REGISTER_STATUS_COMPLETED);
+            taskRegisterService.saveOrUpdate(taskRegister);
+        }
+        return toAddEdit(taskRegister);
     }
 }
