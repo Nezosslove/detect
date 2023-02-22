@@ -123,7 +123,7 @@ public class CulvertTechnicalStatusDataSet extends BaseDataSet implements IDataS
             // 检测依据
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDetectBasis()) ? culvertTechnicalStatus.getDetectBasis() : "");
             // 检测日期
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDetectDate()) ? culvertTechnicalStatus.getDetectDate() : "");
+            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDetectDate()) ? simpleDateFormat.format(culvertTechnicalStatus.getDetectDate()) : "");
             // 涵洞类型
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatus.getCulvertType()) ? culvertTechnicalStatus.getCulvertType() : "");
 

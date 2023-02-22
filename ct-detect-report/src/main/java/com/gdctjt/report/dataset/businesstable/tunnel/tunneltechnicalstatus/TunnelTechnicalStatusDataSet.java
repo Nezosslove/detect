@@ -123,7 +123,7 @@ public class TunnelTechnicalStatusDataSet extends BaseDataSet implements IDataSe
             // 检测依据
             stringList.add(Util.blank.isNotBlank(tunnelTechnicalStatus.getDetectBasis()) ? tunnelTechnicalStatus.getDetectBasis() : "");
             // 检测日期
-            stringList.add(Util.blank.isNotBlank(tunnelTechnicalStatus.getDetectDate()) ? tunnelTechnicalStatus.getDetectDate() : "");
+            stringList.add(Util.blank.isNotBlank(tunnelTechnicalStatus.getDetectDate()) ? simpleDateFormat.format(tunnelTechnicalStatus.getDetectDate()) : "");
 
             // 部件名称
             for (int i = 0; i < BusinessTableEnum.TUNNELTECHNICALSTATUS.getRowTotal(); i++)
