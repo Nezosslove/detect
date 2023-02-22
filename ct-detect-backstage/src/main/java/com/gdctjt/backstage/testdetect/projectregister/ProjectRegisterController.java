@@ -165,11 +165,11 @@ public class ProjectRegisterController extends BackController<ProjectRegister>
 	@PostMapping("/exportTask")
 	@ApiOperation(value = "导出任务")
 	@ApiImplicitParams({@ApiImplicitParam(name = "projectId", value = "项目id", paramType = "string")})
-	public ResponseEntity<byte[]> exportTask(String projectId) throws IOException
+	public ResponseEntity<byte[]> exportTask(@NotBlank String projectId) throws IOException
 	{
 		// 导出项目任务数据
 		Workbook workbook;
-		ExportParams exportParams = new ExportParams();
+		ExportParams exportParams = new ExportParams(null, null, "任务列表");
 		exportParams.setStyle(ExcelExportStylerColor.class);
 		List<TaskRegisterExcelForm> list = taskRegisterService.getExcelFormByProjectId(projectId);
 		workbook = ExcelExportUtil.exportExcel(exportParams, TaskRegisterExcelForm.class, list);
