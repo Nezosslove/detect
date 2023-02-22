@@ -628,6 +628,53 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		}
 	}
 
+	@Override
+	public void removeRecordReview(String ids)
+	{
+		// 删除检测记录
+		List<String> idList = StrUtil.split(ids, ",");
+		this.removeByIds(idList);
+		// 删除检测记录数据关联表
+		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdIn(idList);
+		for (RecordReviewTable recordReviewTable : recordReviewTableList)
+		{
+			this.recordReviewTableService.remove(recordReviewTable);
+			// 分三类：
+			switch(recordReviewTable.getType())
+			{
+				// 桥梁
+				case "BridgeTechnicalCondition":
+					this.bridgeTechnicalConditionService.remove(recordReviewTable.getObjId());
+					List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowList = this.bridgeTechnicalConditionRowService.findByRecordReviewIdAndTableId(recordReviewTable.getRecordReviewId(), recordReviewTable.getObjId());
+					for (BridgeTechnicalConditionRow bridgeTechnicalConditionRow : bridgeTechnicalConditionRowList)
+					{
+						this.bridgeTechnicalConditionRowService.remove(bridgeTechnicalConditionRow);
+					}
+					break;
+				// 隧道
+				case "TunnelTechnicalStatus":
+					this.tunnelTechnicalStatusService.remove(recordReviewTable.getObjId());
+					List<TunnelTechnicalStatusRow> tunnelTechnicalStatusRowList = this.tunnelTechnicalStatusRowService.findByRecordReviewIdAndTableId(recordReviewTable.getRecordReviewId(), recordReviewTable.getObjId());
+					for (TunnelTechnicalStatusRow tunnelTechnicalStatusRow : tunnelTechnicalStatusRowList)
+					{
+						this.tunnelTechnicalStatusRowService.remove(tunnelTechnicalStatusRow);
+					}
+					break;
+				// 涵洞
+				case "CulvertTechnicalStatus":
+					this.culvertTechnicalStatusService.remove(recordReviewTable.getObjId());
+					List<CulvertTechnicalStatusRow> culvertTechnicalStatusRowList = this.culvertTechnicalStatusRowService.findByRecordReviewIdAndTableId(recordReviewTable.getRecordReviewId(), recordReviewTable.getObjId());
+					for (CulvertTechnicalStatusRow culvertTechnicalStatusRow : culvertTechnicalStatusRowList)
+					{
+						this.culvertTechnicalStatusRowService.remove(culvertTechnicalStatusRow);
+					}
+					break;
+				default:
+					break;
+			}
+		}
+	}
+
 	/**
 	  * 保存BridgeTechnicalCondition
 	  * @author: yekuncai

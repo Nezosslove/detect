@@ -3,6 +3,9 @@ package com.gdctjt.backstage.testdetect.taskregister;
 import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.sys.bs.user.IUserService;
+import com.gdctjt.backstage.sys.bs.user.User;
+import com.gdctjt.backstage.testdetect.instrument.ImportResultVo;
 import com.gdctjt.backstage.testdetect.projectregister.IProjectRegisterService;
 import com.gdctjt.backstage.testdetect.projectregister.ProjectRegister;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
@@ -20,11 +23,11 @@ import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.constraints.NotBlank;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.text.Collator;
+import java.util.*;
 
 /**
  * @author houxiaohui
@@ -40,6 +43,7 @@ public class TaskRegisterController extends BackController<TaskRegister>
     private final ITaskRegisterService taskRegisterService;
     private final IRecordReviewService recordReviewService;
     private final IProjectRegisterService projectRegisterService;
+    private final IUserService userService;
 
     @GetMapping(value = "/listJson")
     @ApiOperation(value = "列表")
@@ -75,11 +79,7 @@ public class TaskRegisterController extends BackController<TaskRegister>
     public RestResult add()
     {
         TaskRegister taskRegister = new TaskRegister();
-
-        Map<String, Object> map = new HashMap<>();
-        // 用户所能选择的项目
-        List<ProjectRegister> projectRegisterList = this.projectRegisterService.findAllByRangDeptIdList(this.getDeptIds());
-        map.put("projectRegisterList", projectRegisterList);
+        Map<String, Object> map = this.setParams();
         return toAddEditExt(taskRegister, map);
     }
 
@@ -107,7 +107,8 @@ public class TaskRegisterController extends BackController<TaskRegister>
         // 注：使用getOne会导致数据字典不返回，getOne获取到的clazz对象不是TaskRegister
 //        TaskRegister taskRegister = taskRegisterService.getOne(id);
         TaskRegister taskRegister = taskRegisterService.findById(id);
-        return toAddEdit(taskRegister);
+        Map<String, Object> map = this.setParams();
+        return toAddEditExt(taskRegister, map);
     }
 
     @PostMapping(value = "/remove")
@@ -162,5 +163,41 @@ public class TaskRegisterController extends BackController<TaskRegister>
             taskRegisterService.saveOrUpdate(taskRegister);
         }
         return toAddEdit(taskRegister);
+    }
+
+    @PostMapping(value = "/importTask")
+    @ApiOperation(value = "导入任务")
+    @ApiImplicitParams(@ApiImplicitParam(name = "recordReviewId", value = "试验检测id", required = true))
+    public RestResult importTask(@NotBlank @RequestParam(value = "recordReviewId")String recordReviewId, MultipartFile multipartFile)
+    {
+        ImportResultVo importResultVo = this.recordReviewService.importExcel(recordReviewId, multipartFile);
+        if(Util.blank.isBlank(importResultVo))
+        {
+            return toOpFailure("该表不支持导入");
+        }
+        return toOpSuccess();
+    }
+
+    /**
+      * 设置项目list、用户list
+      * @author: yekuncai
+      * @date: 2023/2/22 15:04
+      * @return:
+      */
+    private Map<String, Object> setParams()
+    {
+        Map<String, Object> map = new HashMap<>();
+        // 用户所能选择的项目
+        List<ProjectRegister> projectRegisterList = this.projectRegisterService.findAllByRangDeptIdList(this.getDeptIds());
+        map.put("projectRegisterList", projectRegisterList);
+
+        // 系统用户list，按姓名升序
+        List<User> userList = this.userService.findAll();
+        Comparator comparator = Collator.getInstance(Locale.CHINA);
+        Collections.sort(userList, (user1, user2) -> {
+            return comparator.compare(user1.getUsername(), user1.getUsername());
+        });
+        map.put("userList", userList);
+        return map;
     }
 }
