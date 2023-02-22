@@ -3,6 +3,8 @@ package com.gdctjt.backstage.testdetect.taskregister;
 import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.testdetect.projectregister.IProjectRegisterService;
+import com.gdctjt.backstage.testdetect.projectregister.ProjectRegister;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
 import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.constants.Constant;
@@ -20,7 +22,9 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author houxiaohui
@@ -35,6 +39,7 @@ public class TaskRegisterController extends BackController<TaskRegister>
 {
     private final ITaskRegisterService taskRegisterService;
     private final IRecordReviewService recordReviewService;
+    private final IProjectRegisterService projectRegisterService;
 
     @GetMapping(value = "/listJson")
     @ApiOperation(value = "列表")
@@ -70,7 +75,12 @@ public class TaskRegisterController extends BackController<TaskRegister>
     public RestResult add()
     {
         TaskRegister taskRegister = new TaskRegister();
-        return toAddEdit(taskRegister);
+
+        Map<String, Object> map = new HashMap<>();
+        // 用户所能选择的项目
+        List<ProjectRegister> projectRegisterList = this.projectRegisterService.findAllByRangDeptIdList(this.getDeptIds());
+        map.put("projectRegisterList", projectRegisterList);
+        return toAddEditExt(taskRegister, map);
     }
 
     @PostMapping(value = "/save")

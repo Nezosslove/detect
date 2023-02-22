@@ -728,6 +728,8 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			}
 			this.bridgeTechnicalConditionRowService.saveOrUpdate(bridgeTechnicalConditionRow);
 		}
+		bridgeTechnicalCondition.setTotalPage(pageNo);
+		bridgeTechnicalCondition = this.bridgeTechnicalConditionService.saveOrUpdate(bridgeTechnicalCondition);
 		return bridgeTechnicalCondition;
 	}
 
@@ -839,6 +841,8 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			}
 			this.tunnelTechnicalStatusRowService.saveOrUpdate(tunnelTechnicalStatusRow);
 		}
+		tunnelTechnicalStatus.setTotalPage(pageNo);
+		tunnelTechnicalStatus = this.tunnelTechnicalStatusService.saveOrUpdate(tunnelTechnicalStatus);
 		return tunnelTechnicalStatus;
 	}
 
@@ -950,6 +954,8 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			}
 			this.culvertTechnicalStatusRowService.saveOrUpdate(culvertTechnicalStatusRow);
 		}
+		culvertTechnicalStatus.setTotalPage(pageNo);
+		culvertTechnicalStatus = this.culvertTechnicalStatusService.saveOrUpdate(culvertTechnicalStatus);
 		return culvertTechnicalStatus;
 	}
 
