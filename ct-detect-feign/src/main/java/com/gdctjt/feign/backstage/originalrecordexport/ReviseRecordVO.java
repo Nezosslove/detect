@@ -19,6 +19,9 @@ public class ReviseRecordVO
     @ApiModelProperty(value = "序号")
     String sort;
 
+    @ApiModelProperty(value = "第几页")
+    Integer pageNo;
+
     @ApiModelProperty(value = "记录编号")
     String recordCode;
 
