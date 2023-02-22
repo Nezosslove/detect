@@ -364,6 +364,23 @@ public class RecordReviewController extends BackController<RecordReview>
 		return toOpSuccess();
 	}
 
+	@GetMapping(value = "/web/remove")
+	@ApiOperation(value = "web端-删除")
+	@ApiImplicitParams(@ApiImplicitParam(name = "ids", value = "ids", required = true))
+	public RestResult<String> removeWeb(@NotBlank @RequestParam(value = "ids")String ids)
+	{
+		// 删除检测记录
+		List<String> idList = StrUtil.split(ids, ",");
+		this.recordReviewService.removeByIds(idList);
+		// 删除检测记录数据关联表
+		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdIn(idList);
+		for (RecordReviewTable recordReviewTable : recordReviewTableList)
+		{
+			this.recordReviewTableService.remove(recordReviewTable);
+		}
+		return toOpSuccess();
+	}
+
 	/*******************************/
 
 }
