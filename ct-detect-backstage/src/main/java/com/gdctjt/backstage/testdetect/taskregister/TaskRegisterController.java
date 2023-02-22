@@ -28,6 +28,7 @@ import org.springframework.web.multipart.MultipartFile;
 import javax.validation.constraints.NotBlank;
 import java.text.Collator;
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * @author houxiaohui
@@ -189,6 +190,8 @@ public class TaskRegisterController extends BackController<TaskRegister>
         Map<String, Object> map = new HashMap<>();
         // 用户所能选择的项目
         List<ProjectRegister> projectRegisterList = this.projectRegisterService.findAllByRangDeptIdList(this.getDeptIds());
+        // 按委托日期降序
+        List<ProjectRegister> listBulletin = projectRegisterList.stream().sorted(Comparator.comparing(ProjectRegister::getTrustDate).reversed()).collect(Collectors.toList());
         map.put("projectRegisterList", projectRegisterList);
 
         // 系统用户list，按姓名升序
