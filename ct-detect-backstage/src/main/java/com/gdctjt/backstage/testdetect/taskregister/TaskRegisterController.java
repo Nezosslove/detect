@@ -4,6 +4,7 @@ import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
+import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
@@ -138,6 +139,7 @@ public class TaskRegisterController extends BackController<TaskRegister>
      * @date 2023-02-22 13:55:47
      * @param
      */
+    @Ignore
     @GetMapping(value = "/submit")
     @ApiOperation(value = "提交完成")
     @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "任务登记id", required = true, paramType = "query")})
