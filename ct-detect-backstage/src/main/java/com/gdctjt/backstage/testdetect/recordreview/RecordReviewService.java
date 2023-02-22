@@ -7,6 +7,8 @@ import com.gdctjt.backstage.core.service.BackService;
 import com.gdctjt.backstage.core.util.BaseUtils;
 import com.gdctjt.backstage.core.util.ExcelInUtils;
 import com.gdctjt.backstage.core.util.ExcelUtils;
+import com.gdctjt.backstage.reviseconfig.reviserecord.IReviseRecordService;
+import com.gdctjt.backstage.reviseconfig.reviserecord.ReviseRecord;
 import com.gdctjt.backstage.sys.bs.recordchart.recordchartclassify.RecordChartClassify;
 import com.gdctjt.backstage.sys.bs.recordchart.recordchartclassify.RecordChartClassifyRepository;
 import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.IRecordChartConfigService;
@@ -69,6 +71,8 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 	private final ICulvertTechnicalStatusRowService culvertTechnicalStatusRowService;
 	@Autowired
 	private IRecordReviewTableService recordReviewTableService;
+	@Autowired
+	private IReviseRecordService reviseRecordService;
 
 	@Override
 	public Page<RecordReview> listJson(String search, String taskRegisterId, String recordCode, String status, String tableName, String userNames,
@@ -583,18 +587,21 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			{
 				// 桥梁
 				case "BridgeTechnicalCondition":
+					this.removeRecordReviewTable(recordReviewId);
 					BridgeTechnicalCondition bridgeTechnicalCondition = this.saveBridgeTechnicalCondition(recordReviewId, rowTotal, lineList);
 					objId = bridgeTechnicalCondition.getId();
 					type = BridgeTechnicalCondition.class.getSimpleName();
 					break;
 				// 隧道
 				case "TunnelTechnicalStatus":
+					this.removeRecordReviewTable(recordReviewId);
 					TunnelTechnicalStatus tunnelTechnicalStatus = this.saveTunnelTechnicalStatus(recordReviewId, rowTotal, lineList);
 					objId = tunnelTechnicalStatus.getId();
 					type = TunnelTechnicalStatus.class.getSimpleName();
 					break;
 				// 涵洞
 				case "CulvertTechnicalStatus":
+					this.removeRecordReviewTable(recordReviewId);
 					CulvertTechnicalStatus culvertTechnicalStatus = this.saveCulvertTechnicalStatus(recordReviewId, rowTotal, lineList);
 					objId = culvertTechnicalStatus.getId();
 					type = CulvertTechnicalStatus.class.getSimpleName();
@@ -668,6 +675,7 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		}
 		Integer pageNo = 1;
 		Integer rowNo = 1;
+		Long sortOrder = 1L;
 		// 遍历数据行
 		for(int len=8; len < lineList.size(); len++)
 		{
@@ -726,6 +734,7 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			{
 				rowNo++;
 			}
+			bridgeTechnicalConditionRow.setSortOrder(sortOrder++);
 			this.bridgeTechnicalConditionRowService.saveOrUpdate(bridgeTechnicalConditionRow);
 		}
 		bridgeTechnicalCondition.setTotalPage(pageNo);
@@ -780,6 +789,7 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		}
 		Integer pageNo = 1;
 		Integer rowNo = 1;
+		Long sortOrder = 1L;
 		// 遍历数据行
 		for(int len=8; len < lineList.size(); len++)
 		{
@@ -839,6 +849,7 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			{
 				rowNo++;
 			}
+			tunnelTechnicalStatusRow.setSortOrder(sortOrder++);
 			this.tunnelTechnicalStatusRowService.saveOrUpdate(tunnelTechnicalStatusRow);
 		}
 		tunnelTechnicalStatus.setTotalPage(pageNo);
@@ -893,6 +904,7 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		}
 		Integer pageNo = 1;
 		Integer rowNo = 1;
+		Long sortOrder = 1L;
 		// 遍历数据行
 		for(int len=8; len < lineList.size(); len++)
 		{
@@ -952,6 +964,7 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			{
 				rowNo++;
 			}
+			culvertTechnicalStatusRow.setSortOrder(sortOrder++);
 			this.culvertTechnicalStatusRowService.saveOrUpdate(culvertTechnicalStatusRow);
 		}
 		culvertTechnicalStatus.setTotalPage(pageNo);
@@ -1006,6 +1019,31 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		else
 		{
 			return str;
+		}
+	}
+
+	/**
+	  * 导入前把旧关联数据删除
+	  * @author: yekuncai
+	  * @date: 2023/2/22 11:42
+	  * @param recordReviewId
+	  * @return:
+	  */
+	private void removeRecordReviewTable(String recordReviewId)
+	{
+		// 导入前把旧关联数据删除
+		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewId(recordReviewId);
+		List<String> objIdList = new ArrayList<>();
+		for (RecordReviewTable recordReviewTable : recordReviewTableList)
+		{
+			objIdList.add(recordReviewTable.getId());
+			this.recordReviewTableService.remove(recordReviewTable);
+		}
+		// 删除历史修改痕迹
+		List<ReviseRecord> reviseRecordList = this.reviseRecordService.findByObjIdIn(objIdList);
+		for (ReviseRecord reviseRecord : reviseRecordList)
+		{
+			this.reviseRecordService.remove(reviseRecord);
 		}
 	}
 }
