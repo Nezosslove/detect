@@ -168,7 +168,8 @@ public class RecordReviewController extends BackController<RecordReview>
 		RecordReview recordReview = recordReviewService.getOne(id);
 		//返回试验检测对应业务表实体Id
 		recordReview.setTableRealId(recordReviewTableService.getObjId(id));
-		return toAddEdit(recordReview);
+		Map<String, Object> map = this.setWebParams();
+		return toAddEditExt(recordReview, map);
 	}
 
 	//弃用
@@ -299,7 +300,7 @@ public class RecordReviewController extends BackController<RecordReview>
 	@ApiImplicitParams(@ApiImplicitParam(name = "taskRegisterId", value = "任务登记id", required = true))
 	public RestResult addWeb(@NotBlank @RequestParam(value = "taskRegisterId")String taskRegisterId)
 	{
-		Map<String, Object> map = new HashMap<>();
+
 		RecordReview recordReview = new RecordReview();
 		recordReview.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_DETECT);
 
@@ -310,6 +311,20 @@ public class RecordReviewController extends BackController<RecordReview>
 		recordReview.setTaskRegisterId(taskRegister.getId());
 		recordReview.setTaskRegisterName(taskRegister.getTaskRegisterName());
 
+		Map<String, Object> map = this.setWebParams();
+		return toAddEditExt(recordReview, map);
+	}
+
+	/**
+	  * 设置web端新增、编辑、查看参数
+	  * @author: yekuncai
+	  * @date: 2023/2/23 11:58
+	  * @param
+	  * @return:
+	  */
+	private Map<String, Object> setWebParams()
+	{
+		Map<String, Object> map = new HashMap<>();
 		// 记录表list，按中文名称排序
 		List<RecordChartConfig> recordChartConfigList = this.recordChartConfigService.findAll();
 		Comparator comparator = Collator.getInstance(Locale.CHINA);
@@ -335,7 +350,7 @@ public class RecordReviewController extends BackController<RecordReview>
 			recordChartConfig.setTableCodeList(recordChartConfigIdAndTableCodeListMap.get(recordChartConfig.getId()));
 		}
 		map.put("recordChartConfigList", recordChartConfigList);
-		return toAddEditExt(recordReview, map);
+		return map;
 	}
 
 	@PostMapping(value = "/web/save")
@@ -370,15 +385,7 @@ public class RecordReviewController extends BackController<RecordReview>
 	@ApiImplicitParams(@ApiImplicitParam(name = "ids", value = "ids", required = true))
 	public RestResult<String> removeWeb(@NotBlank @RequestParam(value = "ids")String ids)
 	{
-		// 删除检测记录
-		List<String> idList = StrUtil.split(ids, ",");
-		this.recordReviewService.removeByIds(idList);
-		// 删除检测记录数据关联表
-		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdIn(idList);
-		for (RecordReviewTable recordReviewTable : recordReviewTableList)
-		{
-			this.recordReviewTableService.remove(recordReviewTable);
-		}
+		this.recordReviewService.removeRecordReview(ids);
 		return toOpSuccess();
 	}
 

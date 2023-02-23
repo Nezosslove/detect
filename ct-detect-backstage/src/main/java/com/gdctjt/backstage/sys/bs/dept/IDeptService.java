@@ -66,6 +66,14 @@ public interface IDeptService extends IBackService<Dept>
 	Map<String, Object> getUserTree(String userIds);
 
 	/**
+	 * 获取启用的用户树
+	 * @author leiyunhong
+	 * @date 2023-02-23 16:23:51
+	 * @param userIds
+	 */
+	Map<String, Object> getEnableUserTree(String userIds);
+
+	/**
 	 * 获取部门信息
 	 * @author houxiaohui
 	 * @date 2022/3/23 11:44

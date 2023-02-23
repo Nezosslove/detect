@@ -199,4 +199,13 @@ public interface IRecordReviewService extends IBackService<RecordReview>
 	  * @return:
 	  */
 	ImportResultVo importExcel(String recordReviewId, MultipartFile multipartFile);
+
+	/**
+	  * 批量删除检测记录
+	  * @author: yekuncai
+	  * @date: 2023/2/22 16:14
+	  * @param ids
+	  * @return:
+	  */
+	void removeRecordReview(String ids);
 }

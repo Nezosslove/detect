@@ -1199,6 +1199,16 @@ public abstract class BackController<T> extends BaseController<T>
 		{
 			type = clazz.getSimpleName();
 			listFieldName = this.reviseRecordService.listFieldName(type, id);
+			List<ReviseRecord> listFields = this.reviseRecordService.listReviseRecord(type+"Row", id);
+			if (Util.blank.isNotBlank(listFields))
+			{
+				Set<String> listFieldNameSet = new HashSet<>();
+				for (ReviseRecord reviseRecord : listFields)
+				{
+					// 留痕记录格式：页码-行数-字段名
+					listFieldNameSet.add(reviseRecord.getPageNo() + "-" + reviseRecord.getRowNo() + "-" + reviseRecord.getFieldName());
+				}
+			}
 		}
 		reviseFieldNamesMap.put("type", type);
 		reviseFieldNamesMap.put("reviseFieldNames", listFieldName);

@@ -63,6 +63,9 @@ public class ReviseRecord extends DetectEntity
 
 	@Column(columnDefinition = ("integer(5) COMMENT '第几页'"))
 	private Integer pageNo;
+
+	@Column(columnDefinition = ("integer(5) COMMENT '第几页'"))
+	private Integer rowNo;
 	
 	@Override
 	public Object toVO()
