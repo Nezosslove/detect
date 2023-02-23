@@ -422,6 +422,35 @@ public class FileController extends BaseController<File>
 		return RestResult.ok(listAttachment);
 	}
 
+	@GetMapping(value = "findBySessionIds")
+	@ApiOperation(value = "通过sessionIds查询关联文件", notes = "根据sessionId查询关联的附件信息")
+	public RestResult<List<Attachment>> findBySessionIds(String sessionIds)
+	{
+		String[] sessionIdArr = sessionIds.split(",");
+		List<Attachment> listAttachment = new ArrayList<>();
+		for(String sessionId : sessionIdArr)
+		{
+			List<Attachment> list = attachmentService.findBySessionId(sessionId);
+			if(Util.blank.isNotBlank(list))
+			{
+				listAttachment.addAll(list);
+			}
+		}
+
+		log.info("publicBucketName值为{}", publicBucketName);
+		if(Util.blank.isNotBlank(publicBucketName))
+		{
+			for(Attachment attachment : listAttachment)
+			{
+				if(publicBucketName.equals(attachment.getBucketName()))
+				{
+					attachment.setIsPublic(Constant.entity.YES);
+				}
+			}
+		}
+		return RestResult.ok(listAttachment);
+	}
+
 	@PostMapping(value = "getPreviewUrl")
 	@ResponseBody
 	@ApiOperation(value = "通过附件id生成预览路径")

@@ -29,4 +29,12 @@ public interface IBridgeTechnicalConditionService extends IBackService<BridgeTec
      * @return void
      */
     void updatePageNum(String id);
+
+    /**
+     * 获取指定id的实体数据
+     * @author qianxinghui
+     * @date 2022/7/12 9:01
+     * @param id	id
+     */
+    BridgeTechnicalCondition findTopById(String id);
 }

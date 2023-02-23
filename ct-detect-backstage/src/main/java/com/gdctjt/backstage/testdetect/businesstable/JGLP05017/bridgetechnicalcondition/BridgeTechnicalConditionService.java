@@ -72,4 +72,10 @@ public class BridgeTechnicalConditionService extends BackService<BridgeTechnical
         }
         this.bridgeTechnicalConditionRepository.saveAll(bridgeTechnicalConditionList);
     }
+
+    @Override
+    public BridgeTechnicalCondition findTopById(String id)
+    {
+        return bridgeTechnicalConditionRepository.findTopById(id);
+    }
 }

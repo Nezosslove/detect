@@ -28,6 +28,13 @@ public class FileFeignFallback implements FallbackFactory<IFileFeign>{
 				log.error("获取文件信息失败：", arg0);
 				return RestResult.failure(RestCode.FAILURE);
 			}
+
+			@Override
+			public RestResult<List<AttachmentVO>> findBySessionIds(String sessionIds)
+			{
+				log.error("获取文件信息失败：", arg0);
+				return RestResult.failure(RestCode.FAILURE);
+			}
 		};
 	}
 }
