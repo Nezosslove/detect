@@ -35,11 +35,11 @@ public class TunnelTechnicalStatusRowController extends BackController<TunnelTec
 
     @PostMapping(value = "save")
     @ApiOperation(value = "保存")
-    public RestResult save(@Validated @RequestBody TunnelTechnicalStatus tunnelTechnicalStatus)
+    public RestResult save(@Validated @RequestBody TunnelTechnicalStatusRow tunnelTechnicalStatusRow)
     {
-        revise(tunnelTechnicalStatus);
+        revise(tunnelTechnicalStatusRow);
         // 获取修订信息
-        Map<String, Object> extMap = getEditShowReviseMap(tunnelTechnicalStatus.getId());
-        return toAddEditExt(tunnelTechnicalStatus, extMap);
+        Map<String, Object> extMap = getEditShowReviseMap(tunnelTechnicalStatusRow.getId());
+        return toAddEditExt(tunnelTechnicalStatusRow, extMap);
     }
 }
