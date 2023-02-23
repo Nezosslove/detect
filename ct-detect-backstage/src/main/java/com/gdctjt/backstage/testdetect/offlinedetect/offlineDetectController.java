@@ -10,8 +10,10 @@ import com.gdctjt.backstage.basicdata.companyinfo.ICompanyInfoService;
 import com.gdctjt.backstage.core.constant.BusinessTableEnum;
 import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.core.entity.BaseRowEntity;
 import com.gdctjt.backstage.core.service.BackService;
 import com.gdctjt.backstage.sys.bs.dept.IDeptService;
+import com.gdctjt.backstage.sys.bs.deptauthority.IDeptAuthorityService;
 import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.IRecordChartConfigService;
 import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.RecordChartConfig;
 import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.tablecode.ITableCodeService;
@@ -77,6 +79,7 @@ public class offlineDetectController extends BackController<ProjectRegister>
     private final ITableCodeService tableCodeService;
     private final CommonService commonService;
     private final ApplicationContext applicationContext;
+    private final IDeptAuthorityService deptAuthorityService;
 
     @GetMapping(value = "/download")
     @ApiOperation(value = "下载数据")
@@ -86,17 +89,18 @@ public class offlineDetectController extends BackController<ProjectRegister>
         // 检测单位
         CompanyInfo companyInfo = companyInfoService.getCompanyInfo();
         extMap.put("companyInfo", companyInfo);
-        // 项目数据
-        List<ProjectRegister> projectRegisterList = this.projectRegisterService.findAllByRangDeptIdList(this.getDeptIds());
-        List<String> projectRegisterIdList = projectRegisterList.stream().map(ProjectRegister::getId).collect(Collectors.toList());
+        //获取用户可以查看的（下属）机构Id
+        List<String> rangDeptIdOriginList = deptAuthorityService.findByParentDeptIdIn(this.getDeptIds());
+        // 项目数据（当前用户有权限的项目）
+        List<ProjectRegister> projectRegisterList = this.projectRegisterService.findAllByRangDeptIdList(rangDeptIdOriginList);
         extMap.put("projectRegisterList", projectRegisterList);
-        // 任务数据
-        List<TaskRegister> taskRegisterList = this.taskRegisterService.findAllByProjectIdList(projectRegisterIdList);
+        // 任务数据（任务指派的检测人含有当前用户的任务）
+        List<TaskRegister> taskRegisterList = this.taskRegisterService.findByUserIdAndStatus(getUserId(), DetectConstant.TASK_REGISTER_STATUS_NOTCOMPLETE);
         extMap.put("taskRegisterList", taskRegisterList);
         // 记录表树
         List<ZtreeEntity> recordTabTree = recordReviewService.getTree(getUserId(), Constant.entity.NO, RecordChartConfig.OFFLINE_YES);
         extMap.put("recordTabTree", recordTabTree);
-        // 记录表编号
+        // 记录表编号（支持离线检测的记录表）
         Map<String, List<String>> tableCodeListMap = new HashMap<>();
         List<RecordChartConfig> recordChartConfigList = recordChartConfigService.findByIsOffline(RecordChartConfig.OFFLINE_YES);
         List<String> recordChartConfigIdList = recordChartConfigList.stream().map(RecordChartConfig::getId).collect(Collectors.toList());
@@ -140,18 +144,39 @@ public class offlineDetectController extends BackController<ProjectRegister>
             // 默认总页数
             ReflectUtil.setFieldValue(object, "totalPage", 1);
             // 默认第几页数
-            ReflectUtil.setFieldValue(object, "pageNo", 1);
+            if (ReflectUtil.hasField(aClass, "pageNo"))
+            {
+                ReflectUtil.setFieldValue(object, "pageNo", 1);
+            }
+            // 初始化行表
+            if (Util.blank.isNotBlank(BusinessTableEnum.getRowTotal(recordChartConfig.getTemplate())))
+            {
+                String entityRowName = entityName + "Row";
+                if (classMap.containsKey(entityRowName))
+                {
+                    Class<?> aRowClass = classMap.get(entityRowName);
+                    if (BaseRowEntity.class.isAssignableFrom(aRowClass))
+                    {
+                        BaseRowEntity objectRow = (BaseRowEntity) ReflectUtil.newInstance(aRowClass);
+                        objectRow.InitBaseRowEntity();
+                        List<BaseRowEntity> rowList = new ArrayList<>();
+                        rowList.add(objectRow);
+                        ReflectUtil.setFieldValue(object, "rowList", rowList);
+                    }
+                }
+            }
             tableCreateAddMap.put(recordChartConfig.getId(), object);
         }
         extMap.put("tableCreateAddMap", tableCreateAddMap);
         // 试验检测Id对应业务表Id的中间表
         RecordReviewTable recordReviewTable = new RecordReviewTable();
         extMap.put("recordReviewTable", recordReviewTable);
-        // 员工信息
-        List userTree = Convert.toList(this.deptService.getUserTree(null).get("list"));
+        // 员工信息（状态=启用）
+        List userTree = Convert.toList(this.deptService.getEnableUserTree(null).get("list"));
         extMap.put("userTree", userTree);
-        // 获取编号名称列表(形式：名称+编号)
-        List<String> instrumentList = instrumentService.getInstrumentList();
+        // 仪器设备（当前用户有权限的部门的仪器设备）
+        // 形式：名称+编号
+        List<String> instrumentList = instrumentService.getInstrumentList(rangDeptIdOriginList);
         extMap.put("instrumentList", instrumentList);
         // 构件管理树
         List componentManagerTree = componentManagerService.getTree(null);
@@ -163,7 +188,12 @@ public class offlineDetectController extends BackController<ProjectRegister>
         extMap.put("tableRecordTypeMap", tableRecordTypeMap);
         // 需要的数据字典
         Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
+        // 是否离线
         fieldNameAndDictValueMap.put("isOffline", "isOffline");
+        // 检测依据
+        fieldNameAndDictValueMap.put("JCYJ", "JCYJ");
+        // 判定依据
+        fieldNameAndDictValueMap.put("PDYJ", "PDYJ");
         return toOpExt(fieldNameAndDictValueMap, extMap);
     }
 
@@ -231,6 +261,22 @@ public class offlineDetectController extends BackController<ProjectRegister>
                 List<BackEntity> list = new ArrayList<>();
                 for (Object o : tableList)
                 {
+                    // 保存行数据
+                    String entityRowName = entityName + "Row";
+                    if (classMap.containsKey(entityRowName))
+                    {
+                        Class<?> aRowClass = classMap.get(entityRowName);
+                        if (BaseRowEntity.class.isAssignableFrom(aRowClass))
+                        {
+                            List<Object> rowList = Convert.toList(Object.class, ReflectUtil.getFieldValue(o, "rowList"));
+                            if (Util.blank.isNotBlank(rowList))
+                            {
+                                String beanRowName = StrUtil.lowerFirst(entityRowName) + "Service";
+                                BackService backRowService = (BackService) applicationContext.getBean(beanRowName);
+                                backRowService.saveOrUpdate(backRowService);
+                            }
+                        }
+                    }
                     BackEntity backEntity = (BackEntity) backService.saveOrUpdate(o);
                     list.add(backEntity);
                 }

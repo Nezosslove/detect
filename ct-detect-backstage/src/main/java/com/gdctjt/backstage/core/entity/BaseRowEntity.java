@@ -41,4 +41,10 @@ public class BaseRowEntity extends BackEntity
      */
     @Column(name = "sortOrder", columnDefinition = ("bigint(20) COMMENT '排序'"))
     private Long sortOrder;
+
+    public void InitBaseRowEntity()
+    {
+        this.setRowNo(1);
+        this.setPageNo(1);
+    }
 }
