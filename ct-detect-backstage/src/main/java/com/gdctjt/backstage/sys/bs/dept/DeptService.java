@@ -169,6 +169,73 @@ public class DeptService extends BaseService<Dept> implements IDeptService
 	}
 
 	@Override
+	public Map<String, Object> getEnableUserTree(String userIds)
+	{
+		// 1、获取部门树
+		Set<String> checkedUserIdSet = new HashSet<>();
+		if (StrUtil.isNotBlank(userIds))
+		{
+			List<String> deptIdList = Arrays.asList(userIds.split(","));
+			checkedUserIdSet.addAll(deptIdList);
+		}
+		Map<String, Object> map = new HashMap<>();
+		List<ZtreeEntity> ztreeList;
+		List<Dept> list = deptRepository.findByDelFlagOrderBySortOrderAsc(Constant.operate.YES);
+		Dept rootDept = list.stream().filter(Dept -> Constant.operate.ROOT.equals(Dept.getParentId()))
+				.collect(Collectors.toList()).get(0);
+		List<Dept> deptList = list.stream().filter(Dept -> !Constant.operate.ROOT.equals(Dept.getParentId()))
+				.collect(Collectors.toList());
+		ZtreeEntity root = rootDept.toZtree();
+		root.setNocheck(true);
+		ztreeList = deptList.stream().map(dept ->
+		{
+			ZtreeEntity ztree = dept.toZtree();
+			ztree.setNocheck(true);
+			return ztree;
+		}).collect(Collectors.toList());
+		ztreeList.add(root);
+		// 2、获取部门关联的用户
+		List<User> userList = userRepository.findByDelFlagAndStatus(Constant.operate.YES, Constant.user.ACCOUNT_STATUS_ENABLE);
+		// 过滤掉超级管理员
+		Map<String, User> userMap = userList.stream().collect(Collectors.toMap(User::getId, Function.identity()));
+		List<String> idList = list.stream().map(Dept::getId).collect(Collectors.toList());
+		List<UserDept> userDeptList = userDeptRepository.findUserDeptByDeptIdInAndDelFlag(idList, Constant.operate.YES);
+		Map<String, List<UserDept>> userDeptMap = userDeptList.stream()
+				.collect(Collectors.groupingBy(UserDept::getDeptId));
+		List<ZtreeEntity> newZtList = new ArrayList<ZtreeEntity>();
+		for (ZtreeEntity ztreeEntity : ztreeList)
+		{
+			if (userDeptMap.containsKey(ztreeEntity.getId()))
+			{
+				List<UserDept> userDepts = userDeptMap.get(ztreeEntity.getId());
+				for (UserDept userDept : userDepts)
+				{
+					if (userMap.containsKey(userDept.getUserId()))
+					{
+						User user = userMap.get(userDept.getUserId());
+						ZtreeEntity child = new ZtreeEntity();
+						child.setId(user.getId());
+						child.setParentId(ztreeEntity.getId());
+						child.setParentIds(ztreeEntity.getParentIds() + StrUtil.COMMA + ztreeEntity.getId());
+						child.setText(user.getUsername());
+						child.setType("user");
+						child.setNocheck(false);
+						// 判断用户是否被选中
+						if (checkedUserIdSet.contains(user.getId()))
+						{
+							child.setChecked(true);
+						}
+						newZtList.add(child);
+					}
+				}
+			}
+		}
+		newZtList.addAll(ztreeList);
+		map.put("list", TreeUtil.toTree(newZtList));
+		return map;
+	}
+
+	@Override
 	public Dept getDept(String id)
 	{
 		Dept dept = deptRepository.findByIdAndDelFlag(id, Constant.operate.YES);

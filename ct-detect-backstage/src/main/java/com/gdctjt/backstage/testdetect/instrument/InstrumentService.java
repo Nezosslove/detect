@@ -382,4 +382,11 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
         List<Instrument> instrumentList = instrumentRepository.findByDelFlagOrderByCodeAsc(Constant.operate.YES);
         return instrumentList.stream().map(i -> i.getName() + i.getCode()).collect(Collectors.toList());
     }
+
+    @Override
+    public List<String> getInstrumentList(List<String> deptIdList)
+    {
+        List<Instrument> instrumentList = instrumentRepository.findByDeptIdInAndDelFlagOrderByCodeAsc(deptIdList, Constant.operate.YES);
+        return instrumentList.stream().map(i -> i.getName() + i.getCode()).collect(Collectors.toList());
+    }
 }
