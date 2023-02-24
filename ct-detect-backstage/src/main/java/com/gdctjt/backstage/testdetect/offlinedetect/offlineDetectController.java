@@ -261,6 +261,7 @@ public class offlineDetectController extends BackController<ProjectRegister>
                 List<BackEntity> list = new ArrayList<>();
                 for (Object o : tableList)
                 {
+                    List<BaseRowEntity> rowList = null;
                     // 保存行数据
                     String entityRowName = entityName + "Row";
                     if (classMap.containsKey(entityRowName))
@@ -268,16 +269,21 @@ public class offlineDetectController extends BackController<ProjectRegister>
                         Class<?> aRowClass = classMap.get(entityRowName);
                         if (BaseRowEntity.class.isAssignableFrom(aRowClass))
                         {
-                            List<Object> rowList = Convert.toList(Object.class, ReflectUtil.getFieldValue(o, "rowList"));
-                            if (Util.blank.isNotBlank(rowList))
-                            {
-                                String beanRowName = StrUtil.lowerFirst(entityRowName) + "Service";
-                                BackService backRowService = (BackService) applicationContext.getBean(beanRowName);
-                                backRowService.saveOrUpdate(backRowService);
-                            }
+                            rowList = (List<BaseRowEntity>) ReflectUtil.getFieldValue(o, "rowList");
                         }
                     }
                     BackEntity backEntity = (BackEntity) backService.saveOrUpdate(o);
+                    if (Util.blank.isNotBlank(rowList))
+                    {
+                        String beanRowName = StrUtil.lowerFirst(entityRowName) + "Service";
+                        BackService backRowService = (BackService) applicationContext.getBean(beanRowName);
+                        for (BaseRowEntity o1 : rowList)
+                        {
+                            o1.setTableId(backEntity.getId());
+                            o1.setRecordReviewId(recordReview.getId());
+                            backRowService.saveOrUpdate(o1);
+                        }
+                    }
                     list.add(backEntity);
                 }
                 // List<BackEntity> list = Convert.toList(BackEntity.class, backService.baseRepository.saveAll(tableList));
