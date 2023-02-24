@@ -262,7 +262,7 @@ public class offlineDetectController extends BackController<ProjectRegister>
                 for (Object o : tableList)
                 {
                     List<BaseRowEntity> rowList = null;
-                    // 保存行数据
+                    // 获取行数据
                     String entityRowName = entityName + "Row";
                     if (classMap.containsKey(entityRowName))
                     {
@@ -272,7 +272,10 @@ public class offlineDetectController extends BackController<ProjectRegister>
                             rowList = (List<BaseRowEntity>) ReflectUtil.getFieldValue(o, "rowList");
                         }
                     }
+                    // 保存记录表数据
                     BackEntity backEntity = (BackEntity) backService.saveOrUpdate(o);
+                    list.add(backEntity);
+                    // 保存行数据
                     if (Util.blank.isNotBlank(rowList))
                     {
                         String beanRowName = StrUtil.lowerFirst(entityRowName) + "Service";
@@ -284,7 +287,6 @@ public class offlineDetectController extends BackController<ProjectRegister>
                             backRowService.saveOrUpdate(o1);
                         }
                     }
-                    list.add(backEntity);
                 }
                 // List<BackEntity> list = Convert.toList(BackEntity.class, backService.baseRepository.saveAll(tableList));
                 this.recordReviewTableService.batchSave(recordReview.getId(), list.stream().map(BackEntity::getId)
