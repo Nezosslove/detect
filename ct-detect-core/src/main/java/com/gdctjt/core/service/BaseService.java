@@ -1422,7 +1422,7 @@ public class BaseService<T> implements IService<T>
 	 */
 	@SuppressWarnings("unchecked")
 	public Object findByClassNameAndId(String className, String id) {
-		Object object = new Object();
+		Object object = null;
 		EntityManager em = null;
 		try {
 			em = getEntityManager();

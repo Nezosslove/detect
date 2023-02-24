@@ -167,10 +167,10 @@ public class RecordReviewViewController extends SimpleController
 			if(Util.blank.isNotBlank(object))
 			{
 				map.put("object", object);
+				String description = BusinessTableEnum.getDescription(bean.getType());
+				map.put("description", description);
+				mapList.add(map);
 			}
-			String description = BusinessTableEnum.getDescription(bean.getType());
-			map.put("description", description);
-			mapList.add(map);
 		}
 		//修改痕迹
 		Map<String, Object> mapReviseRecord = new HashMap<>();

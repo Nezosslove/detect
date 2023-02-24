@@ -1,6 +1,7 @@
 package com.gdctjt.report.dataset.businesstable.culvert.culverttechnicalstatusimg;
 
 import cn.hutool.core.collection.CollectionUtil;
+import cn.hutool.core.convert.Convert;
 import com.gdctjt.core.utils.Util;
 import com.gdctjt.feign.upload.minio.IMinioFeign;
 import com.gdctjt.report.common.CommonService;
@@ -8,6 +9,8 @@ import com.gdctjt.report.core.entity.BaseDataSet;
 import com.gdctjt.report.testdetect.businesstable.culvert.culverttechnicalstatusimg.CulvertTechnicalStatusImg;
 import com.gdctjt.report.testdetect.businesstable.culvert.culverttechnicalstatusimg.ICulvertTechnicalStatusImgService;
 import com.gdctjt.report.testdetect.businesstable.detectuser.IDetectUserService;
+import com.gdctjt.report.testdetect.businesstable.recordreview.IRecordReviewService;
+import com.gdctjt.report.testdetect.businesstable.recordreview.RecordReview;
 import com.gdctjt.report.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.report.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.raqsoft.report.dataset.DataSet;
@@ -17,8 +20,11 @@ import com.raqsoft.report.usermodel.DataSetConfig;
 import org.springframework.context.ApplicationContext;
 import org.springframework.web.context.support.WebApplicationContextUtils;
 
+import java.text.DecimalFormat;
+import java.text.Format;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -57,12 +63,15 @@ public class CulvertTechnicalStatusImgDataSet extends BaseDataSet implements IDa
         //获取参数
         String id = getParamValue(context, "id");
         String saveAsName = getParamValue(context, "saveAsName");
+        Integer employeeNumber = Convert.toInt(getParamValue(context, "employeeNumber"));
 
         ApplicationContext applicationContext = WebApplicationContextUtils
                 .getRequiredWebApplicationContext(context.getApplication());
         CommonService commonService = applicationContext.getBean(CommonService.class);
         ICulvertTechnicalStatusImgService culvertTechnicalStatusImgService = applicationContext.getBean(ICulvertTechnicalStatusImgService.class);
         CulvertTechnicalStatusImg culvertTechnicalStatusImg = culvertTechnicalStatusImgService.findTopById(id);
+        IRecordReviewService recordReviewService = applicationContext.getBean(IRecordReviewService.class);
+        RecordReview recordReview = recordReviewService.getOne(culvertTechnicalStatusImg.getRecordReviewId());
         IRecordUserService recordUserService = applicationContext.getBean(IRecordUserService.class);
         IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
         IDetectUserService detectUserService = applicationContext.getBean(IDetectUserService.class);
@@ -77,7 +86,15 @@ public class CulvertTechnicalStatusImgDataSet extends BaseDataSet implements IDa
             // 检测单位
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getDeptName()) ? culvertTechnicalStatusImg.getDeptName() : "");
             // 记录编号
-            stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getRecordCode()) ? culvertTechnicalStatusImg.getRecordCode() : "");
+            String recordCode = "";
+            if(CollectionUtil.isNotEmpty(recordUserService.getSignData(culvertTechnicalStatusImg.getId())) && Util.blank.isNotBlank(culvertTechnicalStatusImg.getRecordDate()))
+            {
+                SimpleDateFormat sf = new SimpleDateFormat("yyyyMMdd");
+                Format formatCount = new DecimalFormat("000");
+                recordCode = recordReview.getRecordCode() +"-"+ sf.format(new Date())+"-"+employeeNumber+formatCount.format(culvertTechnicalStatusImg.getPageNo());
+            }
+            stringList.add(Util.blank.isNotBlank(recordCode) ? recordCode : "");
+            //stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getRecordCode()) ? culvertTechnicalStatusImg.getRecordCode() : "");
             // 涵洞名称
             stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getCulvertName()) ? culvertTechnicalStatusImg.getCulvertName() : "");
             // 路线名称

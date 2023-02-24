@@ -1,11 +1,14 @@
 package com.gdctjt.report.dataset.businesstable.tunnel.tunneltechnicalstatusimg;
 
 import cn.hutool.core.collection.CollectionUtil;
+import cn.hutool.core.convert.Convert;
 import com.gdctjt.core.utils.Util;
 import com.gdctjt.feign.upload.minio.IMinioFeign;
 import com.gdctjt.report.common.CommonService;
 import com.gdctjt.report.core.entity.BaseDataSet;
 import com.gdctjt.report.testdetect.businesstable.detectuser.IDetectUserService;
+import com.gdctjt.report.testdetect.businesstable.recordreview.IRecordReviewService;
+import com.gdctjt.report.testdetect.businesstable.recordreview.RecordReview;
 import com.gdctjt.report.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.report.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.gdctjt.report.testdetect.businesstable.tunnel.tunneltechnicalstatusimg.ITunnelTechnicalStatusImgService;
@@ -17,8 +20,11 @@ import com.raqsoft.report.usermodel.DataSetConfig;
 import org.springframework.context.ApplicationContext;
 import org.springframework.web.context.support.WebApplicationContextUtils;
 
+import java.text.DecimalFormat;
+import java.text.Format;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -56,12 +62,15 @@ public class TunnelTechnicalStatusImgDataSet extends BaseDataSet implements IDat
         //获取参数
         String id = getParamValue(context, "id");
         String saveAsName = getParamValue(context, "saveAsName");
+        Integer employeeNumber = Convert.toInt(getParamValue(context, "employeeNumber"));
 
         ApplicationContext applicationContext = WebApplicationContextUtils
                 .getRequiredWebApplicationContext(context.getApplication());
         CommonService commonService = applicationContext.getBean(CommonService.class);
         ITunnelTechnicalStatusImgService tunnelTechnicalStatusImgService = applicationContext.getBean(ITunnelTechnicalStatusImgService.class);
         TunnelTechnicalStatusImg tunnelTechnicalStatusImg = tunnelTechnicalStatusImgService.findTopById(id);
+        IRecordReviewService recordReviewService = applicationContext.getBean(IRecordReviewService.class);
+        RecordReview recordReview = recordReviewService.getOne(tunnelTechnicalStatusImg.getRecordReviewId());
         IRecordUserService recordUserService = applicationContext.getBean(IRecordUserService.class);
         IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
         IDetectUserService detectUserService = applicationContext.getBean(IDetectUserService.class);
@@ -76,7 +85,16 @@ public class TunnelTechnicalStatusImgDataSet extends BaseDataSet implements IDat
             // 检测单位
             stringList.add(Util.blank.isNotBlank(tunnelTechnicalStatusImg.getDeptName()) ? tunnelTechnicalStatusImg.getDeptName() : "");
             // 记录编号
-            stringList.add(Util.blank.isNotBlank(tunnelTechnicalStatusImg.getRecordCode()) ? tunnelTechnicalStatusImg.getRecordCode() : "");
+            // 记录编号
+            String recordCode = "";
+            if(CollectionUtil.isNotEmpty(recordUserService.getSignData(tunnelTechnicalStatusImg.getId())) && Util.blank.isNotBlank(tunnelTechnicalStatusImg.getRecordDate()))
+            {
+                SimpleDateFormat sf = new SimpleDateFormat("yyyyMMdd");
+                Format formatCount = new DecimalFormat("000");
+                recordCode = recordReview.getRecordCode() +"-"+ sf.format(new Date())+"-"+employeeNumber+formatCount.format(tunnelTechnicalStatusImg.getPageNo());
+            }
+            stringList.add(Util.blank.isNotBlank(recordCode) ? recordCode : "");
+            //stringList.add(Util.blank.isNotBlank(tunnelTechnicalStatusImg.getRecordCode()) ? tunnelTechnicalStatusImg.getRecordCode() : "");
             // 隧道名称
             stringList.add(Util.blank.isNotBlank(tunnelTechnicalStatusImg.getTunnelName()) ? tunnelTechnicalStatusImg.getTunnelName() : "");
             // 路线名称
