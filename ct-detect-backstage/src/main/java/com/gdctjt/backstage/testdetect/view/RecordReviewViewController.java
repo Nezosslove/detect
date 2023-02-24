@@ -1,7 +1,6 @@
 package com.gdctjt.backstage.testdetect.view;
 
 import cn.hutool.core.bean.BeanUtil;
-import com.alibaba.fastjson.JSONObject;
 import com.gdctjt.backstage.core.constant.BusinessTableEnum;
 import com.gdctjt.backstage.core.controller.SimpleController;
 import com.gdctjt.backstage.core.util.ExcelUtils;
@@ -33,12 +32,9 @@ import com.gdctjt.core.enums.RestCode;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
-import com.gdctjt.core.utils.FileUtil;
 import com.gdctjt.core.utils.Util;
 import com.gdctjt.feign.upload.file.AttachmentVO;
 import com.gdctjt.feign.upload.file.IFileFeign;
-import com.gdctjt.feign.upload.minio.IMinioFeign;
-import com.gdctjt.feign.upload.minio.MinioDTO;
 import io.minio.MinioClient;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
@@ -91,6 +87,7 @@ public class RecordReviewViewController extends SimpleController
 	private final ICulvertTechnicalStatusRowService culvertTechnicalStatusRowService;
 	private final IBridgeTechnicalConditionService bridgeTechnicalConditionService;
 	private final IBridgeTechnicalConditionRowService bridgeTechnicalConditionRowService;
+	private final RecordReviewViewRepository recordReviewViewRepository;
 
 	@GetMapping(value = "/listJsonTable")
 	@ApiOperation(value = "原始记录查重列表")
@@ -233,18 +230,18 @@ public class RecordReviewViewController extends SimpleController
 			@ApiImplicitParam(name = "objId", value = "objId", required = true, paramType = "query"),
 			@ApiImplicitParam(name = "projectId", value = "项目id", required = true, paramType = "query")
 	})
-	public ResponseEntity<byte[]> export(String objId,String projectId) throws Exception
+	public ResponseEntity<byte[]> export(String objId) throws Exception
 	{
+        RecordReviewView recordReviewView = recordReviewViewRepository.findByObjId(objId);
 		Map<String, Object> map = new HashMap<>();
 		String templateFileName = "";
-		String exprotFileName = "";
+		String exprotFileName = recordReviewView.getProjectName() + "-" + recordReviewView.getTaskRegisterName() + "-" + recordReviewView.getTableName() + "-" + recordReviewView.getRecordCode();
 		RecordReviewTable recordReviewTable = recordReviewTableRepository.findByObjId(objId);
 		Map<String,String> imgSessionIdNameMap = new HashMap<>();
 		if(BusinessTableEnum.BRIDGETECHNICALCONDITION.getEntityName().equals(recordReviewTable.getType()))
 		{
 			// JGLP05017桥梁技术状况试验检测记录表
 			templateFileName = "recordreview_export_BridgeTechnicalCondition.xlsx";
-			exprotFileName = "记录表查询导出数据-桥梁表";
 			BridgeTechnicalCondition bean = bridgeTechnicalConditionService.findTopById(objId);
 			BridgeTechnicalCondition bridgeTechnicalCondition = new BridgeTechnicalCondition();
 			BeanUtil.copyProperties(bean,bridgeTechnicalCondition);
@@ -252,7 +249,7 @@ public class RecordReviewViewController extends SimpleController
 			map = BeanUtil.beanToMap(bridgeTechnicalCondition);
 
 			// 项目名称
-			String projectName = projectRegisterService.getNameById(projectId);
+			String projectName = recordReviewView.getProjectName();
 			map.put("projectName",projectName);
 			//格式化检测日期
 			SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy.MM.dd");
@@ -288,7 +285,6 @@ public class RecordReviewViewController extends SimpleController
 		{
 			// 隧道技术状况试验检测记录表
 			templateFileName = "recordreview_export_TunnelTechnicalStatus.xlsx";
-			exprotFileName = "记录表查询导出数据-隧道表";
 			TunnelTechnicalStatus bean = tunnelTechnicalStatusService.findTopById(objId);
 			TunnelTechnicalStatus tunnelTechnicalStatus = new TunnelTechnicalStatus();
 			BeanUtil.copyProperties(bean,tunnelTechnicalStatus);
@@ -296,8 +292,8 @@ public class RecordReviewViewController extends SimpleController
 			map = BeanUtil.beanToMap(tunnelTechnicalStatus);
 
 			// 项目名称
-			String projectName = projectRegisterService.getNameById(projectId);
-			map.put("projectName",projectName);
+            String projectName = recordReviewView.getProjectName();
+            map.put("projectName",projectName);
 			//格式化检测日期
 			SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy.MM.dd");
 			String detectDate = simpleDateFormat.format(tunnelTechnicalStatus.getDetectDate());
@@ -333,7 +329,6 @@ public class RecordReviewViewController extends SimpleController
 		{
 			// 涵洞技术状况试验检测记录表
 			templateFileName = "recordreview_export_CulvertTechnicalStatus.xlsx";
-			exprotFileName = "记录表查询导出数据-涵洞表.xlsx";
 			CulvertTechnicalStatus bean = culvertTechnicalStatusService.findTopById(objId);
 			CulvertTechnicalStatus culvertTechnicalStatus = new CulvertTechnicalStatus();
 			BeanUtil.copyProperties(bean,culvertTechnicalStatus);
@@ -341,8 +336,8 @@ public class RecordReviewViewController extends SimpleController
 			map = BeanUtil.beanToMap(culvertTechnicalStatus);
 
 			// 项目名称
-			String projectName = projectRegisterService.getNameById(projectId);
-			map.put("projectName",projectName);
+            String projectName = recordReviewView.getProjectName();
+            map.put("projectName",projectName);
 			//格式化检测日期
 			SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy.MM.dd");
 			String detectDate = simpleDateFormat.format(culvertTechnicalStatus.getDetectDate());
