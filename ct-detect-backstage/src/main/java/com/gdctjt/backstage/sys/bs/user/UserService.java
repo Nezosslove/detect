@@ -779,4 +779,10 @@ public class UserService extends BaseService<User> implements IUserService
 	{
 		return this.userRepository.findIdsByUserNameLike(userName);
 	}
+
+	@Override
+	public List<User> findByUsernameIn(List<String> usernameList)
+	{
+		return this.userRepository.findByUsernameInAndDelFlag(usernameList, Constant.operate.YES);
+	}
 }

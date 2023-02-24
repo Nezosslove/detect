@@ -216,4 +216,14 @@ public interface UserRepository extends IBaseRepository<User, String>
      */
     @Query("select id from User where username like %:userName%")
     List<String> findIdsByUserNameLike(@Param("userName") String userName);
+
+    /**
+     * 根据用户姓名获取用户list
+     * @author: yekuncai
+     * @date: 2023/2/24 11:22
+     * @param usernameList
+     * @param delFlag
+     * @return:
+     */
+    List<User> findByUsernameInAndDelFlag(List<String> usernameList, String delFlag);
 }

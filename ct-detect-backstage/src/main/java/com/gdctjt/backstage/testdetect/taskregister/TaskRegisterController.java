@@ -5,7 +5,6 @@ import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.user.IUserService;
 import com.gdctjt.backstage.sys.bs.user.User;
-import com.gdctjt.backstage.testdetect.instrument.ImportResultVo;
 import com.gdctjt.backstage.testdetect.projectregister.IProjectRegisterService;
 import com.gdctjt.backstage.testdetect.projectregister.ProjectRegister;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
@@ -168,15 +167,12 @@ public class TaskRegisterController extends BackController<TaskRegister>
 
     @PostMapping(value = "/importTask")
     @ApiOperation(value = "导入任务")
-    @ApiImplicitParams(@ApiImplicitParam(name = "recordReviewId", value = "试验检测id", required = true))
-    public RestResult importTask(@NotBlank @RequestParam(value = "recordReviewId")String recordReviewId, MultipartFile multipartFile)
+    @ApiImplicitParams({@ApiImplicitParam(name = "projectId", value = "项目登记Id", required = true),
+            @ApiImplicitParam(name = "projectName", value = "项目登记的工程名称", required = true)})
+    public RestResult importTask(@NotBlank @RequestParam(value = "projectId")String projectId, @NotBlank @RequestParam(value = "projectName")String projectName, MultipartFile multipartFile)
     {
-        ImportResultVo importResultVo = this.recordReviewService.importExcel(recordReviewId, multipartFile);
-        if(Util.blank.isBlank(importResultVo))
-        {
-            return toOpFailure("该表不支持导入");
-        }
-        return toOpSuccess();
+        ImportResultVo importResultVo = this.taskRegisterService.importTaskExcel(projectId, projectName, multipartFile);
+        return toOp(importResultVo);
     }
 
     /**
