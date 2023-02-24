@@ -57,6 +57,8 @@ spec:
           mountPath: /etc/timezone
         - name: fonts
           mountPath: /usr/share/fonts
+        - name: template
+          mountPath: /data/template
       volumes:
       - name: host-time
         hostPath:
@@ -67,3 +69,6 @@ spec:
       - name: fonts
         hostPath:
           path: /usr/share/fonts
+      - name: template
+        hostPath:
+          path: /data/template
