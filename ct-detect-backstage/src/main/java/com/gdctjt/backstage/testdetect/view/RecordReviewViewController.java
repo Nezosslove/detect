@@ -51,6 +51,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -294,11 +295,10 @@ public class RecordReviewViewController extends SimpleController
 		}
 	}
 
-	@GetMapping("/export")
+	@PostMapping("/export")
 	@ApiOperation(value = "记录表查看导出数据")
 	@ApiImplicitParams({
-			@ApiImplicitParam(name = "objId", value = "objId", required = true, paramType = "query"),
-			@ApiImplicitParam(name = "projectId", value = "项目id", required = true, paramType = "query")
+			@ApiImplicitParam(name = "objId", value = "objId", required = true, paramType = "query")
 	})
 	public ResponseEntity<byte[]> export(String objId) throws Exception
 	{
@@ -322,9 +322,17 @@ public class RecordReviewViewController extends SimpleController
 			String projectName = recordReviewView.getProjectName();
 			map.put("projectName",projectName);
 			//格式化检测日期
-			SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy.MM.dd");
-			String detectDate = simpleDateFormat.format(bridgeTechnicalCondition.getDetectDate());
-			map.put("detectDate",detectDate);
+			if(Util.blank.isNotBlank(bridgeTechnicalCondition.getDetectDate()))
+			{
+				SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy.MM.dd");
+				String detectDate = simpleDateFormat.format(bridgeTechnicalCondition.getDetectDate());
+				map.put("detectDate",detectDate);
+			}
+			else
+			{
+				map.put("detectDate","/");
+			}
+
 
 			// 封装行数据
 			List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowList = bridgeTechnicalConditionRowService.findByRecordReviewIdAndTableId(bridgeTechnicalCondition.getRecordReviewId(),bridgeTechnicalCondition.getId());
@@ -365,9 +373,17 @@ public class RecordReviewViewController extends SimpleController
             String projectName = recordReviewView.getProjectName();
             map.put("projectName",projectName);
 			//格式化检测日期
-			SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy.MM.dd");
-			String detectDate = simpleDateFormat.format(tunnelTechnicalStatus.getDetectDate());
-			map.put("detectDate",detectDate);
+			if(Util.blank.isNotBlank(tunnelTechnicalStatus.getDetectDate()))
+			{
+				SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy.MM.dd");
+				String detectDate = simpleDateFormat.format(tunnelTechnicalStatus.getDetectDate());
+				map.put("detectDate",detectDate);
+			}
+			else
+			{
+				map.put("detectDate","/");
+			}
+
 
 			// 封装行数据
 			List<TunnelTechnicalStatusRow> tunnelTechnicalStatusRowList = tunnelTechnicalStatusRowService.findByRecordReviewIdAndTableId(tunnelTechnicalStatus.getRecordReviewId(),tunnelTechnicalStatus.getId());
@@ -409,9 +425,17 @@ public class RecordReviewViewController extends SimpleController
             String projectName = recordReviewView.getProjectName();
             map.put("projectName",projectName);
 			//格式化检测日期
-			SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy.MM.dd");
-			String detectDate = simpleDateFormat.format(culvertTechnicalStatus.getDetectDate());
-			map.put("detectDate",detectDate);
+			if(Util.blank.isNotBlank(culvertTechnicalStatus.getDetectDate()))
+			{
+				SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy.MM.dd");
+				String detectDate = simpleDateFormat.format(culvertTechnicalStatus.getDetectDate());
+				map.put("detectDate",detectDate);
+			}
+			else
+			{
+				map.put("detectDate","/");
+			}
+
 
 			// 封装行数据
 			List<CulvertTechnicalStatusRow> culvertTechnicalStatusRowList = culvertTechnicalStatusRowService.findByRecordReviewIdAndTableId(culvertTechnicalStatus.getRecordReviewId(),culvertTechnicalStatus.getId());
