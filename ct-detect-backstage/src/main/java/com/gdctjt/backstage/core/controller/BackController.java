@@ -3,6 +3,7 @@ package com.gdctjt.backstage.core.controller;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.util.ObjectUtil;
+import com.gdctjt.backstage.core.entity.BaseRowEntity;
 import com.gdctjt.backstage.core.entity.RevisePosition;
 import com.gdctjt.backstage.core.util.BaseUtils;
 import com.gdctjt.backstage.events.ReviseEvent;
@@ -1198,15 +1199,36 @@ public abstract class BackController<T> extends BaseController<T>
 		if(BaseUtils.blank.isNotBlank(clazz))
 		{
 			type = clazz.getSimpleName();
-			listFieldName = this.reviseRecordService.listFieldName(type, id);
-			List<ReviseRecord> listFields = this.reviseRecordService.listReviseRecord(type+"Row", id);
-			if (Util.blank.isNotBlank(listFields))
+			// 本身就是行数据表
+			if (BaseRowEntity.class.isAssignableFrom(clazz))
 			{
-				Set<String> listFieldNameSet = new HashSet<>();
-				for (ReviseRecord reviseRecord : listFields)
+				List<ReviseRecord> listFields = this.reviseRecordService.listReviseRecord(type, id);
+				if (Util.blank.isNotBlank(listFields))
 				{
-					// 留痕记录格式：页码-行数-字段名
-					listFieldNameSet.add(reviseRecord.getPageNo() + "-" + reviseRecord.getRowNo() + "-" + reviseRecord.getFieldName());
+					Set<String> listFieldNameSet = new HashSet<>();
+					for (ReviseRecord reviseRecord : listFields)
+					{
+						// 留痕记录格式：页码-行数-字段名
+						listFieldNameSet.add(reviseRecord.getPageNo() + "-" + reviseRecord.getRowNo() + "-" + reviseRecord.getFieldName());
+					}
+					listFieldName.addAll(listFieldNameSet);
+				}
+			}
+			// 表头数据或页数据
+			else
+			{
+				listFieldName = this.reviseRecordService.listFieldName(type, id);
+				List<ReviseRecord> listFields = this.reviseRecordService.listReviseRecord(type+"Row", id);
+				// 存在行数据留痕
+				if (Util.blank.isNotBlank(listFields))
+				{
+					Set<String> listFieldNameSet = new HashSet<>();
+					for (ReviseRecord reviseRecord : listFields)
+					{
+						// 留痕记录格式：页码-行数-字段名
+						listFieldNameSet.add(reviseRecord.getPageNo() + "-" + reviseRecord.getRowNo() + "-" + reviseRecord.getFieldName());
+					}
+					listFieldName.addAll(listFieldNameSet);
 				}
 			}
 		}
