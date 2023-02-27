@@ -71,6 +71,7 @@ public class MonitorManagerService extends BackService<MonitorManager> implement
     public MonitorManager saveMonitorManager(MonitorManager monitorManager)
     {
         monitorManager = this.saveOrUpdate(monitorManager);
+        // 新增拉流代理
         String address = wvpConfigPropertier.getAddress();
         String delApi = wvpConfigPropertier.getDelApi();
         HttpCookie httpCookie = WvpApiUtil.login(address, wvpConfigPropertier.getLoginApi(), wvpConfigPropertier.getUsername(), wvpConfigPropertier.getPassword());
