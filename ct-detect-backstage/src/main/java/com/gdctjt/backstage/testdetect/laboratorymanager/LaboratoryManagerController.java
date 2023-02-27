@@ -60,8 +60,7 @@ public class LaboratoryManagerController extends BackController<LaboratoryManage
         LaboratoryManager laboratoryManager = new LaboratoryManager();
         Map<String, Object> map = new HashMap<>();
         //获取用户可以查看的（下属）机构Id
-        List<String> rangDeptIdOriginList = deptAuthorityService.findByParentDeptIdIn(this.getDeptIds());
-        List deptAuthorityTree = this.deptAuthorityService.getDeptAuthorityTree(rangDeptIdOriginList, null);
+        List deptAuthorityTree = this.deptAuthorityService.getDeptAuthorityTree(this.getDeptIds(), null);
         map.put("deptAuthorityTree", deptAuthorityTree);
         return toAddEditExt(laboratoryManager, map);
     }
@@ -74,8 +73,7 @@ public class LaboratoryManagerController extends BackController<LaboratoryManage
         LaboratoryManager laboratoryManager = this.laboratoryManagerService.getOne(id);
         Map<String, Object> map = new HashMap<>();
         //获取用户可以查看的（下属）机构Id
-        List<String> rangDeptIdOriginList = deptAuthorityService.findByParentDeptIdIn(this.getDeptIds());
-        List deptAuthorityTree = this.deptAuthorityService.getDeptAuthorityTree(rangDeptIdOriginList, null);
+        List deptAuthorityTree = this.deptAuthorityService.getDeptAuthorityTree(this.getDeptIds(), null);
         map.put("deptAuthorityTree", deptAuthorityTree);
         return toAddEditExt(laboratoryManager, map);
     }
@@ -88,8 +86,7 @@ public class LaboratoryManagerController extends BackController<LaboratoryManage
         LaboratoryManager laboratoryManager = this.laboratoryManagerService.getOne(id);
         Map<String, Object> map = new HashMap<>();
         //获取用户可以查看的（下属）机构Id
-        List<String> rangDeptIdOriginList = deptAuthorityService.findByParentDeptIdIn(this.getDeptIds());
-        List deptAuthorityTree = this.deptAuthorityService.getDeptAuthorityTree(rangDeptIdOriginList, null);
+        List deptAuthorityTree = this.deptAuthorityService.getDeptAuthorityTree(this.getDeptIds(), null);
         map.put("deptAuthorityTree", deptAuthorityTree);
         return toAddEditExt(laboratoryManager, map);
     }
