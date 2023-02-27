@@ -42,7 +42,6 @@ import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import lombok.AllArgsConstructor;
-import org.apache.commons.beanutils.BeanUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -465,6 +464,7 @@ public class RecordReviewViewController extends SimpleController
 
 		// 导出Excel
 		String parentPath = Util.fileUtil.getFilePath() + File.separator + Util.uuid.get32UUID() + File.separator;
+		System.out.println("RecordReviewViewController.expert导出目标路径：" + parentPath);
 		String path = "";
 		try {
 			if(System.getProperties().getProperty("os.name").toUpperCase().contains("WINDOWS"))
@@ -474,7 +474,7 @@ public class RecordReviewViewController extends SimpleController
 			}
 			else
 			{
-				path = parentPath + templateFileName;
+				path = "/data/template/" + templateFileName;
 			}
 		} catch (Exception e) {
 			e.printStackTrace();
