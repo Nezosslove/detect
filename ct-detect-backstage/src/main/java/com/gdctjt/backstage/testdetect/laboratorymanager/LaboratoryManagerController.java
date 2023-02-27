@@ -17,6 +17,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -99,10 +100,10 @@ public class LaboratoryManagerController extends BackController<LaboratoryManage
         return toOpSuccess();
     }
 
-    @GetMapping(value = "/remove")
+    @PostMapping(value = "/remove")
     @ApiOperation(value = "删除")
     @ApiImplicitParams({@ApiImplicitParam(name = "ids", value = "实验室信息ids", required = true)})
-    public RestResult remove(@NotBlank @RequestParam(value = "ids") String ids)
+    public RestResult remove(@RequestBody @NotNull List<String> ids)
     {
         this.laboratoryManagerService.removeByIds(ids);
         return toOpSuccess();

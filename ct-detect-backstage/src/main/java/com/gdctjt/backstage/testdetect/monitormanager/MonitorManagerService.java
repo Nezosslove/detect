@@ -105,9 +105,9 @@ public class MonitorManagerService extends BackService<MonitorManager> implement
     }
 
     @Override
-    public void removeMonitorManager(String ids)
+    public void removeMonitorManager(List<String> ids)
     {
-        List<MonitorManager> monitorManagerList = this.monitorManagerRepository.findAllById(StrUtil.split(ids, StrUtil.COMMA));
+        List<MonitorManager> monitorManagerList = this.monitorManagerRepository.findAllById(ids);
         // 删除拉流代理
         String address = wvpConfigPropertier.getAddress();
         String delApi = wvpConfigPropertier.getDelApi();
