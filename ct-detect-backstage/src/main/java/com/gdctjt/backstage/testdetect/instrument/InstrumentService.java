@@ -106,7 +106,7 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
             for (int i = 1; i < item.size(); i++)
             {
                 List<Object> objects = item.get(i);
-                if (ObjectUtil.isNotNull(objects) && objects.size() > 2 && Util.blank.isNotBlank(objects.get(1)))
+                if (ObjectUtil.isNotNull(objects) && objects.size() > 2 && Util.blank.isNotBlank(objects.get(1)) && Util.blank.isNotBlank(objects.get(1).toString()))
                 {
                     codeList.add(objects.get(1).toString().trim());
                 }
@@ -123,7 +123,8 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
             {
                 num++;
                 List<Object> objects = item.get(i);
-                if (Util.blank.isBlank(objects))
+                if (Util.blank.isBlank(objects) || (Util.blank.isNotBlank(objects.get(0)) && Util.blank.isNotBlank(objects.get(1)) && Util.blank.isNotBlank(objects.get(2))
+                                && Util.blank.isBlank(objects.get(0).toString()) && Util.blank.isBlank(objects.get(1).toString()) && Util.blank.isBlank(objects.get(2).toString())))
                 {
                     //跳过空行
                     continue;
@@ -134,7 +135,9 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
                 {
                     existEmpty = true;
                 }
-                else if (Util.blank.isBlank(objects.get(0)) || Util.blank.isBlank(objects.get(1)) || Util.blank.isBlank(objects.get(2)))
+                else if ((Util.blank.isBlank(objects.get(0)) || (Util.blank.isNotBlank(objects.get(0)) && Util.blank.isBlank(objects.get(0).toString())))
+                        || (Util.blank.isBlank(objects.get(1)) || (Util.blank.isNotBlank(objects.get(1)) && Util.blank.isBlank(objects.get(1).toString())))
+                        || (Util.blank.isBlank(objects.get(2)) || (Util.blank.isNotBlank(objects.get(2)) && Util.blank.isBlank(objects.get(2).toString()))))
                 {
                     existEmpty = true;
                 }
