@@ -49,7 +49,7 @@ public class LaboratoryManagerController extends BackController<LaboratoryManage
         }
         //获取用户可以查看的（下属）机构Id
         List<String> rangDeptIdOriginList = deptAuthorityService.findByParentDeptIdIn(this.getDeptIds());
-        Page<LaboratoryManager> page = laboratoryManagerService.listJson(deptName, location, rangDeptIdOriginList, buildPageRequest(gridPageInfo));
+        Page<LaboratoryManager> page = laboratoryManagerService.listJson(deptName, location, rangDeptIdOriginList, buildNativePageRequest(gridPageInfo));
         return toList(page);
     }
 

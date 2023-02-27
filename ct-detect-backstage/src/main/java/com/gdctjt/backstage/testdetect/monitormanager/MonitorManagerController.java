@@ -54,7 +54,7 @@ public class MonitorManagerController extends BackController<MonitorManager>
         }
         //获取用户可以查看的（下属）机构Id
         List<String> rangDeptIdOriginList = deptAuthorityService.findByParentDeptIdIn(this.getDeptIds());
-        Page<MonitorManager> page = monitorManagerService.listJson(deptName, name, code ,location, rangDeptIdOriginList, buildPageRequest(gridPageInfo));
+        Page<MonitorManager> page = monitorManagerService.listJson(deptName, name, code ,location, rangDeptIdOriginList, buildNativePageRequest(gridPageInfo));
         return toList(page);
     }
 
