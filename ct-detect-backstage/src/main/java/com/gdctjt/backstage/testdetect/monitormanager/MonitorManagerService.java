@@ -70,7 +70,6 @@ public class MonitorManagerService extends BackService<MonitorManager> implement
     @Override
     public MonitorManager saveMonitorManager(MonitorManager monitorManager)
     {
-        monitorManager = this.saveOrUpdate(monitorManager);
         // 新增拉流代理
         String address = wvpConfigPropertier.getAddress();
         String delApi = wvpConfigPropertier.getDelApi();
@@ -80,9 +79,12 @@ public class MonitorManagerService extends BackService<MonitorManager> implement
         {
             MonitorManager oldMonitorManager = this.getOne(monitorManager.getId());
             // 地址改变，删除旧的，重新生成新的拉流代理
-            if (!StrUtil.equals(oldMonitorManager.getLocation(), monitorManager.getLocation()) && Util.blank.isNotBlank(oldMonitorManager.getLocation()))
+            if (!StrUtil.equals(oldMonitorManager.getLocation(), monitorManager.getLocation()))
             {
-                WvpApiUtil.delStreamProxy(address, delApi, httpCookie, monitorManager.getDeptId(), monitorManager.getId());
+                if (Util.blank.isNotBlank(oldMonitorManager.getLocation()))
+                {
+                    WvpApiUtil.delStreamProxy(address, delApi, httpCookie, monitorManager.getDeptId(), monitorManager.getId());
+                }
                 if (Util.blank.isNotBlank(monitorManager.getLocation()))
                 {
                     isUpdate = true;
@@ -93,6 +95,7 @@ public class MonitorManagerService extends BackService<MonitorManager> implement
         {
             isUpdate = true;
         }
+        monitorManager = this.saveOrUpdate(monitorManager);
         if (isUpdate)
         {
             String saveApi = wvpConfigPropertier.getSaveApi();
