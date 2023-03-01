@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.entity.BackEntity;
+import com.gdctjt.backstage.testdetect.bridge.bridgeinfo.BridgeInfoVO;
 import com.gdctjt.core.annotation.Dict;
 import com.gdctjt.core.constants.Constant;
 import io.swagger.annotations.ApiModel;
@@ -20,7 +21,6 @@ import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.persistence.Transient;
 import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
 import java.util.Date;
 
 /**
@@ -105,5 +105,9 @@ public class TaskRegister extends BackEntity
     @ApiModelProperty(value = "指派检测人姓名")
     @Column(columnDefinition = ("text COMMENT '指派检测人姓名'"))
     private String userNames;
+
+    @Transient
+    @ApiModelProperty(value = "桥梁基本信息VO")
+    BridgeInfoVO bridgeInfoVO;
     /*******************/
 }
