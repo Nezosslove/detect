@@ -5,6 +5,9 @@ import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.user.IUserService;
 import com.gdctjt.backstage.sys.bs.user.User;
+import com.gdctjt.backstage.testdetect.bridge.bridgeinfo.BridgeInfo;
+import com.gdctjt.backstage.testdetect.bridge.bridgeinfo.BridgeInfoVO;
+import com.gdctjt.backstage.testdetect.bridge.bridgeinfo.IBridgeInfoService;
 import com.gdctjt.backstage.testdetect.projectregister.IProjectRegisterService;
 import com.gdctjt.backstage.testdetect.projectregister.ProjectRegister;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
@@ -44,6 +47,7 @@ public class TaskRegisterController extends BackController<TaskRegister>
     private final IRecordReviewService recordReviewService;
     private final IProjectRegisterService projectRegisterService;
     private final IUserService userService;
+    private final IBridgeInfoService bridgeInfoService;
 
     @GetMapping(value = "/listJson")
     @ApiOperation(value = "列表")
@@ -87,7 +91,9 @@ public class TaskRegisterController extends BackController<TaskRegister>
     @ApiOperation(value = "保存")
     public RestResult save(@RequestBody TaskRegister register)
     {
-        taskRegisterService.saveOrUpdate(register);
+        TaskRegister taskRegister = taskRegisterService.saveOrUpdate(register);
+        // 保存桥梁基本信息
+        this.bridgeInfoService.saveBridgeInfo(taskRegister.getBridgeInfoVO());
         return toOpSuccess();
     }
 
