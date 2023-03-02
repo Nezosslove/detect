@@ -3,6 +3,7 @@ package com.gdctjt.backstage.testdetect.taskregister;
 import com.gdctjt.backstage.core.service.IBackService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -90,4 +91,15 @@ public interface ITaskRegisterService extends IBackService<TaskRegister>
       * @return:
       */
     List<TaskRegister> findByUserIdAndStatus(String userId, String status);
+
+    /**
+      * 导入任务
+      * @author: yekuncai
+      * @date: 2023/2/23 16:48
+      * @param projectId
+      * @param projectName
+      * @param multipartFile
+      * @return:
+      */
+    ImportResultVo importTaskExcel(String projectId, String projectName, MultipartFile multipartFile);
 }

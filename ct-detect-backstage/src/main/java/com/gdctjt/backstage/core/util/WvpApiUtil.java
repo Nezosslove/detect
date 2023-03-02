@@ -241,7 +241,7 @@ public class WvpApiUtil
 
     public static void main(String[] args)
     {
-        String address = "http://192.1.80.37:18080";
+        String address = "http://192.1.80.102:18080";
         String loginApi = "/api/user/login?username={}&password={}";
         String username = "admin";
         String password = "admin";

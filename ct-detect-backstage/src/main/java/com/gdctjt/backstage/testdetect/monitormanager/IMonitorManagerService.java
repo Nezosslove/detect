@@ -48,7 +48,7 @@ public interface IMonitorManagerService extends IBackService<MonitorManager>
      * @date 2023-02-21 14:18:08
      * @param ids 监控设备管理ids
      */
-    void removeMonitorManager(String ids);
+    void removeMonitorManager(List<String> ids);
 
     /**
      * 重建拉流代理

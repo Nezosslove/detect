@@ -1,11 +1,14 @@
 package com.gdctjt.report.dataset.businesstable.cementwatercondense;
 
 import cn.hutool.core.collection.CollectionUtil;
+import cn.hutool.core.convert.Convert;
 import com.gdctjt.core.utils.Util;
 import com.gdctjt.report.core.entity.BaseDataSet;
 import com.gdctjt.report.testdetect.businesstable.cementwatercondense.CementWaterCondense;
 import com.gdctjt.report.testdetect.businesstable.cementwatercondense.ICementWaterCondenseService;
 import com.gdctjt.report.testdetect.businesstable.detectuser.IDetectUserService;
+import com.gdctjt.report.testdetect.businesstable.recordreview.IRecordReviewService;
+import com.gdctjt.report.testdetect.businesstable.recordreview.RecordReview;
 import com.gdctjt.report.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.report.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.raqsoft.report.dataset.DataSet;
@@ -15,8 +18,11 @@ import com.raqsoft.report.usermodel.DataSetConfig;
 import org.springframework.context.ApplicationContext;
 import org.springframework.web.context.support.WebApplicationContextUtils;
 
+import java.text.DecimalFormat;
+import java.text.Format;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -62,11 +68,14 @@ public class CementWaterCondenseDataSet extends BaseDataSet implements IDataSetF
         //获取参数
         String id = getParamValue(context, "id");
         String saveAsName = getParamValue(context, "saveAsName");
+        Integer employeeNumber = Convert.toInt(getParamValue(context, "employeeNumber"));
 
         ApplicationContext applicationContext = WebApplicationContextUtils
                 .getRequiredWebApplicationContext(context.getApplication());
         ICementWaterCondenseService cementWaterCondenseService = applicationContext.getBean(ICementWaterCondenseService.class);
         CementWaterCondense cementWaterCondense = cementWaterCondenseService.findTopById(id);
+        IRecordReviewService recordReviewService = applicationContext.getBean(IRecordReviewService.class);
+        RecordReview recordReview = recordReviewService.getOne(cementWaterCondense.getRecordReviewId());
         IRecordUserService recordUserService = applicationContext.getBean(IRecordUserService.class);
         IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
         IDetectUserService detectUserService = applicationContext.getBean(IDetectUserService.class);
@@ -82,7 +91,15 @@ public class CementWaterCondenseDataSet extends BaseDataSet implements IDataSetF
             // 检测单位
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getDeptName()) ? cementWaterCondense.getDeptName() : "");
             // 记录编号
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getRecordCode()) ? cementWaterCondense.getRecordCode() : "");
+            String recordCode = "";
+            if(CollectionUtil.isNotEmpty(recordUserService.getSignData(cementWaterCondense.getId())) && Util.blank.isNotBlank(cementWaterCondense.getRecordDate()))
+            {
+                SimpleDateFormat sf = new SimpleDateFormat("yyyyMMdd");
+                Format formatCount = new DecimalFormat("000");
+                recordCode = recordReview.getRecordCode() +"-"+ sf.format(new Date())+"-"+employeeNumber+formatCount.format(cementWaterCondense.getPageNo());
+            }
+            stringList.add(Util.blank.isNotBlank(recordCode) ? recordCode : "");
+            //stringList.add(Util.blank.isNotBlank(cementWaterCondense.getRecordCode()) ? cementWaterCondense.getRecordCode() : "");
             // 工程名称
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getProjectName()) ? cementWaterCondense.getProjectName() : "");
             // 工程部位

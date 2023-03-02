@@ -19,6 +19,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -54,7 +55,7 @@ public class MonitorManagerController extends BackController<MonitorManager>
         }
         //获取用户可以查看的（下属）机构Id
         List<String> rangDeptIdOriginList = deptAuthorityService.findByParentDeptIdIn(this.getDeptIds());
-        Page<MonitorManager> page = monitorManagerService.listJson(deptName, name, code ,location, rangDeptIdOriginList, buildPageRequest(gridPageInfo));
+        Page<MonitorManager> page = monitorManagerService.listJson(deptName, name, code ,location, rangDeptIdOriginList, buildNativePageRequest(gridPageInfo));
         return toList(page);
     }
 
@@ -107,10 +108,10 @@ public class MonitorManagerController extends BackController<MonitorManager>
         return toOpSuccess();
     }
 
-    @GetMapping(value = "/remove")
+    @PostMapping(value = "/remove")
     @ApiOperation(value = "删除")
     @ApiImplicitParams({@ApiImplicitParam(name = "ids", value = "监控设备管理ids", required = true)})
-    public RestResult remove(@NotBlank @RequestParam(value = "ids") String ids)
+    public RestResult remove(@RequestBody @NotNull List<String> ids)
     {
         this.monitorManagerService.removeMonitorManager(ids);
         return toOpSuccess();

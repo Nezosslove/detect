@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.BackEntity;
 import com.gdctjt.core.model.ZtreeEntity;
 import io.swagger.annotations.ApiModel;
@@ -60,6 +61,10 @@ public class RecordChartConfig extends BackEntity
 	@Column(columnDefinition = ("varchar(10) COMMENT '是否离线'"))
 	private String isOffline;
 
+	@ApiModelProperty(value="是否支持导入导出数据")
+	@Column(columnDefinition = ("varchar(1) COMMENT '是否支持导入导出数据'"))
+	private String isExport = Constant.operate.No;
+
 	@Transient
 	@ApiModelProperty(value="表编号idList")
 	private List<String> tableCodeList;
@@ -71,6 +76,7 @@ public class RecordChartConfig extends BackEntity
 	@Transient
 	@ApiModelProperty(value="所属分类名称")
 	private String classifyNames;
+
 
 	// 是否离线
 	public static final String OFFLINE_YES = "是";

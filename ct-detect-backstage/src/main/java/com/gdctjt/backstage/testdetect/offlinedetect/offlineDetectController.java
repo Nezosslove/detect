@@ -194,6 +194,16 @@ public class offlineDetectController extends BackController<ProjectRegister>
         fieldNameAndDictValueMap.put("JCYJ", "JCYJ");
         // 判定依据
         fieldNameAndDictValueMap.put("PDYJ", "PDYJ");
+        // 是否新增
+        fieldNameAndDictValueMap.put("isAdd", "isAdd");
+        // 趋势
+        fieldNameAndDictValueMap.put("trend", "trend");
+        // 标度
+        fieldNameAndDictValueMap.put("scale", "scale");
+        // 特征
+        fieldNameAndDictValueMap.put("featureUnit", "featureUnit");
+        // 重要性
+        fieldNameAndDictValueMap.put("importance", "importance");
         return toOpExt(fieldNameAndDictValueMap, extMap);
     }
 

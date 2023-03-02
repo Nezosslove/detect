@@ -1,6 +1,7 @@
 package com.gdctjt.report.dataset.businesstable.JGLP02005c.bridgetechnicalconditionschedule;
 
 import cn.hutool.core.collection.CollectionUtil;
+import cn.hutool.core.convert.Convert;
 import com.gdctjt.core.utils.Util;
 import com.gdctjt.feign.upload.minio.IMinioFeign;
 import com.gdctjt.report.common.CommonService;
@@ -8,6 +9,8 @@ import com.gdctjt.report.core.entity.BaseDataSet;
 import com.gdctjt.report.testdetect.businesstable.JGLP02005c.bridgetechnicalconditionschedule.BridgeTechnicalConditionSchedule;
 import com.gdctjt.report.testdetect.businesstable.JGLP02005c.bridgetechnicalconditionschedule.IBridgeTechnicalConditionScheduleService;
 import com.gdctjt.report.testdetect.businesstable.detectuser.IDetectUserService;
+import com.gdctjt.report.testdetect.businesstable.recordreview.IRecordReviewService;
+import com.gdctjt.report.testdetect.businesstable.recordreview.RecordReview;
 import com.gdctjt.report.testdetect.businesstable.recorduser.IRecordUserService;
 import com.gdctjt.report.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.raqsoft.report.dataset.DataSet;
@@ -18,8 +21,11 @@ import lombok.SneakyThrows;
 import org.springframework.context.ApplicationContext;
 import org.springframework.web.context.support.WebApplicationContextUtils;
 
+import java.text.DecimalFormat;
+import java.text.Format;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -62,7 +68,10 @@ public class BridgeTechnicalConditionScheduleDataSet extends BaseDataSet impleme
         IBridgeTechnicalConditionScheduleService bridgeTechnicalConditionScheduleService = applicationContext.getBean(IBridgeTechnicalConditionScheduleService.class);
         CommonService commonService = applicationContext.getBean(CommonService.class);
         String id = getParamValue(ctx, "id");
+        Integer employeeNumber = Convert.toInt(getParamValue(ctx, "employeeNumber"));
         BridgeTechnicalConditionSchedule bridgeTechnicalConditionSchedule = bridgeTechnicalConditionScheduleService.findTopById(id);
+        IRecordReviewService recordReviewService = applicationContext.getBean(IRecordReviewService.class);
+        RecordReview recordReview = recordReviewService.getOne(bridgeTechnicalConditionSchedule.getRecordReviewId());
         IRecordUserService recordUserService = applicationContext.getBean(IRecordUserService.class);
         IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
         IDetectUserService detectUserService = applicationContext.getBean(IDetectUserService.class);
@@ -74,7 +83,16 @@ public class BridgeTechnicalConditionScheduleDataSet extends BaseDataSet impleme
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getTableCodes()) ? bridgeTechnicalConditionSchedule.getTableCodes() : "");
         rowData.add("桥梁技术状况试验检测记录表(附图)");
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getDeptName()) ? bridgeTechnicalConditionSchedule.getDeptName() : "");
-        rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getRecordCode()) ? bridgeTechnicalConditionSchedule.getRecordCode() : "");
+
+        String recordCode = "";
+        if(CollectionUtil.isNotEmpty(recordUserService.getSignData(bridgeTechnicalConditionSchedule.getId())) && Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getRecordDate()))
+        {
+            SimpleDateFormat sf = new SimpleDateFormat("yyyyMMdd");
+            Format formatCount = new DecimalFormat("000");
+            recordCode = recordReview.getRecordCode() +"-"+ sf.format(new Date())+"-"+employeeNumber+formatCount.format(bridgeTechnicalConditionSchedule.getPageNo());
+        }
+        rowData.add(Util.blank.isNotBlank(recordCode) ? recordCode : "");
+        //rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getRecordCode()) ? bridgeTechnicalConditionSchedule.getRecordCode() : "");
 
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getBridgeName()) ? bridgeTechnicalConditionSchedule.getBridgeName() : "");
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getRouteName()) ? bridgeTechnicalConditionSchedule.getRouteName() : "");

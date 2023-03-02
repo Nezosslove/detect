@@ -1,11 +1,11 @@
 package com.gdctjt.backstage.testdetect.view;
 
 import cn.hutool.core.bean.BeanUtil;
-import com.alibaba.fastjson.JSONObject;
 import com.gdctjt.backstage.core.constant.BusinessTableEnum;
 import com.gdctjt.backstage.core.controller.SimpleController;
 import com.gdctjt.backstage.core.util.ExcelUtils;
 import com.gdctjt.backstage.core.util.ZipUtils;
+import com.gdctjt.backstage.sys.bs.user.IUserService;
 import com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.BridgeTechnicalCondition;
 import com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.IBridgeTechnicalConditionService;
 import com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.bridgetechnicalconditionrow.BridgeTechnicalConditionRow;
@@ -33,12 +33,9 @@ import com.gdctjt.core.enums.RestCode;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
-import com.gdctjt.core.utils.FileUtil;
 import com.gdctjt.core.utils.Util;
 import com.gdctjt.feign.upload.file.AttachmentVO;
 import com.gdctjt.feign.upload.file.IFileFeign;
-import com.gdctjt.feign.upload.minio.IMinioFeign;
-import com.gdctjt.feign.upload.minio.MinioDTO;
 import io.minio.MinioClient;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
@@ -53,6 +50,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -91,6 +89,8 @@ public class RecordReviewViewController extends SimpleController
 	private final ICulvertTechnicalStatusRowService culvertTechnicalStatusRowService;
 	private final IBridgeTechnicalConditionService bridgeTechnicalConditionService;
 	private final IBridgeTechnicalConditionRowService bridgeTechnicalConditionRowService;
+	private final RecordReviewViewRepository recordReviewViewRepository;
+	private final IUserService userService;
 
 	@GetMapping(value = "/listJsonTable")
 	@ApiOperation(value = "原始记录查重列表")
@@ -159,23 +159,90 @@ public class RecordReviewViewController extends SimpleController
 		recordReviewIds.add(recordReview.getId());
 		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdIn(recordReviewIds);
 		List<Map<String, Object>> mapList = new ArrayList<>();
-
-		for(RecordReviewTable bean:recordReviewTableList)
+		String employeeNumber = userService.getOne(getUserId()).getEmployeeNumber();
+		if(!recordReviewTableList.isEmpty())
 		{
-			Map<String, Object> map = new HashMap<>();
-			Object object = recordReviewService.findByClassNameAndId(bean.getType(),bean.getObjId());
-			if(Util.blank.isNotBlank(object))
+			RecordReviewTable firstRecordReviewTable = recordReviewTableList.get(0);
+			String type = firstRecordReviewTable.getType();
+			if(BusinessTableEnum.BRIDGETECHNICALCONDITION.getEntityName().equals(type) || BusinessTableEnum.TUNNELTECHNICALSTATUS.getEntityName().equals(type) || BusinessTableEnum.CULVERTTECHNICALSTATUS.getEntityName().equals(type))
 			{
-				map.put("object", object);
+				Object firstObject = recordReviewService.findByClassNameAndId(firstRecordReviewTable.getType(),firstRecordReviewTable.getObjId());
+				if(Util.blank.isNotBlank(firstObject))
+				{
+					Map<String, Object> objMap = BeanUtil.beanToMap(firstObject);
+					Object value = objMap.get("totalPage");
+					int totalPage = Integer.parseInt(String.valueOf(value));
+					if(1==totalPage)
+					{
+						Map<String, Object> map = new HashMap<>();
+						map.put("object", firstObject);
+						String description = BusinessTableEnum.getDescription(type);
+						map.put("description", description);
+						map.put("pageNo", 1);
+						map.put("name", description);
+						map.put("employeeNumber", employeeNumber);
+						mapList.add(map);
+					}
+					else
+					{
+						for (int i = 1; i <= totalPage; i++)
+						{
+							Map<String, Object> map = new HashMap<>();
+							map.put("object", firstObject);
+							String description = BusinessTableEnum.getDescription(type);
+							map.put("description", description);
+							map.put("pageNo", i);
+							map.put("name", description+"(第" + i + "页)");
+							map.put("employeeNumber", employeeNumber);
+							mapList.add(map);
+						}
+					}
+
+				}
+				/*for(RecordReviewTable bean:recordReviewTableList)
+				{
+					Map<String, Object> map = new HashMap<>();
+					Object object = recordReviewService.findByClassNameAndId(bean.getType(),bean.getObjId());
+					if(Util.blank.isNotBlank(object))
+					{
+						map.put("object", object);
+						String description = BusinessTableEnum.getDescription(bean.getType());
+						map.put("description", description);
+						mapList.add(map);
+					}
+				}*/
 			}
-			String description = BusinessTableEnum.getDescription(bean.getType());
-			map.put("description", description);
-			mapList.add(map);
+			else
+			{
+				for(RecordReviewTable bean:recordReviewTableList)
+				{
+					Map<String, Object> map = new HashMap<>();
+					Object object = recordReviewService.findByClassNameAndId(bean.getType(),bean.getObjId());
+					if(Util.blank.isNotBlank(object))
+					{
+						Map<String, Object> objMap = BeanUtil.beanToMap(object);
+						Object value = objMap.get("pageNo");
+						int pageNo = Integer.parseInt(String.valueOf(value));
+						map.put("object", object);
+						String description = BusinessTableEnum.getDescription(bean.getType());
+						map.put("description", description);
+						map.put("pageNo", pageNo);
+						map.put("name", description+"(第" + pageNo + "页)");
+						map.put("employeeNumber", employeeNumber);
+						mapList.add(map);
+					}
+				}
+			}
+
+
 		}
+
 		//修改痕迹
 		Map<String, Object> mapReviseRecord = new HashMap<>();
 		mapReviseRecord.put("object", recordReview);
 		mapReviseRecord.put("description", "修改痕迹");
+		mapReviseRecord.put("name", "修改痕迹");
+		mapReviseRecord.put("employeeNumber", employeeNumber);
 		mapList.add(mapReviseRecord);
 
 		return RestResult.ok(mapList);
@@ -227,24 +294,23 @@ public class RecordReviewViewController extends SimpleController
 		}
 	}
 
-	@GetMapping("/export")
+	@PostMapping("/export")
 	@ApiOperation(value = "记录表查看导出数据")
 	@ApiImplicitParams({
-			@ApiImplicitParam(name = "objId", value = "objId", required = true, paramType = "query"),
-			@ApiImplicitParam(name = "projectId", value = "项目id", required = true, paramType = "query")
+			@ApiImplicitParam(name = "objId", value = "objId", required = true, paramType = "query")
 	})
-	public ResponseEntity<byte[]> export(String objId,String projectId) throws Exception
+	public ResponseEntity<byte[]> export(String objId) throws Exception
 	{
+        RecordReviewView recordReviewView = recordReviewViewRepository.findByObjId(objId);
 		Map<String, Object> map = new HashMap<>();
 		String templateFileName = "";
-		String exprotFileName = "";
+		String exprotFileName = recordReviewView.getProjectName() + "-" + recordReviewView.getTaskRegisterName() + "-" + recordReviewView.getTableName() + "-" + recordReviewView.getRecordCode();
 		RecordReviewTable recordReviewTable = recordReviewTableRepository.findByObjId(objId);
 		Map<String,String> imgSessionIdNameMap = new HashMap<>();
 		if(BusinessTableEnum.BRIDGETECHNICALCONDITION.getEntityName().equals(recordReviewTable.getType()))
 		{
 			// JGLP05017桥梁技术状况试验检测记录表
 			templateFileName = "recordreview_export_BridgeTechnicalCondition.xlsx";
-			exprotFileName = "记录表查询导出数据-桥梁表";
 			BridgeTechnicalCondition bean = bridgeTechnicalConditionService.findTopById(objId);
 			BridgeTechnicalCondition bridgeTechnicalCondition = new BridgeTechnicalCondition();
 			BeanUtil.copyProperties(bean,bridgeTechnicalCondition);
@@ -252,12 +318,20 @@ public class RecordReviewViewController extends SimpleController
 			map = BeanUtil.beanToMap(bridgeTechnicalCondition);
 
 			// 项目名称
-			String projectName = projectRegisterService.getNameById(projectId);
+			String projectName = recordReviewView.getProjectName();
 			map.put("projectName",projectName);
 			//格式化检测日期
-			SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy.MM.dd");
-			String detectDate = simpleDateFormat.format(bridgeTechnicalCondition.getDetectDate());
-			map.put("detectDate",detectDate);
+			if(Util.blank.isNotBlank(bridgeTechnicalCondition.getDetectDate()))
+			{
+				SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy.MM.dd");
+				String detectDate = simpleDateFormat.format(bridgeTechnicalCondition.getDetectDate());
+				map.put("detectDate",detectDate);
+			}
+			else
+			{
+				map.put("detectDate","/");
+			}
+
 
 			// 封装行数据
 			List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowList = bridgeTechnicalConditionRowService.findByRecordReviewIdAndRowParentId(bridgeTechnicalCondition.getRecordReviewId(),bridgeTechnicalCondition.getId());
@@ -288,7 +362,6 @@ public class RecordReviewViewController extends SimpleController
 		{
 			// 隧道技术状况试验检测记录表
 			templateFileName = "recordreview_export_TunnelTechnicalStatus.xlsx";
-			exprotFileName = "记录表查询导出数据-隧道表";
 			TunnelTechnicalStatus bean = tunnelTechnicalStatusService.findTopById(objId);
 			TunnelTechnicalStatus tunnelTechnicalStatus = new TunnelTechnicalStatus();
 			BeanUtil.copyProperties(bean,tunnelTechnicalStatus);
@@ -296,12 +369,20 @@ public class RecordReviewViewController extends SimpleController
 			map = BeanUtil.beanToMap(tunnelTechnicalStatus);
 
 			// 项目名称
-			String projectName = projectRegisterService.getNameById(projectId);
-			map.put("projectName",projectName);
+            String projectName = recordReviewView.getProjectName();
+            map.put("projectName",projectName);
 			//格式化检测日期
-			SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy.MM.dd");
-			String detectDate = simpleDateFormat.format(tunnelTechnicalStatus.getDetectDate());
-			map.put("detectDate",detectDate);
+			if(Util.blank.isNotBlank(tunnelTechnicalStatus.getDetectDate()))
+			{
+				SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy.MM.dd");
+				String detectDate = simpleDateFormat.format(tunnelTechnicalStatus.getDetectDate());
+				map.put("detectDate",detectDate);
+			}
+			else
+			{
+				map.put("detectDate","/");
+			}
+
 
 			// 封装行数据
 			List<TunnelTechnicalStatusRow> tunnelTechnicalStatusRowList = tunnelTechnicalStatusRowService.findByRecordReviewIdAndRowParentId(tunnelTechnicalStatus.getRecordReviewId(),tunnelTechnicalStatus.getId());
@@ -333,7 +414,6 @@ public class RecordReviewViewController extends SimpleController
 		{
 			// 涵洞技术状况试验检测记录表
 			templateFileName = "recordreview_export_CulvertTechnicalStatus.xlsx";
-			exprotFileName = "记录表查询导出数据-涵洞表.xlsx";
 			CulvertTechnicalStatus bean = culvertTechnicalStatusService.findTopById(objId);
 			CulvertTechnicalStatus culvertTechnicalStatus = new CulvertTechnicalStatus();
 			BeanUtil.copyProperties(bean,culvertTechnicalStatus);
@@ -341,12 +421,20 @@ public class RecordReviewViewController extends SimpleController
 			map = BeanUtil.beanToMap(culvertTechnicalStatus);
 
 			// 项目名称
-			String projectName = projectRegisterService.getNameById(projectId);
-			map.put("projectName",projectName);
+            String projectName = recordReviewView.getProjectName();
+            map.put("projectName",projectName);
 			//格式化检测日期
-			SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy.MM.dd");
-			String detectDate = simpleDateFormat.format(culvertTechnicalStatus.getDetectDate());
-			map.put("detectDate",detectDate);
+			if(Util.blank.isNotBlank(culvertTechnicalStatus.getDetectDate()))
+			{
+				SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy.MM.dd");
+				String detectDate = simpleDateFormat.format(culvertTechnicalStatus.getDetectDate());
+				map.put("detectDate",detectDate);
+			}
+			else
+			{
+				map.put("detectDate","/");
+			}
+
 
 			// 封装行数据
 			List<CulvertTechnicalStatusRow> culvertTechnicalStatusRowList = culvertTechnicalStatusRowService.findByRecordReviewIdAndRowParentId(culvertTechnicalStatus.getRecordReviewId(),culvertTechnicalStatus.getId());
@@ -376,6 +464,7 @@ public class RecordReviewViewController extends SimpleController
 
 		// 导出Excel
 		String parentPath = Util.fileUtil.getFilePath() + File.separator + Util.uuid.get32UUID() + File.separator;
+		System.out.println("RecordReviewViewController.expert导出目标路径：" + parentPath);
 		String path = "";
 		try {
 			if(System.getProperties().getProperty("os.name").toUpperCase().contains("WINDOWS"))
@@ -385,7 +474,7 @@ public class RecordReviewViewController extends SimpleController
 			}
 			else
 			{
-				path = parentPath + templateFileName;
+				path = "/data/template/" + templateFileName;
 			}
 		} catch (Exception e) {
 			e.printStackTrace();

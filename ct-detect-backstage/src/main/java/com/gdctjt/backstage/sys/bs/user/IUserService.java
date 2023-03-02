@@ -262,4 +262,13 @@ public interface IUserService extends IBackService<User>
 	 * @return List<String>
 	 */
 	List<String> findIdsByUserNameLike(String userName);
+
+	/**
+	  * 根据用户姓名获取用户list
+	  * @author: yekuncai
+	  * @date: 2023/2/24 11:22
+	  * @param usernameList
+	  * @return:
+	  */
+	List<User> findByUsernameIn(List<String> usernameList);
 }
