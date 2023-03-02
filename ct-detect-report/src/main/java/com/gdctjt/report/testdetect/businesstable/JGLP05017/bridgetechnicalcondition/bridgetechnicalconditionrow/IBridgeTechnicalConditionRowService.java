@@ -11,5 +11,5 @@ import java.util.List;
  */
 public interface IBridgeTechnicalConditionRowService extends IService<BridgeTechnicalConditionRow>
 {
-    List<BridgeTechnicalConditionRow> findByRecordReviewIdAndTableIdAndPageNo(String recordReviewId, String tableId, Integer pageNo);
+    List<BridgeTechnicalConditionRow> findByRecordReviewIdAndRowParentIdAndPageNo(String recordReviewId, String rowParentId, Integer pageNo);
 }

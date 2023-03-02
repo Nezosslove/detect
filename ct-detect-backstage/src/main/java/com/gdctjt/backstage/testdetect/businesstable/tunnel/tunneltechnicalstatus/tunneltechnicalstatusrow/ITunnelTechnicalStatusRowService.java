@@ -11,7 +11,7 @@ import java.util.List;
 public interface ITunnelTechnicalStatusRowService extends IBackService<TunnelTechnicalStatusRow>
 {
 
-    TunnelTechnicalStatusRow addRow(String recordReviewId, String tableId);
+    TunnelTechnicalStatusRow addRow(String recordReviewId, String rowParentId);
 
-    List<TunnelTechnicalStatusRow> findByRecordReviewIdAndTableId(String recordReviewId, String tableId);
+    List<TunnelTechnicalStatusRow> findByRecordReviewIdAndRowParentId(String recordReviewId, String rowParentId);
 }

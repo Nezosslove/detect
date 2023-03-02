@@ -227,13 +227,13 @@ public class offlineDetectController extends BackController<ProjectRegister>
             if (Util.blank.isNotBlank(pageSaveList))
             {
                 List<Object> tableList = new ArrayList<>();
-                Map<String, Object> tableIdMap = new HashMap<>();
+                Map<String, Object> rowParentIdMap = new HashMap<>();
                 for (Object object : pageSaveList)
                 {
                     Object bean = BeanUtil.toBeanIgnoreError(object, aClass);
                     tableList.add(bean);
                     String id = (String) ReflectUtil.getFieldValue(object, "id");
-                    tableIdMap.put(id, bean);
+                    rowParentIdMap.put(id, bean);
                 }
                 // 按照tableRealId排序
                 if (Util.blank.isNotBlank(tableRealId))
@@ -242,9 +242,9 @@ public class offlineDetectController extends BackController<ProjectRegister>
                     List<String> tableRealIdList = StrUtil.split(tableRealId, StrUtil.COMMA);
                     for (String id : tableRealIdList)
                     {
-                        if (tableIdMap.containsKey(id))
+                        if (rowParentIdMap.containsKey(id))
                         {
-                            sortList.add(tableIdMap.get(id));
+                            sortList.add(rowParentIdMap.get(id));
                         }
                     }
                     tableList = sortList;
@@ -282,7 +282,7 @@ public class offlineDetectController extends BackController<ProjectRegister>
                         BackService backRowService = (BackService) applicationContext.getBean(beanRowName);
                         for (BaseRowEntity o1 : rowList)
                         {
-                            o1.setTableId(backEntity.getId());
+                            o1.setRowParentId(backEntity.getId());
                             o1.setRecordReviewId(recordReview.getId());
                             backRowService.saveOrUpdate(o1);
                         }

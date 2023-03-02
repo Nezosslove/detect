@@ -84,7 +84,7 @@ public class CulvertTechnicalStatusDataSet extends BaseDataSet implements IDataS
         ICulvertTechnicalStatusService culvertTechnicalStatusService = applicationContext.getBean(ICulvertTechnicalStatusService.class);
         CulvertTechnicalStatus culvertTechnicalStatus = culvertTechnicalStatusService.findTopById(id);
         ICulvertTechnicalStatusRowService culvertTechnicalStatusRowService = applicationContext.getBean(ICulvertTechnicalStatusRowService.class);
-        List<CulvertTechnicalStatusRow> culvertTechnicalStatusRowList = culvertTechnicalStatusRowService.findByRecordReviewIdAndTableIdAndPageNo(culvertTechnicalStatus.getRecordReviewId(), culvertTechnicalStatus.getId(), pageNo);
+        List<CulvertTechnicalStatusRow> culvertTechnicalStatusRowList = culvertTechnicalStatusRowService.findByRecordReviewIdAndRowParentIdAndPageNo(culvertTechnicalStatus.getRecordReviewId(), culvertTechnicalStatus.getId(), pageNo);
         List<CulvertTechnicalStatusRow> culvertTechnicalStatusRows = Util.blank.isNotBlank(culvertTechnicalStatusRowList) ? culvertTechnicalStatusRowList : new ArrayList<>();
         IRecordReviewService recordReviewService = applicationContext.getBean(IRecordReviewService.class);
         RecordReview recordReview = recordReviewService.getOne(culvertTechnicalStatus.getRecordReviewId());

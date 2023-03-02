@@ -17,7 +17,7 @@ public interface ICulvertTechnicalStatusRowService extends IService<CulvertTechn
      * @author leiyunhong
      * @date 2023-02-17 10:36:40
      * @param recordReviewId
-     * @param tableId
+     * @param rowParentId
      */
-    List<CulvertTechnicalStatusRow> findByRecordReviewIdAndTableIdAndPageNo(String recordReviewId, String tableId, Integer pageNo);
+    List<CulvertTechnicalStatusRow> findByRecordReviewIdAndRowParentIdAndPageNo(String recordReviewId, String rowParentId, Integer pageNo);
 }

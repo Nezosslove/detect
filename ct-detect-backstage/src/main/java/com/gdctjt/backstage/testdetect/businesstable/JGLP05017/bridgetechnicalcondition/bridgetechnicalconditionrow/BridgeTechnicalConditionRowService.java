@@ -23,12 +23,12 @@ public class BridgeTechnicalConditionRowService extends BackService<BridgeTechni
     private final IBridgeTechnicalConditionService bridgeTechnicalConditionService;
 
     @Override
-    public BridgeTechnicalConditionRow addRow(String recordReviewId, String tableId)
+    public BridgeTechnicalConditionRow addRow(String recordReviewId, String rowParentId)
     {
-        List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowList = this.bridgeTechnicalConditionRowRepository.findByRecordReviewIdAndTableIdOrderBySortOrder(recordReviewId, tableId);
+        List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowList = this.bridgeTechnicalConditionRowRepository.findByRecordReviewIdAndRowParentIdOrderBySortOrder(recordReviewId, rowParentId);
         BridgeTechnicalConditionRow bridgeTechnicalConditionRow = new BridgeTechnicalConditionRow();
         bridgeTechnicalConditionRow.setRecordReviewId(recordReviewId);
-        bridgeTechnicalConditionRow.setTableId(tableId);
+        bridgeTechnicalConditionRow.setRowParentId(rowParentId);
         if (Util.blank.isNotBlank(bridgeTechnicalConditionRowList))
         {
             int size = bridgeTechnicalConditionRowList.size();
@@ -37,7 +37,7 @@ public class BridgeTechnicalConditionRowService extends BackService<BridgeTechni
             int rowNo = size - (size / BusinessTableEnum.BRIDGETECHNICALCONDITION.getRowTotal()) * BusinessTableEnum.BRIDGETECHNICALCONDITION.getRowTotal();
             bridgeTechnicalConditionRow.setRowNo(rowNo + 1);
             // 设置总页数
-            BridgeTechnicalCondition bridgeTechnicalCondition = this.bridgeTechnicalConditionService.getOne(tableId);
+            BridgeTechnicalCondition bridgeTechnicalCondition = this.bridgeTechnicalConditionService.getOne(rowParentId);
             bridgeTechnicalCondition.setTotalPage(bridgeTechnicalConditionRow.getPageNo());
             this.bridgeTechnicalConditionService.saveOrUpdate(bridgeTechnicalCondition);
         }
@@ -50,8 +50,8 @@ public class BridgeTechnicalConditionRowService extends BackService<BridgeTechni
     }
 
     @Override
-    public List<BridgeTechnicalConditionRow> findByRecordReviewIdAndTableId(String recordReviewId, String tableId)
+    public List<BridgeTechnicalConditionRow> findByRecordReviewIdAndRowParentId(String recordReviewId, String rowParentId)
     {
-        return this.bridgeTechnicalConditionRowRepository.findByRecordReviewIdAndTableIdOrderBySortOrder(recordReviewId, tableId);
+        return this.bridgeTechnicalConditionRowRepository.findByRecordReviewIdAndRowParentIdOrderBySortOrder(recordReviewId, rowParentId);
     }
 }

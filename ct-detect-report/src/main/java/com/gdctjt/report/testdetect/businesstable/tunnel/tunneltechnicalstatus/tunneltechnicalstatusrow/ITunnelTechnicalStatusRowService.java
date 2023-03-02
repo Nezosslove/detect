@@ -10,5 +10,5 @@ import java.util.List;
  */
 public interface ITunnelTechnicalStatusRowService extends IService<TunnelTechnicalStatusRow>
 {
-    List<TunnelTechnicalStatusRow> findByRecordReviewIdAndTableIdAndPageNo(String recordReviewId, String tableId, Integer pageNo);
+    List<TunnelTechnicalStatusRow> findByRecordReviewIdAndRowParentIdAndPageNo(String recordReviewId, String rowParentId, Integer pageNo);
 }

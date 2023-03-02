@@ -18,8 +18,8 @@ public class BridgeTechnicalConditionRowService extends BaseService<BridgeTechni
     private final BridgeTechnicalConditionRowRepository bridgeTechnicalConditionRowRepository;
 
     @Override
-    public List<BridgeTechnicalConditionRow> findByRecordReviewIdAndTableIdAndPageNo(String recordReviewId, String tableId, Integer pageNo)
+    public List<BridgeTechnicalConditionRow> findByRecordReviewIdAndRowParentIdAndPageNo(String recordReviewId, String rowParentId, Integer pageNo)
     {
-        return this.bridgeTechnicalConditionRowRepository.findByRecordReviewIdAndTableIdAndPageNoOrderBySortOrder(recordReviewId, tableId, pageNo);
+        return this.bridgeTechnicalConditionRowRepository.findByRecordReviewIdAndRowParentIdAndPageNoOrderBySortOrder(recordReviewId, rowParentId, pageNo);
     }
 }

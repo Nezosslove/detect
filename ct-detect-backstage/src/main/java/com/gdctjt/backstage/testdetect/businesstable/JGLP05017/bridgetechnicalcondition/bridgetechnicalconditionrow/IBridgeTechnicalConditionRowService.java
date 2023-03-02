@@ -12,7 +12,7 @@ import java.util.List;
 public interface IBridgeTechnicalConditionRowService extends IBackService<BridgeTechnicalConditionRow>
 {
 
-    BridgeTechnicalConditionRow addRow(String recordReviewId, String tableId);
+    BridgeTechnicalConditionRow addRow(String recordReviewId, String rowParentId);
 
-    List<BridgeTechnicalConditionRow> findByRecordReviewIdAndTableId(String recordReviewId, String tableId);
+    List<BridgeTechnicalConditionRow> findByRecordReviewIdAndRowParentId(String recordReviewId, String rowParentId);
 }

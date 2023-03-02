@@ -260,7 +260,7 @@ public class RecordReviewViewController extends SimpleController
 			map.put("detectDate",detectDate);
 
 			// 封装行数据
-			List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowList = bridgeTechnicalConditionRowService.findByRecordReviewIdAndTableId(bridgeTechnicalCondition.getRecordReviewId(),bridgeTechnicalCondition.getId());
+			List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowList = bridgeTechnicalConditionRowService.findByRecordReviewIdAndRowParentId(bridgeTechnicalCondition.getRecordReviewId(),bridgeTechnicalCondition.getId());
 			List<BridgeTechnicalConditionRowExcelVO> bridgeTechnicalConditionRowExcelVOList = new ArrayList<>();
 			int i = 1;
 			for(BridgeTechnicalConditionRow bridgeTechnicalConditionRow : bridgeTechnicalConditionRowList)
@@ -304,7 +304,7 @@ public class RecordReviewViewController extends SimpleController
 			map.put("detectDate",detectDate);
 
 			// 封装行数据
-			List<TunnelTechnicalStatusRow> tunnelTechnicalStatusRowList = tunnelTechnicalStatusRowService.findByRecordReviewIdAndTableId(tunnelTechnicalStatus.getRecordReviewId(),tunnelTechnicalStatus.getId());
+			List<TunnelTechnicalStatusRow> tunnelTechnicalStatusRowList = tunnelTechnicalStatusRowService.findByRecordReviewIdAndRowParentId(tunnelTechnicalStatus.getRecordReviewId(),tunnelTechnicalStatus.getId());
 			List<TunnelTechnicalStatusRowExcelVO> tunnelTechnicalStatusRowExcelVoList = new ArrayList<>();
 			int i = 1;
 			for(TunnelTechnicalStatusRow tunnelTechnicalStatusRow : tunnelTechnicalStatusRowList)
@@ -349,7 +349,7 @@ public class RecordReviewViewController extends SimpleController
 			map.put("detectDate",detectDate);
 
 			// 封装行数据
-			List<CulvertTechnicalStatusRow> culvertTechnicalStatusRowList = culvertTechnicalStatusRowService.findByRecordReviewIdAndTableId(culvertTechnicalStatus.getRecordReviewId(),culvertTechnicalStatus.getId());
+			List<CulvertTechnicalStatusRow> culvertTechnicalStatusRowList = culvertTechnicalStatusRowService.findByRecordReviewIdAndRowParentId(culvertTechnicalStatus.getRecordReviewId(),culvertTechnicalStatus.getId());
 			List<CulvertTechnicalStatusRowExcelVO> culvertTechnicalStatusRowExcelVOList = new ArrayList<>();
 			int i = 1;
 			for(CulvertTechnicalStatusRow culvertTechnicalStatusRow : culvertTechnicalStatusRowList)

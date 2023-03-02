@@ -17,8 +17,8 @@ public class TunnelTechnicalStatusRowService extends BaseService<TunnelTechnical
     private final TunnelTechnicalStatusRowRepository tunnelTechnicalStatusRowRepository;
 
     @Override
-    public List<TunnelTechnicalStatusRow> findByRecordReviewIdAndTableIdAndPageNo(String recordReviewId, String tableId, Integer pageNo)
+    public List<TunnelTechnicalStatusRow> findByRecordReviewIdAndRowParentIdAndPageNo(String recordReviewId, String rowParentId, Integer pageNo)
     {
-        return this.tunnelTechnicalStatusRowRepository.findByRecordReviewIdAndTableIdAndPageNoOrderBySortOrder(recordReviewId, tableId, pageNo);
+        return this.tunnelTechnicalStatusRowRepository.findByRecordReviewIdAndRowParentIdAndPageNoOrderBySortOrder(recordReviewId, rowParentId, pageNo);
     }
 }

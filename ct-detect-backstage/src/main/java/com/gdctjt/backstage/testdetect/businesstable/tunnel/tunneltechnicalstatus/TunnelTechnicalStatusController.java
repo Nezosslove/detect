@@ -117,7 +117,7 @@ public class TunnelTechnicalStatusController extends BackController<TunnelTechni
         {
             TunnelTechnicalStatus tunnelTechnicalStatus = this.tunnelTechnicalStatusService.getOne(recordReviewTableList.get(0).getObjId());
             // 查询行数据
-            List<TunnelTechnicalStatusRow> tunnelTechnicalStatusRowList = this.tunnelTechnicalStatusRowService.findByRecordReviewIdAndTableId(recordReviewTableList.get(0)
+            List<TunnelTechnicalStatusRow> tunnelTechnicalStatusRowList = this.tunnelTechnicalStatusRowService.findByRecordReviewIdAndRowParentId(recordReviewTableList.get(0)
                     .getRecordReviewId(), tunnelTechnicalStatus.getId());
             tunnelTechnicalStatus.setRowList(tunnelTechnicalStatusRowList);
             // 获取修订信息

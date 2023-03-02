@@ -27,9 +27,9 @@ public class CulvertTechnicalStatusRowController extends BackController<CulvertT
 
 	@GetMapping(value = "addRow")
 	@ApiOperation(value = "新增行")
-	public RestResult addRow(@NotBlank @RequestParam("recordReviewId") String recordReviewId, @NotBlank @RequestParam("tableId") String tableId)
+	public RestResult addRow(@NotBlank @RequestParam("recordReviewId") String recordReviewId, @NotBlank @RequestParam("rowParentId") String rowParentId)
 	{
-		CulvertTechnicalStatusRow culvertTechnicalStatusRow = this.culvertTechnicalStatusRowService.addRow(recordReviewId, tableId);
+		CulvertTechnicalStatusRow culvertTechnicalStatusRow = this.culvertTechnicalStatusRowService.addRow(recordReviewId, rowParentId);
 		return toAddEdit(culvertTechnicalStatusRow);
 	}
 

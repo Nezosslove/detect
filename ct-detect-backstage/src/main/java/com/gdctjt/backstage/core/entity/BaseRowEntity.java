@@ -26,7 +26,7 @@ public class BaseRowEntity extends BackEntity
 
     @ApiModelProperty(value="表头实体id")
     @Column(columnDefinition = ("varchar(64) COMMENT '表头实体id'"))
-    private String tableId;
+    private String rowParentId;
 
     @ApiModelProperty(value="第几页")
     @Column(columnDefinition = ("integer(5) COMMENT '第几页'"))

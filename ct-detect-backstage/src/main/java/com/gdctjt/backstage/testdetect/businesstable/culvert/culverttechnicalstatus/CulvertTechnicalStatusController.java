@@ -116,7 +116,7 @@ public class CulvertTechnicalStatusController extends BackController<CulvertTech
 		{
 			CulvertTechnicalStatus culvertTechnicalStatus = this.culvertTechnicalStatusService.getOne(recordReviewTableList.get(0).getObjId());
 			// 查询行数据
-			List<CulvertTechnicalStatusRow> culvertTechnicalStatusRowList = this.culvertTechnicalStatusRowService.findByRecordReviewIdAndTableId(recordReviewTableList.get(0)
+			List<CulvertTechnicalStatusRow> culvertTechnicalStatusRowList = this.culvertTechnicalStatusRowService.findByRecordReviewIdAndRowParentId(recordReviewTableList.get(0)
 					.getRecordReviewId(), culvertTechnicalStatus.getId());
 			culvertTechnicalStatus.setRowList(culvertTechnicalStatusRowList);
 			// 获取修订信息

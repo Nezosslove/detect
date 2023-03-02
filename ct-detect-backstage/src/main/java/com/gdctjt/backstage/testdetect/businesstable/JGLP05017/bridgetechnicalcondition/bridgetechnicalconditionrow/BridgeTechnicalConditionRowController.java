@@ -27,9 +27,9 @@ public class BridgeTechnicalConditionRowController extends BackController<Bridge
 
 	@GetMapping(value = "addRow")
 	@ApiOperation(value = "新增行")
-	public RestResult addRow(@NotBlank @RequestParam("recordReviewId") String recordReviewId, @NotBlank @RequestParam("tableId") String tableId)
+	public RestResult addRow(@NotBlank @RequestParam("recordReviewId") String recordReviewId, @NotBlank @RequestParam("rowParentId") String rowParentId)
 	{
-		BridgeTechnicalConditionRow bridgeTechnicalConditionRow = this.bridgeTechnicalConditionRowService.addRow(recordReviewId, tableId);
+		BridgeTechnicalConditionRow bridgeTechnicalConditionRow = this.bridgeTechnicalConditionRowService.addRow(recordReviewId, rowParentId);
 		return toAddEdit(bridgeTechnicalConditionRow);
 	}
 

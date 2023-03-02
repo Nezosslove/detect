@@ -27,9 +27,9 @@ public class TunnelTechnicalStatusRowController extends BackController<TunnelTec
 
     @GetMapping(value = "addRow")
     @ApiOperation(value = "新增行")
-    public RestResult addRow(@NotBlank @RequestParam("recordReviewId") String recordReviewId, @NotBlank @RequestParam("tableId") String tableId)
+    public RestResult addRow(@NotBlank @RequestParam("recordReviewId") String recordReviewId, @NotBlank @RequestParam("rowParentId") String rowParentId)
     {
-        TunnelTechnicalStatusRow tunnelTechnicalStatusRow = this.tunnelTechnicalStatusRowService.addRow(recordReviewId, tableId);
+        TunnelTechnicalStatusRow tunnelTechnicalStatusRow = this.tunnelTechnicalStatusRowService.addRow(recordReviewId, rowParentId);
         return toAddEdit(tunnelTechnicalStatusRow);
     }
 

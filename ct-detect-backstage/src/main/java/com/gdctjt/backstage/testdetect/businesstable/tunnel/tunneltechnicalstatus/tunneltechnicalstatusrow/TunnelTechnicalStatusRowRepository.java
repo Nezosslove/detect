@@ -12,5 +12,5 @@ import java.util.List;
 @Repository
 public interface TunnelTechnicalStatusRowRepository extends IBaseRepository<TunnelTechnicalStatusRow, String>
 {
-    List<TunnelTechnicalStatusRow> findByRecordReviewIdAndTableIdOrderBySortOrder(String recordReviewId, String tableId);
+    List<TunnelTechnicalStatusRow> findByRecordReviewIdAndRowParentIdOrderBySortOrder(String recordReviewId, String rowParentId);
 }

@@ -23,12 +23,12 @@ public class CulvertTechnicalStatusRowService extends BackService<CulvertTechnic
     private final ICulvertTechnicalStatusService culvertTechnicalStatusService;
 
     @Override
-    public CulvertTechnicalStatusRow addRow(String recordReviewId, String tableId)
+    public CulvertTechnicalStatusRow addRow(String recordReviewId, String rowParentId)
     {
-        List<CulvertTechnicalStatusRow> culvertTechnicalStatusRowList = this.culvertTechnicalStatusRowRepository.findByRecordReviewIdAndTableIdOrderBySortOrder(recordReviewId, tableId);
+        List<CulvertTechnicalStatusRow> culvertTechnicalStatusRowList = this.culvertTechnicalStatusRowRepository.findByRecordReviewIdAndRowParentIdOrderBySortOrder(recordReviewId, rowParentId);
         CulvertTechnicalStatusRow culvertTechnicalStatusRow = new CulvertTechnicalStatusRow();
         culvertTechnicalStatusRow.setRecordReviewId(recordReviewId);
-        culvertTechnicalStatusRow.setTableId(tableId);
+        culvertTechnicalStatusRow.setRowParentId(rowParentId);
         if (Util.blank.isNotBlank(culvertTechnicalStatusRowList))
         {
             int size = culvertTechnicalStatusRowList.size();
@@ -37,7 +37,7 @@ public class CulvertTechnicalStatusRowService extends BackService<CulvertTechnic
             int rowNo = size - (size / BusinessTableEnum.CULVERTTECHNICALSTATUS.getRowTotal()) * BusinessTableEnum.CULVERTTECHNICALSTATUS.getRowTotal();
             culvertTechnicalStatusRow.setRowNo(rowNo + 1);
             // 设置总页数
-            CulvertTechnicalStatus culvertTechnicalStatus = this.culvertTechnicalStatusService.getOne(tableId);
+            CulvertTechnicalStatus culvertTechnicalStatus = this.culvertTechnicalStatusService.getOne(rowParentId);
             culvertTechnicalStatus.setTotalPage(culvertTechnicalStatusRow.getPageNo());
             this.culvertTechnicalStatusService.saveOrUpdate(culvertTechnicalStatus);
         }
@@ -50,8 +50,8 @@ public class CulvertTechnicalStatusRowService extends BackService<CulvertTechnic
     }
 
     @Override
-    public List<CulvertTechnicalStatusRow> findByRecordReviewIdAndTableId(String recordReviewId, String tableId)
+    public List<CulvertTechnicalStatusRow> findByRecordReviewIdAndRowParentId(String recordReviewId, String rowParentId)
     {
-        return this.culvertTechnicalStatusRowRepository.findByRecordReviewIdAndTableIdOrderBySortOrder(recordReviewId, tableId);
+        return this.culvertTechnicalStatusRowRepository.findByRecordReviewIdAndRowParentIdOrderBySortOrder(recordReviewId, rowParentId);
     }
 }

@@ -18,8 +18,8 @@ public class CulvertTechnicalStatusRowService extends BaseService<CulvertTechnic
     private final CulvertTechnicalStatusRowRepository culvertTechnicalStatusRowRepository;
 
     @Override
-    public List<CulvertTechnicalStatusRow> findByRecordReviewIdAndTableIdAndPageNo(String recordReviewId, String tableId, Integer pageNo)
+    public List<CulvertTechnicalStatusRow> findByRecordReviewIdAndRowParentIdAndPageNo(String recordReviewId, String rowParentId, Integer pageNo)
     {
-        return this.culvertTechnicalStatusRowRepository.findByRecordReviewIdAndTableIdAndPageNoOrderBySortOrder(recordReviewId, tableId, pageNo);
+        return this.culvertTechnicalStatusRowRepository.findByRecordReviewIdAndRowParentIdAndPageNoOrderBySortOrder(recordReviewId, rowParentId, pageNo);
     }
 }

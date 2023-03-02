@@ -13,5 +13,5 @@ import java.util.List;
 @Repository
 public interface CulvertTechnicalStatusRowRepository extends IBaseRepository<CulvertTechnicalStatusRow, String>
 {
-    List<CulvertTechnicalStatusRow> findByRecordReviewIdAndTableIdAndPageNoOrderBySortOrder(String recordReviewId, String tableId, Integer pageNo);
+    List<CulvertTechnicalStatusRow> findByRecordReviewIdAndRowParentIdAndPageNoOrderBySortOrder(String recordReviewId, String rowParentId, Integer pageNo);
 }

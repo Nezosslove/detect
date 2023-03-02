@@ -84,7 +84,7 @@ public class TunnelTechnicalStatusDataSet extends BaseDataSet implements IDataSe
         ITunnelTechnicalStatusService tunnelTechnicalStatusService = applicationContext.getBean(ITunnelTechnicalStatusService.class);
         TunnelTechnicalStatus tunnelTechnicalStatus = tunnelTechnicalStatusService.findTopById(id);
         ITunnelTechnicalStatusRowService tunnelTechnicalStatusRowService = applicationContext.getBean(ITunnelTechnicalStatusRowService.class);
-        List<TunnelTechnicalStatusRow> tunnelTechnicalStatusRowList = tunnelTechnicalStatusRowService.findByRecordReviewIdAndTableIdAndPageNo(tunnelTechnicalStatus.getRecordReviewId(), tunnelTechnicalStatus.getId(), pageNo);
+        List<TunnelTechnicalStatusRow> tunnelTechnicalStatusRowList = tunnelTechnicalStatusRowService.findByRecordReviewIdAndRowParentIdAndPageNo(tunnelTechnicalStatus.getRecordReviewId(), tunnelTechnicalStatus.getId(), pageNo);
         List<TunnelTechnicalStatusRow> tunnelTechnicalStatusRows = Util.blank.isNotBlank(tunnelTechnicalStatusRowList) ? tunnelTechnicalStatusRowList : new ArrayList<>();
         IRecordReviewService recordReviewService = applicationContext.getBean(IRecordReviewService.class);
         RecordReview recordReview = recordReviewService.getOne(tunnelTechnicalStatus.getRecordReviewId());

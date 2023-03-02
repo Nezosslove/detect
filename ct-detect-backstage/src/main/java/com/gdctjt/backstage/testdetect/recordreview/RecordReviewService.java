@@ -645,7 +645,7 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 				// 桥梁
 				case "BridgeTechnicalCondition":
 					this.bridgeTechnicalConditionService.remove(recordReviewTable.getObjId());
-					List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowList = this.bridgeTechnicalConditionRowService.findByRecordReviewIdAndTableId(recordReviewTable.getRecordReviewId(), recordReviewTable.getObjId());
+					List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowList = this.bridgeTechnicalConditionRowService.findByRecordReviewIdAndRowParentId(recordReviewTable.getRecordReviewId(), recordReviewTable.getObjId());
 					for (BridgeTechnicalConditionRow bridgeTechnicalConditionRow : bridgeTechnicalConditionRowList)
 					{
 						this.bridgeTechnicalConditionRowService.remove(bridgeTechnicalConditionRow);
@@ -654,7 +654,7 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 				// 隧道
 				case "TunnelTechnicalStatus":
 					this.tunnelTechnicalStatusService.remove(recordReviewTable.getObjId());
-					List<TunnelTechnicalStatusRow> tunnelTechnicalStatusRowList = this.tunnelTechnicalStatusRowService.findByRecordReviewIdAndTableId(recordReviewTable.getRecordReviewId(), recordReviewTable.getObjId());
+					List<TunnelTechnicalStatusRow> tunnelTechnicalStatusRowList = this.tunnelTechnicalStatusRowService.findByRecordReviewIdAndRowParentId(recordReviewTable.getRecordReviewId(), recordReviewTable.getObjId());
 					for (TunnelTechnicalStatusRow tunnelTechnicalStatusRow : tunnelTechnicalStatusRowList)
 					{
 						this.tunnelTechnicalStatusRowService.remove(tunnelTechnicalStatusRow);
@@ -663,7 +663,7 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 				// 涵洞
 				case "CulvertTechnicalStatus":
 					this.culvertTechnicalStatusService.remove(recordReviewTable.getObjId());
-					List<CulvertTechnicalStatusRow> culvertTechnicalStatusRowList = this.culvertTechnicalStatusRowService.findByRecordReviewIdAndTableId(recordReviewTable.getRecordReviewId(), recordReviewTable.getObjId());
+					List<CulvertTechnicalStatusRow> culvertTechnicalStatusRowList = this.culvertTechnicalStatusRowService.findByRecordReviewIdAndRowParentId(recordReviewTable.getRecordReviewId(), recordReviewTable.getObjId());
 					for (CulvertTechnicalStatusRow culvertTechnicalStatusRow : culvertTechnicalStatusRowList)
 					{
 						this.culvertTechnicalStatusRowService.remove(culvertTechnicalStatusRow);
@@ -729,7 +729,7 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			List<Object> columnList = lineList.get(len);
 			BridgeTechnicalConditionRow bridgeTechnicalConditionRow = new BridgeTechnicalConditionRow();
 			bridgeTechnicalConditionRow.setRecordReviewId(recordReviewId);
-			bridgeTechnicalConditionRow.setTableId(bridgeTechnicalCondition.getId());
+			bridgeTechnicalConditionRow.setRowParentId(bridgeTechnicalCondition.getId());
 			// 构件名称
 			bridgeTechnicalConditionRow.setComponentName(this.parseObjectToString(columnList.get(1)));
 			// 构件编号
@@ -843,7 +843,7 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			List<Object> columnList = lineList.get(len);
 			TunnelTechnicalStatusRow tunnelTechnicalStatusRow = new TunnelTechnicalStatusRow();
 			tunnelTechnicalStatusRow.setRecordReviewId(recordReviewId);
-			tunnelTechnicalStatusRow.setTableId(tunnelTechnicalStatus.getId());
+			tunnelTechnicalStatusRow.setRowParentId(tunnelTechnicalStatus.getId());
 			// 部件名称
 			tunnelTechnicalStatusRow.setPartName(this.parseObjectToString(columnList.get(1)));
 			// 里程桩号
@@ -958,7 +958,7 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			List<Object> columnList = lineList.get(len);
 			CulvertTechnicalStatusRow culvertTechnicalStatusRow = new CulvertTechnicalStatusRow();
 			culvertTechnicalStatusRow.setRecordReviewId(recordReviewId);
-			culvertTechnicalStatusRow.setTableId(culvertTechnicalStatus.getId());
+			culvertTechnicalStatusRow.setRowParentId(culvertTechnicalStatus.getId());
 			// 构件名称
 			culvertTechnicalStatusRow.setComponentName(this.parseObjectToString(columnList.get(1)));
 			// 构件编号

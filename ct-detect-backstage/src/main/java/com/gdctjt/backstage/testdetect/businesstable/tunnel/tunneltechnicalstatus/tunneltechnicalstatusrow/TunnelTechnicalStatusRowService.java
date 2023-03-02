@@ -22,12 +22,12 @@ public class TunnelTechnicalStatusRowService extends BackService<TunnelTechnical
     private final ITunnelTechnicalStatusService tunnelTechnicalStatusService;
 
     @Override
-    public TunnelTechnicalStatusRow addRow(String recordReviewId, String tableId)
+    public TunnelTechnicalStatusRow addRow(String recordReviewId, String rowParentId)
     {
-        List<TunnelTechnicalStatusRow> tunnelTechnicalStatusRowList = this.tunnelTechnicalStatusRowRepository.findByRecordReviewIdAndTableIdOrderBySortOrder(recordReviewId, tableId);
+        List<TunnelTechnicalStatusRow> tunnelTechnicalStatusRowList = this.tunnelTechnicalStatusRowRepository.findByRecordReviewIdAndRowParentIdOrderBySortOrder(recordReviewId, rowParentId);
         TunnelTechnicalStatusRow tunnelTechnicalStatusRow = new TunnelTechnicalStatusRow();
         tunnelTechnicalStatusRow.setRecordReviewId(recordReviewId);
-        tunnelTechnicalStatusRow.setTableId(tableId);
+        tunnelTechnicalStatusRow.setRowParentId(rowParentId);
         if (Util.blank.isNotBlank(tunnelTechnicalStatusRowList))
         {
             int size = tunnelTechnicalStatusRowList.size();
@@ -36,7 +36,7 @@ public class TunnelTechnicalStatusRowService extends BackService<TunnelTechnical
             int rowNo = size - (size / BusinessTableEnum.TUNNELTECHNICALSTATUS.getRowTotal()) * BusinessTableEnum.TUNNELTECHNICALSTATUS.getRowTotal();
             tunnelTechnicalStatusRow.setRowNo(rowNo + 1);
             // 设置总页数
-            TunnelTechnicalStatus tunnelTechnicalStatus = this.tunnelTechnicalStatusService.getOne(tableId);
+            TunnelTechnicalStatus tunnelTechnicalStatus = this.tunnelTechnicalStatusService.getOne(rowParentId);
             tunnelTechnicalStatus.setTotalPage(tunnelTechnicalStatusRow.getPageNo());
             this.tunnelTechnicalStatusService.saveOrUpdate(tunnelTechnicalStatus);
         }
@@ -49,8 +49,8 @@ public class TunnelTechnicalStatusRowService extends BackService<TunnelTechnical
     }
 
     @Override
-    public List<TunnelTechnicalStatusRow> findByRecordReviewIdAndTableId(String recordReviewId, String tableId)
+    public List<TunnelTechnicalStatusRow> findByRecordReviewIdAndRowParentId(String recordReviewId, String rowParentId)
     {
-        return this.tunnelTechnicalStatusRowRepository.findByRecordReviewIdAndTableIdOrderBySortOrder(recordReviewId, tableId);
+        return this.tunnelTechnicalStatusRowRepository.findByRecordReviewIdAndRowParentIdOrderBySortOrder(recordReviewId, rowParentId);
     }
 }

@@ -13,5 +13,5 @@ import java.util.List;
 @Repository
 public interface BridgeTechnicalConditionRowRepository extends IBaseRepository<BridgeTechnicalConditionRow, String>
 {
-    List<BridgeTechnicalConditionRow> findByRecordReviewIdAndTableIdAndPageNoOrderBySortOrder(String recordReviewId, String tableId, Integer pageNo);
+    List<BridgeTechnicalConditionRow> findByRecordReviewIdAndRowParentIdAndPageNoOrderBySortOrder(String recordReviewId, String rowParentId, Integer pageNo);
 }

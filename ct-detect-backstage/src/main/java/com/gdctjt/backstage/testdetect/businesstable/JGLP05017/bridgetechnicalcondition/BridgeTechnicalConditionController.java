@@ -117,7 +117,7 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 		{
 			BridgeTechnicalCondition bridgeTechnicalCondition = this.bridgeTechnicalConditionService.getOne(recordReviewTableList.get(0).getObjId());
 			// 查询行数据
-			List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowList = this.bridgeTechnicalConditionRowService.findByRecordReviewIdAndTableId(recordReviewTableList.get(0)
+			List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowList = this.bridgeTechnicalConditionRowService.findByRecordReviewIdAndRowParentId(recordReviewTableList.get(0)
 					.getRecordReviewId(), bridgeTechnicalCondition.getId());
 			bridgeTechnicalCondition.setRowList(bridgeTechnicalConditionRowList);
 			// 获取修订信息
