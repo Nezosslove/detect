@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * 桥梁基本信息VO
  * @author yekuncai
- * @date 2022/8/16 12:03
+ * @date 2023/3/1 15:05
  */
 @Data
 @ApiModel

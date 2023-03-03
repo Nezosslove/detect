@@ -20,7 +20,7 @@ import java.util.Date;
 /**
  * 桥梁检测评定历史
  * @author yekuncai
- * @date 2022/8/16 12:03
+ * @date 2023/3/1 15:05
  */
 @Entity
 @Data

@@ -8,7 +8,7 @@ import java.util.List;
 /**
  * 桥梁结构信息-桥梁防撞设施repository
  * @author yekuncai
- * @date 2022/8/16 12:03
+ * @date 2023/3/1 15:05
  */
 @Repository
 public interface BridgeStructureCollisionFacilityRepository extends IBaseRepository<BridgeStructureCollisionFacility, String>

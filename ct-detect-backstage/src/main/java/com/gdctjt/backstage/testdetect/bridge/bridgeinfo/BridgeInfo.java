@@ -21,7 +21,7 @@ import java.util.Date;
 /**
  * 桥梁基本信息
  * @author yekuncai
- * @date 2022/8/16 12:03
+ * @date 2023/3/1 15:05
  */
 @Entity
 @Data

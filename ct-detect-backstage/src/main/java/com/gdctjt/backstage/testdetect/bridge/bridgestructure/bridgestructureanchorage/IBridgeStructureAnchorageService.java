@@ -7,7 +7,7 @@ import java.util.List;
 /**
  * 桥梁结构信息-锚碇（悬索桥）iservice
  * @author yekuncai
- * @date 2022/8/16 12:03
+ * @date 2023/3/1 15:05
  */
 public interface IBridgeStructureAnchorageService extends IBackService<BridgeStructureAnchorage>
 {
