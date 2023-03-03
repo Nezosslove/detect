@@ -94,4 +94,13 @@ public interface IInstrumentService extends IService<Instrument>
      * @param deptIdList 机构ids
      */
     List<String> getInstrumentList(List<String> deptIdList);
+
+    /**
+     * 根据deptId查询数量
+     * @author qianxinghui
+     * @date 2023/3/3 11:51
+     * @param
+     * @return
+     */
+    List<Instrument> findByDeptld(String deptId);
 }

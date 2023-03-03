@@ -177,4 +177,14 @@ public class InstrumentController extends BackController<Instrument>
     {
         return toList(deptAuthorityService.getDeptAuthorityTree(getDeptIds(), choiceDeptIds));
     }
+
+    @GetMapping(value = "/statistics")
+    @ApiOperation(value = "统计仪器设备数量")
+    @ApiImplicitParams({@ApiImplicitParam(name = "deptId", value = "部门id", paramType = "query")})
+    public RestResult statistics(String deptId)
+    {
+
+        List<Instrument> instrumentList = instrumentService.findByDeptld(deptId);
+        return RestResult.ok(instrumentList.size());
+    }
 }

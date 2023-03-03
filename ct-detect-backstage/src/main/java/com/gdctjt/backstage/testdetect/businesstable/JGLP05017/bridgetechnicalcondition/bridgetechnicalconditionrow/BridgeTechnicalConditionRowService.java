@@ -25,6 +25,7 @@ public class BridgeTechnicalConditionRowService extends BackService<BridgeTechni
     @Override
     public BridgeTechnicalConditionRow addRow(String recordReviewId, String rowParentId)
     {
+        //只有第一次进入后调用，其他由前端计算
         List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowList = this.bridgeTechnicalConditionRowRepository.findByRecordReviewIdAndRowParentIdOrderBySortOrder(recordReviewId, rowParentId);
         BridgeTechnicalConditionRow bridgeTechnicalConditionRow = new BridgeTechnicalConditionRow();
         bridgeTechnicalConditionRow.setRecordReviewId(recordReviewId);
@@ -46,6 +47,8 @@ public class BridgeTechnicalConditionRowService extends BackService<BridgeTechni
             bridgeTechnicalConditionRow.setPageNo(1);
             bridgeTechnicalConditionRow.setRowNo(1);
         }
+        //设置sortOrder为1
+        bridgeTechnicalConditionRow.setSortOrder(1L);
         return this.saveOrUpdate(bridgeTechnicalConditionRow);
     }
 

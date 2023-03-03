@@ -24,6 +24,7 @@ public class TunnelTechnicalStatusRowService extends BackService<TunnelTechnical
     @Override
     public TunnelTechnicalStatusRow addRow(String recordReviewId, String rowParentId)
     {
+        //只有第一次进入后调用，其他由前端计算
         List<TunnelTechnicalStatusRow> tunnelTechnicalStatusRowList = this.tunnelTechnicalStatusRowRepository.findByRecordReviewIdAndRowParentIdOrderBySortOrder(recordReviewId, rowParentId);
         TunnelTechnicalStatusRow tunnelTechnicalStatusRow = new TunnelTechnicalStatusRow();
         tunnelTechnicalStatusRow.setRecordReviewId(recordReviewId);
@@ -45,6 +46,8 @@ public class TunnelTechnicalStatusRowService extends BackService<TunnelTechnical
             tunnelTechnicalStatusRow.setPageNo(1);
             tunnelTechnicalStatusRow.setRowNo(1);
         }
+        //设置sortOrder为1
+        tunnelTechnicalStatusRow.setSortOrder(1L);
         return this.saveOrUpdate(tunnelTechnicalStatusRow);
     }
 

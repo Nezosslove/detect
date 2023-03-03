@@ -103,9 +103,9 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 			extMap.put("recordUserVO", recordUserVO);
 			extMap.put("reviewUserVO", reviewUserVO);
 			extMap.put("detectUserVO", detectUserVO);
-			// 默认创建一行
 			bridgeTechnicalCondition.setTotalPage(1);
 			this.bridgeTechnicalConditionService.saveOrUpdate(bridgeTechnicalCondition);
+			// 默认创建一行（设置sortOrder为1）
 			BridgeTechnicalConditionRow bridgeTechnicalConditionRow = this.bridgeTechnicalConditionRowService.addRow(recordReviewId, bridgeTechnicalCondition.getId());
 			bridgeTechnicalCondition.setRowList(Collections.singletonList(bridgeTechnicalConditionRow));
 			//保存中间表数据

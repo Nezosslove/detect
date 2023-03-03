@@ -43,4 +43,13 @@ public interface InstrumentRepository extends IBaseRepository<Instrument, String
      * @param delFlag 删除标识
      */
     List<Instrument> findByDeptIdInAndDelFlagOrderByCodeAsc(List<String> deptIdList, String delFlag);
+
+    /**
+     * 获取用户有权限的数据
+     * @author leiyunhong
+     * @date 2023-02-23 16:15:58
+     * @param deptId 机构ids
+     * @param delFlag 删除标识
+     */
+    List<Instrument> findByDeptIdAndDelFlagOrderByCodeAsc(String deptId, String delFlag);
 }

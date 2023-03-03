@@ -45,6 +45,13 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
     }
 
     @Override
+    public List<Instrument> findByDeptld(String deptId)
+    {
+        List<Instrument> instrumentList = instrumentRepository.findByDeptIdAndDelFlagOrderByCodeAsc(deptId,Constant.operate.YES);
+        return instrumentList;
+    }
+
+    @Override
     public Map<String, Object> importFile(MultipartFile[] files, List<String> deptIds)
     {
         Map<String, Object> resultMap = new HashMap<>();

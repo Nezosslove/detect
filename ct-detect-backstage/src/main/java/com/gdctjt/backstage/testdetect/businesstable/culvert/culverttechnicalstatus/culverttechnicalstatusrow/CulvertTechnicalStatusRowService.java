@@ -25,6 +25,7 @@ public class CulvertTechnicalStatusRowService extends BackService<CulvertTechnic
     @Override
     public CulvertTechnicalStatusRow addRow(String recordReviewId, String rowParentId)
     {
+        //只有第一次进入后调用，其他由前端计算
         List<CulvertTechnicalStatusRow> culvertTechnicalStatusRowList = this.culvertTechnicalStatusRowRepository.findByRecordReviewIdAndRowParentIdOrderBySortOrder(recordReviewId, rowParentId);
         CulvertTechnicalStatusRow culvertTechnicalStatusRow = new CulvertTechnicalStatusRow();
         culvertTechnicalStatusRow.setRecordReviewId(recordReviewId);
@@ -46,6 +47,8 @@ public class CulvertTechnicalStatusRowService extends BackService<CulvertTechnic
             culvertTechnicalStatusRow.setPageNo(1);
             culvertTechnicalStatusRow.setRowNo(1);
         }
+        //设置sortOrder为1
+        culvertTechnicalStatusRow.setSortOrder(1L);
         return this.saveOrUpdate(culvertTechnicalStatusRow);
     }
 

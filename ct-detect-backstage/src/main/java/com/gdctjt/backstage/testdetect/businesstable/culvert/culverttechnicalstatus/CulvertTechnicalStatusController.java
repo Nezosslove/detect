@@ -102,9 +102,9 @@ public class CulvertTechnicalStatusController extends BackController<CulvertTech
 			extMap.put("recordUserVO", recordUserVO);
 			extMap.put("reviewUserVO", reviewUserVO);
 			extMap.put("detectUserVO", detectUserVO);
-			// 默认创建一行
 			culvertTechnicalStatus.setTotalPage(1);
 			this.culvertTechnicalStatusService.saveOrUpdate(culvertTechnicalStatus);
+			// 默认创建一行（设置sortOrder为1）
 			CulvertTechnicalStatusRow culvertTechnicalStatusRow = this.culvertTechnicalStatusRowService.addRow(recordReviewId, culvertTechnicalStatus.getId());
 			culvertTechnicalStatus.setRowList(Collections.singletonList(culvertTechnicalStatusRow));
 			//保存中间表数据
