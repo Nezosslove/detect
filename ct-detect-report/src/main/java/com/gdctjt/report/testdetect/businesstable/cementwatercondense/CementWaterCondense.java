@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.gdctjt.core.annotation.Dict;
 import com.gdctjt.core.annotation.FieldMetadataAnno;
 import com.gdctjt.core.annotation.TableMetadataAnno;
 import com.gdctjt.core.model.BackEntity;
@@ -119,11 +120,13 @@ public class CementWaterCondense extends BackEntity
 	@Column(columnDefinition = ("varchar(64) COMMENT '试验条件湿度'"))
 	public String testConditionHumidity;
 
+	@Dict("JCYJ")
 	@ApiModelProperty(value="检测依据")
 	@Column(columnDefinition = ("varchar(255) COMMENT '检测依据'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"检测依据"}, defaultValue = "GB/T 1346-2011")
 	private String detectBasis;
 
+	@Dict("PDYJ")
 	@ApiModelProperty(value="判定依据")
 	@Length(max = 50)
 	@Column(columnDefinition = ("varchar(255) COMMENT '判定依据'"))

@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus.culverttechnicalstatusrow.CulvertTechnicalStatusRow;
+import com.gdctjt.core.annotation.Dict;
 import com.gdctjt.core.annotation.FieldMetadataAnno;
 import com.gdctjt.core.annotation.TableMetadataAnno;
 import com.gdctjt.core.model.BackEntity;
@@ -88,6 +89,7 @@ public class CulvertTechnicalStatus extends BackEntity
 	@Column(columnDefinition = ("text COMMENT '检测环境'"))
 	private String detectInstrument;
 
+	@Dict("JCYJ")
 	@ApiModelProperty(value="检测依据")
 	@Column(columnDefinition = ("text COMMENT '检测依据'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"检测依据"})

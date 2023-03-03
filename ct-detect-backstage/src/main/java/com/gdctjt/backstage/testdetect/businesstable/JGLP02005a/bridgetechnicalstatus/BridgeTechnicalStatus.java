@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
+import com.gdctjt.core.annotation.Dict;
 import com.gdctjt.core.annotation.FieldMetadataAnno;
 import com.gdctjt.core.annotation.TableMetadataAnno;
 import com.gdctjt.core.model.BackEntity;
@@ -102,6 +103,7 @@ public class BridgeTechnicalStatus extends BackEntity
     @Column(columnDefinition = ("varchar(20) COMMENT '检测环境'"))
     private String detectInstrument;
 
+    @Dict("JCYJ")
     @ApiModelProperty(value="检测依据")
     @Length(max = 100)
     @Column(columnDefinition = ("varchar(100) COMMENT '检测依据'"))
