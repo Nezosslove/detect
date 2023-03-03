@@ -8,7 +8,7 @@ import java.util.List;
 /**
  * 桥梁结构信息-伸缩缝repository
  * @author yekuncai
- * @date 2022/8/16 12:03
+ * @date 2023/3/1 15:05
  */
 @Repository
 public interface BridgeStructureExpansionJointRepository extends IBaseRepository<BridgeStructureExpansionJoint, String>

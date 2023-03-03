@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * 桥梁基本信息iservice
  * @author yekuncai
- * @date 2022/8/16 12:03
+ * @date 2023/3/1 15:05
  */
 public interface IBridgeInfoService extends IBackService<BridgeInfo>
 {
@@ -17,7 +17,7 @@ public interface IBridgeInfoService extends IBackService<BridgeInfo>
     /**
      * 列表
      * @author yekuncai
-     * @date 2022/8/16 12:03
+     * @date 2023/3/1 15:05
      */
     Page<BridgeInfo> listJson(String search, Pageable pageable);
 
