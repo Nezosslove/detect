@@ -191,9 +191,9 @@ public class offlineDetectController extends BackController<ProjectRegister>
         // 是否离线
         fieldNameAndDictValueMap.put("isOffline", "isOffline");
         // 检测依据
-        fieldNameAndDictValueMap.put("JCYJ", "JCYJ");
+        fieldNameAndDictValueMap.put("detectBasis", "JCYJ");
         // 判定依据
-        fieldNameAndDictValueMap.put("PDYJ", "PDYJ");
+        fieldNameAndDictValueMap.put("judgeBasis", "PDYJ");
         // 是否新增
         fieldNameAndDictValueMap.put("isAdd", "isAdd");
         // 趋势
