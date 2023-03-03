@@ -25,9 +25,10 @@ public interface IBridgeInfoService extends IBackService<BridgeInfo>
       * 保存桥梁基本信息
       * @author: yekuncai
       * @date: 2023/3/1 10:47
+      * @param taskRegisterId
       * @param bridgeInfoVO
       * @return:
       */
-    void saveBridgeInfo(BridgeInfoVO bridgeInfoVO);
+    void saveBridgeInfo(String taskRegisterId, BridgeInfoVO bridgeInfoVO);
 
 }

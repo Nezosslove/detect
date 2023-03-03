@@ -32,7 +32,7 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
     }
 
     @Override
-    public void saveBridgeInfo(BridgeInfoVO bridgeInfoVO)
+    public void saveBridgeInfo(String taskRegisterId, BridgeInfoVO bridgeInfoVO)
     {
         if(Util.blank.isNotBlank(bridgeInfoVO))
         {
