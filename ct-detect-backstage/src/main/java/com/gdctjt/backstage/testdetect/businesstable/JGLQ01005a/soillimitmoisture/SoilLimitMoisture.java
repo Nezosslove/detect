@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
+import com.gdctjt.core.annotation.Dict;
 import com.gdctjt.core.annotation.FieldMetadataAnno;
 import com.gdctjt.core.annotation.SearchField;
 import com.gdctjt.core.annotation.TableMetadataAnno;
@@ -111,11 +112,13 @@ public class SoilLimitMoisture extends BackEntity
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"试验条件"})
 	public String testCondition;
 
+	@Dict("JCYJ")
 	@ApiModelProperty(value="检测依据")
 	@Column(columnDefinition = ("varchar(255) COMMENT '检测依据'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"检测依据"}, defaultValue = "JTG 3430-2020")
 	private String detectBasis;
 
+	@Dict("PDYJ")
 	@ApiModelProperty(value="判定依据")
 	@Column(columnDefinition = ("varchar(255) COMMENT '判定依据'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"判定依据"})
