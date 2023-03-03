@@ -105,9 +105,5 @@ public class TaskRegister extends BackEntity
     @ApiModelProperty(value = "指派检测人姓名")
     @Column(columnDefinition = ("text COMMENT '指派检测人姓名'"))
     private String userNames;
-
-    @Transient
-    @ApiModelProperty(value = "桥梁基本信息VO")
-    BridgeInfoVO bridgeInfoVO;
     /*******************/
 }

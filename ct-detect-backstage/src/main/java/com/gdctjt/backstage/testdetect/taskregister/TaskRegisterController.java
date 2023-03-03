@@ -92,8 +92,6 @@ public class TaskRegisterController extends BackController<TaskRegister>
     public RestResult save(@RequestBody TaskRegister register)
     {
         TaskRegister taskRegister = taskRegisterService.saveOrUpdate(register);
-        // 保存桥梁基本信息
-        this.bridgeInfoService.saveBridgeInfo(taskRegister.getBridgeInfoVO());
         return toOpSuccess();
     }
 
@@ -179,6 +177,23 @@ public class TaskRegisterController extends BackController<TaskRegister>
     {
         ImportResultVo importResultVo = this.taskRegisterService.importTaskExcel(projectId, projectName, multipartFile);
         return toOp(importResultVo);
+    }
+
+    @PostMapping(value = "/web/save")
+    @ApiOperation(value = "web-保存")
+    public RestResult saveWeb(@RequestBody TaskRegisterVO taskRegisterVO)
+    {
+        try
+        {
+            TaskRegister taskRegister = taskRegisterService.saveOrUpdate(taskRegisterVO.getTaskRegister());
+            // 保存桥梁基本信息
+            this.bridgeInfoService.saveBridgeInfo(taskRegister.getId(), taskRegisterVO.getBridgeInfoVO());
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return toOpSuccess();
     }
 
     /**
