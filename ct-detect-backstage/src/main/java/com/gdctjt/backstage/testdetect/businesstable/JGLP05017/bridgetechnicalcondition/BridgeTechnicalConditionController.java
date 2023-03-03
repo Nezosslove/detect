@@ -69,6 +69,7 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 		fieldNameAndDictValueMap.put("scale", "scale");
 		fieldNameAndDictValueMap.put("importance", "importance");
 		fieldNameAndDictValueMap.put("featureUnit", "featureUnit");
+		fieldNameAndDictValueMap.put("detectBasis", "JCYJ");
 		// 第一次进入初始化
 		if (Util.blank.isBlank(recordReviewTableList))
 		{
@@ -168,7 +169,7 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true, paramType = "query")})
 	public RestResult edit(@NotBlank @RequestParam(value = "id") String id)
 	{
-		BridgeTechnicalCondition bridgeTechnicalCondition = bridgeTechnicalConditionService.getOne(id);
+		BridgeTechnicalCondition bridgeTechnicalCondition = bridgeTechnicalConditionService.findTopById(id);
 		// 获取修订信息
 		Map<String, Object> extMap = getEditShowReviseMap(id);
 		RecordUserVO recordUserVO = recordService.getByBusKey(id);
