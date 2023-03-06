@@ -34,6 +34,10 @@ import java.util.Date;
 @Where(clause = "del_flag='1' ")
 public class BridgeInfo extends BackEntity
 {
+    @ApiModelProperty(value="任务登记id")
+    @Column(name = "taskRegisterId", columnDefinition = ("varchar(64) COMMENT '任务登记id'"))
+    private String taskRegisterId;
+
     /****************A 桥梁所处行政区划代码********************/
     @ApiModelProperty(value="桥梁所处行政区划代码")
     @Column(name = "areaCode", columnDefinition = ("varchar(64) COMMENT '桥梁所处行政区划代码'"))
