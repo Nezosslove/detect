@@ -196,6 +196,16 @@ public class TaskRegisterController extends BackController<TaskRegister>
         return toOpSuccess();
     }
 
+    @PostMapping(value = "/importBridge")
+    @ApiOperation(value = "导入桥梁基本信息")
+    @ApiImplicitParams({@ApiImplicitParam(name = "taskRegisterId", value = "taskRegisterId", required = false)})
+    public RestResult importBridge(String taskRegisterId, MultipartFile multipartFile)
+    {
+        Map<String, Object> map = new HashMap<>();
+        this.bridgeInfoService.importBridgeExcel(taskRegisterId, multipartFile);
+        return toOpExt(map);
+    }
+
     /**
       * 设置项目list、用户list
       * @author: yekuncai

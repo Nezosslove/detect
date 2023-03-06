@@ -1,8 +1,10 @@
 package com.gdctjt.backstage.testdetect.bridge.bridgeinfo;
 
 import com.gdctjt.backstage.core.service.IBackService;
+import com.gdctjt.backstage.testdetect.taskregister.ImportResultVo;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -31,4 +33,13 @@ public interface IBridgeInfoService extends IBackService<BridgeInfo>
       */
     void saveBridgeInfo(String taskRegisterId, BridgeInfoVO bridgeInfoVO);
 
+    /**
+     * 导入桥梁基本信息
+     * @author: yekuncai
+     * @date: 2023/2/23 16:48
+     * @param taskRegisterId
+     * @param multipartFile
+     * @return:
+     */
+    BridgeInfoVO importBridgeExcel(String taskRegisterId, MultipartFile multipartFile);
 }
