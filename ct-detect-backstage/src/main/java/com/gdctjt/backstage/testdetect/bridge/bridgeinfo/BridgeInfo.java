@@ -164,13 +164,21 @@ public class BridgeInfo extends BackEntity
     @Column(name = "approachWidth", columnDefinition = ("decimal(6,2) COMMENT '引道总宽（m）'"))
     private BigDecimal approachWidth;
 
-    @ApiModelProperty(value="引道线形或曲线半径（m）")
-    @Column(name = "approachCurveRadius", columnDefinition = ("decimal(6,2) COMMENT '引道线形或曲线半径（m）'"))
-    private BigDecimal approachCurveRadius;
+    @ApiModelProperty(value="引道线形或曲线半径（m）1")
+    @Column(name = "approachCurveRadiusOne", columnDefinition = ("varchar(64) COMMENT '引道线形或曲线半径（m）1'"))
+    private String approachCurveRadiusOne;
 
-    @ApiModelProperty(value="设计洪水频率及其水位")
-    @Column(name = "designFloodFrequency", columnDefinition = ("varchar(64) COMMENT '设计洪水频率及其水位'"))
-    private String designFloodFrequency;
+    @ApiModelProperty(value="引道线形或曲线半径（m）2")
+    @Column(name = "approachCurveRadiusTwo", columnDefinition = ("varchar(64) COMMENT '引道线形或曲线半径（m）2'"))
+    private String approachCurveRadiusTwo;
+
+    @ApiModelProperty(value="设计洪水频率及其水位1")
+    @Column(name = "designFloodFrequencyOne", columnDefinition = ("varchar(64) COMMENT '设计洪水频率及其水位1'"))
+    private String designFloodFrequencyOne;
+
+    @ApiModelProperty(value="设计洪水频率及其水位2")
+    @Column(name = "designFloodFrequencyTwo", columnDefinition = ("varchar(64) COMMENT '设计洪水频率及其水位2'"))
+    private String designFloodFrequencyTwo;
 
     @ApiModelProperty(value="历史洪水位")
     @Column(name = "historicalFloodLevel", columnDefinition = ("varchar(64) COMMENT '历史洪水位'"))
@@ -286,6 +294,10 @@ public class BridgeInfo extends BackEntity
     @ApiModelProperty(value="施工文件（含施工缺陷处理）")
     @Column(name = "constructionDocument", columnDefinition = ("varchar(64) COMMENT '施工文件（含施工缺陷处理）'"))
     private String constructionDocument;
+
+    @ApiModelProperty(value="验收文件")
+    @Column(name = "acceptanceDocument", columnDefinition = ("varchar(64) COMMENT '验收文件'"))
+    private String acceptanceDocument;
 
     @ApiModelProperty(value="行政审批文件")
     @Column(name = "administrationApproveFile", columnDefinition = ("varchar(64) COMMENT '行政审批文件'"))
