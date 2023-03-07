@@ -341,13 +341,21 @@ public class BridgeInfo extends BackEntity
     @Column(name = "bridgeFrontSessionId", columnDefinition = ("varchar(64) COMMENT '桥梁正面照片'"))
     private String bridgeFrontSessionId;
 
-    @ApiModelProperty(value="桥梁工程师")
-    @Column(name = "bridgeEngineerUserId", columnDefinition = ("varchar(64) COMMENT '桥梁工程师'"))
+    @ApiModelProperty(value="桥梁工程师id")
+    @Column(name = "bridgeEngineerUserId", columnDefinition = ("varchar(64) COMMENT '桥梁工程师id'"))
     private String bridgeEngineerUserId;
 
-    @ApiModelProperty(value="填卡人")
-    @Column(name = "cardFillerUserId", columnDefinition = ("varchar(64) COMMENT '填卡人'"))
+    @ApiModelProperty(value="桥梁工程师名称")
+    @Column(name = "bridgeEngineerUserName", columnDefinition = ("varchar(64) COMMENT '桥梁工程师名称'"))
+    private String bridgeEngineerUserName;
+
+    @ApiModelProperty(value="填卡人id")
+    @Column(name = "cardFillerUserId", columnDefinition = ("varchar(64) COMMENT '填卡人id'"))
     private String cardFillerUserId;
+
+    @ApiModelProperty(value="填卡人名称")
+    @Column(name = "cardFillerUserName", columnDefinition = ("varchar(64) COMMENT '填卡人名称'"))
+    private String cardFillerUserName;
 
     @ApiModelProperty(value="填卡日期")
     @Column(name = "cardFillingDate", columnDefinition = ("varchar(64) COMMENT '填卡日期'"))

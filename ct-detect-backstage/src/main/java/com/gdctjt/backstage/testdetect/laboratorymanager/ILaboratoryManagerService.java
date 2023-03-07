@@ -32,4 +32,13 @@ public interface ILaboratoryManagerService extends IBackService<LaboratoryManage
      * @param deptIds 有权查看的实验室机构ids
      */
     List<DictionaryData> dictList(List<String> deptIds);
+
+    /**
+     * 是否存在实验室
+     * @author leiyunhong
+     * @date 2023-03-07 16:22:06
+     * @param id 实验室id
+     * @param deptId 部门id
+     */
+    boolean validateDeptId(String id, String deptId);
 }

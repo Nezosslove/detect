@@ -18,6 +18,13 @@ import java.util.List;
 @Repository
 public interface BridgeInfoRepository extends IBaseRepository<BridgeInfo, String>
 {
-
+    /**
+      * 根据taskRegisterId获取桥梁信息
+      * @author: yekuncai
+      * @date: 2023/3/7 14:59
+      * @param taskRegisterId
+      * @return:
+      */
+    BridgeInfo findByTaskRegisterId(String taskRegisterId);
 
 }

@@ -42,4 +42,15 @@ public interface LaboratoryManagerRepository extends IBaseRepository<LaboratoryM
      * @param delFlag 删除标识
      */
     List<LaboratoryManager> findByDeptIdInAndDelFlagOrderByCreateDateDesc(List<String> deptIds, String delFlag);
+
+    /**
+     * 查询机构实验室数量
+     * @author leiyunhong
+     * @date 2023-03-07 16:27:06
+     * @param deptId
+     * @param yes
+     */
+    Integer countByDeptIdAndDelFlag(String deptId, String yes);
+
+    Integer countByDeptIdAndIdNotAndDelFlag(String deptId, String id, String yes);
 }
