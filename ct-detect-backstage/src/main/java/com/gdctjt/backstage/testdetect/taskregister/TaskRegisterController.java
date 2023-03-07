@@ -202,7 +202,16 @@ public class TaskRegisterController extends BackController<TaskRegister>
     public RestResult importBridge(String taskRegisterId, MultipartFile multipartFile)
     {
         Map<String, Object> map = new HashMap<>();
-        this.bridgeInfoService.importBridgeExcel(taskRegisterId, multipartFile);
+        BridgeInfoVO bridgeInfoVO = this.bridgeInfoService.importBridgeExcel(taskRegisterId, multipartFile);
+        if(Util.blank.isNotBlank(bridgeInfoVO))
+        {
+            map.put("bridgeInfoVO", bridgeInfoVO);
+        }
+        // 如果导入的内容格式与导入模板不符，则不导入，提示：导入格式有误，请按【导出】的表格格式进行导入
+        else
+        {
+            map.put("failMsg", "导入格式有误，请按【导出】的表格格式进行导入");
+        }
         return toOpExt(map);
     }
 
