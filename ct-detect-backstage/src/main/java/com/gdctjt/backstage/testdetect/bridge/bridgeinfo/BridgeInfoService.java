@@ -1,5 +1,7 @@
 package com.gdctjt.backstage.testdetect.bridge.bridgeinfo;
 
+import cn.hutool.core.date.DateTime;
+import cn.hutool.core.date.DateUtil;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.gdctjt.backstage.core.constant.BridgeConstant;
@@ -621,7 +623,7 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
         bridgeInfo.setBridgeFlatCurveRadius(this.parseObjectToString(columnList.get(10)));
         // 第8行：建成时间、设计单位、施工单位
         columnList = nameAndeSubListMap.get("13.0");
-        bridgeInfo.setBuildDate(this.parseObjectToString(columnList.get(2)));
+        bridgeInfo.setBuildDate(this.parseObjectToDateStr(columnList.get(2)));
         bridgeInfo.setDesignUnit(this.parseObjectToString(columnList.get(6)));
         bridgeInfo.setConstructionUnit(this.parseObjectToString(columnList.get(10)));
         // 第9行：监理单位、业主单位、管养单位
@@ -746,7 +748,7 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
         columnList = nameAndeSubListMap.get("69.0");
         bridgeInfo.setOtherFile(this.parseObjectToString(columnList.get(2)));
         bridgeInfo.setFileForm(this.parseObjectToString(columnList.get(6)));
-        bridgeInfo.setFilingDate(this.parseObjectToString(columnList.get(10)));
+        bridgeInfo.setFilingDate(this.parseObjectToDateStr(columnList.get(10)));
         // 第74行：桥梁总体照片、桥梁正面照片
 //        columnList = nameAndeSubListMap.get("89.0");
 //        bridgeInfo.setBridgeOverallSessionId(this.parseObjectToString(columnList.get(2)));
@@ -755,7 +757,7 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
         columnList = nameAndeSubListMap.get("91.0");
         bridgeInfo.setBridgeEngineerUserName(this.parseObjectToString(columnList.get(2)));
         bridgeInfo.setCardFillerUserName(this.parseObjectToString(columnList.get(6)));
-        bridgeInfo.setCardFillingDate(this.parseObjectToString(columnList.get(10)));
+        bridgeInfo.setCardFillingDate(this.parseObjectToDateStr(columnList.get(10)));
 
         if(Util.blank.isNotBlank(taskRegisterId))
         {
@@ -1030,7 +1032,7 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
         {
             List<Object> subColumnList = (List<Object>) columnObj;
             BridgeMaintenanceRecord bridgeMaintenanceRecord = new BridgeMaintenanceRecord();
-            bridgeMaintenanceRecord.setEvaluateDate(this.parseObjectToString(subColumnList.get(1)));
+            bridgeMaintenanceRecord.setEvaluateDate(this.parseObjectToDateStr(subColumnList.get(1)));
             bridgeMaintenanceRecord.setTreatmentType(this.parseObjectToString(subColumnList.get(2)));
             bridgeMaintenanceRecord.setTreatmentReason(this.parseObjectToString(subColumnList.get(3)));
             bridgeMaintenanceRecord.setTreatmentScope(this.parseObjectToString(subColumnList.get(4)));
@@ -1067,11 +1069,11 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
         {
             List<Object> subColumnList = (List<Object>) columnObj;
             BridgeDetectHistory hridgeDetectHistory = new BridgeDetectHistory();
-            hridgeDetectHistory.setEvaluateDate(this.parseObjectToString(subColumnList.get(1)));
+            hridgeDetectHistory.setEvaluateDate(this.parseObjectToDateStr(subColumnList.get(1)));
             hridgeDetectHistory.setDetectType(this.parseObjectToString(subColumnList.get(3)));
             hridgeDetectHistory.setBridgeEvaluateResult(this.parseObjectToString(subColumnList.get(5)));
             hridgeDetectHistory.setTreatmentStrategy(this.parseObjectToString(subColumnList.get(8)));
-            hridgeDetectHistory.setNextDetectDate(this.parseObjectToString(subColumnList.get(10)));
+            hridgeDetectHistory.setNextDetectDate(this.parseObjectToDateStr(subColumnList.get(10)));
             if(Util.blank.isNotBlank(bridgeInfoId))
             {
                 hridgeDetectHistory.setBridgeInfoId(bridgeInfoId);
@@ -1080,35 +1082,6 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
             bridgeDetectHistoryList.add(hridgeDetectHistory);
         }
         bridgeInfoVO.setBridgeDetectHistoryList(bridgeDetectHistoryList);
-    }
-
-    /**
-     * string转date
-     * @author: yekuncai
-     * @date: 2023/2/20 15:55
-     * @param dateStr
-     * @return:
-     */
-    private Date parseDate(String dateStr)
-    {
-        try
-        {
-            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-            if(dateStr.contains("-"))
-            {
-                return sdf.parse(dateStr);
-            }
-            else if(dateStr.contains("."))
-            {
-                sdf = new SimpleDateFormat("yyyy.MM.dd");
-                return sdf.parse(dateStr);
-            }
-        }
-        catch (ParseException e)
-        {
-            e.printStackTrace();
-        }
-        return null;
     }
 
     /**
@@ -1129,6 +1102,63 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
         else
         {
             return str;
+        }
+    }
+
+    /**
+     * 将object转为string
+     * 如果是/、空字符串、null，则返回""
+     * @author: yekuncai
+     * @date: 2023/2/21 9:14
+     * @param object
+     * @return:
+     */
+    private String parseObjectToDateStr(Object object)
+    {
+        String dateStr = String.valueOf(object);
+        if(BaseUtils.blank.isNotBlank(dateStr))
+        {
+            String format = "";
+            try
+            {
+                Date date = null;
+                SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+                if(dateStr.contains("-"))
+                {
+                    date = sdf.parse(dateStr);
+                }
+                else if(dateStr.contains("."))
+                {
+                    sdf = new SimpleDateFormat("yyyy.MM.dd");
+                    date = sdf.parse(dateStr);
+                }
+                else if(dateStr.contains("/"))
+                {
+                    sdf = new SimpleDateFormat("yyyy/MM/dd");
+                    date = sdf.parse(dateStr);
+                }
+                else if(dateStr.contains("CST"))
+                {
+                    sdf = new SimpleDateFormat("EEE MMM dd HH:mm:ss zzz yyyy", Locale.US);
+                    date = sdf.parse(dateStr);
+                }
+
+                if(Util.blank.isNotBlank(date))
+                {
+                    sdf = new SimpleDateFormat("yyyy-MM-dd");
+                    format = sdf.format(date);
+                }
+
+            }
+            catch (ParseException e)
+            {
+                e.printStackTrace();
+            }
+            return format;
+        }
+        else
+        {
+            return "";
         }
     }
 }
