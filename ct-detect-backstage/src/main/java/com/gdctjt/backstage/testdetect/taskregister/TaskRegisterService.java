@@ -155,6 +155,14 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
     }
 
     @Override
+    public List<TaskRegister> findByYear(String year)
+    {
+        String yearStart = year+"";
+        String yearEnd = year+"";
+        return this.taskRegisterRepository.findByTaskDateStartAndDelFlag(yearStart,yearEnd,Constant.operate.YES);
+    }
+
+    @Override
     public ImportResultVo importTaskExcel(String projectId, String projectName, MultipartFile multipartFile)
     {
         //导入结果汇总

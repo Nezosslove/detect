@@ -107,4 +107,13 @@ public interface IProjectRegisterService extends IBackService<ProjectRegister>
 	 * @param id 项目id
 	 */
     String getNameById(String id);
+
+	/**
+	 * 查询今年开始的项目
+	 * @author: yekuncai
+	 * @date: 2023/2/17 10:50
+	 * @param year
+	 * @return:
+	 */
+	List<ProjectRegister> findByYear(String year);
 }

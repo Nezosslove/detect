@@ -93,6 +93,15 @@ public interface ITaskRegisterService extends IBackService<TaskRegister>
     List<TaskRegister> findByUserIdAndStatus(String userId, String status);
 
     /**
+     * 查询今年开始的任务
+     * @author: yekuncai
+     * @date: 2023/2/17 10:50
+     * @param year
+     * @return:
+     */
+    List<TaskRegister> findByYear(String year);
+
+    /**
       * 导入任务
       * @author: yekuncai
       * @date: 2023/2/23 16:48

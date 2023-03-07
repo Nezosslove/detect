@@ -47,4 +47,16 @@ public interface ProjectRegisterRepository extends IBaseRepository<ProjectRegist
 
 	@Query(value = "select projectName from ProjectRegister where id = ?1")
     String getNameById(String id);
+
+	/**
+	 * 根据项目id和任务名称查询任务列表
+	 * @author yeguanhong
+	 * @date 2022-08-30 12:02:10
+	 * @param yearStart 年开始
+	 * @param yearEnd 年结束
+	 * @param delFlag 删除标识
+	 * @return List<TaskRegister>
+	 */
+	@Query(value = "select * from bs_project_register where trust_date >= ?1 and trust_date <= ?2 and del_flag=?3 ", nativeQuery = true)
+	List<ProjectRegister> findByTaskDateStartAndDelFlag(String yearStart, String yearEnd, String delFlag);
 }

@@ -7,6 +7,7 @@ import com.gdctjt.backstage.sys.bs.dept.IDeptService;
 import com.gdctjt.backstage.sys.bs.deptauthority.IDeptAuthorityService;
 import com.gdctjt.backstage.testdetect.projectregisterdept.IProjectRegisterDeptService;
 import com.gdctjt.backstage.testdetect.projectregisterdept.ProjectRegisterDept;
+import com.gdctjt.backstage.testdetect.taskregister.TaskRegister;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
@@ -245,5 +246,13 @@ public class ProjectRegisterService extends BackService<ProjectRegister> impleme
 	@Override
 	public String getNameById(String id) {
 		return projectRegisterRepository.getNameById(id);
+	}
+
+	@Override
+	public List<ProjectRegister> findByYear(String year)
+	{
+		String yearStart = year+"-01-01 00:00:00";
+		String yearEnd = year+"-12-31 23:59:59";
+		return this.projectRegisterRepository.findByTaskDateStartAndDelFlag(yearStart,yearEnd,Constant.operate.YES);
 	}
 }

@@ -47,6 +47,18 @@ public interface TaskRegisterRepository extends IBaseRepository<TaskRegister, St
     List<TaskRegister> findByProjectIdAndTaskRegisterNameLike(String projectId, String taskRegisterName,String delFlag);
 
     /**
+     * 根据项目id和任务名称查询任务列表
+     * @author yeguanhong
+     * @date 2022-08-30 12:02:10
+     * @param yearStart 年开始
+     * @param yearEnd 年结束
+     * @param delFlag 删除标识
+     * @return List<TaskRegister>
+     */
+    @Query(value = "select * from bs_task_register where task_date_start >= ?1 and task_date_start <= ?2 and del_flag=?3 ", nativeQuery = true)
+    List<TaskRegister> findByTaskDateStartAndDelFlag(String yearStart,String yearEnd, String delFlag);
+
+    /**
      * 根据检测人id和任务状态查询任务列表
      * @author leiyunhong
      * @date 2023-02-15 14:01:31
