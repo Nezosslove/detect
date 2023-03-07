@@ -306,7 +306,7 @@ public class RecordReviewViewController extends SimpleController
 		String templateFileName = "";
 		String exprotFileName = recordReviewView.getProjectName() + "-" + recordReviewView.getTaskRegisterName() + "-" + recordReviewView.getTableName() + "-" + recordReviewView.getRecordCode();
 		RecordReviewTable recordReviewTable = recordReviewTableRepository.findByObjId(objId);
-		Map<String,String> imgSessionIdNameMap = new HashMap<>();
+		List<String> sessionIdList = new ArrayList<>();
 		if(BusinessTableEnum.BRIDGETECHNICALCONDITION.getEntityName().equals(recordReviewTable.getType()))
 		{
 			// JGLP05017桥梁技术状况试验检测记录表
@@ -347,13 +347,13 @@ public class RecordReviewViewController extends SimpleController
 				dealObjectStringField(bridgeTechnicalConditionRowExcelVO);
 				bridgeTechnicalConditionRowExcelVOList.add(bridgeTechnicalConditionRowExcelVO);
 
-				if(Util.blank.isNotBlank(bridgeTechnicalConditionRow.getPictureNo()) && Util.blank.isNotBlank(bridgeTechnicalConditionRow.getPictureSessionId()))
+				if(Util.blank.isNotBlank(bridgeTechnicalConditionRow.getPictureSessionId()))
 				{
-					imgSessionIdNameMap.put(bridgeTechnicalConditionRow.getPictureSessionId(),bridgeTechnicalConditionRow.getPictureNo());
+					sessionIdList.add(bridgeTechnicalConditionRow.getPictureSessionId());
 				}
-				if(Util.blank.isNotBlank(bridgeTechnicalConditionRow.getPhotoNo()) && Util.blank.isNotBlank(bridgeTechnicalConditionRow.getPhotoSessionId()))
+				if(Util.blank.isNotBlank(bridgeTechnicalConditionRow.getPhotoSessionId()))
 				{
-					imgSessionIdNameMap.put(bridgeTechnicalConditionRow.getPhotoSessionId(),bridgeTechnicalConditionRow.getPhotoNo());
+					sessionIdList.add(bridgeTechnicalConditionRow.getPhotoSessionId());
 				}
 			}
 			map.put("bridgeTechnicalConditionRowExcelVOList",bridgeTechnicalConditionRowExcelVOList);
@@ -398,13 +398,13 @@ public class RecordReviewViewController extends SimpleController
 				dealObjectStringField(tunnelTechnicalStatusRowExcelVO);
 				tunnelTechnicalStatusRowExcelVoList.add(tunnelTechnicalStatusRowExcelVO);
 
-				if(Util.blank.isNotBlank(tunnelTechnicalStatusRow.getImgCode()) && Util.blank.isNotBlank(tunnelTechnicalStatusRow.getImgSessionId()))
+				if(Util.blank.isNotBlank(tunnelTechnicalStatusRow.getImgSessionId()))
 				{
-					imgSessionIdNameMap.put(tunnelTechnicalStatusRow.getImgSessionId(),tunnelTechnicalStatusRow.getImgCode());
+					sessionIdList.add(tunnelTechnicalStatusRow.getImgSessionId());
 				}
-				if(Util.blank.isNotBlank(tunnelTechnicalStatusRow.getPhotoCode()) && Util.blank.isNotBlank(tunnelTechnicalStatusRow.getPhotoSessionId()))
+				if(Util.blank.isNotBlank(tunnelTechnicalStatusRow.getPhotoSessionId()))
 				{
-					imgSessionIdNameMap.put(tunnelTechnicalStatusRow.getPhotoSessionId(),tunnelTechnicalStatusRow.getPhotoCode());
+					sessionIdList.add(tunnelTechnicalStatusRow.getPhotoSessionId());
 				}
 			}
 			map.put("tunnelTechnicalStatusRowExcelVoList",tunnelTechnicalStatusRowExcelVoList);
@@ -450,13 +450,13 @@ public class RecordReviewViewController extends SimpleController
 				dealObjectStringField(culvertTechnicalStatusRowExcelVO);
 				culvertTechnicalStatusRowExcelVOList.add(culvertTechnicalStatusRowExcelVO);
 
-				if(Util.blank.isNotBlank(culvertTechnicalStatusRow.getImgCode()) && Util.blank.isNotBlank(culvertTechnicalStatusRow.getImgSessionId()))
+				if(Util.blank.isNotBlank(culvertTechnicalStatusRow.getImgSessionId()))
 				{
-					imgSessionIdNameMap.put(culvertTechnicalStatusRow.getImgSessionId(),culvertTechnicalStatusRow.getImgCode());
+					sessionIdList.add(culvertTechnicalStatusRow.getImgSessionId());
 				}
-				if(Util.blank.isNotBlank(culvertTechnicalStatusRow.getPhotoCode()) && Util.blank.isNotBlank(culvertTechnicalStatusRow.getPhotoSessionId()))
+				if(Util.blank.isNotBlank(culvertTechnicalStatusRow.getPhotoSessionId()))
 				{
-					imgSessionIdNameMap.put(culvertTechnicalStatusRow.getPhotoSessionId(),culvertTechnicalStatusRow.getPhotoCode());
+					sessionIdList.add(culvertTechnicalStatusRow.getPhotoSessionId());
 				}
 			}
 			map.put("culvertTechnicalStatusRowExcelVOList",culvertTechnicalStatusRowExcelVOList);
@@ -483,7 +483,7 @@ public class RecordReviewViewController extends SimpleController
 		ExcelUtils.getExcelFileByTemplate(map, path,excelFilePath);
 
 		// 导出图片
-		List<String> imgPathList = downloadImg(imgSessionIdNameMap,parentPath);
+		List<String> imgPathList = downloadImg(sessionIdList,parentPath);
 
 		// 生成压缩包
 		String zipFileFullPath = parentPath + exprotFileName + ".zip";
@@ -562,24 +562,24 @@ public class RecordReviewViewController extends SimpleController
 		}
 	}
 
-	private List<String> downloadImg(Map<String,String> map,String parentPath) throws Exception {
+	private List<String> downloadImg(List<String> sessionIdList,String parentPath) throws Exception {
 
 		List<String> imgFilePathList = new ArrayList<>();
-		if(map.isEmpty())
+		if(sessionIdList.isEmpty())
 		{
 			return imgFilePathList;
 		}
 		StringBuilder sessionIds = new StringBuilder();
-		for(Map.Entry<String,String> entry : map.entrySet())
+		for(String sessionId : sessionIdList)
 		{
 			if(sessionIds.length() > 0)
 			{
 				sessionIds.append(",");
-				sessionIds.append(entry.getKey());
+				sessionIds.append(sessionId);
 			}
 			else
 			{
-				sessionIds.append(entry.getKey());
+				sessionIds.append(sessionId);
 			}
 		}
 
@@ -600,7 +600,7 @@ public class RecordReviewViewController extends SimpleController
 				int index;
 				byte[] bytes = new byte[1024];
 
-				String targetFilePath = parentPath + File.separator + map.get(attachmentVO.getSessionId()) + "." + attachmentVO.getFileType();
+				String targetFilePath = parentPath + File.separator + attachmentVO.getOriginalFileName();
 				downloadFile = new FileOutputStream(targetFilePath);
 
 				while ((index = inputStream.read(bytes)) != -1)
