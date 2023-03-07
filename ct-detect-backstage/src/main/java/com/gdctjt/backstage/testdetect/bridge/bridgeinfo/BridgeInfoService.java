@@ -1,5 +1,7 @@
 package com.gdctjt.backstage.testdetect.bridge.bridgeinfo;
 
+import cn.hutool.core.date.DateTime;
+import cn.hutool.core.date.DateUtil;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.gdctjt.backstage.core.constant.BridgeConstant;
@@ -33,6 +35,7 @@ import com.gdctjt.backstage.testdetect.taskregister.ImportResultVo;
 import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -232,6 +235,64 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
     }
 
     @Override
+    public BridgeInfoVO findByTaskRegisterId(String taskRegisterId)
+    {
+        BridgeInfoVO bridgeInfoVO = new BridgeInfoVO();
+        BridgeInfo bridgeInfo = this.bridgeInfoRepository.findByTaskRegisterId(taskRegisterId);
+        if(Util.blank.isBlank(bridgeInfo))
+        {
+            return bridgeInfoVO;
+        }
+        bridgeInfoVO.setBridgeInfo(bridgeInfo);
+        String bridgeInfoId = bridgeInfo.getId();
+
+        // 2、保存桥梁结构信息-主梁
+        List<BridgeStructureKingpost> bridgeStructureKingpostList = this.bridgeStructureKingpostService.findByBridgeInfoId(bridgeInfoId);
+        bridgeInfoVO.setBridgeStructureKingpostList(bridgeStructureKingpostList);
+
+        // 3、保存桥梁结构信息-桥面铺装
+        List<BridgeStructureDeckPaving> bridgeStructureDeckPavingList = this.bridgeStructureDeckPavingService.findByBridgeInfoId(bridgeInfoId);
+        bridgeInfoVO.setBridgeStructureDeckPavingList(bridgeStructureDeckPavingList);
+
+        // 4、保存桥梁结构信息-伸缩缝
+        List<BridgeStructureExpansionJoint> bridgeStructureExpansionJointList = this.bridgeStructureExpansionJointService.findByBridgeInfoId(bridgeInfoId);
+        bridgeInfoVO.setBridgeStructureExpansionJointList(bridgeStructureExpansionJointList);
+
+        // 5、保存桥梁结构信息-桥台
+        List<BridgeStructureAbutment> bridgeStructureAbutmentList = this.bridgeStructureAbutmentService.findByBridgeInfoId(bridgeInfoId);
+        bridgeInfoVO.setBridgeStructureAbutmentList(bridgeStructureAbutmentList);
+
+        // 6、保存桥梁结构信息-桥墩
+        List<BridgeStructurePier> bridgeStructurePierList = this.bridgeStructurePierService.findByBridgeInfoId(bridgeInfoId);
+        bridgeInfoVO.setBridgeStructurePierList(bridgeStructurePierList);
+
+        // 7、保存桥梁结构信息-基础
+        List<BridgeStructureBasics> bridgeStructureBasicsList = this.bridgeStructureBasicsService.findByBridgeInfoId(bridgeInfoId);
+        bridgeInfoVO.setBridgeStructureBasicsList(bridgeStructureBasicsList);
+
+        // 8、保存桥梁结构信息-锚碇（悬索桥）
+        List<BridgeStructureAnchorage> bridgeStructureAnchorageList = this.bridgeStructureAnchorageService.findByBridgeInfoId(bridgeInfoId);
+        bridgeInfoVO.setBridgeStructureAnchorageList(bridgeStructureAnchorageList);
+
+        // 9、保存桥梁结构信息-支座
+        List<BridgeStructureSupport> bridgeStructureSupportList = this.bridgeStructureSupportService.findByBridgeInfoId(bridgeInfoId);
+        bridgeInfoVO.setBridgeStructureSupportList(bridgeStructureSupportList);
+
+        // 10、保存桥梁结构信息-桥梁防撞设施
+        List<BridgeStructureCollisionFacility> bridgeStructureCollisionFacilityList = this.bridgeStructureCollisionFacilityService.findByBridgeInfoId(bridgeInfoId);
+        bridgeInfoVO.setBridgeStructureCollisionFacilityList(bridgeStructureCollisionFacilityList);
+
+        // 11、保存桥梁养护处治记录
+        List<BridgeMaintenanceRecord> bridgeMaintenanceRecordList = this.bridgeMaintenanceRecordService.findByBridgeInfoId(bridgeInfoId);
+        bridgeInfoVO.setBridgeMaintenanceRecordList(bridgeMaintenanceRecordList);
+
+        // 12、保存桥梁检测评定历史
+        List<BridgeDetectHistory> bridgeDetectHistoryList = this.bridgeDetectHistoryService.findByBridgeInfoId(bridgeInfoId);
+        bridgeInfoVO.setBridgeDetectHistoryList(bridgeDetectHistoryList);
+        return bridgeInfoVO;
+    }
+
+    @Override
     public BridgeInfoVO importBridgeExcel(String taskRegisterId, MultipartFile multipartFile)
     {
         BridgeInfoVO bridgeInfoVO = new BridgeInfoVO();
@@ -290,6 +351,12 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
         {
             return null;
         }
+    }
+
+    @Override
+    public HSSFWorkbook exportBridge(String bridgeInfoId)
+    {
+        return null;
     }
 
     /**
@@ -556,7 +623,7 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
         bridgeInfo.setBridgeFlatCurveRadius(this.parseObjectToString(columnList.get(10)));
         // 第8行：建成时间、设计单位、施工单位
         columnList = nameAndeSubListMap.get("13.0");
-        bridgeInfo.setBuildDate(this.parseObjectToString(columnList.get(2)));
+        bridgeInfo.setBuildDate(this.parseObjectToDateStr(columnList.get(2)));
         bridgeInfo.setDesignUnit(this.parseObjectToString(columnList.get(6)));
         bridgeInfo.setConstructionUnit(this.parseObjectToString(columnList.get(10)));
         // 第9行：监理单位、业主单位、管养单位
@@ -626,7 +693,7 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
         bridgeInfo.setLightingAndSign(this.parseObjectToString(columnList.get(6)));
         // 第37行：锥坡、护坡-左（小桩号侧）
         columnList = nameAndeSubListMap.get("52.0");
-        bridgeInfo.setConicalSlopeLeftSmallPile(this.parseObjectToString(columnList.get(3)));
+        bridgeInfo.setConicalSlopeLeftSmallPile(this.parseObjectToString(columnList.get(6)));
         // 第38行：锥坡、护坡-右（小桩号侧）
         columnList = nameAndeSubListMap.get("52.1");
         bridgeInfo.setConicalSlopeRightSmallPile(this.parseObjectToString(columnList.get(6)));
@@ -656,8 +723,8 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
         // 第55行：航标及排水系统-排水系统-位置、形式
         // 第56行：位置、形式的值
         columnList = nameAndeSubListMap.get("58.2");
-        bridgeInfo.setDrainageSystemPosition(this.parseObjectToString(columnList.get(3)));
-        bridgeInfo.setDrainageSystemForm(this.parseObjectToString(columnList.get(3)));
+        bridgeInfo.setDrainageSystemPosition(this.parseObjectToString(columnList.get(6)));
+        bridgeInfo.setDrainageSystemForm(this.parseObjectToString(columnList.get(10)));
         // 第57行：调治构造物
         columnList = nameAndeSubListMap.get("59.0");
         bridgeInfo.setRegulatingStructure(this.parseObjectToString(columnList.get(4)));
@@ -681,16 +748,16 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
         columnList = nameAndeSubListMap.get("69.0");
         bridgeInfo.setOtherFile(this.parseObjectToString(columnList.get(2)));
         bridgeInfo.setFileForm(this.parseObjectToString(columnList.get(6)));
-        bridgeInfo.setFilingDate(this.parseObjectToString(columnList.get(10)));
+        bridgeInfo.setFilingDate(this.parseObjectToDateStr(columnList.get(10)));
         // 第74行：桥梁总体照片、桥梁正面照片
 //        columnList = nameAndeSubListMap.get("89.0");
 //        bridgeInfo.setBridgeOverallSessionId(this.parseObjectToString(columnList.get(2)));
 //        bridgeInfo.setBridgeFrontSessionId(this.parseObjectToString(columnList.get(8)));
         // 第75行：桥梁工程师、填卡人、填卡日期
         columnList = nameAndeSubListMap.get("91.0");
-        bridgeInfo.setBridgeEngineerUserId(this.parseObjectToString(columnList.get(2)));
-        bridgeInfo.setCardFillerUserId(this.parseObjectToString(columnList.get(6)));
-        bridgeInfo.setCardFillingDate(this.parseObjectToString(columnList.get(10)));
+        bridgeInfo.setBridgeEngineerUserName(this.parseObjectToString(columnList.get(2)));
+        bridgeInfo.setCardFillerUserName(this.parseObjectToString(columnList.get(6)));
+        bridgeInfo.setCardFillingDate(this.parseObjectToDateStr(columnList.get(10)));
 
         if(Util.blank.isNotBlank(taskRegisterId))
         {
@@ -965,7 +1032,7 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
         {
             List<Object> subColumnList = (List<Object>) columnObj;
             BridgeMaintenanceRecord bridgeMaintenanceRecord = new BridgeMaintenanceRecord();
-            bridgeMaintenanceRecord.setEvaluateDate(this.parseObjectToString(subColumnList.get(1)));
+            bridgeMaintenanceRecord.setEvaluateDate(this.parseObjectToDateStr(subColumnList.get(1)));
             bridgeMaintenanceRecord.setTreatmentType(this.parseObjectToString(subColumnList.get(2)));
             bridgeMaintenanceRecord.setTreatmentReason(this.parseObjectToString(subColumnList.get(3)));
             bridgeMaintenanceRecord.setTreatmentScope(this.parseObjectToString(subColumnList.get(4)));
@@ -1002,11 +1069,11 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
         {
             List<Object> subColumnList = (List<Object>) columnObj;
             BridgeDetectHistory hridgeDetectHistory = new BridgeDetectHistory();
-            hridgeDetectHistory.setEvaluateDate(this.parseObjectToString(subColumnList.get(1)));
+            hridgeDetectHistory.setEvaluateDate(this.parseObjectToDateStr(subColumnList.get(1)));
             hridgeDetectHistory.setDetectType(this.parseObjectToString(subColumnList.get(3)));
             hridgeDetectHistory.setBridgeEvaluateResult(this.parseObjectToString(subColumnList.get(5)));
             hridgeDetectHistory.setTreatmentStrategy(this.parseObjectToString(subColumnList.get(8)));
-            hridgeDetectHistory.setNextDetectDate(this.parseObjectToString(subColumnList.get(10)));
+            hridgeDetectHistory.setNextDetectDate(this.parseObjectToDateStr(subColumnList.get(10)));
             if(Util.blank.isNotBlank(bridgeInfoId))
             {
                 hridgeDetectHistory.setBridgeInfoId(bridgeInfoId);
@@ -1015,35 +1082,6 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
             bridgeDetectHistoryList.add(hridgeDetectHistory);
         }
         bridgeInfoVO.setBridgeDetectHistoryList(bridgeDetectHistoryList);
-    }
-
-    /**
-     * string转date
-     * @author: yekuncai
-     * @date: 2023/2/20 15:55
-     * @param dateStr
-     * @return:
-     */
-    private Date parseDate(String dateStr)
-    {
-        try
-        {
-            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-            if(dateStr.contains("-"))
-            {
-                return sdf.parse(dateStr);
-            }
-            else if(dateStr.contains("."))
-            {
-                sdf = new SimpleDateFormat("yyyy.MM.dd");
-                return sdf.parse(dateStr);
-            }
-        }
-        catch (ParseException e)
-        {
-            e.printStackTrace();
-        }
-        return null;
     }
 
     /**
@@ -1064,6 +1102,63 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
         else
         {
             return str;
+        }
+    }
+
+    /**
+     * 将object转为string
+     * 如果是/、空字符串、null，则返回""
+     * @author: yekuncai
+     * @date: 2023/2/21 9:14
+     * @param object
+     * @return:
+     */
+    private String parseObjectToDateStr(Object object)
+    {
+        String dateStr = String.valueOf(object);
+        if(BaseUtils.blank.isNotBlank(dateStr))
+        {
+            String format = "";
+            try
+            {
+                Date date = null;
+                SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+                if(dateStr.contains("-"))
+                {
+                    date = sdf.parse(dateStr);
+                }
+                else if(dateStr.contains("."))
+                {
+                    sdf = new SimpleDateFormat("yyyy.MM.dd");
+                    date = sdf.parse(dateStr);
+                }
+                else if(dateStr.contains("/"))
+                {
+                    sdf = new SimpleDateFormat("yyyy/MM/dd");
+                    date = sdf.parse(dateStr);
+                }
+                else if(dateStr.contains("CST"))
+                {
+                    sdf = new SimpleDateFormat("EEE MMM dd HH:mm:ss zzz yyyy", Locale.US);
+                    date = sdf.parse(dateStr);
+                }
+
+                if(Util.blank.isNotBlank(date))
+                {
+                    sdf = new SimpleDateFormat("yyyy-MM-dd");
+                    format = sdf.format(date);
+                }
+
+            }
+            catch (ParseException e)
+            {
+                e.printStackTrace();
+            }
+            return format;
+        }
+        else
+        {
+            return "";
         }
     }
 }
