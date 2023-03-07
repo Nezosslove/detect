@@ -1,5 +1,6 @@
 package com.gdctjt.backstage.testdetect.laboratorymanager;
 
+import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.service.BackService;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.DictionaryData;
@@ -45,5 +46,20 @@ public class LaboratoryManagerService extends BackService<LaboratoryManager> imp
             }
         }
         return dictionaryDataList;
+    }
+
+    @Override
+    public boolean validateDeptId(String id, String deptId)
+    {
+        Integer count = 0;
+        if(StrUtil.isBlank(id))
+        { // 新增
+            count= laboratoryManagerRepository.countByDeptIdAndDelFlag(deptId,Constant.operate.YES);
+        }
+        else
+        { // 更新
+            count= laboratoryManagerRepository.countByDeptIdAndIdNotAndDelFlag(deptId,id,Constant.operate.YES);
+        }
+        return count == 0;
     }
 }
