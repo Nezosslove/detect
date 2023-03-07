@@ -1,6 +1,10 @@
 package com.gdctjt.backstage.testdetect.taskregister;
 
+import cn.afterturn.easypoi.excel.ExcelExportUtil;
+import cn.afterturn.easypoi.excel.entity.ExportParams;
+import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.StrUtil;
+import com.gdctjt.backstage.core.config.ExcelExportStylerColor;
 import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.user.IUserService;
@@ -8,6 +12,7 @@ import com.gdctjt.backstage.sys.bs.user.User;
 import com.gdctjt.backstage.testdetect.bridge.bridgeinfo.BridgeInfo;
 import com.gdctjt.backstage.testdetect.bridge.bridgeinfo.BridgeInfoVO;
 import com.gdctjt.backstage.testdetect.bridge.bridgeinfo.IBridgeInfoService;
+import com.gdctjt.backstage.testdetect.instrument.InstrumentExcelForm;
 import com.gdctjt.backstage.testdetect.projectregister.IProjectRegisterService;
 import com.gdctjt.backstage.testdetect.projectregister.ProjectRegister;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
@@ -22,12 +27,19 @@ import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import lombok.AllArgsConstructor;
+import org.apache.poi.ss.usermodel.Workbook;
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.constraints.NotBlank;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.net.URLEncoder;
 import java.text.Collator;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -112,6 +124,8 @@ public class TaskRegisterController extends BackController<TaskRegister>
 //        TaskRegister taskRegister = taskRegisterService.getOne(id);
         TaskRegister taskRegister = taskRegisterService.findById(id);
         Map<String, Object> map = this.setParams();
+        BridgeInfoVO bridgeInfoVO = this.bridgeInfoService.findByTaskRegisterId(taskRegister.getId());
+        map.put("bridgeInfoVO", bridgeInfoVO);
         return toAddEditExt(taskRegister, map);
     }
 
@@ -198,7 +212,7 @@ public class TaskRegisterController extends BackController<TaskRegister>
 
     @PostMapping(value = "/importBridge")
     @ApiOperation(value = "导入桥梁基本信息")
-    @ApiImplicitParams({@ApiImplicitParam(name = "taskRegisterId", value = "taskRegisterId", required = false)})
+    @ApiImplicitParams({@ApiImplicitParam(name = "taskRegisterId", value = "任务登记id", required = false)})
     public RestResult importBridge(String taskRegisterId, MultipartFile multipartFile)
     {
         Map<String, Object> map = new HashMap<>();
@@ -213,6 +227,33 @@ public class TaskRegisterController extends BackController<TaskRegister>
             map.put("failMsg", "导入格式有误，请按【导出】的表格格式进行导入");
         }
         return toOpExt(map);
+    }
+
+    @PostMapping("/exportBridge")
+    @ApiOperation(value = "导出桥梁基本信息")
+    @ApiImplicitParams({@ApiImplicitParam(name = "bridgeInfoId", value = "桥梁基本信息id", required = true)})
+    public ResponseEntity<byte[]> export(String bridgeInfoId) throws IOException
+    {
+        // 导出仪器设备数据
+        Workbook workbook;
+        String title = "仪器设备管理";
+        ExportParams exportParams = new ExportParams(null, null, title);
+        exportParams.setStyle(ExcelExportStylerColor.class);
+//        List<InstrumentExcelForm> list = instrumentService.exposeExcelForm(getDeptIds(), name, code, deptName, sort, direction);
+        List<InstrumentExcelForm> list = new ArrayList<>();
+        workbook = ExcelExportUtil.exportExcel(exportParams, InstrumentExcelForm.class, list);
+        ByteArrayOutputStream os = new ByteArrayOutputStream();
+        workbook.write(os);
+        byte[] b = os.toByteArray();
+        String fileName = URLEncoder.encode(title + DateUtil.format(DateUtil.date(), "yyyyMMdd-HHmmss") + ".xls", "UTF-8");
+        HttpHeaders headers = new HttpHeaders();
+        // 任务模版
+        headers.add("filename", fileName);
+        List<String> exposeHeaders = new ArrayList<>();
+        exposeHeaders.add("filename");
+        headers.setAccessControlExposeHeaders(exposeHeaders);
+        HttpStatus httpStatus = HttpStatus.OK;
+        return new ResponseEntity<>(b, headers, httpStatus);
     }
 
     /**
