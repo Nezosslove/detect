@@ -38,10 +38,8 @@ public class BridgeDetectHistory extends DetectEntity
     private String bridgeInfoId;
 
     @ApiModelProperty(value="评定时间")
-    @JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
-    @JSONField(format="yyyy-MM-dd")
-    @Column(name = "evaluateDate", columnDefinition = ("datetime COMMENT '评定时间'"))
-    public Date evaluateDate;
+    @Column(name = "evaluateDate", columnDefinition = ("varchar(64) COMMENT '评定时间'"))
+    public String evaluateDate;
 
     @ApiModelProperty(value="检测类别")
     @Column(name = "detectType", columnDefinition = ("varchar(64) COMMENT '检测类别'"))
@@ -56,10 +54,8 @@ public class BridgeDetectHistory extends DetectEntity
     private String treatmentStrategy;
 
     @ApiModelProperty(value="下次检测时间")
-    @JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
-    @JSONField(format="yyyy-MM-dd")
-    @Column(name = "nextDetectDate", columnDefinition = ("datetime COMMENT '下次检测时间'"))
-    public Date nextDetectDate;
+    @Column(name = "nextDetectDate", columnDefinition = ("varchar(64) COMMENT '下次检测时间'"))
+    public String nextDetectDate;
 
     @Override
     public Object toVO() {

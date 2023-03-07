@@ -39,10 +39,8 @@ public class BridgeMaintenanceRecord extends DetectEntity
     private String bridgeInfoId;
 
     @ApiModelProperty(value="评定时间")
-    @JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
-    @JSONField(format="yyyy-MM-dd")
-    @Column(name = "evaluateDate", columnDefinition = ("datetime COMMENT '评定时间'"))
-    public Date evaluateDate;
+    @Column(name = "evaluateDate", columnDefinition = ("varchar(64) COMMENT '评定时间'"))
+    public String evaluateDate;
 
     @ApiModelProperty(value="处治类别（维修、加固、改造）")
     @Column(name = "treatmentType", columnDefinition = ("varchar(64) COMMENT '处治类别（维修、加固、改造）'"))
@@ -57,8 +55,8 @@ public class BridgeMaintenanceRecord extends DetectEntity
     private String treatmentScope;
 
     @ApiModelProperty(value="工程费用（万元）")
-    @Column(name = "projectCost", columnDefinition = ("decimal(6,2) COMMENT '工程费用（万元）'"))
-    private BigDecimal projectCost;
+    @Column(name = "projectCost", columnDefinition = ("varchar(64) COMMENT '工程费用（万元）'"))
+    private String projectCost;
 
     @ApiModelProperty(value="经费来源")
     @Column(name = "fundSource", columnDefinition = ("varchar(64) COMMENT '经费来源'"))

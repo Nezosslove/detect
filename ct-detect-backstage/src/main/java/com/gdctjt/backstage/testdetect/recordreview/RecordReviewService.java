@@ -29,8 +29,6 @@ import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatu
 import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.TunnelTechnicalStatus;
 import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.tunneltechnicalstatusrow.ITunnelTechnicalStatusRowService;
 import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.tunneltechnicalstatusrow.TunnelTechnicalStatusRow;
-import com.gdctjt.backstage.testdetect.instrument.ImportResult;
-import com.gdctjt.backstage.testdetect.instrument.ImportResultVo;
 import com.gdctjt.backstage.testdetect.instrument.Instrument;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.ZtreeEntity;
@@ -572,16 +570,21 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		{
 			e.printStackTrace();
 		}
-		// 符合最少8行，且从第8行开始有18列的表格才能导入，否则提示"该表不支持导入"
+		String objId = "";
+		String type = "";
+		// 根据BusinessTableEnum类中template值(记录配置表中的表模板字段)
+		RecordReview recordReview = this.getOne(recordReviewId);
+		RecordChartConfig recordChartConfig = this.recordChartConfigService.getOne(recordReview.getRecordChartConfigId());
+		String entityName = BusinessTableEnum.getEntityName(recordChartConfig.getTemplate());
+		Integer rowTotal = BusinessTableEnum.getRowTotal(entityName);
+		if(!"BridgeTechnicalCondition".equals(entityName) && !"TunnelTechnicalStatus".equals(entityName) && !"CulvertTechnicalStatus".equals(entityName))
+		{
+			importResultVo.setFailMsg(ImportResultVo.FAIL_MSG_NOT_SUPPORT);
+			return importResultVo;
+		}
+		// 符合最少8行，且从第8行开始有18列的表格才能导入，否则提示"导入格式有误，请按【记录表查询】模块【导出数据】的表格格式进行导入"
 		if(BaseUtils.blank.isNotBlank(lineList) && lineList.size() >= 8 && lineList.get(7).size() == 18)
 		{
-			String objId = "";
-			String type = "";
-			// 根据BusinessTableEnum类中template值(记录配置表中的表模板字段)
-			RecordReview recordReview = this.getOne(recordReviewId);
-			RecordChartConfig recordChartConfig = this.recordChartConfigService.getOne(recordReview.getRecordChartConfigId());
-			String entityName = BusinessTableEnum.getEntityName(recordChartConfig.getTemplate());
-			Integer rowTotal = BusinessTableEnum.getRowTotal(entityName);
 			// 分三类：
 			switch(entityName)
 			{
@@ -607,7 +610,7 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 					type = CulvertTechnicalStatus.class.getSimpleName();
 					break;
 				default:
-					return null;
+					return importResultVo;
 			}
 			if(BaseUtils.blank.isNotBlank(objId) && BaseUtils.blank.isNotBlank(type))
 			{
@@ -620,12 +623,12 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			}
 			//导入失败行号和原因
 			importResultVo.setImportResultList(resultList);
-			return importResultVo;
 		}
 		else
 		{
-			return null;
+			importResultVo.setFailMsg(ImportResultVo.FAIL_MSG_FORMAT_ERROR);
 		}
+		return importResultVo;
 	}
 
 	@Override
