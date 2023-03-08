@@ -1,6 +1,5 @@
 package com.gdctjt.backstage.testdetect.recordreview;
 
-import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.constant.BusinessTableEnum;
 import com.gdctjt.backstage.core.constant.DetectConstant;
@@ -12,22 +11,15 @@ import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.tablecode.ITabl
 import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.tablecode.TableCode;
 import com.gdctjt.backstage.sys.bs.user.IUserService;
 import com.gdctjt.backstage.sys.bs.user.UserSimpleVo;
-import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUser;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTableRepository;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
-import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
-import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUserVO;
-import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.ITunnelTechnicalStatusService;
-import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.TunnelTechnicalStatus;
-import com.gdctjt.backstage.testdetect.instrument.ImportResultVo;
-import com.gdctjt.backstage.testdetect.projectregister.IProjectRegisterService;
 import com.gdctjt.backstage.testdetect.taskregister.ITaskRegisterService;
 import com.gdctjt.backstage.testdetect.taskregister.TaskRegister;
 import com.gdctjt.core.annotation.Ignore;
@@ -372,9 +364,9 @@ public class RecordReviewController extends BackController<RecordReview>
 	public RestResult importFile(@NotBlank @RequestParam(value = "recordReviewId")String recordReviewId, MultipartFile multipartFile)
 	{
 		ImportResultVo importResultVo = this.recordReviewService.importExcel(recordReviewId, multipartFile);
-		if(Util.blank.isBlank(importResultVo))
+		if(Util.blank.isNotBlank(importResultVo) && Util.blank.isNotBlank(importResultVo.getFailMsg()))
 		{
-			return toOpFailure("该表不支持导入");
+			return toOpFailure(importResultVo.getFailMsg());
 		}
 		return toOpSuccess();
 	}

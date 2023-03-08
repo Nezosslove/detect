@@ -96,6 +96,10 @@ public class LaboratoryManagerController extends BackController<LaboratoryManage
     @ApiOperation(value = "保存")
     public RestResult save(@Validated @RequestBody LaboratoryManager laboratoryManager)
     {
+        if (!this.laboratoryManagerService.validateDeptId(laboratoryManager.getId(), laboratoryManager.getDeptId()))
+        {
+            return toOp(false, "在实验室信息管理列表已存在该实验室");
+        }
         this.laboratoryManagerService.saveOrUpdate(laboratoryManager);
         return toOpSuccess();
     }

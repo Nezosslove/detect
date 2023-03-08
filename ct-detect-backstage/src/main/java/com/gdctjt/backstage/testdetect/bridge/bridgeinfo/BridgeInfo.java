@@ -21,7 +21,7 @@ import java.util.Date;
 /**
  * 桥梁基本信息
  * @author yekuncai
- * @date 2022/8/16 12:03
+ * @date 2023/3/1 15:05
  */
 @Entity
 @Data
@@ -34,6 +34,10 @@ import java.util.Date;
 @Where(clause = "del_flag='1' ")
 public class BridgeInfo extends BackEntity
 {
+    @ApiModelProperty(value="任务登记id")
+    @Column(name = "taskRegisterId", columnDefinition = ("varchar(64) COMMENT '任务登记id'"))
+    private String taskRegisterId;
+
     /****************A 桥梁所处行政区划代码********************/
     @ApiModelProperty(value="桥梁所处行政区划代码")
     @Column(name = "areaCode", columnDefinition = ("varchar(64) COMMENT '桥梁所处行政区划代码'"))
@@ -86,14 +90,12 @@ public class BridgeInfo extends BackEntity
     private String bridgeGrade;
 
     @ApiModelProperty(value="桥梁平曲线半径")
-    @Column(name = "bridgeFlatCurveRadius", columnDefinition = ("decimal(6,2) COMMENT '桥梁平曲线半径'"))
-    private BigDecimal bridgeFlatCurveRadius;
+    @Column(name = "bridgeFlatCurveRadius", columnDefinition = ("varchar(64) COMMENT '桥梁平曲线半径'"))
+    private String bridgeFlatCurveRadius;
 
     @ApiModelProperty(value="建成时间")
-    @JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
-    @JSONField(format="yyyy-MM-dd")
-    @Column(name = "buildDate", columnDefinition = ("datetime COMMENT '建成时间'"))
-    public Date buildDate;
+    @Column(name = "buildDate", columnDefinition = ("varchar(64) COMMENT '建成时间'"))
+    public String buildDate;
 
     @ApiModelProperty(value="设计单位")
     @Column(name = "designUnit", columnDefinition = ("varchar(64) COMMENT '设计单位'"))
@@ -117,74 +119,82 @@ public class BridgeInfo extends BackEntity
 
     /****************C 桥梁技术指标********************/
     @ApiModelProperty(value="桥梁全长")
-    @Column(name = "bridgeLength", columnDefinition = ("decimal(6,2) COMMENT '桥梁全长'"))
-    private BigDecimal bridgeLength;
+    @Column(name = "bridgeLength", columnDefinition = ("varchar(64) COMMENT '桥梁全长'"))
+    private String bridgeLength;
 
     @ApiModelProperty(value="桥面总宽（m）")
-    @Column(name = "bridgeWidth", columnDefinition = ("decimal(6,2) COMMENT '桥面总宽（m）'"))
-    private BigDecimal bridgeWidth;
+    @Column(name = "bridgeWidth", columnDefinition = ("varchar(64) COMMENT '桥面总宽（m）'"))
+    private String bridgeWidth;
 
     @ApiModelProperty(value="车道宽度（m）")
-    @Column(name = "laneWidth", columnDefinition = ("decimal(6,2) COMMENT '车道宽度（m）'"))
-    private BigDecimal laneWidth;
+    @Column(name = "laneWidth", columnDefinition = ("varchar(64) COMMENT '车道宽度（m）'"))
+    private String laneWidth;
 
     @ApiModelProperty(value="人行道宽度（m）")
-    @Column(name = "sidewalkWidth", columnDefinition = ("decimal(6,2) COMMENT '人行道宽度（m）'"))
-    private BigDecimal sidewalkWidth;
+    @Column(name = "sidewalkWidth", columnDefinition = ("varchar(64) COMMENT '人行道宽度（m）'"))
+    private String sidewalkWidth;
 
     @ApiModelProperty(value="护栏或防撞墙高度（m）")
-    @Column(name = "guardrailHeight", columnDefinition = ("decimal(6,2) COMMENT '护栏或防撞墙高度（m）'"))
-    private BigDecimal guardrailHeight;
+    @Column(name = "guardrailHeight", columnDefinition = ("varchar(64) COMMENT '护栏或防撞墙高度（m）'"))
+    private String guardrailHeight;
 
     @ApiModelProperty(value="中央分隔带宽度")
-    @Column(name = "centralDividerWidth", columnDefinition = ("decimal(6,2) COMMENT '中央分隔带宽度'"))
-    private BigDecimal centralDividerWidth;
+    @Column(name = "centralDividerWidth", columnDefinition = ("varchar(64) COMMENT '中央分隔带宽度'"))
+    private String centralDividerWidth;
 
     @ApiModelProperty(value="桥面标准净空（m）")
-    @Column(name = "bridgeStandardClearance", columnDefinition = ("decimal(6,2) COMMENT '桥面标准净空（m）'"))
-    private BigDecimal bridgeStandardClearance;
+    @Column(name = "bridgeStandardClearance", columnDefinition = ("varchar(64) COMMENT '桥面标准净空（m）'"))
+    private String bridgeStandardClearance;
 
     @ApiModelProperty(value="桥面实际净空（m）")
-    @Column(name = "bridgeActualClearance", columnDefinition = ("decimal(6,2) COMMENT '桥面实际净空（m）'"))
-    private BigDecimal bridgeActualClearance;
+    @Column(name = "bridgeActualClearance", columnDefinition = ("varchar(64) COMMENT '桥面实际净空（m）'"))
+    private String bridgeActualClearance;
 
     @ApiModelProperty(value="桥下通航等级及标准净空（m）")
-    @Column(name = "underBridgeNavigationGrade", columnDefinition = ("decimal(6,2) COMMENT '桥下通航等级及标准净空（m）'"))
-    private BigDecimal underBridgeStandardClearance;
+    @Column(name = "underBridgeNavigationGrade", columnDefinition = ("varchar(64) COMMENT '桥下通航等级及标准净空（m）'"))
+    private String underBridgeStandardClearance;
 
     @ApiModelProperty(value="桥下实际净空")
-    @Column(name = "underBridgeActualClearance", columnDefinition = ("decimal(6,2) COMMENT '桥下实际净空'"))
-    private BigDecimal underBridgeActualClearance;
+    @Column(name = "underBridgeActualClearance", columnDefinition = ("varchar(64) COMMENT '桥下实际净空'"))
+    private String underBridgeActualClearance;
 
     @ApiModelProperty(value="引道总宽（m）")
-    @Column(name = "approachWidth", columnDefinition = ("decimal(6,2) COMMENT '引道总宽（m）'"))
-    private BigDecimal approachWidth;
+    @Column(name = "approachWidth", columnDefinition = ("varchar(64) COMMENT '引道总宽（m）'"))
+    private String approachWidth;
 
-    @ApiModelProperty(value="引道线形或曲线半径（m）")
-    @Column(name = "approachCurveRadius", columnDefinition = ("decimal(6,2) COMMENT '引道线形或曲线半径（m）'"))
-    private BigDecimal approachCurveRadius;
+    @ApiModelProperty(value="引道线形或曲线半径（m）1")
+    @Column(name = "approachCurveRadiusOne", columnDefinition = ("varchar(64) COMMENT '引道线形或曲线半径（m）1'"))
+    private String approachCurveRadiusOne;
 
-    @ApiModelProperty(value="设计洪水频率及其水位")
-    @Column(name = "designFloodFrequency", columnDefinition = ("varchar(64) COMMENT '设计洪水频率及其水位'"))
-    private String designFloodFrequency;
+    @ApiModelProperty(value="引道线形或曲线半径（m）2")
+    @Column(name = "approachCurveRadiusTwo", columnDefinition = ("varchar(64) COMMENT '引道线形或曲线半径（m）2'"))
+    private String approachCurveRadiusTwo;
+
+    @ApiModelProperty(value="设计洪水频率及其水位1")
+    @Column(name = "designFloodFrequencyOne", columnDefinition = ("varchar(64) COMMENT '设计洪水频率及其水位1'"))
+    private String designFloodFrequencyOne;
+
+    @ApiModelProperty(value="设计洪水频率及其水位2")
+    @Column(name = "designFloodFrequencyTwo", columnDefinition = ("varchar(64) COMMENT '设计洪水频率及其水位2'"))
+    private String designFloodFrequencyTwo;
 
     @ApiModelProperty(value="历史洪水位")
     @Column(name = "historicalFloodLevel", columnDefinition = ("varchar(64) COMMENT '历史洪水位'"))
     private String historicalFloodLevel;
 
     @ApiModelProperty(value="设计地震动峰值加速度系数")
-    @Column(name = "designEarthquakeCoefficient", columnDefinition = ("decimal(6,3) COMMENT '设计地震动峰值加速度系数'"))
-    private BigDecimal designEarthquakeCoefficient;
+    @Column(name = "designEarthquakeCoefficient", columnDefinition = ("varchar(64) COMMENT '设计地震动峰值加速度系数'"))
+    private String designEarthquakeCoefficient;
 
     @ApiModelProperty(value="桥面高程（m）")
-    @Column(name = "bridgeElevation", columnDefinition = ("decimal(6,2) COMMENT '桥面高程（m）'"))
-    private BigDecimal bridgeElevation;
+    @Column(name = "bridgeElevation", columnDefinition = ("varchar(64) COMMENT '桥面高程（m）'"))
+    private String bridgeElevation;
     /************************************/
 
     /****************D 桥梁结构信息********************/
     @ApiModelProperty(value="桥梁分孔（m）")
-    @Column(name = "bridgeHole", columnDefinition = ("decimal(6,2) COMMENT '桥梁分孔（m）'"))
-    private BigDecimal bridgeHole;
+    @Column(name = "bridgeHole", columnDefinition = ("varchar(64) COMMENT '桥梁分孔（m）'"))
+    private String bridgeHole;
 
     @ApiModelProperty(value="结构体系")
     @Column(name = "structuralSystem", columnDefinition = ("varchar(64) COMMENT '结构体系'"))
@@ -283,6 +293,10 @@ public class BridgeInfo extends BackEntity
     @Column(name = "constructionDocument", columnDefinition = ("varchar(64) COMMENT '施工文件（含施工缺陷处理）'"))
     private String constructionDocument;
 
+    @ApiModelProperty(value="验收文件")
+    @Column(name = "acceptanceDocument", columnDefinition = ("varchar(64) COMMENT '验收文件'"))
+    private String acceptanceDocument;
+
     @ApiModelProperty(value="行政审批文件")
     @Column(name = "administrationApproveFile", columnDefinition = ("varchar(64) COMMENT '行政审批文件'"))
     private String administrationApproveFile;
@@ -308,10 +322,8 @@ public class BridgeInfo extends BackEntity
     private String fileForm;
 
     @ApiModelProperty(value="建档时间（年/月）")
-    @JsonFormat(pattern = "yyyy-MM", locale = "zh", timezone = "GMT+8")
-    @JSONField(format="yyyy-MM")
-    @Column(name = "filingDate", columnDefinition = ("datetime COMMENT '建档时间（年/月）'"))
-    private Date filingDate;
+    @Column(name = "filingDate", columnDefinition = ("varchar(64) COMMENT '建档时间（年/月）'"))
+    private String filingDate;
     /************************************/
 
     /****************F 桥梁检测评定历史********************/
@@ -329,19 +341,25 @@ public class BridgeInfo extends BackEntity
     @Column(name = "bridgeFrontSessionId", columnDefinition = ("varchar(64) COMMENT '桥梁正面照片'"))
     private String bridgeFrontSessionId;
 
-    @ApiModelProperty(value="桥梁工程师")
-    @Column(name = "bridgeEngineerUserId", columnDefinition = ("varchar(64) COMMENT '桥梁工程师'"))
+    @ApiModelProperty(value="桥梁工程师id")
+    @Column(name = "bridgeEngineerUserId", columnDefinition = ("varchar(64) COMMENT '桥梁工程师id'"))
     private String bridgeEngineerUserId;
 
-    @ApiModelProperty(value="填卡人")
-    @Column(name = "cardFillerUserId", columnDefinition = ("varchar(64) COMMENT '填卡人'"))
+    @ApiModelProperty(value="桥梁工程师名称")
+    @Column(name = "bridgeEngineerUserName", columnDefinition = ("varchar(64) COMMENT '桥梁工程师名称'"))
+    private String bridgeEngineerUserName;
+
+    @ApiModelProperty(value="填卡人id")
+    @Column(name = "cardFillerUserId", columnDefinition = ("varchar(64) COMMENT '填卡人id'"))
     private String cardFillerUserId;
 
+    @ApiModelProperty(value="填卡人名称")
+    @Column(name = "cardFillerUserName", columnDefinition = ("varchar(64) COMMENT '填卡人名称'"))
+    private String cardFillerUserName;
+
     @ApiModelProperty(value="填卡日期")
-    @JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
-    @JSONField(format="yyyy-MM-dd")
-    @Column(name = "cardFillingDate", columnDefinition = ("datetime COMMENT '填卡日期'"))
-    public Date cardFillingDate;
+    @Column(name = "cardFillingDate", columnDefinition = ("varchar(64) COMMENT '填卡日期'"))
+    public String cardFillingDate;
     /************************************/
 
 }

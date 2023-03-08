@@ -7,10 +7,17 @@ import com.gdctjt.backstage.core.config.ExcelExportStylerColor;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.dept.IDeptService;
 import com.gdctjt.backstage.sys.bs.deptauthority.IDeptAuthorityService;
+import com.gdctjt.backstage.sys.bs.user.IUserService;
+import com.gdctjt.backstage.sys.bs.user.User;
 import com.gdctjt.backstage.testdetect.instrument.IInstrumentService;
 import com.gdctjt.backstage.testdetect.instrument.Instrument;
 import com.gdctjt.backstage.testdetect.instrument.InstrumentExcelForm;
+import com.gdctjt.backstage.testdetect.projectregister.IProjectRegisterService;
+import com.gdctjt.backstage.testdetect.projectregister.ProjectRegister;
+import com.gdctjt.backstage.testdetect.taskregister.ITaskRegisterService;
+import com.gdctjt.backstage.testdetect.taskregister.TaskRegister;
 import com.gdctjt.core.annotation.Ignore;
+import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
@@ -33,9 +40,8 @@ import javax.validation.constraints.NotNull;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.net.URLEncoder;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import java.text.SimpleDateFormat;
+import java.util.*;
 
 /**
  * @author houxiaohui
@@ -49,8 +55,10 @@ import java.util.Map;
 public class BoardSetController extends BackController<BoardSet>
 {
     private final IBoardSetService boardSetService;
-    private final IDeptService deptService;
-    private final IDeptAuthorityService deptAuthorityService;
+    private final ITaskRegisterService taskRegisterService;
+    private final IProjectRegisterService projectRegisterService;
+    private final IUserService userService;
+    private final IInstrumentService instrumentService;
 
     @GetMapping(value = "/add")
     @ApiOperation(value = "新增")
@@ -92,8 +100,31 @@ public class BoardSetController extends BackController<BoardSet>
      * @return
      */
     @RequestMapping(value = "weather", method = RequestMethod.GET)
-    public WeatherDTO loadApi(){
+    public RestResult weather(){
         String id = "101280101";
-        return boardSetService.getById(id);
+        WeatherDTO weatherDTO = boardSetService.getById(id);
+        return toShow(weatherDTO);
+    }
+
+    /**
+     * 母体信息总览
+     * @param
+     * @return
+     */
+    @RequestMapping(value = "maternal", method = RequestMethod.GET)
+    public RestResult maternal(){
+        Map<String,Integer> map = new HashMap<>();
+        SimpleDateFormat format = new SimpleDateFormat("yyyy");
+        Date date = new Date();
+        String year = format.format(date);
+        List<TaskRegister> taskRegisterList = this.taskRegisterService.findByYear(year);
+        List<ProjectRegister> projectRegisterList = this.projectRegisterService.findByYear(year);
+        List<User> userList = this.userService.findAll();
+        List<Instrument> instrumentList = this.instrumentService.listByDelFlag(Constant.operate.YES);
+        map.put("taskRegisterSize",taskRegisterList.size());
+        map.put("projectRegisterSize",projectRegisterList.size());
+        map.put("userSize",userList.size());
+        map.put("instrumentSize",instrumentList.size());
+        return toShow(map);
     }
 }
