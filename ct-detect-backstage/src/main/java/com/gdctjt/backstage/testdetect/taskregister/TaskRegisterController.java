@@ -240,6 +240,8 @@ public class TaskRegisterController extends BackController<TaskRegister>
         ExportParams exportParams = new ExportParams(null, null, title);
         exportParams.setStyle(ExcelExportStylerColor.class);
 //        List<InstrumentExcelForm> list = instrumentService.exposeExcelForm(getDeptIds(), name, code, deptName, sort, direction);
+        this.bridgeInfoService.exportBridge(bridgeInfoId);
+
         List<InstrumentExcelForm> list = new ArrayList<>();
         workbook = ExcelExportUtil.exportExcel(exportParams, InstrumentExcelForm.class, list);
         ByteArrayOutputStream os = new ByteArrayOutputStream();

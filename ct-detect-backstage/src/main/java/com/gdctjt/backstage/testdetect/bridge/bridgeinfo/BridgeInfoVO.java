@@ -57,10 +57,11 @@ public class BridgeInfoVO
     @ApiModelProperty(value="桥梁结构信息-桥梁防撞设施")
     List<BridgeStructureCollisionFacility> bridgeStructureCollisionFacilityList;
 
+    @ApiModelProperty(value="桥梁检测评定历史")
+    List<BridgeDetectHistory> bridgeDetectHistoryList;
+
     @ApiModelProperty(value="桥梁养护处治记录")
     List<BridgeMaintenanceRecord> bridgeMaintenanceRecordList;
 
-    @ApiModelProperty(value="桥梁检测评定历史")
-    List<BridgeDetectHistory> bridgeDetectHistoryList;
 
 }
