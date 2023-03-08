@@ -58,7 +58,24 @@ public interface BridgeConstant
 	String BRIDGE_MAINTENANCE_RECORD = "桥梁养护处治记录";
 
 	/**
+	 * F桥梁检测评定历史
+	 */
+	String BRIDGE_MAINTENANCE_RECORD_G = "G养护处治记录";
+
+	/**
 	 * 桥梁检测评定历史
 	 */
 	String BRIDGE_DETECT_HISTORY = "桥梁检测评定历史";
+
+	/**
+	 * F桥梁检测评定历史
+	 */
+	String BRIDGE_DETECT_HISTORY_F = "F桥梁检测评定历史";
+
+	/**
+	 * H需要说明的事项(含桥梁管养单位的变更情况)
+	 */
+	String OTHER_H = "H需要说明的事项(含桥梁管养单位的变更情况)";
+
+
 }

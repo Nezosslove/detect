@@ -2,7 +2,9 @@ package com.gdctjt.backstage.testdetect.bridge.bridgeinfo;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.date.DateTime;
-import cn.hutool.core.date.DateUtil;
+import cn.hutool.core.io.FileUtil;
+import cn.hutool.poi.excel.ExcelUtil;
+import cn.hutool.poi.excel.ExcelWriter;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.gdctjt.backstage.core.constant.BridgeConstant;
@@ -18,29 +20,44 @@ import com.gdctjt.backstage.testdetect.bridge.bridgemaintenancerecord.BridgeMain
 import com.gdctjt.backstage.testdetect.bridge.bridgemaintenancerecord.BridgeMaintenanceRecordExcelVO;
 import com.gdctjt.backstage.testdetect.bridge.bridgemaintenancerecord.IBridgeMaintenanceRecordService;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructureabutment.BridgeStructureAbutment;
+import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructureabutment.BridgeStructureAbutmentExcelVO;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructureabutment.IBridgeStructureAbutmentService;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructureanchorage.BridgeStructureAnchorage;
+import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructureanchorage.BridgeStructureAnchorageExcelVO;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructureanchorage.IBridgeStructureAnchorageService;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructurebasics.BridgeStructureBasics;
+import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructurebasics.BridgeStructureBasicsExcelVO;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructurebasics.IBridgeStructureBasicsService;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructurecollisionfacility.BridgeStructureCollisionFacility;
+import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructurecollisionfacility.BridgeStructureCollisionFacilityExcelVO;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructurecollisionfacility.IBridgeStructureCollisionFacilityService;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructuredeckpaving.BridgeStructureDeckPaving;
+import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructuredeckpaving.BridgeStructureDeckPavingExcelVO;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructuredeckpaving.IBridgeStructureDeckPavingService;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructureexpansionjoint.BridgeStructureExpansionJoint;
+import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructureexpansionjoint.BridgeStructureExpansionJointExcelVO;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructureexpansionjoint.IBridgeStructureExpansionJointService;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructurekingpost.BridgeStructureKingpost;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructurekingpost.BridgeStructureKingpostExcelVO;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructurekingpost.IBridgeStructureKingpostService;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructurepier.BridgeStructurePier;
+import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructurepier.BridgeStructurePierExcelVO;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructurepier.IBridgeStructurePierService;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructuresupport.BridgeStructureSupport;
+import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructuresupport.BridgeStructureSupportExcelVO;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructuresupport.IBridgeStructureSupportService;
 import com.gdctjt.backstage.testdetect.taskregister.ImportResultVo;
 import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.poi.hssf.usermodel.HSSFCell;
+import org.apache.poi.hssf.usermodel.HSSFRow;
+import org.apache.poi.hssf.usermodel.HSSFSheet;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
+import org.apache.poi.poifs.filesystem.POIFSFileSystem;
+import org.apache.poi.ss.usermodel.*;
+import org.apache.poi.ss.util.CellRangeAddress;
+import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -48,8 +65,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.lang.reflect.Field;
+import java.math.BigDecimal;
 import java.net.URL;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -386,102 +406,61 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
         bridgeInfoVO.setBridgeInfo(bridgeInfo);
         this.getBridgeInfoVO(bridgeInfoVO, bridgeInfoId);
 
-        Map<String, Object> map = new HashMap<>();
+        Map<String, Object> excelVOListNameAndVOListMap = new HashMap<>();
         List<String> nameList = BridgeFieldEnum.getNameList();
         for (String name : nameList)
         {
-            System.out.println("字段名称：" + name + " 行数：" + BridgeFieldEnum.getRow(name) + " value值：" + this.getObjectString(bridgeInfo, name));
-            map.put(name, this.getObjectString(bridgeInfo, name));
+//            System.out.println("字段名称：" + name + " 行数：" + BridgeFieldEnum.getRow(name) + " value值：" + this.getObjectString(bridgeInfo, name));
+            excelVOListNameAndVOListMap.put(name, this.getObjectString(bridgeInfo, name));
         }
 
+        Map<String, Integer> nameAndAddNumMap = new HashMap<>();
         try
         {
             // 1、桥梁结构信息-主梁--ExcelVO
-            List<BridgeStructureKingpost> bridgeStructureKingpostList = bridgeInfoVO.getBridgeStructureKingpostList();
-            List<BridgeStructureKingpostExcelVO> bridgeStructureKingpostExcelVOList = new ArrayList<>();
-            int index = 1;
-            Field[] declaredFieldArr = BridgeStructureKingpostExcelVO.class.getDeclaredFields();
-            for (BridgeStructureKingpost bridgeStructureKingpost : bridgeStructureKingpostList)
-            {
-                BridgeStructureKingpostExcelVO bridgeStructureKingpostExcelVO = new BridgeStructureKingpostExcelVO();
-                for (Field field : declaredFieldArr)
-                {
-                    if(field.getType().getSimpleName().equals("String"))
-                    {
-                        Util.reflect.setProperty(bridgeStructureKingpostExcelVO, field.getName(), this.getObjectString(bridgeStructureKingpost, field.getName()));
-                    }
-                }
-                bridgeStructureKingpostExcelVO.setIndex(index);
-                bridgeStructureKingpostExcelVOList.add(bridgeStructureKingpostExcelVO);
-                index++;
-            }
-            map.put("bridgeStructureKingpostExcelVOList", bridgeStructureKingpostExcelVOList);
+            this.getExcelVOList(bridgeInfoVO.getBridgeStructureKingpostList(), BridgeStructureKingpostExcelVO.class.getDeclaredFields(),
+                    "bridgeStructureKingpostExcelVOList", excelVOListNameAndVOListMap, BridgeConstant.BRIDGE_STRUCTURE_KINGPOST, nameAndAddNumMap);
 
             // 2、桥梁结构信息-桥面铺装--ExcelVO
-            List<BridgeStructureDeckPaving> bridgeStructureDeckPavingList;
+            this.getExcelVOList(bridgeInfoVO.getBridgeStructureDeckPavingList(), BridgeStructureDeckPavingExcelVO.class.getDeclaredFields(),
+                    "bridgeStructureDeckPavingExcelVOList", excelVOListNameAndVOListMap, BridgeConstant.BRIDGE_STRUCTURE_DECK_PAVING, nameAndAddNumMap);
 
             // 3、桥梁结构信息-伸缩缝--ExcelVO
-            List<BridgeStructureExpansionJoint> bridgeStructureExpansionJointList;
+            this.getExcelVOList(bridgeInfoVO.getBridgeStructureExpansionJointList(), BridgeStructureExpansionJointExcelVO.class.getDeclaredFields(),
+                    "bridgeStructureExpansionJointExcelVOList", excelVOListNameAndVOListMap, BridgeConstant.BRIDGE_STRUCTURE_EXPANSION_JOINT, nameAndAddNumMap);
 
             // 4、桥梁结构信息-桥台--ExcelVO
             List<BridgeStructureAbutment> bridgeStructureAbutmentList;
+            this.getExcelVOList(bridgeInfoVO.getBridgeStructureAbutmentList(), BridgeStructureAbutmentExcelVO.class.getDeclaredFields(),
+                    "bridgeStructureAbutmentExcelVOList", excelVOListNameAndVOListMap, BridgeConstant.BRIDGE_STRUCTURE_ABUTMENT, nameAndAddNumMap);
 
             // 5、桥梁结构信息-桥墩--ExcelVO
-            List<BridgeStructurePier> bridgeStructurePierList;
+            this.getExcelVOList(bridgeInfoVO.getBridgeStructurePierList(), BridgeStructurePierExcelVO.class.getDeclaredFields(),
+                    "bridgeStructurePierExcelVOList", excelVOListNameAndVOListMap, BridgeConstant.BRIDGE_STRUCTURE_PIER, nameAndAddNumMap);
 
             // 6、桥梁结构信息-基础--ExcelVO
-            List<BridgeStructureBasics> bridgeStructureBasicsList;
+            this.getExcelVOList(bridgeInfoVO.getBridgeStructureBasicsList(), BridgeStructureBasicsExcelVO.class.getDeclaredFields(),
+                    "bridgeStructureBasicsExcelVOList", excelVOListNameAndVOListMap, BridgeConstant.BRIDGE_STRUCTURE_BASICS, nameAndAddNumMap);
 
             // 7、桥梁结构信息-锚碇（悬索桥）--ExcelVO
-            List<BridgeStructureAnchorage> bridgeStructureAnchorageList;
+            this.getExcelVOList(bridgeInfoVO.getBridgeStructureAnchorageList(), BridgeStructureAnchorageExcelVO.class.getDeclaredFields(),
+                    "bridgeStructureAnchorageExcelVOList", excelVOListNameAndVOListMap, BridgeConstant.BRIDGE_STRUCTURE_ANCHORAGE, nameAndAddNumMap);
 
             // 8、桥梁结构信息-支座--ExcelVO
-            List<BridgeStructureSupport> bridgeStructureSupportList;
+            this.getExcelVOList(bridgeInfoVO.getBridgeStructureSupportList(), BridgeStructureSupportExcelVO.class.getDeclaredFields(),
+                    "bridgeStructureSupportExcelVOList", excelVOListNameAndVOListMap, BridgeConstant.BRIDGE_STRUCTURE_SUPPORT, nameAndAddNumMap);
 
             // 9、桥梁结构信息-桥梁防撞设施--ExcelVO
-            List<BridgeStructureCollisionFacility> bridgeStructureCollisionFacilityList;
+            this.getExcelVOList(bridgeInfoVO.getBridgeStructureCollisionFacilityList(), BridgeStructureCollisionFacilityExcelVO.class.getDeclaredFields(),
+                    "bridgeStructureCollisionFacilityExcelVOList", excelVOListNameAndVOListMap, BridgeConstant.BRIDGE_STRUCTURE_COLLISION_FACILITY, nameAndAddNumMap);
 
             // 10、桥梁检测评定历史--ExcelVO
-            List<BridgeDetectHistory> bridgeDetectHistoryList = bridgeInfoVO.getBridgeDetectHistoryList();
-            List<BridgeDetectHistoryExcelVO> bridgeDetectHistoryExcelVOList = new ArrayList<>();
-            index = 1;
-            declaredFieldArr = BridgeDetectHistoryExcelVO.class.getDeclaredFields();
-            for (BridgeDetectHistory bridgeDetectHistory : bridgeDetectHistoryList)
-            {
-                BridgeDetectHistoryExcelVO bridgeDetectHistoryExcelVO = new BridgeDetectHistoryExcelVO();
-                for (Field field : declaredFieldArr)
-                {
-                    if(field.getType().getSimpleName().equals("String"))
-                    {
-                        Util.reflect.setProperty(bridgeDetectHistoryExcelVO, field.getName(), this.getObjectString(bridgeDetectHistory, field.getName()));
-                    }
-                }
-                bridgeDetectHistoryExcelVO.setIndex(index);
-                bridgeDetectHistoryExcelVOList.add(bridgeDetectHistoryExcelVO);
-                index++;
-            }
-            map.put("bridgeDetectHistoryExcelVOList", bridgeDetectHistoryExcelVOList);
+            this.getExcelVOList(bridgeInfoVO.getBridgeDetectHistoryList(), BridgeDetectHistoryExcelVO.class.getDeclaredFields(),
+                    "bridgeDetectHistoryExcelVOList", excelVOListNameAndVOListMap, BridgeConstant.BRIDGE_DETECT_HISTORY, nameAndAddNumMap);
 
             // 11、桥梁养护处治记录--ExcelVO
-            List<BridgeMaintenanceRecord> bridgeMaintenanceRecordList = bridgeInfoVO.getBridgeMaintenanceRecordList();
-            List<BridgeMaintenanceRecordExcelVO> bridgeMaintenanceRecordExcelVOList = new ArrayList<>();
-            index = 1;
-            declaredFieldArr = BridgeMaintenanceRecordExcelVO.class.getDeclaredFields();
-            for (BridgeMaintenanceRecord bridgeMaintenanceRecord : bridgeMaintenanceRecordList)
-            {
-                BridgeMaintenanceRecordExcelVO bridgeMaintenanceRecordExcelVO = new BridgeMaintenanceRecordExcelVO();
-                for (Field field : declaredFieldArr)
-                {
-                    if(field.getType().getSimpleName().equals("String"))
-                    {
-                        Util.reflect.setProperty(bridgeMaintenanceRecordExcelVO, field.getName(), this.getObjectString(bridgeMaintenanceRecord, field.getName()));
-                    }
-                }
-                bridgeMaintenanceRecordExcelVO.setIndex(index);
-                bridgeMaintenanceRecordExcelVOList.add(bridgeMaintenanceRecordExcelVO);
-                index++;
-            }
-            map.put("bridgeMaintenanceRecordExcelVOList", bridgeMaintenanceRecordExcelVOList);
+            this.getExcelVOList(bridgeInfoVO.getBridgeMaintenanceRecordList(), BridgeMaintenanceRecordExcelVO.class.getDeclaredFields(),
+                    "bridgeMaintenanceRecordExcelVOList", excelVOListNameAndVOListMap, BridgeConstant.BRIDGE_MAINTENANCE_RECORD, nameAndAddNumMap);
         }
         catch (Exception e)
         {
@@ -512,18 +491,498 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
             e.printStackTrace();
         }
         String excelFilePath = parentPath + exprotFileName + ".xlsx";
+        String tmpPath = parentPath + templateFileName;
+        FileUtil.copy(path, tmpPath, false);
         System.out.println("path: " + path);
         System.out.println("excelFilePath: " + excelFilePath);
+        FileOutputStream output = null;
         try
         {
-            ExcelUtils.getExcelFileByTemplate(map, path, excelFilePath);
+            Workbook wb = WorkbookFactory.create(new FileInputStream(tmpPath));
+            Sheet sheet = wb.getSheetAt(0);
+            // 总行数
+            int totalRow = sheet.getLastRowNum();
+            int targetIndex = 0;
+            int addNum = 0;
+            int addTotal = 0;
+            CellStyle cellStyle = wb.createCellStyle();
+            // 边框
+            cellStyle.setBorderBottom(BorderStyle.THIN);
+            cellStyle.setBorderLeft(BorderStyle.THIN);
+            cellStyle.setBorderRight(BorderStyle.THIN);
+            cellStyle.setBorderTop(BorderStyle.THIN);
+            //先获取原始的合并单元格address集合
+            List<CellRangeAddress> originMerged = sheet.getMergedRegions();
+            // 1、桥梁结构信息-主梁--ExcelVO
+            if(nameAndAddNumMap.containsKey(BridgeConstant.BRIDGE_STRUCTURE_KINGPOST))
+            {
+                originMerged = sheet.getMergedRegions();
+                targetIndex = 22 + 1 + addTotal;
+                addNum = nameAndAddNumMap.get(BridgeConstant.BRIDGE_STRUCTURE_KINGPOST);
+                sheet.shiftRows(targetIndex, totalRow, addNum, true, true);
+                this.createRow(sheet, targetIndex, addNum, cellStyle);
+                this.AftershiftRows(sheet, originMerged, targetIndex, addNum);
+
+                int startRowIndex = 21 + addTotal;
+                int endRowIndex = 21 + addTotal + addNum + 1;
+                // 合并第1列
+                this.removeMergedRegion(sheet, startRowIndex, 0);
+                CellRangeAddress newCellRangeAddress1 = new CellRangeAddress(startRowIndex, endRowIndex, 0, 0);
+                sheet.addMergedRegion(newCellRangeAddress1);
+                // 合并第2列
+                this.removeMergedRegion(sheet, startRowIndex, 1);
+                CellRangeAddress newCellRangeAddress2 = new CellRangeAddress(startRowIndex, endRowIndex, 1, 1);
+                sheet.addMergedRegion(newCellRangeAddress2);
+                // 合并第3、4列
+                this.removeMergedRegion(sheet, startRowIndex, 2);
+                CellRangeAddress newCellRangeAddress3 = new CellRangeAddress(startRowIndex, endRowIndex, 2, 3);
+                sheet.addMergedRegion(newCellRangeAddress3);
+
+                addTotal += addNum;
+                totalRow += addNum;
+            }
+
+            int rowNum23 = 23 + addTotal;
+            // 2、桥梁结构信息-桥面铺装--ExcelVO
+            if(nameAndAddNumMap.containsKey(BridgeConstant.BRIDGE_STRUCTURE_DECK_PAVING))
+            {
+                originMerged = sheet.getMergedRegions();
+                targetIndex = 24 + 1 + addTotal;
+                addNum = nameAndAddNumMap.get(BridgeConstant.BRIDGE_STRUCTURE_DECK_PAVING);
+                sheet.shiftRows(targetIndex, totalRow, addNum, true, true);
+                this.createRow(sheet, targetIndex, addNum, cellStyle);
+                this.AftershiftRows(sheet, originMerged, targetIndex, addNum);
+
+                int startRowIndex = 23 + addTotal;
+                int endRowIndex = 23 + addTotal + addNum + 1;
+                // 合并第2列
+                this.removeMergedRegion(sheet, startRowIndex, 1);
+                CellRangeAddress newCellRangeAddress2 = new CellRangeAddress(startRowIndex, endRowIndex, 1, 1);
+                sheet.addMergedRegion(newCellRangeAddress2);
+                // 合并第3、4列
+                this.removeMergedRegion(sheet, startRowIndex, 2);
+                CellRangeAddress newCellRangeAddress3 = new CellRangeAddress(startRowIndex, endRowIndex, 2, 3);
+                sheet.addMergedRegion(newCellRangeAddress3);
+
+                addTotal += addNum;
+                totalRow += addNum;
+            }
+
+            // 3、桥梁结构信息-伸缩缝--ExcelVO
+            if(nameAndAddNumMap.containsKey(BridgeConstant.BRIDGE_STRUCTURE_EXPANSION_JOINT))
+            {
+                originMerged = sheet.getMergedRegions();
+                targetIndex = 26 + 1 + addTotal;
+                addNum = nameAndAddNumMap.get(BridgeConstant.BRIDGE_STRUCTURE_EXPANSION_JOINT);
+                sheet.shiftRows(targetIndex, totalRow, addNum, true, true);
+                this.createRow(sheet, targetIndex, addNum, cellStyle);
+                this.AftershiftRows(sheet, originMerged, targetIndex, addNum);
+
+                int startRowIndex = 25 + addTotal;
+                int endRowIndex = 25 + addTotal + addNum + 1;
+                // 合并第2列
+                this.removeMergedRegion(sheet, startRowIndex, 1);
+                CellRangeAddress newCellRangeAddress2 = new CellRangeAddress(startRowIndex, endRowIndex, 1, 1);
+                sheet.addMergedRegion(newCellRangeAddress2);
+                // 合并第3、4列
+                this.removeMergedRegion(sheet, startRowIndex, 2);
+                CellRangeAddress newCellRangeAddress3 = new CellRangeAddress(startRowIndex, endRowIndex, 2, 3);
+                sheet.addMergedRegion(newCellRangeAddress3);
+
+                addTotal += addNum;
+                totalRow += addNum;
+            }
+            // 合并"桥面系形式与材料"单元格
+            if(0 != addTotal)
+            {
+                int startRowIndex = rowNum23;
+                int endRowIndex = 23 + 8 + addTotal;
+                this.removeMergedRegion(sheet, startRowIndex, 0);
+                CellRangeAddress newCellRangeAddress2 = new CellRangeAddress(startRowIndex, endRowIndex, 0, 0);
+                sheet.addMergedRegion(newCellRangeAddress2);
+            }
+
+            int rowNum32 = 32 + addTotal;
+            // 4、桥梁结构信息-桥台--ExcelVO
+            if(nameAndAddNumMap.containsKey(BridgeConstant.BRIDGE_STRUCTURE_ABUTMENT))
+            {
+                originMerged = sheet.getMergedRegions();
+                targetIndex = 33 + 1 + addTotal;
+                addNum = nameAndAddNumMap.get(BridgeConstant.BRIDGE_STRUCTURE_ABUTMENT);
+                sheet.shiftRows(targetIndex, totalRow, addNum, true, true);
+                this.createRow(sheet, targetIndex, addNum, cellStyle);
+                this.AftershiftRows(sheet, originMerged, targetIndex, addNum);
+
+                int startRowIndex = 32 + addTotal;
+                int endRowIndex = 32 + addTotal + addNum + 1;
+                // 合并第2列
+                this.removeMergedRegion(sheet, startRowIndex, 1);
+                CellRangeAddress newCellRangeAddress2 = new CellRangeAddress(startRowIndex, endRowIndex, 1, 1);
+                sheet.addMergedRegion(newCellRangeAddress2);
+                // 合并第3、4列
+                this.removeMergedRegion(sheet, startRowIndex, 2);
+                CellRangeAddress newCellRangeAddress3 = new CellRangeAddress(startRowIndex, endRowIndex, 2, 3);
+                sheet.addMergedRegion(newCellRangeAddress3);
+
+                addTotal += addNum;
+                totalRow += addNum;
+            }
+
+            // 5、桥梁结构信息-桥墩--ExcelVO
+            if(nameAndAddNumMap.containsKey(BridgeConstant.BRIDGE_STRUCTURE_PIER))
+            {
+                originMerged = sheet.getMergedRegions();
+                targetIndex = 35 + 1 + addTotal;
+                addNum = nameAndAddNumMap.get(BridgeConstant.BRIDGE_STRUCTURE_PIER);
+                sheet.shiftRows(targetIndex, totalRow, addNum, true, true);
+                this.createRow(sheet, targetIndex, addNum, cellStyle);
+                this.AftershiftRows(sheet, originMerged, targetIndex, addNum);
+
+                int startRowIndex = 34 + addTotal;
+                int endRowIndex = 34 + addTotal + addNum + 1;
+                // 合并第2列
+                this.removeMergedRegion(sheet, startRowIndex, 1);
+                CellRangeAddress newCellRangeAddress2 = new CellRangeAddress(startRowIndex, endRowIndex, 1, 1);
+                sheet.addMergedRegion(newCellRangeAddress2);
+                // 合并第3、4列
+                this.removeMergedRegion(sheet, startRowIndex, 2);
+                CellRangeAddress newCellRangeAddress3 = new CellRangeAddress(startRowIndex, endRowIndex, 2, 3);
+                sheet.addMergedRegion(newCellRangeAddress3);
+
+                addTotal += addNum;
+                totalRow += addNum;
+            }
+
+            // 合并"下部结构形式与材料"单元格
+            if(0 != addTotal)
+            {
+                int startRowIndex = rowNum32;
+                int endRowIndex = 32 + 11 + addTotal;
+                this.removeMergedRegion(sheet, startRowIndex, 0);
+                CellRangeAddress newCellRangeAddress2 = new CellRangeAddress(startRowIndex, endRowIndex, 0, 0);
+                sheet.addMergedRegion(newCellRangeAddress2);
+            }
+
+            int rowNum44 = 44 + addTotal;
+            // 6、桥梁结构信息-基础--ExcelVO
+            if(nameAndAddNumMap.containsKey(BridgeConstant.BRIDGE_STRUCTURE_BASICS))
+            {
+                originMerged = sheet.getMergedRegions();
+                targetIndex = 45 + 1 + addTotal;
+                addNum = nameAndAddNumMap.get(BridgeConstant.BRIDGE_STRUCTURE_BASICS);
+                sheet.shiftRows(targetIndex, totalRow, addNum, true, true);
+                this.createRow(sheet, targetIndex, addNum, cellStyle);
+                this.AftershiftRows(sheet, originMerged, targetIndex, addNum);
+
+                int startRowIndex = 44 + addTotal;
+                int endRowIndex = 44 + addTotal + addNum + 1;
+                // 合并第2列
+                this.removeMergedRegion(sheet, startRowIndex, 1);
+                CellRangeAddress newCellRangeAddress2 = new CellRangeAddress(startRowIndex, endRowIndex, 1, 1);
+                sheet.addMergedRegion(newCellRangeAddress2);
+                // 合并第3、4列
+                this.removeMergedRegion(sheet, startRowIndex, 2);
+                CellRangeAddress newCellRangeAddress3 = new CellRangeAddress(startRowIndex, endRowIndex, 2, 3);
+                sheet.addMergedRegion(newCellRangeAddress3);
+
+                addTotal += addNum;
+                totalRow += addNum;
+            }
+
+            // 7、桥梁结构信息-锚碇（悬索桥）--ExcelVO
+            if(nameAndAddNumMap.containsKey(BridgeConstant.BRIDGE_STRUCTURE_ANCHORAGE))
+            {
+                originMerged = sheet.getMergedRegions();
+                targetIndex = 47 + 1 + addTotal;
+                addNum = nameAndAddNumMap.get(BridgeConstant.BRIDGE_STRUCTURE_ANCHORAGE);
+                sheet.shiftRows(targetIndex, totalRow, addNum, true, true);
+                this.createRow(sheet, targetIndex, addNum, cellStyle);
+                this.AftershiftRows(sheet, originMerged, targetIndex, addNum);
+
+                int startRowIndex = 46 + addTotal;
+                int endRowIndex = 46 + addTotal + addNum + 1;
+                // 合并第2列
+                this.removeMergedRegion(sheet, startRowIndex, 1);
+                CellRangeAddress newCellRangeAddress2 = new CellRangeAddress(startRowIndex, endRowIndex, 1, 1);
+                sheet.addMergedRegion(newCellRangeAddress2);
+                // 合并第3、4列
+                this.removeMergedRegion(sheet, startRowIndex, 2);
+                CellRangeAddress newCellRangeAddress3 = new CellRangeAddress(startRowIndex, endRowIndex, 2, 3);
+                sheet.addMergedRegion(newCellRangeAddress3);
+
+                addTotal += addNum;
+                totalRow += addNum;
+            }
+            // 合并"基础形式与材料"单元格
+            if(0 != addTotal)
+            {
+                int startRowIndex = rowNum44;
+                int endRowIndex = 44 + 3 + addTotal;
+                this.removeMergedRegion(sheet, startRowIndex, 0);
+                CellRangeAddress newCellRangeAddress2 = new CellRangeAddress(startRowIndex, endRowIndex, 0, 0);
+                sheet.addMergedRegion(newCellRangeAddress2);
+            }
+
+            // 8、桥梁结构信息-支座--ExcelVO
+            int rowNum48 = 48 + addTotal;
+            if(nameAndAddNumMap.containsKey(BridgeConstant.BRIDGE_STRUCTURE_SUPPORT))
+            {
+                originMerged = sheet.getMergedRegions();
+                targetIndex = 49 + 1 + addTotal;
+                addNum = nameAndAddNumMap.get(BridgeConstant.BRIDGE_STRUCTURE_SUPPORT);
+                sheet.shiftRows(targetIndex, totalRow, addNum, true, true);
+                this.createRow(sheet, targetIndex, addNum, cellStyle);
+                this.AftershiftRows(sheet, originMerged, targetIndex, addNum);
+
+                int startRowIndex = 48 + addTotal;
+                int endRowIndex = 48 + addTotal + addNum + 1;
+                // 合并第2列
+                this.removeMergedRegion(sheet, startRowIndex, 1);
+                CellRangeAddress newCellRangeAddress2 = new CellRangeAddress(startRowIndex, endRowIndex, 1, 1);
+                sheet.addMergedRegion(newCellRangeAddress2);
+                // 合并第3、4列
+                this.removeMergedRegion(sheet, startRowIndex, 2);
+                CellRangeAddress newCellRangeAddress3 = new CellRangeAddress(startRowIndex, endRowIndex, 2, 3);
+                sheet.addMergedRegion(newCellRangeAddress3);
+
+                addTotal += addNum;
+                totalRow += addNum;
+            }
+
+            // 9、桥梁结构信息-桥梁防撞设施--ExcelVO
+            if(nameAndAddNumMap.containsKey(BridgeConstant.BRIDGE_STRUCTURE_COLLISION_FACILITY))
+            {
+                originMerged = sheet.getMergedRegions();
+                targetIndex = 51 + 1 + addTotal;
+                addNum = nameAndAddNumMap.get(BridgeConstant.BRIDGE_STRUCTURE_COLLISION_FACILITY);
+                sheet.shiftRows(targetIndex, totalRow, addNum, true, true);
+                this.createRow(sheet, targetIndex, addNum, cellStyle);
+                this.AftershiftRows(sheet, originMerged, targetIndex, addNum);
+
+                int startRowIndex = 50 + addTotal;
+                int endRowIndex = 50 + addTotal + addNum + 1;
+                // 合并第2列
+                this.removeMergedRegion(sheet, startRowIndex, 1);
+                CellRangeAddress newCellRangeAddress2 = new CellRangeAddress(startRowIndex, endRowIndex, 1, 1);
+                sheet.addMergedRegion(newCellRangeAddress2);
+                // 合并第3、4列
+                this.removeMergedRegion(sheet, startRowIndex, 2);
+                CellRangeAddress newCellRangeAddress3 = new CellRangeAddress(startRowIndex, endRowIndex, 2, 3);
+                sheet.addMergedRegion(newCellRangeAddress3);
+
+                addTotal += addNum;
+                totalRow += addNum;
+            }
+            // 合并"基础形式与材料"单元格
+            if(0 != addTotal)
+            {
+                int startRowIndex = rowNum48;
+                int endRowIndex = 48 + 8 + addTotal;
+                this.removeMergedRegion(sheet, startRowIndex, 0);
+                CellRangeAddress newCellRangeAddress2 = new CellRangeAddress(startRowIndex, endRowIndex, 0, 0);
+                sheet.addMergedRegion(newCellRangeAddress2);
+            }
+
+            // 10、桥梁检测评定历史--ExcelVO
+            if(nameAndAddNumMap.containsKey(BridgeConstant.BRIDGE_DETECT_HISTORY))
+            {
+                originMerged = sheet.getMergedRegions();
+                targetIndex = 65 + 1 + addTotal;
+                addNum = nameAndAddNumMap.get(BridgeConstant.BRIDGE_DETECT_HISTORY);
+                sheet.shiftRows(targetIndex, totalRow, addNum, true, true);
+                this.createRow(sheet, targetIndex, addNum, cellStyle);
+                this.AftershiftRows(sheet, originMerged, targetIndex, addNum);
+                addTotal += addNum;
+                totalRow += addNum;
+            }
+
+            // 11、桥梁养护处治记录--ExcelVO
+            if(nameAndAddNumMap.containsKey(BridgeConstant.BRIDGE_MAINTENANCE_RECORD))
+            {
+                originMerged = sheet.getMergedRegions();
+                targetIndex = 69 + 1 + addTotal;
+                addNum = nameAndAddNumMap.get(BridgeConstant.BRIDGE_MAINTENANCE_RECORD);
+                sheet.shiftRows(targetIndex, totalRow, addNum, true, true);
+                this.createRow(sheet, targetIndex, addNum, cellStyle);
+                this.AftershiftRows(sheet, originMerged, targetIndex, addNum);
+            }
+
+            output = new FileOutputStream(tmpPath);
+            wb.write(output);
+            output.flush();
+            ExcelUtils.getExcelFileByTemplate(excelVOListNameAndVOListMap, tmpPath, excelFilePath);
+
+            // 添加边框
         }
-        catch (IOException e)
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        finally
+        {
+            if(Util.blank.isNotBlank(output))
+            {
+                try
+                {
+                    output.close();
+                }
+                catch (IOException e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        }
+
+        return null;
+    }
+
+    /**
+      * 获取ExcelVOList
+      * @author: yekuncai
+      * @date: 2023/3/8 15:59
+      * @param targetObjectList
+      * @param declaredFieldArr
+      * @return:
+      */
+    private void getExcelVOList(List<?> targetObjectList, Field[] declaredFieldArr,
+                                String excelVOListName, Map<String, Object> excelVOListNameAndVOListMap,
+                                String name, Map<String, Integer> nameAndAddNumMap)
+    {
+        try
+        {
+            List<Object> resultObjectList = new ArrayList<>();
+            int index = 1;
+            if(Util.blank.isNotBlank(targetObjectList))
+            {
+                for (Object targetObject : targetObjectList)
+                {
+                    JSONObject resultObject = new JSONObject();
+                    for (Field field : declaredFieldArr)
+                    {
+                        if(field.getType().getSimpleName().equals("String"))
+                        {
+                            resultObject.put(field.getName(), this.getObjectString(targetObject, field.getName()));
+                        }
+                    }
+                    BeanUtil.setProperty(resultObject, "index", index);
+                    resultObjectList.add(resultObject);
+                    index++;
+                }
+            }
+            else
+            {
+                JSONObject resultObject = new JSONObject();
+                for (Field field : declaredFieldArr)
+                {
+                    if(field.getType().getSimpleName().equals("String"))
+                    {
+                        resultObject.put(field.getName(), "/");
+                    }
+                }
+                BeanUtil.setProperty(resultObject, "index", index);
+                resultObjectList.add(resultObject);
+            }
+            excelVOListNameAndVOListMap.put(excelVOListName, resultObjectList);
+            if(resultObjectList.size() > 1)
+            {
+                nameAndAddNumMap.put(name, resultObjectList.size()-1);
+            }
+        }
+        catch (Exception e)
         {
             e.printStackTrace();
         }
 
-        return null;
+
+    }
+
+    /**
+      * 新增行
+      * @author: yekuncai
+      * @date: 2023/3/8 18:40
+      * @param sheet
+      * @param targetIndex
+      * @param addNum
+      * @return:
+      */
+    private void createRow(Sheet sheet, int targetIndex, int addNum, CellStyle cellStyle)
+    {
+        for (int i = 0; i < addNum; i++)
+        {
+            Row row = sheet.createRow(targetIndex);
+            for(int columnLen=0; columnLen < 12; columnLen++)
+            {
+                Cell cell = row.createCell(columnLen);
+                cell.setCellStyle(cellStyle);
+            }
+        }
+    }
+
+    /**
+      * 修复执行shiftRows方法后，格式错乱问题
+      * @author: yekuncai
+      * @date: 2023/3/8 15:07
+      * @param sheet
+      * @param originMerged
+      * @param targetIndex
+      * @param addNum
+      * @return:
+      */
+    private void AftershiftRows(Sheet sheet, List<CellRangeAddress> originMerged, int targetIndex, int addNum)
+    {
+        //关键逻辑再这个for循环
+        for(CellRangeAddress cellRangeAddress : originMerged)
+        {
+            //这里的8是插入行的index，表示这行之后才重新合并
+            int firstRow1 = cellRangeAddress.getFirstRow();
+            if(firstRow1 > targetIndex)
+            {
+                try
+                {
+                    //你插入了几行就加几，我这里插入了一行，加1
+                    int firstRow = firstRow1 + addNum;
+                    CellRangeAddress newCellRangeAddress = new CellRangeAddress(firstRow, (firstRow + (cellRangeAddress
+                            .getLastRow() - cellRangeAddress.getFirstRow())), cellRangeAddress.getFirstColumn(),
+                            cellRangeAddress.getLastColumn());
+                    sheet.addMergedRegion(newCellRangeAddress);
+                }
+                catch (Exception e)
+                {
+//                    e.printStackTrace();
+                }
+            }
+        }
+    }
+
+    /**
+      * 解除合并的单元格
+      * @author: yekuncai
+      * @date: 2023/3/8 18:34
+      * @param sheet
+      * @param row
+      * @param column
+      * @return:
+      */
+    private void removeMergedRegion(Sheet sheet, int row , int column)
+    {
+        int sheetMergeCount = sheet.getNumMergedRegions();//获取所有的单元格
+        int index = 0;//用于保存要移除的那个单元格序号
+        for (int i = 0; i < sheetMergeCount; i++)
+        {
+            CellRangeAddress ca = sheet.getMergedRegion(i); //获取第i个单元格
+            int firstColumn = ca.getFirstColumn();
+            int lastColumn = ca.getLastColumn();
+            int firstRow = ca.getFirstRow();
+            int lastRow = ca.getLastRow();
+            if(row >= firstRow && row <= lastRow)
+            {
+                if(column >= firstColumn && column <= lastColumn)
+                {
+                    index = i;
+                }
+            }
+        }
+        sheet.removeMergedRegion(index);//移除合并单元格
     }
 
     /**
@@ -584,14 +1043,14 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
                 this.setNameAndeSubListMap(lineList, len+1, BridgeConstant.BRIDGE_STRUCTURE_COLLISION_FACILITY, nameAndeSubListMap);
             }
             // 11、桥梁检测评定历史
-            else if("F桥梁检测评定历史".equals(this.parseObjectToString(columnList.get(0))))
+            else if(BridgeConstant.BRIDGE_DETECT_HISTORY_F.equals(this.parseObjectToString(columnList.get(0))))
             {
                 // 从"F桥梁检测评定历史"开始，第4行才是需要保存的数据
                 List<Object> lineListTmp = new ArrayList<>();
                 for(int columnLen= len+3; columnLen < lineList.size(); columnLen++)
                 {
                     List<Object> columnListTmp = lineList.get(columnLen);
-                    if("G养护处治记录".equals(this.parseObjectToString(columnListTmp.get(0))))
+                    if(BridgeConstant.BRIDGE_MAINTENANCE_RECORD_G.equals(this.parseObjectToString(columnListTmp.get(0))))
                     {
                         break;
                     }
@@ -617,14 +1076,14 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
                 nameAndeSubListMap.put(BridgeConstant.BRIDGE_DETECT_HISTORY, lineListTmp);
             }
             // 12、桥梁养护处治记录
-            else if("G养护处治记录".equals(this.parseObjectToString(columnList.get(0))))
+            else if(BridgeConstant.BRIDGE_MAINTENANCE_RECORD_G.equals(this.parseObjectToString(columnList.get(0))))
             {
                 // 从"G养护处治记录"开始，第4行才是需要保存的数据
                 List<Object> lineListTmp = new ArrayList<>();
                 for(int columnLen= len+3; columnLen < lineList.size(); columnLen++)
                 {
                     List<Object> columnListTmp = lineList.get(columnLen);
-                    if("H需要说明的事项(含桥梁管养单位的变更情况)".equals(this.parseObjectToString(columnListTmp.get(0))))
+                    if(BridgeConstant.OTHER_H.equals(this.parseObjectToString(columnListTmp.get(0))))
                     {
                         break;
                     }
