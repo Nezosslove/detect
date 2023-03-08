@@ -92,7 +92,7 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
             if(objects0.size() != 3)
             {
                 resultCode = 400;
-                resultMsg = "模板错误";
+                resultMsg = "导入格式有误，请按【导出】的表格格式进行导入。";
                 break;
             }
             else
@@ -104,7 +104,7 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
                 if(!"仪器名称(必填)".equals(name) || !"仪器编号(必填)".equals(code) || !"管理部门(必填)".equals(deptName))
                 {
                     resultCode = 400;
-                    resultMsg = "模板错误";
+                    resultMsg = "导入格式有误，请按【导出】的表格格式进行导入。";
                     break;
                 }
             }

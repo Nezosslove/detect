@@ -108,7 +108,7 @@ public class InstrumentController extends BackController<Instrument>
         Map<String, Object> map = instrumentService.importFile(files, getDeptIds());
         if(Integer.valueOf(map.getOrDefault("code", "400").toString()) != 200)
         {
-            return toOpFailure(map.getOrDefault("msg", "模板错误").toString());
+            return toOpFailure(map.getOrDefault("msg", "导入格式有误，请按【导出】的表格格式进行导入。").toString());
         }
         return toOp(map.get("data"));
     }
