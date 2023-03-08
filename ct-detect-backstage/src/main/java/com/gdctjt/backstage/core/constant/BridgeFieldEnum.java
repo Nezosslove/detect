@@ -1,5 +1,10 @@
 package com.gdctjt.backstage.core.constant;
 
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
 /**
  * 工作台类型
  * @author zhangke
@@ -109,4 +114,15 @@ public enum BridgeFieldEnum
         return row;
     }
 
+    public static List<String> getNameList()
+    {
+        List<String> nameList = Stream.of(values()).map(BridgeFieldEnum::getName).collect(Collectors.toList());
+        return nameList;
+    }
+
+    public static Integer getRow(String name)
+    {
+        Map<String, Integer> map = Stream.of(values()).collect(Collectors.toMap(BridgeFieldEnum::getName, BridgeFieldEnum::getRow));
+        return map.get(name);
+    }
 }

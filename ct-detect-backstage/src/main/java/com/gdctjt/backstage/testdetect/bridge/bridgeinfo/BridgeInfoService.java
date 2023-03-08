@@ -1,17 +1,21 @@
 package com.gdctjt.backstage.testdetect.bridge.bridgeinfo;
 
+import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.date.DateTime;
 import cn.hutool.core.date.DateUtil;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.gdctjt.backstage.core.constant.BridgeConstant;
+import com.gdctjt.backstage.core.constant.BridgeFieldEnum;
 import com.gdctjt.backstage.core.service.BackService;
 import com.gdctjt.backstage.core.util.BaseUtils;
 import com.gdctjt.backstage.core.util.ExcelInUtils;
 import com.gdctjt.backstage.core.util.ExcelUtils;
 import com.gdctjt.backstage.testdetect.bridge.bridgedetecthistory.BridgeDetectHistory;
+import com.gdctjt.backstage.testdetect.bridge.bridgedetecthistory.BridgeDetectHistoryExcelVO;
 import com.gdctjt.backstage.testdetect.bridge.bridgedetecthistory.IBridgeDetectHistoryService;
 import com.gdctjt.backstage.testdetect.bridge.bridgemaintenancerecord.BridgeMaintenanceRecord;
+import com.gdctjt.backstage.testdetect.bridge.bridgemaintenancerecord.BridgeMaintenanceRecordExcelVO;
 import com.gdctjt.backstage.testdetect.bridge.bridgemaintenancerecord.IBridgeMaintenanceRecordService;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructureabutment.BridgeStructureAbutment;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructureabutment.IBridgeStructureAbutmentService;
@@ -26,6 +30,7 @@ import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructuredec
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructureexpansionjoint.BridgeStructureExpansionJoint;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructureexpansionjoint.IBridgeStructureExpansionJointService;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructurekingpost.BridgeStructureKingpost;
+import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructurekingpost.BridgeStructureKingpostExcelVO;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructurekingpost.IBridgeStructureKingpostService;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructurepier.BridgeStructurePier;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructurepier.IBridgeStructurePierService;
@@ -42,6 +47,10 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.File;
+import java.io.IOException;
+import java.lang.reflect.Field;
+import java.net.URL;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.*;
@@ -245,7 +254,20 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
         }
         bridgeInfoVO.setBridgeInfo(bridgeInfo);
         String bridgeInfoId = bridgeInfo.getId();
-
+        this.getBridgeInfoVO(bridgeInfoVO, bridgeInfoId);
+        return bridgeInfoVO;
+    }
+    
+    /** 
+      * 获取桥梁结构等信息
+      * @author: yekuncai
+      * @date: 2023/3/7 15:59
+      * @param bridgeInfoVO 
+      * @param bridgeInfoId 
+      * @return: 
+      */
+    private void getBridgeInfoVO(BridgeInfoVO bridgeInfoVO, String bridgeInfoId)
+    {
         // 2、保存桥梁结构信息-主梁
         List<BridgeStructureKingpost> bridgeStructureKingpostList = this.bridgeStructureKingpostService.findByBridgeInfoId(bridgeInfoId);
         bridgeInfoVO.setBridgeStructureKingpostList(bridgeStructureKingpostList);
@@ -289,7 +311,6 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
         // 12、保存桥梁检测评定历史
         List<BridgeDetectHistory> bridgeDetectHistoryList = this.bridgeDetectHistoryService.findByBridgeInfoId(bridgeInfoId);
         bridgeInfoVO.setBridgeDetectHistoryList(bridgeDetectHistoryList);
-        return bridgeInfoVO;
     }
 
     @Override
@@ -356,6 +377,152 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
     @Override
     public HSSFWorkbook exportBridge(String bridgeInfoId)
     {
+        BridgeInfoVO bridgeInfoVO = new BridgeInfoVO();
+        BridgeInfo bridgeInfo = this.getOne(bridgeInfoId);
+        if(Util.blank.isBlank(bridgeInfo))
+        {
+            return null;
+        }
+        bridgeInfoVO.setBridgeInfo(bridgeInfo);
+        this.getBridgeInfoVO(bridgeInfoVO, bridgeInfoId);
+
+        Map<String, Object> map = new HashMap<>();
+        List<String> nameList = BridgeFieldEnum.getNameList();
+        for (String name : nameList)
+        {
+            System.out.println("字段名称：" + name + " 行数：" + BridgeFieldEnum.getRow(name) + " value值：" + this.getObjectString(bridgeInfo, name));
+            map.put(name, this.getObjectString(bridgeInfo, name));
+        }
+
+        try
+        {
+            // 1、桥梁结构信息-主梁--ExcelVO
+            List<BridgeStructureKingpost> bridgeStructureKingpostList = bridgeInfoVO.getBridgeStructureKingpostList();
+            List<BridgeStructureKingpostExcelVO> bridgeStructureKingpostExcelVOList = new ArrayList<>();
+            int index = 1;
+            Field[] declaredFieldArr = BridgeStructureKingpostExcelVO.class.getDeclaredFields();
+            for (BridgeStructureKingpost bridgeStructureKingpost : bridgeStructureKingpostList)
+            {
+                BridgeStructureKingpostExcelVO bridgeStructureKingpostExcelVO = new BridgeStructureKingpostExcelVO();
+                for (Field field : declaredFieldArr)
+                {
+                    if(field.getType().getSimpleName().equals("String"))
+                    {
+                        Util.reflect.setProperty(bridgeStructureKingpostExcelVO, field.getName(), this.getObjectString(bridgeStructureKingpost, field.getName()));
+                    }
+                }
+                bridgeStructureKingpostExcelVO.setIndex(index);
+                bridgeStructureKingpostExcelVOList.add(bridgeStructureKingpostExcelVO);
+                index++;
+            }
+            map.put("bridgeStructureKingpostExcelVOList", bridgeStructureKingpostExcelVOList);
+
+            // 2、桥梁结构信息-桥面铺装--ExcelVO
+            List<BridgeStructureDeckPaving> bridgeStructureDeckPavingList;
+
+            // 3、桥梁结构信息-伸缩缝--ExcelVO
+            List<BridgeStructureExpansionJoint> bridgeStructureExpansionJointList;
+
+            // 4、桥梁结构信息-桥台--ExcelVO
+            List<BridgeStructureAbutment> bridgeStructureAbutmentList;
+
+            // 5、桥梁结构信息-桥墩--ExcelVO
+            List<BridgeStructurePier> bridgeStructurePierList;
+
+            // 6、桥梁结构信息-基础--ExcelVO
+            List<BridgeStructureBasics> bridgeStructureBasicsList;
+
+            // 7、桥梁结构信息-锚碇（悬索桥）--ExcelVO
+            List<BridgeStructureAnchorage> bridgeStructureAnchorageList;
+
+            // 8、桥梁结构信息-支座--ExcelVO
+            List<BridgeStructureSupport> bridgeStructureSupportList;
+
+            // 9、桥梁结构信息-桥梁防撞设施--ExcelVO
+            List<BridgeStructureCollisionFacility> bridgeStructureCollisionFacilityList;
+
+            // 10、桥梁检测评定历史--ExcelVO
+            List<BridgeDetectHistory> bridgeDetectHistoryList = bridgeInfoVO.getBridgeDetectHistoryList();
+            List<BridgeDetectHistoryExcelVO> bridgeDetectHistoryExcelVOList = new ArrayList<>();
+            index = 1;
+            declaredFieldArr = BridgeDetectHistoryExcelVO.class.getDeclaredFields();
+            for (BridgeDetectHistory bridgeDetectHistory : bridgeDetectHistoryList)
+            {
+                BridgeDetectHistoryExcelVO bridgeDetectHistoryExcelVO = new BridgeDetectHistoryExcelVO();
+                for (Field field : declaredFieldArr)
+                {
+                    if(field.getType().getSimpleName().equals("String"))
+                    {
+                        Util.reflect.setProperty(bridgeDetectHistoryExcelVO, field.getName(), this.getObjectString(bridgeDetectHistory, field.getName()));
+                    }
+                }
+                bridgeDetectHistoryExcelVO.setIndex(index);
+                bridgeDetectHistoryExcelVOList.add(bridgeDetectHistoryExcelVO);
+                index++;
+            }
+            map.put("bridgeDetectHistoryExcelVOList", bridgeDetectHistoryExcelVOList);
+
+            // 11、桥梁养护处治记录--ExcelVO
+            List<BridgeMaintenanceRecord> bridgeMaintenanceRecordList = bridgeInfoVO.getBridgeMaintenanceRecordList();
+            List<BridgeMaintenanceRecordExcelVO> bridgeMaintenanceRecordExcelVOList = new ArrayList<>();
+            index = 1;
+            declaredFieldArr = BridgeMaintenanceRecordExcelVO.class.getDeclaredFields();
+            for (BridgeMaintenanceRecord bridgeMaintenanceRecord : bridgeMaintenanceRecordList)
+            {
+                BridgeMaintenanceRecordExcelVO bridgeMaintenanceRecordExcelVO = new BridgeMaintenanceRecordExcelVO();
+                for (Field field : declaredFieldArr)
+                {
+                    if(field.getType().getSimpleName().equals("String"))
+                    {
+                        Util.reflect.setProperty(bridgeMaintenanceRecordExcelVO, field.getName(), this.getObjectString(bridgeMaintenanceRecord, field.getName()));
+                    }
+                }
+                bridgeMaintenanceRecordExcelVO.setIndex(index);
+                bridgeMaintenanceRecordExcelVOList.add(bridgeMaintenanceRecordExcelVO);
+                index++;
+            }
+            map.put("bridgeMaintenanceRecordExcelVOList", bridgeMaintenanceRecordExcelVOList);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
+
+        // 导出Excel
+        String templateFileName = "taskRegister_bridge_info.xlsx";
+        String exprotFileName = "桥梁基本状况";
+        String parentPath = Util.fileUtil.getFilePath() + File.separator + Util.uuid.get32UUID() + File.separator;
+        System.out.println("TaskRegisterController.exportBridge导出目标路径：" + parentPath);
+        String path = "";
+        try
+        {
+            if(System.getProperties().getProperty("os.name").toUpperCase().contains("WINDOWS"))
+            {
+                URL url = this.getClass().getClassLoader().getResource("template/" + templateFileName);
+                path = url.getPath().substring(1);
+            }
+            else
+            {
+                path = "/data/template/" + templateFileName;
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        String excelFilePath = parentPath + exprotFileName + ".xlsx";
+        System.out.println("path: " + path);
+        System.out.println("excelFilePath: " + excelFilePath);
+        try
+        {
+            ExcelUtils.getExcelFileByTemplate(map, path, excelFilePath);
+        }
+        catch (IOException e)
+        {
+            e.printStackTrace();
+        }
+
         return null;
     }
 
@@ -1116,7 +1283,7 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
     private String parseObjectToDateStr(Object object)
     {
         String dateStr = String.valueOf(object);
-        if(BaseUtils.blank.isNotBlank(dateStr))
+        if(BaseUtils.blank.isNotBlank(dateStr) && !"/".equals(dateStr))
         {
             String format = "";
             try
@@ -1159,6 +1326,25 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
         else
         {
             return "";
+        }
+    }
+
+    /**
+      * 如果字符串为空，则替换为"/"
+      * @author: yekuncai
+      * @date: 2023/3/7 16:24
+      * @return:
+      */
+    private String getObjectString(Object object, String name)
+    {
+        String value = Util.reflect.getString(object, name);
+        if(Util.blank.isNotBlank(value))
+        {
+            return value;
+        }
+        else
+        {
+            return "/";
         }
     }
 }
