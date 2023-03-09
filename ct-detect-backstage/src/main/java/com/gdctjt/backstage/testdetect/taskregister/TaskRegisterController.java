@@ -234,22 +234,14 @@ public class TaskRegisterController extends BackController<TaskRegister>
     @ApiImplicitParams({@ApiImplicitParam(name = "bridgeInfoId", value = "桥梁基本信息id", required = true)})
     public ResponseEntity<byte[]> export(String bridgeInfoId) throws IOException
     {
-        // 导出仪器设备数据
-        Workbook workbook;
-        String title = "仪器设备管理";
-        ExportParams exportParams = new ExportParams(null, null, title);
-        exportParams.setStyle(ExcelExportStylerColor.class);
-//        List<InstrumentExcelForm> list = instrumentService.exposeExcelForm(getDeptIds(), name, code, deptName, sort, direction);
-        this.bridgeInfoService.exportBridge(bridgeInfoId);
-
-        List<InstrumentExcelForm> list = new ArrayList<>();
-        workbook = ExcelExportUtil.exportExcel(exportParams, InstrumentExcelForm.class, list);
+        String exprotFileName = "桥梁基本状况";
+        Workbook workbook = this.bridgeInfoService.exportBridge(bridgeInfoId, exprotFileName);
         ByteArrayOutputStream os = new ByteArrayOutputStream();
         workbook.write(os);
         byte[] b = os.toByteArray();
-        String fileName = URLEncoder.encode(title + DateUtil.format(DateUtil.date(), "yyyyMMdd-HHmmss") + ".xls", "UTF-8");
+        String fileName = URLEncoder.encode(exprotFileName + DateUtil.format(DateUtil.date(), "yyyyMMdd-HHmmss") + ".xlsx", "UTF-8");
         HttpHeaders headers = new HttpHeaders();
-        // 任务模版
+        // 桥梁基本信息
         headers.add("filename", fileName);
         List<String> exposeHeaders = new ArrayList<>();
         exposeHeaders.add("filename");

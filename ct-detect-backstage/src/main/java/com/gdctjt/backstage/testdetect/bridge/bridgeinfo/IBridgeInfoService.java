@@ -3,6 +3,7 @@ package com.gdctjt.backstage.testdetect.bridge.bridgeinfo;
 import com.gdctjt.backstage.core.service.IBackService;
 import com.gdctjt.backstage.testdetect.taskregister.ImportResultVo;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
+import org.apache.poi.ss.usermodel.Workbook;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.web.multipart.MultipartFile;
@@ -58,7 +59,8 @@ public interface IBridgeInfoService extends IBackService<BridgeInfo>
       * @author: yekuncai
       * @date: 2023/3/7 12:00
       * @param bridgeInfoId
+      * @param exprotFileName
       * @return:
       */
-    HSSFWorkbook exportBridge(String bridgeInfoId);
+    Workbook exportBridge(String bridgeInfoId, String exprotFileName);
 }
