@@ -11,8 +11,8 @@ import javax.persistence.MappedSuperclass;
 import java.math.BigDecimal;
 
 /**
- * 基础行实体类
- * @author leiyunhong
+ * 力学数据实体类
+ * @author qianxinghui
  * @date 2023-02-17 08:37:09
  */
 @Data
