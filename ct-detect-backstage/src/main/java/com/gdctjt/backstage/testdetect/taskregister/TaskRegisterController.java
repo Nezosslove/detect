@@ -12,10 +12,22 @@ import com.gdctjt.backstage.sys.bs.user.User;
 import com.gdctjt.backstage.testdetect.bridge.bridgeinfo.BridgeInfo;
 import com.gdctjt.backstage.testdetect.bridge.bridgeinfo.BridgeInfoVO;
 import com.gdctjt.backstage.testdetect.bridge.bridgeinfo.IBridgeInfoService;
+import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUser;
+import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUserVO;
+import com.gdctjt.backstage.testdetect.businesstable.detectuser.IDetectUserService;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
+import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
+import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
+import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
+import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
+import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
+import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUserVO;
 import com.gdctjt.backstage.testdetect.instrument.InstrumentExcelForm;
 import com.gdctjt.backstage.testdetect.projectregister.IProjectRegisterService;
 import com.gdctjt.backstage.testdetect.projectregister.ProjectRegister;
 import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
+import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
 import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.GridPageInfo;
@@ -60,6 +72,13 @@ public class TaskRegisterController extends BackController<TaskRegister>
     private final IProjectRegisterService projectRegisterService;
     private final IUserService userService;
     private final IBridgeInfoService bridgeInfoService;
+    private final IDetectUserService detectUserService;
+    private final IRecordUserService recordUserService;
+    private final IReviewUserService reviewUserService;
+    private final IRecordReviewTableService recordReviewTableService;
+
+
+
 
     @GetMapping(value = "/listJson")
     @ApiOperation(value = "列表")
@@ -175,10 +194,27 @@ public class TaskRegisterController extends BackController<TaskRegister>
     public RestResult updateStatus(@NotBlank String id)
     {
         TaskRegister taskRegister = taskRegisterService.findById(id);
-        if(Util.blank.isNotBlank(taskRegister))
+        List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterId(id);
+        List<String> recordReviewIdList = recordReviewList.stream().map(RecordReview::getId).collect(Collectors.toList());
+        List<RecordReviewTable> recordReviewTableList =  recordReviewTableService.findByRecordReviewIdIn(recordReviewIdList);
+        boolean flag = true;
+        for(RecordReviewTable recordReviewTable:recordReviewTableList)
         {
-            taskRegister.setStatus(DetectConstant.TASK_REGISTER_STATUS_COMPLETED);
-            taskRegisterService.saveOrUpdate(taskRegister);
+            DetectUserVO detectUser = this.detectUserService.getByBusKey(recordReviewTable.getObjId());
+            RecordUserVO recordUser = this.recordUserService.getByBusKey(recordReviewTable.getObjId());
+            ReviewUserVO reviewUser = this.reviewUserService.getByBusKey(recordReviewTable.getObjId());
+            if(Util.blank.isBlank(detectUser)||Util.blank.isBlank(recordUser)||Util.blank.isBlank(reviewUser))
+            {
+                flag = false;
+            }
+        }
+        if(flag)
+        {
+            if(Util.blank.isNotBlank(taskRegister))
+            {
+                taskRegister.setStatus(DetectConstant.TASK_REGISTER_STATUS_COMPLETED);
+                taskRegisterService.saveOrUpdate(taskRegister);
+            }
         }
         return toAddEdit(taskRegister);
     }
