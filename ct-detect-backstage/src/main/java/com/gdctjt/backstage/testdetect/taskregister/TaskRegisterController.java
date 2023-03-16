@@ -190,7 +190,18 @@ public class TaskRegisterController extends BackController<TaskRegister>
     public RestResult importTask(@NotBlank @RequestParam(value = "projectId")String projectId, @NotBlank @RequestParam(value = "projectName")String projectName, MultipartFile multipartFile)
     {
         ImportResultVo importResultVo = this.taskRegisterService.importTaskExcel(projectId, projectName, multipartFile);
-        return toOp(importResultVo);
+        if(Util.blank.isNotBlank(importResultVo.getFailNum()) && importResultVo.getFailNum() != 0)
+        {
+            return RestResult.failure(importResultVo);
+        }
+        else if(Util.blank.isNotBlank(importResultVo.getFailMsg()))
+        {
+            return RestResult.failure(importResultVo);
+        }
+        else
+        {
+            return toOp(importResultVo);
+        }
     }
 
     @PostMapping(value = "/web/save")
@@ -224,7 +235,7 @@ public class TaskRegisterController extends BackController<TaskRegister>
         // 如果导入的内容格式与导入模板不符，则不导入，提示：导入格式有误，请按【导出】的表格格式进行导入
         else
         {
-            map.put("failMsg", "导入格式有误，请按【导出】的表格格式进行导入");
+            return toOpFailure("导入格式有误，请按【导出】的表格格式进行导入");
         }
         return toOpExt(map);
     }

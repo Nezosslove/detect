@@ -43,4 +43,13 @@ public interface IOriginalRecordExportService extends IBackService<OriginalRecor
 	 * @return Page<OriginalRecordExport>
 	 */
 	Page<OriginalRecordExport> listJson(String projectName, String trustDept, Date trustDateStart, Date trustDateEnd, Pageable pageable);
+
+	/** 
+	  * 初始化原始记录导出
+	  * @author: yekuncai
+	  * @date: 2023/3/16 15:52
+	  * @param taskRegisterId 
+	  * @return: 
+	  */
+	OriginalRecordExport initOriginalRecordExport(String taskRegisterId);
 }
