@@ -227,11 +227,11 @@ public class TaskRegisterController extends BackController<TaskRegister>
     public RestResult importTask(@NotBlank @RequestParam(value = "projectId")String projectId, @NotBlank @RequestParam(value = "projectName")String projectName, MultipartFile multipartFile)
     {
         ImportResultVo importResultVo = this.taskRegisterService.importTaskExcel(projectId, projectName, multipartFile);
-        if(Util.blank.isNotBlank(importResultVo.getFailNum()) && importResultVo.getFailNum() != 0)
+        if(Util.blank.isNotBlank(importResultVo.getFailMsg()))
         {
-            return new RestResult(RestCode.CUSTOM_ERROR.getCode(), "操作失败", importResultVo);
+            return new RestResult(RestCode.CUSTOM_ERROR.getCode(), importResultVo.getFailMsg(), importResultVo);
         }
-        else if(Util.blank.isNotBlank(importResultVo.getFailMsg()))
+        else if(Util.blank.isNotBlank(importResultVo.getFailNum()) && importResultVo.getFailNum() != 0)
         {
             return new RestResult(RestCode.CUSTOM_ERROR.getCode(), "操作失败", importResultVo);
         }
