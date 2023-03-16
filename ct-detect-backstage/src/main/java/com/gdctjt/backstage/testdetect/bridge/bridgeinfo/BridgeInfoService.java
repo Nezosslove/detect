@@ -41,6 +41,7 @@ import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructurepie
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructuresupport.BridgeStructureSupport;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructuresupport.BridgeStructureSupportExcelVO;
 import com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructuresupport.IBridgeStructureSupportService;
+import com.gdctjt.backstage.testdetect.taskregister.ImportResultVo;
 import com.gdctjt.core.utils.Util;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.*;
@@ -336,7 +337,11 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
 
         // 如果导入的内容格式与导入模板不符，则不导入，提示：导入格式有误，请按【导出】的表格格式进行导入
         // 符合12列的格式才能导入
-        if(BaseUtils.blank.isNotBlank(lineList) && lineList.get(0).size() == 12)
+        if(BaseUtils.blank.isBlank(lineList) || lineList.size() == 1)
+        {
+            return null;
+        }
+        else if(BaseUtils.blank.isNotBlank(lineList) && lineList.get(0).size() == 12)
         {
             // 遍历提取出属于子表的内容
             Map<String, List<Object>> nameAndeSubListMap = new LinkedHashMap<>();
