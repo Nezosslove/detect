@@ -1,8 +1,17 @@
 package com.gdctjt.backstage.testdetect.originalrecordexport;
 
+import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.StrUtil;
+import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
+import com.gdctjt.backstage.testdetect.projectregister.IProjectRegisterService;
 import com.gdctjt.backstage.testdetect.projectregister.ProjectRegister;
+import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
+import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
+import com.gdctjt.backstage.testdetect.taskregister.ITaskRegisterService;
+import com.gdctjt.backstage.testdetect.taskregister.TaskRegister;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -10,7 +19,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.Date;
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * 原始记录导出接口
@@ -24,6 +34,10 @@ public class OriginalRecordExportService extends BackService<OriginalRecordExpor
 {
 
 	private final OriginalRecordExportRepository originalRecordExportRepository;
+	private final ITaskRegisterService taskRegisterService;
+	private final IRecordReviewService recordReviewService;
+	private final IRecordReviewTableService recordReviewTableService;
+	private final IProjectRegisterService projectRegisterService;
 
 	@Override
 	public OriginalRecordExport getByTaskRegisterId(String taskRegisterId)
@@ -71,5 +85,59 @@ public class OriginalRecordExportService extends BackService<OriginalRecordExpor
 			condition.append("DATE_FORMAT(trustDate, '%Y-%m-%d %H:%i:%S')<='").append(trustDateEnd).append("' and ");
 		}
 		return fuzzySearch("", pageable, condition.toString(), null, null);
+	}
+
+	@Override
+	public OriginalRecordExport initOriginalRecordExport(String taskRegisterId)
+	{
+		TaskRegister taskRegister = this.taskRegisterService.getOne(taskRegisterId);
+		ProjectRegister projectRegister = this.projectRegisterService.getOne(taskRegister.getProjectId());
+		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdAndStatusOrderByRecordCode(taskRegister.getId(), DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
+		List<String> recordReviewIds = recordReviewList.stream().map(RecordReview::getId).collect(Collectors.toList());
+		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdIn(recordReviewIds);
+		Map<String, List<String>> classNameAndRecordReviewIdListMap = new HashMap<>();
+		for (RecordReviewTable recordReviewTable : recordReviewTableList)
+		{
+			List<String> recordReviewIdList = classNameAndRecordReviewIdListMap.get(recordReviewTable.getType());
+			if(Util.blank.isNotBlank(recordReviewIdList))
+			{
+				recordReviewIdList = new ArrayList<>();
+			}
+			recordReviewIdList.add(recordReviewTable.getObjId());
+			classNameAndRecordReviewIdListMap.put(recordReviewTable.getType(), recordReviewIdList);
+		}
+		Set<String> classNameSet = classNameAndRecordReviewIdListMap.keySet();
+		Set<String> detectDateStrSet = new HashSet<>();
+		Integer totalPage = 1;
+		for (String className : classNameSet)
+		{
+			List<Object> objectList = this.findByClassNameAndRecordReviewIdIn(className, classNameAndRecordReviewIdListMap.get(className));
+			for (Object object : objectList)
+			{
+				try
+				{
+					Date detectDate = Util.reflect.getDate(object, "detectDate");
+					detectDateStrSet.add(DateUtil.format(detectDate, "yyyy-MM-dd"));
+
+					Integer totalPageTmp = Util.reflect.getInt(object, "totalPage");
+					if(Util.blank.isNotBlank(totalPageTmp))
+					{
+						totalPage += totalPageTmp;
+					}
+				}
+				catch (Exception e)
+				{
+					e.printStackTrace();
+				}
+			}
+		}
+
+		OriginalRecordExport originalRecordExport = new OriginalRecordExport();
+		originalRecordExport.setTaskRegisterId(taskRegisterId);
+		originalRecordExport.setProjectName(taskRegister.getProjectName());
+		originalRecordExport.setDetectDate(detectDateStrSet.stream().collect(Collectors.joining(",")));
+		originalRecordExport.setPages(totalPage + "");
+		originalRecordExport.setTrustDept(projectRegister.getTrustDept());
+		return originalRecordExport;
 	}
 }
