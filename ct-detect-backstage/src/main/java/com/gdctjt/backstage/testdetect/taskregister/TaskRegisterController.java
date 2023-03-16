@@ -30,6 +30,7 @@ import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
 import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
 import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.constants.Constant;
+import com.gdctjt.core.enums.RestCode;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
@@ -228,11 +229,11 @@ public class TaskRegisterController extends BackController<TaskRegister>
         ImportResultVo importResultVo = this.taskRegisterService.importTaskExcel(projectId, projectName, multipartFile);
         if(Util.blank.isNotBlank(importResultVo.getFailNum()) && importResultVo.getFailNum() != 0)
         {
-            return RestResult.failure(importResultVo);
+            return new RestResult(RestCode.CUSTOM_ERROR.getCode(), "操作失败", importResultVo);
         }
         else if(Util.blank.isNotBlank(importResultVo.getFailMsg()))
         {
-            return RestResult.failure(importResultVo);
+            return new RestResult(RestCode.CUSTOM_ERROR.getCode(), "操作失败", importResultVo);
         }
         else
         {
