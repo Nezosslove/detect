@@ -95,8 +95,8 @@ public class TaskRegisterController extends BackController<TaskRegister>
     {
         if(Util.blank.isBlank(gridPageInfo.getSort()))
         {
-            gridPageInfo.setSort("createDate");
-            gridPageInfo.setDirection(Constant.sortDirection.DESC);
+            gridPageInfo.setSort("taskDateStart");
+            gridPageInfo.setDirection(Constant.sortDirection.ASC);
         }
         Page<TaskRegister> page = taskRegisterService.listJson(getDeptIds(), search, projectName, taskRegisterName, taskDateStart, taskDateEnd, userName, status, buildPageRequest(gridPageInfo));
         return toList(page);
