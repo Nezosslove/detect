@@ -187,7 +187,11 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
              * （5）如果一行数据中，任务完成状态为其他值，则不导入，失败原因=任务完成状态格式不符。
              * （6）如果一行数据导入失败，则导入结果提示的失败数量+1。
              */
-            if(BaseUtils.blank.isNotBlank(lineList) && lineList.get(0).size() != 7)
+            if(BaseUtils.blank.isBlank(lineList) || lineList.size() == 1)
+            {
+                importResultVo.setFailMsg(ImportResultVo.FAIL_MSG_ERROR);
+            }
+            else if(BaseUtils.blank.isNotBlank(lineList) && lineList.get(0).size() != 7)
             {
                 importResultVo.setFailMsg(ImportResultVo.FAIL_MSG_ERROR);
             }

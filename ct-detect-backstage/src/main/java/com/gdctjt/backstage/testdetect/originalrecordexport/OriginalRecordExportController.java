@@ -125,8 +125,7 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 		OriginalRecordExport originalRecordExport = originalRecordExportService.getByTaskRegisterId(taskRegisterId);
 		if(Util.blank.isBlank(originalRecordExport))
 		{
-			originalRecordExport = new OriginalRecordExport();
-			originalRecordExport.setTaskRegisterId(taskRegisterId);
+			originalRecordExport = this.originalRecordExportService.initOriginalRecordExport(taskRegisterId);
 		}
 		return toAddEdit(originalRecordExportService.getByTaskRegisterId(taskRegisterId));
 	}
@@ -140,6 +139,14 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 	@ApiImplicitParams({@ApiImplicitParam(name = "taskRegisterId", value = "taskRegisterId", required = true)})
 	public RestResult<?> export(@NotBlank String taskRegisterId)
 	{
+		// 导出前，查看是否存在封面记录
+		OriginalRecordExport originalRecordExport = originalRecordExportService.getByTaskRegisterId(taskRegisterId);
+		if(Util.blank.isBlank(originalRecordExport))
+		{
+			originalRecordExport = this.originalRecordExportService.initOriginalRecordExport(taskRegisterId);
+			this.originalRecordExportService.saveOrUpdate(originalRecordExport);
+		}
+
         TaskRegister taskRegister = taskRegisterService.getOne(taskRegisterId);
 		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdAndStatusOrderByRecordCode(taskRegister.getId(), DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
 		List<String> recordReviewIds = recordReviewList.stream().map(RecordReview::getId).collect(Collectors.toList());
