@@ -203,7 +203,7 @@ public class TaskRegisterController extends BackController<TaskRegister>
             DetectUserVO detectUser = this.detectUserService.getByBusKey(recordReviewTable.getObjId());
             RecordUserVO recordUser = this.recordUserService.getByBusKey(recordReviewTable.getObjId());
             ReviewUserVO reviewUser = this.reviewUserService.getByBusKey(recordReviewTable.getObjId());
-            if(Util.blank.isBlank(detectUser)||Util.blank.isBlank(recordUser)||Util.blank.isBlank(reviewUser))
+            if(Util.blank.isBlank(detectUser.getDetectUserList())||Util.blank.isBlank(recordUser.getRecordUser())||Util.blank.isBlank(reviewUser.getReviewUser()))
             {
                 flag = false;
             }
