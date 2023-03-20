@@ -207,6 +207,7 @@ public class TaskRegisterController extends BackController<TaskRegister>
             if(Util.blank.isBlank(detectUser.getDetectUserList())||Util.blank.isBlank(recordUser.getRecordUser())||Util.blank.isBlank(reviewUser.getReviewUser()))
             {
                 flag = false;
+                return new RestResult(RestCode.FAILURE.getCode(), "请先完成该任务所有记录表的填写与签名");
             }
         }
         if(flag)
