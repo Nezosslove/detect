@@ -281,7 +281,7 @@ public class DictionaryService extends BaseService<Dictionary> implements IDicti
 	@Override
 	public List<Dictionary> getMapByValues(List<String> values)
 	{
-		return dictionaryRepository.findByValueInAndDelFlag(values, Constant.operate.YES);
+		return dictionaryRepository.findByValueInAndDelFlagOrderBySortOrderAsc(values, Constant.operate.YES);
     }
 
 
