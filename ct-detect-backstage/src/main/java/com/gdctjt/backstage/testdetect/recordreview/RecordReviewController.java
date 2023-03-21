@@ -81,7 +81,7 @@ public class RecordReviewController extends BackController<RecordReview>
 	{
 		if(Util.blank.isBlank(gridPageInfo.getSort()))
 		{
-			gridPageInfo.setSort("recordCode");
+			gridPageInfo.setSort("createDate");
 			gridPageInfo.setDirection(Constant.sortDirection.DESC);
 		}
 		Page<RecordReview> page = recordReviewService.listJson(search, taskRegisterId, recordCode, status, tableName, userNames, recordDateStart, recordDateEnd, buildPageRequest(gridPageInfo));
