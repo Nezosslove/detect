@@ -368,7 +368,7 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
                         {
                             taskRegister.setStatus(DetectConstant.TASK_REGISTER_STATUS_COMPLETED);
                         }
-//                        this.saveOrUpdate(taskRegister);
+                        this.saveOrUpdate(taskRegister);
                     }
                     importResultVo.setImportResultList(resultList);
                     importResultVo.setAddNum(addNum);
