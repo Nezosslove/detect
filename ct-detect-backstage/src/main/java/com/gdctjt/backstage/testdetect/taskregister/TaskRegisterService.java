@@ -20,6 +20,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.text.ParseException;
@@ -34,6 +35,7 @@ import java.util.stream.Collectors;
 @Service
 @Slf4j
 @RequiredArgsConstructor
+@Transactional
 public class TaskRegisterService extends BackService<TaskRegister> implements ITaskRegisterService
 {
     private final TaskRegisterRepository taskRegisterRepository;
@@ -230,7 +232,7 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
                     //导入失败行号和原因列表
                     List<ImportResult> resultList = new ArrayList<>();
                     // 已有的任务list
-                    List<TaskRegister> taskRegisterList = this.findByProjectId(projectId);
+                    List<TaskRegister> taskRegisterList = this.taskRegisterRepository.findByProjectId(projectId);
                     Map<String, TaskRegister> taskRegisterNameAndTaskRegisterMap = new HashMap<>();
                     for (TaskRegister taskRegister : taskRegisterList)
                     {
@@ -306,7 +308,8 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
                         // 任务名称
                         if (taskRegisterNameAndTaskRegisterMap.containsKey(taskRegisterName))
                         {
-                            taskRegister = taskRegisterNameAndTaskRegisterMap.get(taskRegisterName);
+                            TaskRegister taskRegisterOld = taskRegisterNameAndTaskRegisterMap.get(taskRegisterName);
+                            BeanUtil.copyProperties(taskRegisterOld, taskRegister);
                             updateNum++;
                         }
                         else
@@ -343,11 +346,9 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
                         // 指派的记录人
                         taskRegister.setRecordUserName(recordUserName);
                         this.getUserIds(userNameAndUserIdMap, recordUserName, userNamesAndUserIdsMap);
-                        taskRegister.setRecordUserId(userNamesAndUserIdsMap.get(recordUserName));
                         // 指派的复核人
                         taskRegister.setReviewUserName(reviewUserName);
                         this.getUserIds(userNameAndUserIdMap, reviewUserName, userNamesAndUserIdsMap);
-                        taskRegister.setReviewUserId(userNamesAndUserIdsMap.get(reviewUserName));
                         if(userNamesAndUserIdsMap.containsKey("userNameNotExist"))
                         {
                             importResult.setFailReason(userNamesAndUserIdsMap.get("userNameNotExist") + ImportResult.FAIL_REASON_USER_NAME_NOT_EXIST);
@@ -355,6 +356,9 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
                             failNum++;
                             continue;
                         }
+                        taskRegister.setRecordUserId(userNamesAndUserIdsMap.get(recordUserName));
+                        taskRegister.setReviewUserId(userNamesAndUserIdsMap.get(reviewUserName));
+
                         // 任务完成状态
                         if(ImportResult.TASK_REGISTER_STATUS_NOTCOMPLETE.equals(status))
                         {
@@ -365,11 +369,11 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
                             taskRegister.setStatus(DetectConstant.TASK_REGISTER_STATUS_COMPLETED);
                         }
                         this.saveOrUpdate(taskRegister);
-                        importResultVo.setImportResultList(resultList);
-                        importResultVo.setAddNum(addNum);
-                        importResultVo.setUpdateNum(updateNum);
-                        importResultVo.setFailNum(failNum);
                     }
+                    importResultVo.setImportResultList(resultList);
+                    importResultVo.setAddNum(addNum);
+                    importResultVo.setUpdateNum(updateNum);
+                    importResultVo.setFailNum(failNum);
                 }
                 else
                 {
