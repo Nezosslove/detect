@@ -315,14 +315,14 @@ public class TaskRegisterController extends BackController<TaskRegister>
         // 用户所能选择的项目
         List<ProjectRegister> projectRegisterList = this.projectRegisterService.findAllByRangDeptIdList(this.getDeptIds());
         // 按委托日期降序
-        List<ProjectRegister> listBulletin = projectRegisterList.stream().sorted(Comparator.comparing(ProjectRegister::getTrustDate).reversed()).collect(Collectors.toList());
+        projectRegisterList = projectRegisterList.stream().sorted(Comparator.comparing(ProjectRegister::getTrustDate).reversed()).collect(Collectors.toList());
         map.put("projectRegisterList", projectRegisterList);
 
         // 系统用户list，按姓名升序
         List<User> userList = this.userService.findAll();
         Comparator comparator = Collator.getInstance(Locale.CHINA);
         Collections.sort(userList, (user1, user2) -> {
-            return comparator.compare(user1.getUsername(), user1.getUsername());
+            return comparator.compare(user1.getUsername(), user2.getUsername());
         });
         map.put("userList", userList);
         return map;
