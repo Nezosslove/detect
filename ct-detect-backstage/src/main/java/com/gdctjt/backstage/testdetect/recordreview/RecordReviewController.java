@@ -358,6 +358,24 @@ public class RecordReviewController extends BackController<RecordReview>
 		return toOpSuccess();
 	}
 
+	@PostMapping(value = "/web/isExport")
+	@ApiOperation(value = "是否支持导入试验检测记录表")
+	@ApiImplicitParams(@ApiImplicitParam(name = "recordReviewId", value = "试验检测id", required = true))
+	public RestResult isExport(@NotBlank @RequestParam(value = "recordReviewId")String recordReviewId)
+	{
+		RecordReview recordReview = this.recordReviewService.getOne(recordReviewId);
+		RecordChartConfig recordChartConfig = this.recordChartConfigService.getOne(recordReview.getRecordChartConfigId());
+		if(Util.blank.isNotBlank(recordChartConfig) && Util.blank.isNotBlank(recordChartConfig.getIsExport())
+			&& Constant.operate.YES.equals(recordChartConfig.getIsExport()))
+		{
+			return toOp(new HashMap<>());
+		}
+		else
+		{
+			return toOpFailure(ImportResultVo.FAIL_MSG_NOT_SUPPORT);
+		}
+	}
+
 	@PostMapping(value = "/web/import")
 	@ApiOperation(value = "导入excel文件")
 	@ApiImplicitParams(@ApiImplicitParam(name = "recordReviewId", value = "试验检测id", required = true))
