@@ -60,7 +60,7 @@ public enum BusinessTableEnum
     public static Integer getRowTotal(String entityName)
     {
         Map<String, Integer> map = Stream.of(values()).filter(a -> Util.blank.isNotBlank(a.getRowTotal())).collect(Collectors.toMap(BusinessTableEnum::getEntityName, BusinessTableEnum::getRowTotal));
-        return map.get(entityName);
+        return map.getOrDefault(entityName, null);
     }
 
     public String getEntityName()
