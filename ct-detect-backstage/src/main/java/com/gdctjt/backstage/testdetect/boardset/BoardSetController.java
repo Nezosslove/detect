@@ -100,6 +100,8 @@ public class BoardSetController extends BackController<BoardSet>
      * @return
      */
     @RequestMapping(value = "weather", method = RequestMethod.GET)
+    @ApiOperation(value = "天气数据")
+    @ApiImplicitParams({})
     public RestResult weather(){
         String id = "101280101";
         WeatherDTO weatherDTO = boardSetService.getById(id);
@@ -112,6 +114,8 @@ public class BoardSetController extends BackController<BoardSet>
      * @return
      */
     @RequestMapping(value = "maternal", method = RequestMethod.GET)
+    @ApiOperation(value = "母体信息总览")
+    @ApiImplicitParams({})
     public RestResult maternal(){
         Map<String,Integer> map = new HashMap<>();
         SimpleDateFormat format = new SimpleDateFormat("yyyy");
