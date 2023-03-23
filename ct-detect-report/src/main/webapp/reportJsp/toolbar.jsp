@@ -5,8 +5,8 @@
 	else response.setHeader("Pragma","no-cache");
 	String appmap = request.getContextPath();
 %>
-<script type="text/javascript" src="/report<%=appmap%><%=ReportConfig.raqsoftDir%>/pdfjs/toast/javascript/jquery.toastmessage.js"></script>
-<link href="/report<%=appmap%><%=ReportConfig.raqsoftDir%>/pdfjs/toast/resources/css/jquery.toastmessage.css" type="text/css" rel="stylesheet" />
+<script type="text/javascript" src="/api/report<%=appmap%><%=ReportConfig.raqsoftDir%>/pdfjs/toast/javascript/jquery.toastmessage.js"></script>
+<link href="/api/report<%=appmap%><%=ReportConfig.raqsoftDir%>/pdfjs/toast/resources/css/jquery.toastmessage.css" type="text/css" rel="stylesheet" />
 <div class="btnBar">
   <ul class="left">
     <li class="toggleBg borderRight">

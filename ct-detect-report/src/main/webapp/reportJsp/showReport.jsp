@@ -18,11 +18,11 @@
 	request.setCharacterEncoding( "UTF-8" );
 	String appmap = request.getContextPath();
 %>
-<link rel="stylesheet" type="text/css" href="/report<%=appmap%><%=ReportConfig.raqsoftDir%>/easyui/themes/<%=ReportConfig.theme%>/easyui.css">
-<link rel="stylesheet" type="text/css" href="/report<%=appmap%><%=ReportConfig.raqsoftDir%>/easyui/themes/icon.css">
-<script type="text/javascript" src="/report<%=appmap%><%=ReportConfig.raqsoftDir%>/easyui/jquery.min.js"></script>
-<script type="text/javascript" src="/report<%=appmap%><%=ReportConfig.raqsoftDir%>/easyui/jquery.easyui.min.js"></script>
-<script type="text/javascript" src="/report<%=appmap%><%=ReportConfig.raqsoftDir%>/easyui/locale/easyui-lang-<%=ReportUtils2.getEasyuiLanguage(request)%>.js"></script>
+<link rel="stylesheet" type="text/css" href="/api/report<%=appmap%><%=ReportConfig.raqsoftDir%>/easyui/themes/<%=ReportConfig.theme%>/easyui.css">
+<link rel="stylesheet" type="text/css" href="/api/report<%=appmap%><%=ReportConfig.raqsoftDir%>/easyui/themes/icon.css">
+<script type="text/javascript" src="/api/report<%=appmap%><%=ReportConfig.raqsoftDir%>/easyui/jquery.min.js"></script>
+<script type="text/javascript" src="/api/report<%=appmap%><%=ReportConfig.raqsoftDir%>/easyui/jquery.easyui.min.js"></script>
+<script type="text/javascript" src="/api/report<%=appmap%><%=ReportConfig.raqsoftDir%>/easyui/locale/easyui-lang-<%=ReportUtils2.getEasyuiLanguage(request)%>.js"></script>
 
 <body topmargin=0 leftmargin=0 rightmargin=0 bottomMargin=0 style="background:#F1F4F7" onload="try{parent.hideLoading()}catch(e){}">
 <jsp:include page="echartjs.jsp" flush="false" />
