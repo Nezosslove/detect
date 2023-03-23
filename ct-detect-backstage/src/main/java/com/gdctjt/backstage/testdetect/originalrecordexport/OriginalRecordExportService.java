@@ -98,11 +98,7 @@ public class OriginalRecordExportService extends BackService<OriginalRecordExpor
 		Map<String, List<String>> classNameAndRecordReviewIdListMap = new HashMap<>();
 		for (RecordReviewTable recordReviewTable : recordReviewTableList)
 		{
-			List<String> recordReviewIdList = classNameAndRecordReviewIdListMap.get(recordReviewTable.getType());
-			if(Util.blank.isNotBlank(recordReviewIdList))
-			{
-				recordReviewIdList = new ArrayList<>();
-			}
+			List<String> recordReviewIdList = classNameAndRecordReviewIdListMap.getOrDefault(recordReviewTable.getType(), new ArrayList<>());
 			recordReviewIdList.add(recordReviewTable.getObjId());
 			classNameAndRecordReviewIdListMap.put(recordReviewTable.getType(), recordReviewIdList);
 		}

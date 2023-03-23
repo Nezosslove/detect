@@ -122,6 +122,10 @@ public class BridgeTechnicalCondition extends BackEntity
 	private List<BridgeTechnicalConditionRow> rowList = new ArrayList<>();
 
 	@Transient
+	@ApiModelProperty(value="第几页")
+	private Integer pageNo;
+
+	@Transient
 	private String type = "BridgeTechnicalCondition";
 }
 

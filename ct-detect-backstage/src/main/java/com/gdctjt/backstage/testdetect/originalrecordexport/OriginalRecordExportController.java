@@ -1,6 +1,8 @@
 package com.gdctjt.backstage.testdetect.originalrecordexport;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.util.ClassUtil;
+import cn.hutool.core.util.ReflectUtil;
 import com.gdctjt.backstage.core.constant.BusinessTableEnum;
 import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
@@ -163,11 +165,37 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 			Object object = recordReviewService.findByClassNameAndId(bean.getType(),bean.getObjId());
 			if(Util.blank.isNotBlank(object))
 			{
-				map.put("object", object);
+				Class<Object> aClass = ClassUtil.getClass(object);
+				// 判断是否为行表
+				if (Util.blank.isNotBlank(BusinessTableEnum.getRowTotal(bean.getType())) && ReflectUtil.hasField(aClass, "totalPage")&& ReflectUtil.hasField(aClass, "pageNo"))
+				{
+					Integer totalPage = (Integer) ReflectUtil.getFieldValue(object, "totalPage");
+					if (Util.blank.isNotBlank(totalPage))
+					{
+						for (int i = 0; i < totalPage; i++)
+						{
+							ReflectUtil.setFieldValue(object, "pageNo", i+1);
+							map.put("object", object);
+							String description = BusinessTableEnum.getDescription(bean.getType());
+							map.put("description", description);
+							mapList.add(map);
+						}
+					}
+				}
+				else
+				{
+					map.put("object", object);
+					String description = BusinessTableEnum.getDescription(bean.getType());
+					map.put("description", description);
+					mapList.add(map);
+				}
 			}
-			String description = BusinessTableEnum.getDescription(bean.getType());
-			map.put("description", description);
-			mapList.add(map);
+			else
+			{
+				String description = BusinessTableEnum.getDescription(bean.getType());
+				map.put("description", description);
+				mapList.add(map);
+			}
 		}
 		//修改痕迹
 		Map<String, Object> mapReviseRecord = new HashMap<>();

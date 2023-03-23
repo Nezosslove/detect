@@ -123,5 +123,9 @@ public class TunnelTechnicalStatus extends BackEntity
     private List<TunnelTechnicalStatusRow> rowList = new ArrayList<>();
 
     @Transient
+    @ApiModelProperty(value="第几页")
+    private Integer pageNo;
+
+    @Transient
     private String type = "TunnelTechnicalStatus";
 }
