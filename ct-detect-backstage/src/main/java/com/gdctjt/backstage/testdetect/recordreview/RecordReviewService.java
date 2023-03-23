@@ -565,6 +565,24 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		try
 		{
 			lineList = ExcelUtils.readExcel(ExcelInUtils.getWorkbookFromExcel(multipartFile), 0);
+			Iterator<List<Object>> listIterator = lineList.iterator();
+			while(listIterator.hasNext())
+			{
+				List<Object> objectList = listIterator.next();
+				int blankNum = 0;
+				for (Object object : objectList)
+				{
+					if(Util.blank.isBlank(object) || "".equals(object))
+					{
+						blankNum++;
+					}
+				}
+				// 如果一行所有数据都是空，则删除这一行
+				if(blankNum == objectList.size())
+				{
+					listIterator.remove();
+				}
+			}
 		}
 		catch (Exception e)
 		{
@@ -839,8 +857,8 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		}
 		Integer pageNo = 1;
 		Integer rowNo = 1;
-		Long sortOrder = 1L;
 		// 遍历数据行
+		Long sortOrder = 1L;
 		for(int len=8; len < lineList.size(); len++)
 		{
 			List<Object> columnList = lineList.get(len);
