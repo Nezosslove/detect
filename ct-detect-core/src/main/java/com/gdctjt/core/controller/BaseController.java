@@ -242,7 +242,7 @@ public class BaseController<T>
 		// 排序的方向
 		String direction = gridPageInfo.getDirection();
 		Direction sortDirection = Direction.DESC;
-		if(Util.blank.isNotBlank(direction) && direction.equals(Constant.sortDirection.ASC))
+		if(Util.blank.isNotBlank(direction) && direction.toLowerCase().equals(Constant.sortDirection.ASC))
 		{
 			sortDirection = Direction.ASC;
 		}
