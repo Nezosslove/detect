@@ -89,7 +89,7 @@ public class BridgeTechnicalConditionScheduleDataSet extends BaseDataSet impleme
         {
             SimpleDateFormat sf = new SimpleDateFormat("yyyyMMdd");
             Format formatCount = new DecimalFormat("000");
-            recordCode = recordReview.getRecordCode() +"-"+ sf.format(new Date())+"-"+employeeNumber+formatCount.format(bridgeTechnicalConditionSchedule.getPageNo());
+            recordCode = recordReview.getRecordCode() +"-"+ sf.format(bridgeTechnicalConditionSchedule.getRecordDate())+"-"+employeeNumber+formatCount.format(bridgeTechnicalConditionSchedule.getPageNo());
         }
         rowData.add(Util.blank.isNotBlank(recordCode) ? recordCode : "");
         //rowData.add(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getRecordCode()) ? bridgeTechnicalConditionSchedule.getRecordCode() : "");

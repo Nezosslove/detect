@@ -107,7 +107,7 @@ public class CulvertTechnicalStatusDataSet extends BaseDataSet implements IDataS
             {
                 SimpleDateFormat sf = new SimpleDateFormat("yyyyMMdd");
                 Format formatCount = new DecimalFormat("000");
-                recordCode = recordReview.getRecordCode() +"-"+ sf.format(new Date())+"-"+employeeNumber+formatCount.format(pageNo);
+                recordCode = recordReview.getRecordCode() +"-"+ sf.format(culvertTechnicalStatus.getRecordDate())+"-"+employeeNumber+formatCount.format(pageNo);
             }
             stringList.add(Util.blank.isNotBlank(recordCode) ? recordCode : "");
             // 涵洞名称

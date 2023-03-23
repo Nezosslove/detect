@@ -345,10 +345,16 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
 
                         // 指派的记录人
                         taskRegister.setRecordUserName(recordUserName);
-                        this.getUserIds(userNameAndUserIdMap, recordUserName, userNamesAndUserIdsMap);
+                        if(Util.blank.isNotBlank(recordUserName))
+                        {
+                            this.getUserIds(userNameAndUserIdMap, recordUserName, userNamesAndUserIdsMap);
+                        }
                         // 指派的复核人
                         taskRegister.setReviewUserName(reviewUserName);
-                        this.getUserIds(userNameAndUserIdMap, reviewUserName, userNamesAndUserIdsMap);
+                        if(Util.blank.isNotBlank(reviewUserName))
+                        {
+                            this.getUserIds(userNameAndUserIdMap, reviewUserName, userNamesAndUserIdsMap);
+                        }
                         if(userNamesAndUserIdsMap.containsKey("userNameNotExist"))
                         {
                             importResult.setFailReason(userNamesAndUserIdsMap.get("userNameNotExist") + ImportResult.FAIL_REASON_USER_NAME_NOT_EXIST);

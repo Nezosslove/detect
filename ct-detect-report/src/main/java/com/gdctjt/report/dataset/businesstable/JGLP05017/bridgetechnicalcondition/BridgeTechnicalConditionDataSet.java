@@ -101,7 +101,7 @@ public class BridgeTechnicalConditionDataSet extends BaseDataSet implements IDat
         {
             SimpleDateFormat sf = new SimpleDateFormat("yyyyMMdd");
             Format formatCount = new DecimalFormat("000");
-            recordCode = recordReview.getRecordCode() +"-"+ sf.format(new Date())+"-"+employeeNumber+formatCount.format(pageNo);
+            recordCode = recordReview.getRecordCode() +"-"+ sf.format(bridgeTechnicalCondition.getRecordDate())+"-"+employeeNumber+formatCount.format(pageNo);
         }
         rowData.add(Util.blank.isNotBlank(recordCode) ? recordCode : "");
 

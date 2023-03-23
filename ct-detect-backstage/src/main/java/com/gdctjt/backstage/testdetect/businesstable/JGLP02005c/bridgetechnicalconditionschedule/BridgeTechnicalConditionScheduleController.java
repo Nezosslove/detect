@@ -116,15 +116,15 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 				this.bridgeTechnicalConditionScheduleService.saveOrUpdate(bean);
 			}
 
-			if(Util.blank.isNotBlank(recordReview)) {
-				bridgeTechnicalConditionSchedule.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(num));
-			}
+//			if(Util.blank.isNotBlank(recordReview)) {
+//				bridgeTechnicalConditionSchedule.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(num));
+//			}
 		}
 		else
 		{
-			if(Util.blank.isNotBlank(recordReview)) {
-				bridgeTechnicalConditionSchedule.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(1));
-			}
+//			if(Util.blank.isNotBlank(recordReview)) {
+//				bridgeTechnicalConditionSchedule.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(1));
+//			}
 			bridgeTechnicalConditionSchedule.setTotalPage(1);
 			bridgeTechnicalConditionSchedule.setPageNo(1);
 		}

@@ -91,7 +91,7 @@ public class CulvertTechnicalStatusImgDataSet extends BaseDataSet implements IDa
             {
                 SimpleDateFormat sf = new SimpleDateFormat("yyyyMMdd");
                 Format formatCount = new DecimalFormat("000");
-                recordCode = recordReview.getRecordCode() +"-"+ sf.format(new Date())+"-"+employeeNumber+formatCount.format(culvertTechnicalStatusImg.getPageNo());
+                recordCode = recordReview.getRecordCode() +"-"+ sf.format(culvertTechnicalStatusImg.getRecordDate())+"-"+employeeNumber+formatCount.format(culvertTechnicalStatusImg.getPageNo());
             }
             stringList.add(Util.blank.isNotBlank(recordCode) ? recordCode : "");
             //stringList.add(Util.blank.isNotBlank(culvertTechnicalStatusImg.getRecordCode()) ? culvertTechnicalStatusImg.getRecordCode() : "");

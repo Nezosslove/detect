@@ -114,15 +114,15 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
                 bean.setTotalPage(num);
                 this.bridgeTechnicalStatusService.saveOrUpdate(bean);
             }
-            if(Util.blank.isNotBlank(recordReview)) {
-                bridgeTechnicalStatus.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(num));
-            }
+//            if(Util.blank.isNotBlank(recordReview)) {
+//                bridgeTechnicalStatus.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(num));
+//            }
         }
         else
         {
-            if(Util.blank.isNotBlank(recordReview)) {
-                bridgeTechnicalStatus.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(1));
-            }
+//            if(Util.blank.isNotBlank(recordReview)) {
+//                bridgeTechnicalStatus.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(1));
+//            }
             bridgeTechnicalStatus.setTotalPage(1);
             bridgeTechnicalStatus.setPageNo(1);
         }

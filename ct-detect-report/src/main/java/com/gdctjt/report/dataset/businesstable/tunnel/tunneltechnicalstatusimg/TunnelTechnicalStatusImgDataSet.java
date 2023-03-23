@@ -91,7 +91,7 @@ public class TunnelTechnicalStatusImgDataSet extends BaseDataSet implements IDat
             {
                 SimpleDateFormat sf = new SimpleDateFormat("yyyyMMdd");
                 Format formatCount = new DecimalFormat("000");
-                recordCode = recordReview.getRecordCode() +"-"+ sf.format(new Date())+"-"+employeeNumber+formatCount.format(tunnelTechnicalStatusImg.getPageNo());
+                recordCode = recordReview.getRecordCode() +"-"+ sf.format(tunnelTechnicalStatusImg.getRecordDate())+"-"+employeeNumber+formatCount.format(tunnelTechnicalStatusImg.getPageNo());
             }
             stringList.add(Util.blank.isNotBlank(recordCode) ? recordCode : "");
             //stringList.add(Util.blank.isNotBlank(tunnelTechnicalStatusImg.getRecordCode()) ? tunnelTechnicalStatusImg.getRecordCode() : "");
