@@ -95,12 +95,12 @@ public class TaskRegisterController extends BackController<TaskRegister>
     {
         if(Util.blank.isBlank(userName))
         {
-            userName = getUserName();
+            userName = getOriginalUserName();
         }
         if(Util.blank.isBlank(gridPageInfo.getSort()))
         {
             gridPageInfo.setSort("taskDateStart");
-            gridPageInfo.setDirection(Constant.sortDirection.DESC);
+            gridPageInfo.setDirection(Constant.sortDirection.ASC);
         }
         Page<TaskRegister> page = taskRegisterService.listJson(getDeptIds(), search, projectName, taskRegisterName, taskDateStart, taskDateEnd, userName, status, buildPageRequest(gridPageInfo));
         return toList(page);

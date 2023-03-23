@@ -13,6 +13,7 @@ import com.gdctjt.core.utils.Util;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.text.Collator;
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -163,6 +164,10 @@ public class DeptService extends BaseService<Dept> implements IDeptService
 				}
 			}
 		}
+		Comparator comparator = Collator.getInstance(Locale.CHINA);
+		Collections.sort(newZtList, (tree1, tree2) -> {
+			return comparator.compare(tree1.getText(), tree2.getText());
+		});
 		newZtList.addAll(ztreeList);
 		map.put("list", TreeUtil.toTree(newZtList));
 		return map;

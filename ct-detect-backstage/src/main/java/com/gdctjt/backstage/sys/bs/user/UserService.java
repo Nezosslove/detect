@@ -35,6 +35,7 @@ import java.util.stream.Collectors;
  * @date 2019-06-25 14:37:58
  */
 @Service
+@Transactional
 public class UserService extends BaseService<User> implements IUserService
 {
 	@Autowired
