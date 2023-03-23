@@ -117,15 +117,15 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 				bean.setTotalPage(num);
 				this.soilLimitMoistureService.saveOrUpdate(bean);
 			}
-			if(Util.blank.isNotBlank(recordReview)) {
-				soilLimitMoisture.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(num));
-			}
+//			if(Util.blank.isNotBlank(recordReview)) {
+//				soilLimitMoisture.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(num));
+//			}
 		}
 		else
 		{
-			if(Util.blank.isNotBlank(recordReview)) {
-				soilLimitMoisture.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(1));
-			}
+//			if(Util.blank.isNotBlank(recordReview)) {
+//				soilLimitMoisture.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(1));
+//			}
 			soilLimitMoisture.setTotalPage(1);
 			soilLimitMoisture.setPageNo(1);
 		}

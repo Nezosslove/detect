@@ -114,15 +114,15 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 				bean.setTotalPage(num);
 				this.cementWaterCondenseService.saveOrUpdate(bean);
 			}
-			if(Util.blank.isNotBlank(recordReview)) {
-				cementWaterCondense.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(num));
-			}
+//			if(Util.blank.isNotBlank(recordReview)) {
+//				cementWaterCondense.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(num));
+//			}
 		}
 		else
 		{
-			if(Util.blank.isNotBlank(recordReview)) {
-				cementWaterCondense.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(1));
-			}
+//			if(Util.blank.isNotBlank(recordReview)) {
+//				cementWaterCondense.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(1));
+//			}
 			cementWaterCondense.setTotalPage(1);
 			cementWaterCondense.setPageNo(1);
 		}
