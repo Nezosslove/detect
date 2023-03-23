@@ -44,13 +44,13 @@ select t6.*,f.dept_name from
 				(
 					select t.* from
 					(
-						SELECT id,record_date as date,record_review_id,null as equipment_no FROM bs_tb_bridge_technical_condition
+						SELECT id,record_date as date,record_review_id,instrument_name as equipment_no FROM bs_tb_bridge_technical_condition
 						UNION all
-						SELECT id,record_date as date,record_review_id,null as equipment_no FROM bs_tb_culvert_technical_status
+						SELECT id,record_date as date,record_review_id,instrument_code as equipment_no FROM bs_tb_culvert_technical_status
 						UNION all
 						SELECT id,record_date as date,record_review_id,null as equipment_no FROM bs_tb_culvert_technical_status_img
 						UNION all
-						SELECT id,record_date as date,record_review_id,null as equipment_no FROM bs_tb_bridge_technical_status
+						SELECT id,record_date as date,record_review_id,instrument_code as equipment_no FROM bs_tb_bridge_technical_status
 						UNION all
 						SELECT id,record_date as date,record_review_id,null as equipment_no FROM bs_tb_bridge_technical_condition_schedule
 						UNION all
@@ -58,11 +58,11 @@ select t6.*,f.dept_name from
 						UNION all
 						SELECT id,record_date as date,record_review_id,equipment_no FROM bs_tb_cement_water_condense
 						UNION all
-						SELECT id,record_date as date,record_review_id,null as equipment_no FROM bs_tb_tunnel_technical_status
+						SELECT id,record_date as date,record_review_id,instrument_code as equipment_no FROM bs_tb_tunnel_technical_status
 						UNION all
 						SELECT id,record_date as date,record_review_id,null as equipment_no FROM bs_tb_tunnel_technical_status_img
 					)t
-				)t2  on t1.id = t2.record_review_id
+				)t2  on t1.id = t2.record_review_id and t1.obj_id=t2.id
 			)t3 LEFT JOIN bs_record_user c on c.bus_key = t3.obj_id
 		)t4 LEFT JOIN bs_review_user d on d.bus_key = t4.obj_id
 	)t5 LEFT JOIN bs_detect_user e on e.bus_key = t5.obj_id
