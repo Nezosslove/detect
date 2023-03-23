@@ -18,6 +18,7 @@ import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.persistence.Transient;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -142,6 +143,12 @@ public class RecordReview extends BackEntity
 	@Transient
 	@ApiModelProperty("路径拼接")
 	private String recordType;
+
+	/**
+	 * 自定义按钮.
+	 */
+	@Transient
+	private List<String> showTableBtns = new ArrayList<String>();
 
 	public ZtreeEntity toZtree()
 	{
