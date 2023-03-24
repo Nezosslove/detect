@@ -2,7 +2,9 @@ package com.gdctjt.report.testdetect.businesstable.report;
 
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.date.DateUtil;
+import cn.hutool.core.util.ClassUtil;
 import cn.hutool.core.util.IdUtil;
+import cn.hutool.core.util.ReflectUtil;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
 import com.gdctjt.feign.upload.minio.IMinioFeign;
@@ -68,7 +70,7 @@ public class reportSetController
 	@GetMapping(value = "/generalPdfFile")
 	@ApiOperation(value = "生成pdf文件")
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "原始记录导出id", paramType = "query")})
-	public RestResult generalPdfFile(@RequestParam("id") String id , @ApiIgnore HttpServletRequest request, @ApiIgnore HttpServletResponse response)
+	public RestResult generalPdfFile(@RequestParam("id") String id, @RequestParam("employeeNumber") String employeeNumber, @ApiIgnore HttpServletRequest request, @ApiIgnore HttpServletResponse response)
 	{
 		OriginalRecordExport export = originalRecordExportService.getByTaskRegisterId(id);
 		//OriginalRecordExport export = originalRecordExportService.getOne(id);
@@ -112,7 +114,7 @@ public class reportSetController
 				// 运算报表
 				IReport iReport = engine.calc();
 				// 导出为分页的PDF
-				ReportExporter re = new ReportExporter(exportFile, ReportExporter.EXPORT_PDF);
+				ReportExporter re = new ReportExporter(exportFile, ReportExporter.EXPORT_PDF_PAGE_TEXT);
 				re.export(iReport);
 				File file = new File(exportFile);
 				filePaths.add(exportFile);
@@ -127,21 +129,61 @@ public class reportSetController
 			String name = BusinessTableEnum.getDescription(recordReviewTable.getType());
 
 			String reportFile = pathProperties.getReportPath() + File.separator + name + ".rpx";;
-			String exportFile = tmpPath  + "/report-" + IdUtil.simpleUUID() + ".pdf";
 			Context cxt = new Context();
 			try
 			{
 				ReportDefine rd = (ReportDefine) ReportUtils.read(reportFile);
+				Object object = recordReviewService.findByClassNameAndId(recordReviewTable.getType(),recordReviewTable.getObjId());
 				cxt.setParamValue("id", recordReviewTable.getObjId());
-				// 构造报表引擎
-				Engine engine = new Engine(rd, cxt);
-				// 运算报表
-				IReport iReport = engine.calc();
-				// 导出为分页的PDF
-				ReportExporter re = new ReportExporter(exportFile, ReportExporter.EXPORT_PDF);
-				re.export(iReport);
-				File file = new File(exportFile);
-				filePaths.add(exportFile);
+				cxt.setParamValue("employeeNumber", employeeNumber);
+				String exportFile = tmpPath  + "/report-" + IdUtil.simpleUUID() + ".pdf";
+				if(Util.blank.isNotBlank(object))
+				{
+					Class<Object> aClass = ClassUtil.getClass(object);
+					// 判断是否为行表
+					if (Util.blank.isNotBlank(BusinessTableEnum.getRowTotal(recordReviewTable.getType())) && ReflectUtil.hasField(aClass, "totalPage"))
+					{
+						Integer totalPage = (Integer) ReflectUtil.getFieldValue(object, "totalPage");
+						if (Util.blank.isNotBlank(totalPage))
+						{
+							for (int i = 0; i < totalPage; i++)
+							{
+								exportFile = tmpPath  + "/report-" + IdUtil.simpleUUID() + ".pdf";
+								cxt.setParamValue("pageNo", i+1);
+								// 构造报表引擎
+								Engine engine = new Engine(rd, cxt);
+								// 运算报表
+								IReport iReport = engine.calc();
+								// 导出为分页的PDF
+								ReportExporter re = new ReportExporter(exportFile, ReportExporter.EXPORT_PDF_PAGE_TEXT);
+								re.export(iReport);
+								filePaths.add(exportFile);
+							}
+						}
+					}
+					else
+					{
+						// 构造报表引擎
+						Engine engine = new Engine(rd, cxt);
+						// 运算报表
+						IReport iReport = engine.calc();
+						// 导出为分页的PDF
+						ReportExporter re = new ReportExporter(exportFile, ReportExporter.EXPORT_PDF_PAGE_TEXT);
+						re.export(iReport);
+						filePaths.add(exportFile);
+					}
+				}
+				else
+				{
+					// 构造报表引擎
+					Engine engine = new Engine(rd, cxt);
+					// 运算报表
+					IReport iReport = engine.calc();
+					// 导出为分页的PDF
+					ReportExporter re = new ReportExporter(exportFile, ReportExporter.EXPORT_PDF_PAGE_TEXT);
+					re.export(iReport);
+					filePaths.add(exportFile);
+				}
 			} catch (Throwable e)
 			{
 				e.printStackTrace();
@@ -162,7 +204,7 @@ public class reportSetController
 				// 运算报表
 				IReport iReport = engine.calc();
 				// 导出为分页的PDF
-				ReportExporter re = new ReportExporter(exportFile, ReportExporter.EXPORT_PDF);
+				ReportExporter re = new ReportExporter(exportFile, ReportExporter.EXPORT_PDF_PAGE_TEXT);
 				re.export(iReport);
 				File file = new File(exportFile);
 				filePaths.add(exportFile);
