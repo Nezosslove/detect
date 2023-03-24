@@ -105,12 +105,12 @@ public interface RecordReviewRepository extends IBaseRepository<RecordReview, St
 	 * 跟新试验检测项目名称
 	 * @author yeguanhong
 	 * @date 2023-03-24 10:47:38
-	 * @param id id
+	 * @param projectId projectId
 	 * @param projectName 项目名称
 	 */
-	@Query(value = "UPDATE bs_record_review SET project_name = :projectName WHERE id = :id AND del_flag = '1'", nativeQuery = true)
+	@Query(value = "UPDATE bs_record_review SET project_name = :projectName WHERE project_id = :projectId AND del_flag = '1'", nativeQuery = true)
 	@Modifying
-	void updateProjectName(@Param("id") String id, @Param("projectName") String projectName);
+	void updateProjectName(@Param("projectId") String projectId, @Param("projectName") String projectName);
 
 	/**
 	 * 跟新试验检测任务名称
@@ -119,7 +119,7 @@ public interface RecordReviewRepository extends IBaseRepository<RecordReview, St
 	 * @param taskRegisterId taskRegisterId
 	 * @param taskRegisterName 任务名称
 	 */
-	@Query(value = "UPDATE bs_record_review SET task_register_name = :taskRegisterName, WHERE task_register_id = :taskRegisterId AND del_flag = '1'", nativeQuery = true)
+	@Query(value = "UPDATE bs_record_review SET task_register_name = :taskRegisterName WHERE task_register_id = :taskRegisterId AND del_flag = '1'", nativeQuery = true)
 	@Modifying
 	void updateTaskRegisterName(@Param("taskRegisterId") String taskRegisterId, @Param("taskRegisterName") String taskRegisterName);
 

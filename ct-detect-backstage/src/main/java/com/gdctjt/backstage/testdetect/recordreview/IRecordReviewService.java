@@ -163,10 +163,10 @@ public interface IRecordReviewService extends IBackService<RecordReview>
 	 * 更新项目名称
 	 * @author yeguanhong
 	 * @date 2023-03-24 10:49:28
-	 * @param id id
+	 * @param projectId projectId
 	 * @param projectName 项目名称
 	 */
-	void updateProjectName(String id, String projectName);
+	void updateProjectName(String projectId, String projectName);
 
 	/**
 	 * 更新任务名称

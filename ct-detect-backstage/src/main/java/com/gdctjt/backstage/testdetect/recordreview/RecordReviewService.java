@@ -546,11 +546,11 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 	}
 
 	@Override
-	public void updateProjectName(String id, String projectName)
+	public void updateProjectName(String projectId, String projectName)
 	{
-		if(Util.blank.isNotBlank(id))
+		if(Util.blank.isNotBlank(projectId))
 		{
-			recordReviewRepository.updateProjectName(id, projectName);
+			recordReviewRepository.updateProjectName(projectId, projectName);
 		}
 	}
 
