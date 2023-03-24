@@ -81,13 +81,6 @@ public interface IInstrumentService extends IService<Instrument>
     List<String> getInstrumentList();
 
     /**
-     * 获取“名称+编号”按编号顺序列表
-     * @author houxiaohui
-     * @date 2022/6/30 11:51
-     * @param
-     * @return java.util.List<java.lang.String>
-     */
-    /**
      * 获取用户有权限的“名称+编号”按编号顺序列表
      * @author leiyunhong
      * @date 2023-02-23 16:14:35
