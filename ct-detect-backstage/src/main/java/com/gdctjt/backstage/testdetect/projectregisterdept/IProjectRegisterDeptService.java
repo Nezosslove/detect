@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.testdetect.projectregisterdept;
 
 import com.gdctjt.backstage.core.service.IBackService;
+import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 import java.util.Map;
@@ -64,4 +65,13 @@ public interface IProjectRegisterDeptService extends IBackService<ProjectRegiste
      * @return java.util.Map<java.lang.String,java.util.List<com.gdctjt.backstage.testdetect.taskregisterdept.TaskRegisterDept>>
      */
     Map<String, List<ProjectRegisterDept>> getProjectRegisterIdEntityList(List<String> projectRegisterIdList);
+
+    /**
+     * 更新任务名称
+     * @author yeguanhong
+     * @date 2023-03-24 13:39:31
+     * @param deptId deptId
+     * @param deptName 任务名称
+     */
+    void updateTaskRegisterName(String deptId, String deptName);
 }

@@ -2,6 +2,7 @@ package com.gdctjt.backstage.sys.bs.dept;
 
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.userdept.IUserDeptService;
+import com.gdctjt.backstage.testdetect.projectregisterdept.IProjectRegisterDeptService;
 import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.model.ZtreeEntity;
@@ -33,6 +34,8 @@ public class DeptController extends BackController<Dept>
 	private IDeptService deptService;
 	@Autowired
 	private IUserDeptService userDeptService;
+	@Autowired
+	private IProjectRegisterDeptService projectRegisterDeptService;
 
 	@Ignore
     @PostMapping(value = "/getTree")
@@ -83,6 +86,10 @@ public class DeptController extends BackController<Dept>
 	public RestResult<Map<String, Object>> save(@RequestBody @Validated Dept dept)
 	{
 		dept = this.deptService.saveOrUpdate(dept);
+
+		// 同步机构名称到ProjectRegisterDept
+		projectRegisterDeptService.updateTaskRegisterName(dept.getId(),dept.getName());
+
 		Map<String, Object> map = new HashMap<String, Object>();
 		map.put("treeNode", dept.toZtree());
 		map.put("entity", dept);

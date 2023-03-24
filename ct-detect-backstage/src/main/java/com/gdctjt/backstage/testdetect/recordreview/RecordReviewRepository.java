@@ -102,6 +102,28 @@ public interface RecordReviewRepository extends IBaseRepository<RecordReview, St
 	void updateInstrumentCode(@Param("id") String id, @Param("instrumentCode") String instrumentCode);
 
 	/**
+	 * 跟新试验检测项目名称
+	 * @author yeguanhong
+	 * @date 2023-03-24 10:47:38
+	 * @param projectId projectId
+	 * @param projectName 项目名称
+	 */
+	@Query(value = "UPDATE bs_record_review SET project_name = :projectName WHERE project_id = :projectId AND del_flag = '1'", nativeQuery = true)
+	@Modifying
+	void updateProjectName(@Param("projectId") String projectId, @Param("projectName") String projectName);
+
+	/**
+	 * 跟新试验检测任务名称
+	 * @author yeguanhong
+	 * @date 2023-03-24 10:47:38
+	 * @param taskRegisterId taskRegisterId
+	 * @param taskRegisterName 任务名称
+	 */
+	@Query(value = "UPDATE bs_record_review SET task_register_name = :taskRegisterName WHERE task_register_id = :taskRegisterId AND del_flag = '1'", nativeQuery = true)
+	@Modifying
+	void updateTaskRegisterName(@Param("taskRegisterId") String taskRegisterId, @Param("taskRegisterName") String taskRegisterName);
+
+	/**
 	 * 查找任务登记Id列表对应的试验检测
 	 * @author houxiaohui
 	 * @date 2022/8/16 14:09

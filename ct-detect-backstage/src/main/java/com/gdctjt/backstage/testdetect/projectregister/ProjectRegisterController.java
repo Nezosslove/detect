@@ -7,6 +7,7 @@ import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.sys.bs.dept.IDeptService;
 import com.gdctjt.backstage.testdetect.originalrecordexport.IOriginalRecordExportService;
 import com.gdctjt.backstage.testdetect.projectregisterdept.IProjectRegisterDeptService;
+import com.gdctjt.backstage.testdetect.recordreview.IRecordReviewService;
 import com.gdctjt.backstage.testdetect.taskregister.ITaskRegisterService;
 import com.gdctjt.backstage.testdetect.taskregister.TaskRegisterExcelForm;
 import com.gdctjt.core.constants.Constant;
@@ -50,6 +51,7 @@ public class ProjectRegisterController extends BackController<ProjectRegister>
 	private final IProjectRegisterDeptService projectRegisterDeptService;
 	private final IOriginalRecordExportService originalRecordExportService;
 	private final ITaskRegisterService taskRegisterService;
+	private final IRecordReviewService recordReviewService;
 
 	@GetMapping(value = "/listJson")
 	@ApiOperation(value = "列表")
@@ -110,6 +112,8 @@ public class ProjectRegisterController extends BackController<ProjectRegister>
 		projectRegisterService.save(register);
 		// 同步保存至原始记录导出模块
 		originalRecordExportService.saveByProjectRegister(register);
+		// 同步项目名称到试验检测表
+		recordReviewService.updateProjectName(register.getId(),register.getProjectName());
 		return toOpSuccess();
 	}
 
