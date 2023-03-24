@@ -28,5 +28,5 @@ public interface RecordReviewTableRepository extends IBaseRepository<RecordRevie
      * @date 2022/6/21 09:41
      * @param recordReviewIdList 试验检测IdList
      */
-    List<RecordReviewTable> findByRecordReviewIdInOrderByRecordCode(List<String> recordReviewIdList);
+    List<RecordReviewTable> findByRecordReviewIdInOrderBySortOrder(List<String> recordReviewIdList);
 }

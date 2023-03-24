@@ -3,6 +3,7 @@ package com.gdctjt.report.testdetect.businesstable.recordreviewtable;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.gdctjt.core.model.BaseEntity;
 import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.hibernate.annotations.SQLDelete;
@@ -37,6 +38,10 @@ public class RecordReviewTable extends BaseEntity
     @Column(name="type", columnDefinition=("varchar(200) COMMENT '业务类型/类名.'"))
     private String type;
 
-    @Column(name="recordCode", columnDefinition=("varchar(200) COMMENT '记录编号'"))
-    private String recordCode;
+    @Column(name="reportName", columnDefinition=("varchar(200) COMMENT '报表名称.'"))
+    private String reportName;
+
+    @ApiModelProperty(value = "状态")
+    @Column(columnDefinition = ("varchar(64) COMMENT '状态'"))
+    private String status = "正常";
 }
