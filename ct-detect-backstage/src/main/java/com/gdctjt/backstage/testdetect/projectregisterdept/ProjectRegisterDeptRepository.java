@@ -69,7 +69,7 @@ public interface ProjectRegisterDeptRepository extends IBaseRepository<ProjectRe
      * @param deptId deptId
      * @param deptName 机构名称
      */
-    @Query(value = "UPDATE bs_project_register_dept SET dept_name = :taskRegisterName, WHERE dept_id = :deptId AND del_flag = '1'", nativeQuery = true)
+    @Query(value = "UPDATE bs_project_register_dept SET dept_name = :deptName WHERE dept_id = :deptId AND del_flag = '1'", nativeQuery = true)
     @Modifying
     void updateTaskRegisterName(@Param("deptId") String deptId, @Param("deptName") String deptName);
 }
