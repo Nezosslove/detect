@@ -70,4 +70,12 @@ public class ProjectRegisterDeptService extends BackService<ProjectRegisterDept>
         Map<String, List<ProjectRegisterDept>> map = projectRegisterDeptList.stream().collect(Collectors.groupingBy(ProjectRegisterDept::getProjectId));
         return map;
     }
+
+    @Override
+    public void updateTaskRegisterName(String deptId, String deptName) {
+        if(Util.blank.isNotBlank(deptId))
+        {
+            projectRegisterDeptRepository.updateTaskRegisterName(deptId, deptName);
+        }
+    }
 }

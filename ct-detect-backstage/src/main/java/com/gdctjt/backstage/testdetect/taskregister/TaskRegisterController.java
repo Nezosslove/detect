@@ -80,7 +80,6 @@ public class TaskRegisterController extends BackController<TaskRegister>
 
 
 
-
     @GetMapping(value = "/listJson")
     @ApiOperation(value = "列表")
     @ApiImplicitParams({@ApiImplicitParam(name = "search", value = "模糊查询"),
@@ -128,6 +127,8 @@ public class TaskRegisterController extends BackController<TaskRegister>
     public RestResult save(@RequestBody TaskRegister register)
     {
         TaskRegister taskRegister = taskRegisterService.saveOrUpdate(register);
+        // 同步任务名称到试验检测表
+        recordReviewService.updateTaskRegisterName(register.getId(),register.getTaskRegisterName());
         return toOpSuccess();
     }
 

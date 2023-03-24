@@ -66,7 +66,7 @@ select t6.*,f.dept_name from
 			)t3 LEFT JOIN bs_record_user c on c.bus_key = t3.obj_id
 		)t4 LEFT JOIN bs_review_user d on d.bus_key = t4.obj_id
 	)t5 LEFT JOIN bs_detect_user e on e.bus_key = t5.obj_id
-)t6 LEFT JOIN bs_project_register_dept f on f.project_id = t6.project_id
+)t6 LEFT JOIN (SELECT project_id,group_concat(dept_name) as dept_name from bs_project_register_dept WHERE del_flag='1' GROUP BY project_id) f on f.project_id = t6.project_id
 */
 @Table(name = "record_review_view")
 @ApiModel

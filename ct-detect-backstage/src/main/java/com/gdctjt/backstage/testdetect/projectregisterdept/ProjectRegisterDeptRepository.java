@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.testdetect.projectregisterdept;
 
 import com.gdctjt.core.repository.IBaseRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -60,4 +61,15 @@ public interface ProjectRegisterDeptRepository extends IBaseRepository<ProjectRe
      * @return java.util.List<com.gdctjt.backstage.testdetect.taskregisterdept.TaskRegisterDept>
      */
     List<ProjectRegisterDept> findByProjectIdIn(List<String> projectIdList);
+
+    /**
+     * 更新机构名称
+     * @author yeguanhong
+     * @date 2023-03-24 10:47:38
+     * @param deptId deptId
+     * @param deptName 机构名称
+     */
+    @Query(value = "UPDATE bs_project_register_dept SET dept_name = :taskRegisterName, WHERE dept_id = :deptId AND del_flag = '1'", nativeQuery = true)
+    @Modifying
+    void updateTaskRegisterName(@Param("deptId") String deptId, @Param("deptName") String deptName);
 }

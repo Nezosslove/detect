@@ -537,6 +537,24 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 	}
 
 	@Override
+	public void updateTaskRegisterName(String taskRegisterId, String taskRegisterName)
+	{
+		if(Util.blank.isNotBlank(taskRegisterId))
+		{
+			recordReviewRepository.updateTaskRegisterName(taskRegisterId, taskRegisterName);
+		}
+	}
+
+	@Override
+	public void updateProjectName(String id, String projectName)
+	{
+		if(Util.blank.isNotBlank(id))
+		{
+			recordReviewRepository.updateProjectName(id, projectName);
+		}
+	}
+
+	@Override
 	public boolean isExistRecordReview(List<String> taskRegisterIdList)
 	{
 		return Util.blank.isNotBlank(recordReviewRepository.findByTaskRegisterIdIn(taskRegisterIdList));
