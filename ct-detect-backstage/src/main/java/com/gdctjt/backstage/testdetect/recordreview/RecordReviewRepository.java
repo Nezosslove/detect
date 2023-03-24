@@ -108,7 +108,7 @@ public interface RecordReviewRepository extends IBaseRepository<RecordReview, St
 	 * @param id id
 	 * @param projectName 项目名称
 	 */
-	@Query(value = "UPDATE bs_record_review SET project_name = :projectName, WHERE id = :id AND del_flag = '1'", nativeQuery = true)
+	@Query(value = "UPDATE bs_record_review SET project_name = :projectName WHERE id = :id AND del_flag = '1'", nativeQuery = true)
 	@Modifying
 	void updateProjectName(@Param("id") String id, @Param("projectName") String projectName);
 

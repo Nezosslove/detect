@@ -128,7 +128,7 @@ public class TaskRegisterController extends BackController<TaskRegister>
     {
         TaskRegister taskRegister = taskRegisterService.saveOrUpdate(register);
         // 同步任务名称到试验检测表
-        recordReviewService.updateTaskRegisterName(register.getId(),register.getTaskRegisterName());
+        recordReviewService.updateTaskRegisterName(taskRegister.getId(),taskRegister.getTaskRegisterName());
         return toOpSuccess();
     }
 
