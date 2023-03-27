@@ -2,6 +2,8 @@ package com.gdctjt.backstage.testdetect.recordreview;
 
 import cn.hutool.core.date.DateTime;
 import cn.hutool.core.util.StrUtil;
+import com.gdctjt.backstage.basicdata.companyinfo.CompanyInfo;
+import com.gdctjt.backstage.basicdata.companyinfo.ICompanyInfoService;
 import com.gdctjt.backstage.core.constant.BusinessTableEnum;
 import com.gdctjt.backstage.core.service.BackService;
 import com.gdctjt.backstage.core.util.BaseUtils;
@@ -71,6 +73,8 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 	private IRecordReviewTableService recordReviewTableService;
 	@Autowired
 	private IReviseRecordService reviseRecordService;
+	@Autowired
+	private ICompanyInfoService companyInfoService;
 
 	@Override
 	public Page<RecordReview> listJson(String search, String taskRegisterId, String recordCode, String status, String tableName, String userNames,
@@ -600,6 +604,13 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			importResultVo.setFailMsg(ImportResultVo.FAIL_MSG_NOT_SUPPORT);
 			return importResultVo;
 		}
+		// 获取检测单位名称
+		CompanyInfo companyInfo = this.companyInfoService.getCompanyInfo();
+		String companyName = "";
+		if(Util.blank.isNotBlank(companyInfo))
+		{
+			companyName = companyInfo.getCompanyName();
+		}
 		// 符合最少8行，且从第8行开始有18列的表格才能导入，否则提示"导入格式有误，请按【记录表查询】模块【导出数据】的表格格式进行导入"
 		if(BaseUtils.blank.isNotBlank(lineList) && lineList.size() >= 8 && lineList.get(7).size() == 18)
 		{
@@ -609,21 +620,21 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 				// 桥梁
 				case "BridgeTechnicalCondition":
 					this.removeRecordReviewTable(recordReviewId);
-					BridgeTechnicalCondition bridgeTechnicalCondition = this.saveBridgeTechnicalCondition(recordReviewId, rowTotal, lineList);
+					BridgeTechnicalCondition bridgeTechnicalCondition = this.saveBridgeTechnicalCondition(recordReviewId, rowTotal, lineList, companyName);
 					objId = bridgeTechnicalCondition.getId();
 					type = BridgeTechnicalCondition.class.getSimpleName();
 					break;
 				// 隧道
 				case "TunnelTechnicalStatus":
 					this.removeRecordReviewTable(recordReviewId);
-					TunnelTechnicalStatus tunnelTechnicalStatus = this.saveTunnelTechnicalStatus(recordReviewId, rowTotal, lineList);
+					TunnelTechnicalStatus tunnelTechnicalStatus = this.saveTunnelTechnicalStatus(recordReviewId, rowTotal, lineList, companyName);
 					objId = tunnelTechnicalStatus.getId();
 					type = TunnelTechnicalStatus.class.getSimpleName();
 					break;
 				// 涵洞
 				case "CulvertTechnicalStatus":
 					this.removeRecordReviewTable(recordReviewId);
-					CulvertTechnicalStatus culvertTechnicalStatus = this.saveCulvertTechnicalStatus(recordReviewId, rowTotal, lineList);
+					CulvertTechnicalStatus culvertTechnicalStatus = this.saveCulvertTechnicalStatus(recordReviewId, rowTotal, lineList, companyName);
 					objId = culvertTechnicalStatus.getId();
 					type = CulvertTechnicalStatus.class.getSimpleName();
 					break;
@@ -702,12 +713,15 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 	  * @date: 2023/2/20 15:35
 	  * @param recordReviewId 检测记录id
 	  * @param lineList excel数据
+	  * @param deptName
 	  * @return:
 	  */
-	private BridgeTechnicalCondition saveBridgeTechnicalCondition(String recordReviewId, Integer rowTotal, List<List<Object>> lineList)
+	private BridgeTechnicalCondition saveBridgeTechnicalCondition(String recordReviewId, Integer rowTotal, List<List<Object>> lineList, String deptName)
 	{
 		BridgeTechnicalCondition bridgeTechnicalCondition = new BridgeTechnicalCondition();
 		bridgeTechnicalCondition.setRecordReviewId(recordReviewId);
+		// 检测单位名称
+		bridgeTechnicalCondition.setDeptName(deptName);
 		// 桥梁名称
 		bridgeTechnicalCondition.setBridgeName(this.parseObjectToString(lineList.get(1).get(1)));
 		// 线路名称
@@ -786,10 +800,10 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			bridgeTechnicalConditionRow.setTrend(this.parseObjectToString(columnList.get(14)));
 			// 是否新增
 			bridgeTechnicalConditionRow.setIsAdd(this.parseObjectToString(columnList.get(15)));
-			// 照片编号
-			bridgeTechnicalConditionRow.setPhotoNo(this.parseObjectToString(columnList.get(16)));
-			// 图片编号
-			bridgeTechnicalConditionRow.setPictureNo(this.parseObjectToString(columnList.get(17)));
+			// 照片编号，不导入
+//			bridgeTechnicalConditionRow.setPhotoNo(this.parseObjectToString(columnList.get(16)));
+			// 图片编号，不导入
+//			bridgeTechnicalConditionRow.setPictureNo(this.parseObjectToString(columnList.get(17)));
 			bridgeTechnicalConditionRow.setPageNo(pageNo);
 			bridgeTechnicalConditionRow.setRowNo(rowNo);
 			// 满一页要换行
@@ -816,12 +830,15 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 	  * @date: 2023/2/20 15:35
 	  * @param recordReviewId 检测记录id
 	  * @param lineList excel数据
+	  * @param deptName
 	  * @return:
 	  */
-	private TunnelTechnicalStatus saveTunnelTechnicalStatus(String recordReviewId, Integer rowTotal, List<List<Object>> lineList)
+	private TunnelTechnicalStatus saveTunnelTechnicalStatus(String recordReviewId, Integer rowTotal, List<List<Object>> lineList, String deptName)
 	{
 		TunnelTechnicalStatus tunnelTechnicalStatus = new TunnelTechnicalStatus();
 		tunnelTechnicalStatus.setRecordReviewId(recordReviewId);
+		// 检测单位名称
+		tunnelTechnicalStatus.setDeptName(deptName);
 		// 桥梁名称
 		tunnelTechnicalStatus.setTunnelName(this.parseObjectToString(lineList.get(1).get(1)));
 		// 线路名称
@@ -900,10 +917,10 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			tunnelTechnicalStatusRow.setTrend(this.parseObjectToString(columnList.get(14)));
 			// 是否新增
 			tunnelTechnicalStatusRow.setIsAdd(this.parseObjectToString(columnList.get(15)));
-			// 照片编号
-			tunnelTechnicalStatusRow.setPhotoCode(this.parseObjectToString(columnList.get(16)));
-			// 图片编号
-			tunnelTechnicalStatusRow.setImgCode(this.parseObjectToString(columnList.get(17)));
+			// 照片编号，不导入
+//			tunnelTechnicalStatusRow.setPhotoCode(this.parseObjectToString(columnList.get(16)));
+			// 图片编号，不导入
+//			tunnelTechnicalStatusRow.setImgCode(this.parseObjectToString(columnList.get(17)));
 			// 页数和行号
 			tunnelTechnicalStatusRow.setPageNo(pageNo);
 			tunnelTechnicalStatusRow.setRowNo(rowNo);
@@ -931,12 +948,15 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 	  * @date: 2023/2/20 15:35
 	  * @param recordReviewId 检测记录id
 	  * @param lineList excel数据
+	  * @param deptName
 	  * @return:
 	  */
-	private CulvertTechnicalStatus saveCulvertTechnicalStatus(String recordReviewId, Integer rowTotal, List<List<Object>> lineList)
+	private CulvertTechnicalStatus saveCulvertTechnicalStatus(String recordReviewId, Integer rowTotal, List<List<Object>> lineList, String deptName)
 	{
 		CulvertTechnicalStatus culvertTechnicalStatus = new CulvertTechnicalStatus();
 		culvertTechnicalStatus.setRecordReviewId(recordReviewId);
+		// 检测单位名称
+		culvertTechnicalStatus.setDeptName(deptName);
 		// 涵洞名称
 		culvertTechnicalStatus.setCulvertName(this.parseObjectToString(lineList.get(1).get(1)));
 		// 线路名称
@@ -1015,10 +1035,10 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			culvertTechnicalStatusRow.setTrend(this.parseObjectToString(columnList.get(14)));
 			// 是否新增
 			culvertTechnicalStatusRow.setIsAdd(this.parseObjectToString(columnList.get(15)));
-			// 照片编号
-			culvertTechnicalStatusRow.setPhotoCode(this.parseObjectToString(columnList.get(16)));
-			// 图片编号
-			culvertTechnicalStatusRow.setImgCode(this.parseObjectToString(columnList.get(17)));
+			// 照片编号，不导入
+//			culvertTechnicalStatusRow.setPhotoCode(this.parseObjectToString(columnList.get(16)));
+			// 图片编号，不导入
+//			culvertTechnicalStatusRow.setImgCode(this.parseObjectToString(columnList.get(17)));
 			// 页数和行号
 			culvertTechnicalStatusRow.setPageNo(pageNo);
 			culvertTechnicalStatusRow.setRowNo(rowNo);
