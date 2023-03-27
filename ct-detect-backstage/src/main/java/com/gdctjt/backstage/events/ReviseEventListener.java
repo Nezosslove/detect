@@ -313,7 +313,7 @@ public class ReviseEventListener implements ApplicationListener<ReviseEvent>
 					Integer pageNo = null;
 					if (ReflectUtil.hasField(newObj.getClass(), "pageNo"))
 					{
-						pageNo = Convert.toInt(ReflectUtil.getFieldValue(newObj.getClass(), "pageNo"));
+						pageNo = Convert.toInt(ReflectUtil.getFieldValue(newObj, "pageNo"));
 					}
 					reviseRecord.setPageNo(pageNo);
 				}
