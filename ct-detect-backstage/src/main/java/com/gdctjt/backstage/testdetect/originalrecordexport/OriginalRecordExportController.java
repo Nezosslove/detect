@@ -142,12 +142,7 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 	public RestResult<?> export(@NotBlank String taskRegisterId)
 	{
 		// 导出前，查看是否存在封面记录
-		OriginalRecordExport originalRecordExport = originalRecordExportService.getByTaskRegisterId(taskRegisterId);
-		if(Util.blank.isBlank(originalRecordExport))
-		{
-			originalRecordExport = this.originalRecordExportService.initOriginalRecordExport(taskRegisterId);
-			this.originalRecordExportService.saveOrUpdate(originalRecordExport);
-		}
+		OriginalRecordExport originalRecordExport = originalRecordExportService.initOriginalRecordExport(taskRegisterId);
 
         TaskRegister taskRegister = taskRegisterService.getOne(taskRegisterId);
 		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdAndStatusOrderByRecordCode(taskRegister.getId(), DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
