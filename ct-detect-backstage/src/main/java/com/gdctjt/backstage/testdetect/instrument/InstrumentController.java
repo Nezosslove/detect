@@ -165,8 +165,10 @@ public class InstrumentController extends BackController<Instrument>
     @ApiOperation(value = "获取编号名称列表")
     public RestResult getInstrumentList()
     {
+        //获取用户可以查看的（下属）机构Id
+        List<String> rangDeptIdOriginList = deptAuthorityService.findByParentDeptIdIn(this.getDeptIds());
         //形式：名称+编号
-        List<String> list = instrumentService.getInstrumentList();
+        List<String> list = instrumentService.getInstrumentList(rangDeptIdOriginList);
         return toOp(list);
     }
 

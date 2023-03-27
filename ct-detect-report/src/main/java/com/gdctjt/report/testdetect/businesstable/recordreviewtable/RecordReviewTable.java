@@ -2,6 +2,7 @@ package com.gdctjt.report.testdetect.businesstable.recordreviewtable;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.gdctjt.core.model.BaseEntity;
+import com.gdctjt.core.model.BaseSortEntity;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -27,7 +28,7 @@ import javax.persistence.Table;
 @SQLDelete(sql = "update bs_tb_record_review_table set del_flag= '0' where id=?")
 @SQLDeleteAll(sql = "update bs_tb_record_review_table set del_flag= '0' where id=?")
 @Where(clause = "del_flag='1' ")
-public class RecordReviewTable extends BaseEntity
+public class RecordReviewTable extends BaseSortEntity
 {
     @Column(name="recordReviewId", columnDefinition=("varchar(64) COMMENT '试验检测id.'"))
     private String recordReviewId;

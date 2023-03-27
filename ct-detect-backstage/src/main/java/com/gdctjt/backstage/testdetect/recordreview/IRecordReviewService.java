@@ -160,6 +160,24 @@ public interface IRecordReviewService extends IBackService<RecordReview>
 	void updateInstrumentCode(String id, String instrumentCode);
 
 	/**
+	 * 更新项目名称
+	 * @author yeguanhong
+	 * @date 2023-03-24 10:49:28
+	 * @param projectId projectId
+	 * @param projectName 项目名称
+	 */
+	void updateProjectName(String projectId, String projectName);
+
+	/**
+	 * 更新任务名称
+	 * @author yeguanhong
+	 * @date 2023-03-24 10:49:28
+	 * @param taskRegisterId taskRegisterId
+	 * @param taskRegisterName 更新任务名称
+	 */
+	void updateTaskRegisterName(String taskRegisterId, String taskRegisterName);
+
+	/**
 	 * 是否存在任务登记Id列表对应的试验检测
 	 * @author houxiaohui
 	 * @date 2022/8/16 14:07

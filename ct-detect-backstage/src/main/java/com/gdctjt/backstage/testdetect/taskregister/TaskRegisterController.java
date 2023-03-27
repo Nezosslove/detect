@@ -80,7 +80,6 @@ public class TaskRegisterController extends BackController<TaskRegister>
 
 
 
-
     @GetMapping(value = "/listJson")
     @ApiOperation(value = "列表")
     @ApiImplicitParams({@ApiImplicitParam(name = "search", value = "模糊查询"),
@@ -128,6 +127,8 @@ public class TaskRegisterController extends BackController<TaskRegister>
     public RestResult save(@RequestBody TaskRegister register)
     {
         TaskRegister taskRegister = taskRegisterService.saveOrUpdate(register);
+        // 同步任务名称到试验检测表
+        recordReviewService.updateTaskRegisterName(taskRegister.getId(),taskRegister.getTaskRegisterName());
         return toOpSuccess();
     }
 
@@ -255,6 +256,8 @@ public class TaskRegisterController extends BackController<TaskRegister>
             TaskRegister taskRegister = taskRegisterService.saveOrUpdate(taskRegisterVO.getTaskRegister());
             // 保存桥梁基本信息
             this.bridgeInfoService.saveBridgeInfo(taskRegister.getId(), taskRegisterVO.getBridgeInfoVO());
+            // 同步任务名称到试验检测表
+            recordReviewService.updateTaskRegisterName(taskRegister.getId(),taskRegister.getTaskRegisterName());
         }
         catch (Exception e)
         {
