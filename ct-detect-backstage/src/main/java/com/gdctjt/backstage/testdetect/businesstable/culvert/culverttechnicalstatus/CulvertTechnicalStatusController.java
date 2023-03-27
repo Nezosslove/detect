@@ -93,7 +93,7 @@ public class CulvertTechnicalStatusController extends BackController<CulvertTech
 				culvertTechnicalStatus.setDetectUserIds(recordReview.getUserIds());
 				culvertTechnicalStatus.setDetectUserNames(recordReview.getUserNames());
 				culvertTechnicalStatus.setRecordReviewId(recordReviewId);
-				culvertTechnicalStatus.setRecordDate(recordReview.getRecordDate());
+//				culvertTechnicalStatus.setRecordDate(recordReview.getRecordDate());
 			}
 			Map<String, Object> extMap = new HashMap<>();
 			RecordUserVO recordUserVO = recordService.getDefaultData();
@@ -135,6 +135,11 @@ public class CulvertTechnicalStatusController extends BackController<CulvertTech
 	@ApiOperation(value = "保存")
 	public RestResult save(@Validated @RequestBody CulvertTechnicalStatus culvertTechnicalStatus)
 	{
+		RecordReview recordReview = recordReviewService.getOne(culvertTechnicalStatus.getRecordReviewId());
+		if(Util.blank.isNotBlank(culvertTechnicalStatus.getRecordDate()))
+		{
+			recordReview.setRecordDate(culvertTechnicalStatus.getRecordDate());
+		}
 		revise(culvertTechnicalStatus);
 		//保存中间表数据
 		recordReviewTableService.save(culvertTechnicalStatus.getRecordReviewId(), culvertTechnicalStatus.getId(), CulvertTechnicalStatus.class.getSimpleName());

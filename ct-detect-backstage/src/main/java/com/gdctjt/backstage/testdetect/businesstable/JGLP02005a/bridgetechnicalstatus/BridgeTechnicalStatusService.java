@@ -11,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -71,6 +72,19 @@ public class BridgeTechnicalStatusService extends BackService<BridgeTechnicalSta
             bridgeTechnicalStatus.setTotalPage(bridgeTechnicalStatus.getTotalPage()-1);
         }
         this.bridgeTechnicalStatusRepository.saveAll(bridgeTechnicalStatusList);
+    }
+
+    @Override
+    public Date findRecordDateByRecordReviewId(String recordReviewId)
+    {
+        List<BridgeTechnicalStatus> bridgeTechnicalStatusList = this.bridgeTechnicalStatusRepository.findByRecordReviewIdAndDelFlagOrderByDetectDate(recordReviewId,Constant.operate.YES);
+        Date detectDate = null;
+        if(Util.blank.isNotBlank(bridgeTechnicalStatusList))
+        {
+            BridgeTechnicalStatus bridgeTechnicalStatus = bridgeTechnicalStatusList.get(0);
+            detectDate = bridgeTechnicalStatus.getDetectDate();
+        }
+        return detectDate;
     }
 
 }

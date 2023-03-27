@@ -95,7 +95,7 @@ public class TunnelTechnicalStatusController extends BackController<TunnelTechni
                 tunnelTechnicalStatus.setDetectUserIds(recordReview.getUserIds());
                 tunnelTechnicalStatus.setDetectUserNames(recordReview.getUserNames());
                 tunnelTechnicalStatus.setRecordReviewId(recordReviewId);
-                tunnelTechnicalStatus.setRecordDate(recordReview.getRecordDate());
+//                tunnelTechnicalStatus.setRecordDate(recordReview.getRecordDate());
             }
             Map<String, Object> extMap = new HashMap<>();
             RecordUserVO recordUserVO = recordService.getDefaultData();
@@ -136,6 +136,11 @@ public class TunnelTechnicalStatusController extends BackController<TunnelTechni
     @ApiOperation(value = "保存")
     public RestResult save(@Validated @RequestBody TunnelTechnicalStatus tunnelTechnicalStatus)
     {
+        RecordReview recordReview = recordReviewService.getOne(tunnelTechnicalStatus.getRecordReviewId());
+        if(Util.blank.isNotBlank(tunnelTechnicalStatus.getRecordDate()))
+        {
+            recordReview.setRecordDate(tunnelTechnicalStatus.getRecordDate());
+        }
         revise(tunnelTechnicalStatus);
         //保存中间表数据
         recordReviewTableService.save(tunnelTechnicalStatus.getRecordReviewId(), tunnelTechnicalStatus.getId(), TunnelTechnicalStatus.class.getSimpleName());

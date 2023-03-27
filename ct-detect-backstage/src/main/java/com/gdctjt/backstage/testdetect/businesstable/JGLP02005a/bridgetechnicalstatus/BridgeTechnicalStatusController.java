@@ -26,6 +26,7 @@ import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import lombok.AllArgsConstructor;
+import lombok.Data;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -87,7 +88,7 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
             bridgeTechnicalStatus.setDetectUserIds(recordReview.getUserIds());
             bridgeTechnicalStatus.setDetectUserNames(recordReview.getUserNames());
             bridgeTechnicalStatus.setRecordReviewId(recordReviewId);
-            bridgeTechnicalStatus.setRecordDate(recordReview.getRecordDate());
+//            bridgeTechnicalStatus.setRecordDate(recordReview.getRecordDate());
         }
         Map<String, Object> extMap = new HashMap<>();
         RecordUserVO recordUserVO = recordService.getDefaultData();
@@ -136,6 +137,13 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
     @ApiOperation(value = "保存")
     public RestResult save(@Validated @RequestBody BridgeTechnicalStatus bridgeTechnicalStatus)
     {
+        if(Util.blank.isNotBlank(bridgeTechnicalStatus.getRecordReviewId()))
+        {
+            RecordReview recordReview = this.recordReviewService.getOne(bridgeTechnicalStatus.getRecordReviewId());
+            Date detectDate = this.bridgeTechnicalStatusService.findRecordDateByRecordReviewId(bridgeTechnicalStatus.getRecordReviewId());
+            recordReview.setRecordDate(detectDate);
+            this.recordReviewService.saveOrUpdate(recordReview);
+        }
         revise(bridgeTechnicalStatus);
         //保存中间表数据
         recordReviewTableService.save(bridgeTechnicalStatus.getRecordReviewId(), bridgeTechnicalStatus.getId(), BridgeTechnicalStatus.class.getSimpleName());

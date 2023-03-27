@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.testdetect.businesstable.JGLQ01005a.soillimitmoisture;
 
 import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.backstage.testdetect.businesstable.JGLP02005c.bridgetechnicalconditionschedule.BridgeTechnicalConditionSchedule;
 import com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.BridgeTechnicalCondition;
 import com.gdctjt.backstage.testdetect.businesstable.JGLQ04003a.cementwatercondense.CementWaterCondense;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
@@ -11,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -74,5 +76,18 @@ public class SoilLimitMoistureService extends BackService<SoilLimitMoisture> imp
             soilLimitMoisture.setTotalPage(soilLimitMoisture.getTotalPage()-1);
         }
         this.soilLimitMoistureRepository.saveAll(soilLimitMoistureList);
+    }
+
+    @Override
+    public Date findRecordDateByRecordReviewId(String recordReviewId)
+    {
+        List<SoilLimitMoisture> soilLimitMoistureList = this.soilLimitMoistureRepository.findByRecordReviewIdAndDelFlagOrderByDetectDate(recordReviewId,Constant.operate.YES);
+        Date detectDate = null;
+        if(Util.blank.isNotBlank(soilLimitMoistureList))
+        {
+            SoilLimitMoisture soilLimitMoisture = soilLimitMoistureList.get(0);
+            detectDate = soilLimitMoisture.getDetectDate();
+        }
+        return detectDate;
     }
 }

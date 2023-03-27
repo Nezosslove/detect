@@ -87,7 +87,7 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 			cementWaterCondense.setDetectUserIds(recordReview.getUserIds());
 			cementWaterCondense.setDetectUserNames(recordReview.getUserNames());
 			cementWaterCondense.setRecordReviewId(recordReviewId);
-			cementWaterCondense.setRecordDate(recordReview.getRecordDate());
+//			cementWaterCondense.setRecordDate(recordReview.getRecordDate());
 		}
 		Map<String, Object> extMap = new HashMap<>();
 		RecordUserVO recordUserVO = recordService.getDefaultData();
@@ -136,6 +136,14 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 	@ApiOperation(value = "保存")
 	public RestResult save(@Validated @RequestBody CementWaterCondense cementWaterCondense)
 	{
+		//T023485
+		if(Util.blank.isNotBlank(cementWaterCondense.getRecordReviewId()))
+		{
+			RecordReview recordReview = this.recordReviewService.getOne(cementWaterCondense.getRecordReviewId());
+			Date detectDate = this.cementWaterCondenseService.findRecordDateByRecordReviewId(cementWaterCondense.getRecordReviewId());
+			recordReview.setRecordDate(detectDate);
+			this.recordReviewService.saveOrUpdate(recordReview);
+		}
 		revise(cementWaterCondense);
 		//保存中间表数据
 		recordReviewTableService.save(cementWaterCondense.getRecordReviewId(), cementWaterCondense.getId(), CementWaterCondense.class.getSimpleName());

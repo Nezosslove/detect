@@ -102,10 +102,12 @@ public class SoilLimitMoisture extends BackEntity
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"盲样编号"})
 	private String blindSampleCode;
 
-	@Column(columnDefinition = ("varchar(255) COMMENT '试验日期'"))
+	@JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
+	@JSONField(format="yyyy-MM-dd")
+	@Column(columnDefinition = ("datetime COMMENT '试验日期'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"试验日期"})
 	@ApiModelProperty(value="试验日期")
-	public String detectDate;
+	public Date detectDate;
 
 	@Column(columnDefinition = ("varchar(255) COMMENT '试验条件'"))
 	@ApiModelProperty(value="试验条件")

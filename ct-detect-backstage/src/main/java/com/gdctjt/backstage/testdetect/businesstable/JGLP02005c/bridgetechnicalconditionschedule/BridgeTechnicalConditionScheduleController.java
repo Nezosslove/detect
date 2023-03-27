@@ -88,7 +88,7 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 			bridgeTechnicalConditionSchedule.setDetectUserIds(recordReview.getUserIds());
 			bridgeTechnicalConditionSchedule.setDetectUserNames(recordReview.getUserNames());
 			bridgeTechnicalConditionSchedule.setRecordReviewId(recordReviewId);
-			bridgeTechnicalConditionSchedule.setRecordDate(recordReview.getRecordDate());
+//			bridgeTechnicalConditionSchedule.setRecordDate(recordReview.getRecordDate());
 		}
 		RecordUserVO recordUserVO = recordService.getDefaultData();
 		ReviewUserVO reviewUserVO = reviewService.getDefaultData();
@@ -138,6 +138,13 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 	@ApiOperation(value = "保存")
 	public RestResult save(@Validated @RequestBody BridgeTechnicalConditionSchedule bridgeTechnicalConditionSchedule)
 	{
+		if(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getRecordReviewId()))
+		{
+			RecordReview recordReview = this.recordReviewService.getOne(bridgeTechnicalConditionSchedule.getRecordReviewId());
+			Date detectDate = this.bridgeTechnicalConditionScheduleService.findRecordDateByRecordReviewId(bridgeTechnicalConditionSchedule.getRecordReviewId());
+			recordReview.setRecordDate(detectDate);
+			this.recordReviewService.saveOrUpdate(recordReview);
+		}
 		revise(bridgeTechnicalConditionSchedule);
 		//保存中间表数据
 		recordReviewTableService.save(bridgeTechnicalConditionSchedule.getRecordReviewId(), bridgeTechnicalConditionSchedule.getId(), BridgeTechnicalConditionSchedule.class.getSimpleName());

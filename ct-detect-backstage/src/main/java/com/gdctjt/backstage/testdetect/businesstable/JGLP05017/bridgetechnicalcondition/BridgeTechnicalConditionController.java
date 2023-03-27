@@ -95,7 +95,7 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 				bridgeTechnicalCondition.setDetectUserIds(recordReview.getUserIds());
 				bridgeTechnicalCondition.setDetectUserNames(recordReview.getUserNames());
 				bridgeTechnicalCondition.setRecordReviewId(recordReviewId);
-				bridgeTechnicalCondition.setRecordDate(recordReview.getRecordDate());
+//				bridgeTechnicalCondition.setRecordDate(recordReview.getRecordDate());
 			}
 			Map<String, Object> extMap = new HashMap<>();
 			RecordUserVO recordUserVO = recordService.getDefaultData();
@@ -137,11 +137,15 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 	@ApiOperation(value = "保存")
 	public RestResult save(@Validated @RequestBody BridgeTechnicalCondition bridgeTechnicalCondition)
 	{
+		RecordReview recordReview = recordReviewService.getOne(bridgeTechnicalCondition.getRecordReviewId());
+		if(Util.blank.isNotBlank(bridgeTechnicalCondition.getRecordDate()))
+		{
+			recordReview.setRecordDate(bridgeTechnicalCondition.getRecordDate());
+		}
 		revise(bridgeTechnicalCondition);
 		//保存中间表数据
 		recordReviewTableService.save(bridgeTechnicalCondition.getRecordReviewId(), bridgeTechnicalCondition.getId(), BridgeTechnicalCondition.class.getSimpleName());
 		//保存试验检测实体数据
-		RecordReview recordReview = recordReviewService.getOne(bridgeTechnicalCondition.getRecordReviewId());
 		recordReview.setInstrumentCode(bridgeTechnicalCondition.getInstrumentName());//主要仪器
 		recordReviewService.saveOrUpdate(recordReview);
 

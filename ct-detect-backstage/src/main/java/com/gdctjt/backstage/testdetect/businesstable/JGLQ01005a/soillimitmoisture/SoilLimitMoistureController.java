@@ -90,7 +90,7 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 			soilLimitMoisture.setDetectUserIds(recordReview.getUserIds());
 			soilLimitMoisture.setDetectUserNames(recordReview.getUserNames());
 			soilLimitMoisture.setRecordReviewId(recordReviewId);
-			soilLimitMoisture.setRecordDate(recordReview.getRecordDate());
+//			soilLimitMoisture.setRecordDate(recordReview.getRecordDate());
 		}
 		Map<String, Object> extMap = new HashMap<>();
 		RecordUserVO recordUserVO = recordService.getDefaultData();
@@ -139,6 +139,14 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 	@ApiOperation(value = "保存")
 	public RestResult save(@Validated @RequestBody SoilLimitMoisture soilLimitMoisture)
 	{
+		//T023485
+		if(Util.blank.isNotBlank(soilLimitMoisture.getRecordReviewId()))
+		{
+			RecordReview recordReview = this.recordReviewService.getOne(soilLimitMoisture.getRecordReviewId());
+			Date detectDate = this.soilLimitMoistureService.findRecordDateByRecordReviewId(soilLimitMoisture.getRecordReviewId());
+			recordReview.setRecordDate(detectDate);
+			this.recordReviewService.saveOrUpdate(recordReview);
+		}
 		revise(soilLimitMoisture);
 		//保存中间表数据
 		recordReviewTableService.save(soilLimitMoisture.getRecordReviewId(), soilLimitMoisture.getId(), SoilLimitMoisture.class.getSimpleName());
