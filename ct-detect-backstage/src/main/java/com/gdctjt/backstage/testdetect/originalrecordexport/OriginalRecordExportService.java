@@ -90,6 +90,7 @@ public class OriginalRecordExportService extends BackService<OriginalRecordExpor
 	@Override
 	public OriginalRecordExport initOriginalRecordExport(String taskRegisterId)
 	{
+		OriginalRecordExport originalRecordExport = this.getByTaskRegisterId(taskRegisterId);
 		TaskRegister taskRegister = this.taskRegisterService.getOne(taskRegisterId);
 		ProjectRegister projectRegister = this.projectRegisterService.getOne(taskRegister.getProjectId());
 		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdAndStatusOrderByRecordCode(taskRegister.getId(), DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
@@ -99,7 +100,7 @@ public class OriginalRecordExportService extends BackService<OriginalRecordExpor
 		for (RecordReviewTable recordReviewTable : recordReviewTableList)
 		{
 			List<String> recordReviewIdList = classNameAndRecordReviewIdListMap.getOrDefault(recordReviewTable.getType(), new ArrayList<>());
-			recordReviewIdList.add(recordReviewTable.getObjId());
+			recordReviewIdList.add(recordReviewTable.getRecordReviewId());
 			classNameAndRecordReviewIdListMap.put(recordReviewTable.getType(), recordReviewIdList);
 		}
 		Set<String> classNameSet = classNameAndRecordReviewIdListMap.keySet();
@@ -127,13 +128,16 @@ public class OriginalRecordExportService extends BackService<OriginalRecordExpor
 				}
 			}
 		}
-
-		OriginalRecordExport originalRecordExport = new OriginalRecordExport();
-		originalRecordExport.setTaskRegisterId(taskRegisterId);
-		originalRecordExport.setProjectName(taskRegister.getProjectName());
+		if(Util.blank.isBlank(originalRecordExport))
+		{
+			originalRecordExport = new OriginalRecordExport();
+			originalRecordExport.setTaskRegisterId(taskRegisterId);
+			originalRecordExport.setProjectName(taskRegister.getTaskRegisterName());
+			originalRecordExport.setTrustDept(projectRegister.getTrustDept());
+		}
 		originalRecordExport.setDetectDate(detectDateStrSet.stream().collect(Collectors.joining(",")));
 		originalRecordExport.setPages(totalPage + "");
-		originalRecordExport.setTrustDept(projectRegister.getTrustDept());
+		originalRecordExport = this.saveOrUpdate(originalRecordExport);
 		return originalRecordExport;
 	}
 }
