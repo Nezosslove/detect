@@ -470,7 +470,7 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
         }
         if(BaseUtils.blank.isNotBlank(userIds))
         {
-            userIds = userIds.substring(0, userIds.length());
+            userIds = userIds.substring(0, userIds.length() - 1);
             userNamesAndUserIdsMap.put(userNames, userIds);
         }
         if(BaseUtils.blank.isNotBlank(userNameSet))
