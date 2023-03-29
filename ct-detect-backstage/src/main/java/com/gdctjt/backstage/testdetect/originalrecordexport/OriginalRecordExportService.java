@@ -132,7 +132,13 @@ public class OriginalRecordExportService extends BackService<OriginalRecordExpor
 		{
 			originalRecordExport = new OriginalRecordExport();
 			originalRecordExport.setTaskRegisterId(taskRegisterId);
+		}
+		if(Util.blank.isBlank(originalRecordExport.getProjectName()))
+		{
 			originalRecordExport.setProjectName(taskRegister.getTaskRegisterName());
+		}
+		if(Util.blank.isBlank(originalRecordExport.getTrustDept()))
+		{
 			originalRecordExport.setTrustDept(projectRegister.getTrustDept());
 		}
 		originalRecordExport.setDetectDate(detectDateStrSet.stream().collect(Collectors.joining(",")));
