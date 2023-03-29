@@ -137,7 +137,6 @@ public class OriginalRecordExportService extends BackService<OriginalRecordExpor
 		}
 		originalRecordExport.setDetectDate(detectDateStrSet.stream().collect(Collectors.joining(",")));
 		originalRecordExport.setPages(totalPage + "");
-		originalRecordExport = this.saveOrUpdate(originalRecordExport);
 		return originalRecordExport;
 	}
 }

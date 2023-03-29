@@ -125,10 +125,6 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 	public RestResult<?> findByTaskRegisterId(@NotBlank String taskRegisterId)
 	{
 		OriginalRecordExport originalRecordExport = originalRecordExportService.getByTaskRegisterId(taskRegisterId);
-		if(Util.blank.isBlank(originalRecordExport))
-		{
-			originalRecordExport = this.originalRecordExportService.initOriginalRecordExport(taskRegisterId);
-		}
 		return toAddEdit(originalRecordExportService.getByTaskRegisterId(taskRegisterId));
 	}
 
@@ -319,6 +315,10 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 	public RestResult<?> getByTaskRegisterId(@NotBlank String taskRegisterId)
 	{
 		OriginalRecordExport originalRecordExport = originalRecordExportService.getByTaskRegisterId(taskRegisterId);
+		if(Util.blank.isBlank(originalRecordExport))
+		{
+			originalRecordExport = this.originalRecordExportService.initOriginalRecordExport(taskRegisterId);
+		}
 		OriginalRecordExportVO originalRecordExportVO = new OriginalRecordExportVO();
 		if(Util.blank.isNotBlank(originalRecordExport))
 		{
