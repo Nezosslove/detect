@@ -114,6 +114,8 @@ public class ProjectRegisterController extends BackController<ProjectRegister>
 		originalRecordExportService.saveByProjectRegister(register);
 		// 同步项目名称到试验检测表
 		recordReviewService.updateProjectName(register.getId(),register.getProjectName());
+		// 同步项目名称到任务表
+		taskRegisterService.updateProjectName(register.getId(),register.getProjectName());
 		return toOpSuccess();
 	}
 

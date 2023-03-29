@@ -394,6 +394,14 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
         return importResultVo;
     }
 
+    @Override
+    public void updateProjectName(String projectId, String projectName) {
+        if(Util.blank.isNotBlank(projectId))
+        {
+            taskRegisterRepository.updateProjectName(projectId, projectName);
+        }
+    }
+
     /**
      * string转date
      * @author: yekuncai

@@ -5,6 +5,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -83,4 +84,15 @@ public interface TaskRegisterRepository extends IBaseRepository<TaskRegister, St
       * @return:
       */
     List<TaskRegister> findByUserIdsLikeAndStatusOrderByTaskDateStartAsc(String userId, String status);
+
+    /**
+     * 更新项目名称
+     * @author yeguanhong
+     * @date 2023-03-24 10:47:38
+     * @param projectId projectId
+     * @param projectName 项目名称
+     */
+    @Query(value = "UPDATE bs_task_register SET project_name = :projectName WHERE project_id = :projectId AND del_flag = '1'", nativeQuery = true)
+    @Modifying
+    void updateProjectName(@Param("projectId") String projectId, @Param("projectName") String projectName);
 }

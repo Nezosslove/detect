@@ -111,4 +111,13 @@ public interface ITaskRegisterService extends IBackService<TaskRegister>
       * @return:
       */
     ImportResultVo importTaskExcel(String projectId, String projectName, MultipartFile multipartFile);
+
+    /**
+     * 更新项目名称
+     * @author yeguanhong
+     * @date 2023-03-24 10:49:28
+     * @param projectId projectId
+     * @param projectName 项目名称
+     */
+    void updateProjectName(String projectId, String projectName);
 }
