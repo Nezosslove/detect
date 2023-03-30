@@ -96,7 +96,7 @@ public class CementWaterCondenseDataSet extends BaseDataSet implements IDataSetF
             {
                 SimpleDateFormat sf = new SimpleDateFormat("yyyyMMdd");
                 Format formatCount = new DecimalFormat("000");
-                recordCode = recordReview.getRecordCode() +"-"+ sf.format(cementWaterCondense.getRecordDate())+"-"+employeeNumber+formatCount.format(cementWaterCondense.getPageNo());
+                recordCode = recordReview.getRecordCode().substring(0, 9) +"-"+ sf.format(cementWaterCondense.getRecordDate())+"-"+employeeNumber+formatCount.format(cementWaterCondense.getPageNo());
             }
             stringList.add(Util.blank.isNotBlank(recordCode) ? recordCode : "");
             //stringList.add(Util.blank.isNotBlank(cementWaterCondense.getRecordCode()) ? cementWaterCondense.getRecordCode() : "");

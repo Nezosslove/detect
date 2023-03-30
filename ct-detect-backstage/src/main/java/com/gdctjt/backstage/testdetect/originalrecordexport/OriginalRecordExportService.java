@@ -90,44 +90,46 @@ public class OriginalRecordExportService extends BackService<OriginalRecordExpor
 	@Override
 	public OriginalRecordExport initOriginalRecordExport(String taskRegisterId)
 	{
+
 		OriginalRecordExport originalRecordExport = this.getByTaskRegisterId(taskRegisterId);
 		TaskRegister taskRegister = this.taskRegisterService.getOne(taskRegisterId);
 		ProjectRegister projectRegister = this.projectRegisterService.getOne(taskRegister.getProjectId());
-		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdAndStatusOrderByRecordCode(taskRegister.getId(), DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
-		List<String> recordReviewIds = recordReviewList.stream().map(RecordReview::getId).collect(Collectors.toList());
-		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdIn(recordReviewIds);
-		Map<String, List<String>> classNameAndRecordReviewIdListMap = new HashMap<>();
-		for (RecordReviewTable recordReviewTable : recordReviewTableList)
-		{
-			List<String> recordReviewIdList = classNameAndRecordReviewIdListMap.getOrDefault(recordReviewTable.getType(), new ArrayList<>());
-			recordReviewIdList.add(recordReviewTable.getRecordReviewId());
-			classNameAndRecordReviewIdListMap.put(recordReviewTable.getType(), recordReviewIdList);
-		}
-		Set<String> classNameSet = classNameAndRecordReviewIdListMap.keySet();
+		//20230330记录页数需要用户手动输入，如果没有录入，则导出的封面上的记录页数字段为空。
+//		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdAndStatusOrderByRecordCode(taskRegister.getId(), DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
+//		List<String> recordReviewIds = recordReviewList.stream().map(RecordReview::getId).collect(Collectors.toList());
+//		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdIn(recordReviewIds);
+//		Map<String, List<String>> classNameAndRecordReviewIdListMap = new HashMap<>();
+//		for (RecordReviewTable recordReviewTable : recordReviewTableList)
+//		{
+//			List<String> recordReviewIdList = classNameAndRecordReviewIdListMap.getOrDefault(recordReviewTable.getType(), new ArrayList<>());
+//			recordReviewIdList.add(recordReviewTable.getRecordReviewId());
+//			classNameAndRecordReviewIdListMap.put(recordReviewTable.getType(), recordReviewIdList);
+//		}
+//		Set<String> classNameSet = classNameAndRecordReviewIdListMap.keySet();
 		Set<String> detectDateStrSet = new HashSet<>();
-		Integer totalPage = 1;
-		for (String className : classNameSet)
-		{
-			List<Object> objectList = this.findByClassNameAndRecordReviewIdIn(className, classNameAndRecordReviewIdListMap.get(className));
-			for (Object object : objectList)
-			{
-				try
-				{
-					Date detectDate = Util.reflect.getDate(object, "detectDate");
-					detectDateStrSet.add(DateUtil.format(detectDate, "yyyy-MM-dd"));
-
-					Integer totalPageTmp = Util.reflect.getInt(object, "totalPage");
-					if(Util.blank.isNotBlank(totalPageTmp))
-					{
-						totalPage += totalPageTmp;
-					}
-				}
-				catch (Exception e)
-				{
-					e.printStackTrace();
-				}
-			}
-		}
+//		Integer totalPage = 1;
+//		for (String className : classNameSet)
+//		{
+//			List<Object> objectList = this.findByClassNameAndRecordReviewIdIn(className, classNameAndRecordReviewIdListMap.get(className));
+//			for (Object object : objectList)
+//			{
+//				try
+//				{
+//					Date detectDate = Util.reflect.getDate(object, "detectDate");
+//					detectDateStrSet.add(DateUtil.format(detectDate, "yyyy-MM-dd"));
+//
+//					Integer totalPageTmp = Util.reflect.getInt(object, "totalPage");
+//					if(Util.blank.isNotBlank(totalPageTmp))
+//					{
+//						totalPage += totalPageTmp;
+//					}
+//				}
+//				catch (Exception e)
+//				{
+//					e.printStackTrace();
+//				}
+//			}
+//		}
 		if(Util.blank.isBlank(originalRecordExport))
 		{
 			originalRecordExport = new OriginalRecordExport();
@@ -142,7 +144,7 @@ public class OriginalRecordExportService extends BackService<OriginalRecordExpor
 			originalRecordExport.setTrustDept(projectRegister.getTrustDept());
 		}
 		originalRecordExport.setDetectDate(detectDateStrSet.stream().collect(Collectors.joining(",")));
-		originalRecordExport.setPages(totalPage + "");
+//		originalRecordExport.setPages(totalPage + "");
 		return originalRecordExport;
 	}
 }

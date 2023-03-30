@@ -88,7 +88,7 @@ public class BridgeTechnicalStatusDataSet extends BaseDataSet implements IDataSe
             {
                 SimpleDateFormat sf = new SimpleDateFormat("yyyyMMdd");
                 Format formatCount = new DecimalFormat("000");
-                recordCode = recordReview.getRecordCode() +"-"+ sf.format(bridgeTechnicalStatus.getRecordDate())+"-"+employeeNumber+formatCount.format(bridgeTechnicalStatus.getPageNo());
+                recordCode = recordReview.getRecordCode().substring(0, 9) +"-"+ sf.format(bridgeTechnicalStatus.getRecordDate())+"-"+employeeNumber+formatCount.format(bridgeTechnicalStatus.getPageNo());
             }
             stringList.add(Util.blank.isNotBlank(recordCode) ? recordCode : "");
             //stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getRecordCode()) ? bridgeTechnicalStatus.getRecordCode() : "");

@@ -107,7 +107,7 @@ public class TunnelTechnicalStatusDataSet extends BaseDataSet implements IDataSe
             {
                 SimpleDateFormat sf = new SimpleDateFormat("yyyyMMdd");
                 Format formatCount = new DecimalFormat("000");
-                recordCode = recordReview.getRecordCode() +"-"+ sf.format(tunnelTechnicalStatus.getRecordDate())+"-"+employeeNumber+formatCount.format(pageNo);
+                recordCode = recordReview.getRecordCode().substring(0, 9) +"-"+ sf.format(tunnelTechnicalStatus.getRecordDate())+"-"+employeeNumber+formatCount.format(pageNo);
             }
             stringList.add(Util.blank.isNotBlank(recordCode) ? recordCode : "");
             // 隧道名称
