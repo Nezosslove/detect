@@ -1,8 +1,10 @@
 package com.gdctjt.report.testdetect.businesstable.culvert.culverttechnicalstatus.culverttechnicalstatusrow;
 
 import com.gdctjt.core.service.IService;
+import com.gdctjt.report.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.bridgetechnicalconditionrow.BridgeTechnicalConditionRow;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * 涵洞技术状况试验检测记录表
@@ -20,4 +22,8 @@ public interface ICulvertTechnicalStatusRowService extends IService<CulvertTechn
      * @param rowParentId
      */
     List<CulvertTechnicalStatusRow> findByRecordReviewIdAndRowParentIdAndPageNo(String recordReviewId, String rowParentId, Integer pageNo);
+
+    List<CulvertTechnicalStatusRow> findByRowParentId(String rowParentId);
+
+    Map<String,CulvertTechnicalStatusRow> findByAttachmentId(String attachmentId);
 }

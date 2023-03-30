@@ -118,7 +118,7 @@ public class SoilLimitMoisture extends BackEntity
 	@ApiModelProperty(value="检测依据")
 	@Column(columnDefinition = ("varchar(255) COMMENT '检测依据'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"检测依据"}, defaultValue = "JTG 3430-2020")
-	private String detectBasis;
+	private String detectBasis = "JTG 3430-2020";
 
 	@Dict("PDYJ")
 	@ApiModelProperty(value="判定依据")
@@ -129,7 +129,7 @@ public class SoilLimitMoisture extends BackEntity
 	@ApiModelProperty(value="主要仪器编号")
 	@Column(columnDefinition = ("varchar(255) COMMENT '主要仪器编号'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"主要仪器编号"}, defaultValue = "CB08-001、CB18-002、CF43-001")
-	private String equipmentNo;
+	private String equipmentNo = "CB08-001、CB18-002、CF43-001";
 
 	@Range(min = 0)
 	@ApiModelProperty(value="入土深度：第一次试验h1_1")

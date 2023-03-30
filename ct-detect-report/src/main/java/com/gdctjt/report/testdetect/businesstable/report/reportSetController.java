@@ -5,18 +5,27 @@ import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ClassUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.ReflectUtil;
+import com.gdctjt.core.enums.RestCode;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
+import com.gdctjt.feign.upload.file.AttachmentVO;
+import com.gdctjt.feign.upload.file.IFileFeign;
 import com.gdctjt.feign.upload.minio.IMinioFeign;
 import com.gdctjt.report.core.constants.BusinessTableEnum;
 import com.gdctjt.report.core.constants.DetectConstant;
 import com.gdctjt.report.core.util.ExpertUtil;
 import com.gdctjt.report.core.util.FileUtil;
 import com.gdctjt.report.properties.PathProperties;
+import com.gdctjt.report.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.bridgetechnicalconditionrow.BridgeTechnicalConditionRow;
+import com.gdctjt.report.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.bridgetechnicalconditionrow.IBridgeTechnicalConditionRowService;
+import com.gdctjt.report.testdetect.businesstable.culvert.culverttechnicalstatus.culverttechnicalstatusrow.CulvertTechnicalStatusRow;
+import com.gdctjt.report.testdetect.businesstable.culvert.culverttechnicalstatus.culverttechnicalstatusrow.ICulvertTechnicalStatusRowService;
 import com.gdctjt.report.testdetect.businesstable.recordreview.IRecordReviewService;
 import com.gdctjt.report.testdetect.businesstable.recordreview.RecordReview;
 import com.gdctjt.report.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
 import com.gdctjt.report.testdetect.businesstable.recordreviewtable.RecordReviewTable;
+import com.gdctjt.report.testdetect.businesstable.tunnel.tunneltechnicalstatus.tunneltechnicalstatusrow.ITunnelTechnicalStatusRowService;
+import com.gdctjt.report.testdetect.businesstable.tunnel.tunneltechnicalstatus.tunneltechnicalstatusrow.TunnelTechnicalStatusRow;
 import com.gdctjt.report.testdetect.originalrecordexport.IOriginalRecordExportService;
 import com.gdctjt.report.testdetect.originalrecordexport.OriginalRecordExport;
 import com.gdctjt.report.testdetect.taskregister.ITaskRegisterService;
@@ -66,6 +75,10 @@ public class reportSetController
 	private final IRecordReviewService recordReviewService;
 	private final IOriginalRecordExportService originalRecordExportService;
 	private final ITaskRegisterService taskRegisterService;
+	private final ICulvertTechnicalStatusRowService culvertTechnicalStatusRowService;
+	private final IBridgeTechnicalConditionRowService bridgeTechnicalConditionRowService;
+	private final ITunnelTechnicalStatusRowService tunnelTechnicalStatusRowService;
+	private final IFileFeign fileFeign;
 
 	@GetMapping(value = "/generalPdfFile")
 	@ApiOperation(value = "生成pdf文件")
@@ -160,6 +173,154 @@ public class reportSetController
 								filePaths.add(exportFile);
 							}
 						}
+						//行表附图
+						List<String> sessionIdList = new ArrayList<>();
+						List<String> idList = new ArrayList<>();
+						if(recordReviewTable.getType().equals("CulvertTechnicalStatus"))
+						{
+							List<CulvertTechnicalStatusRow> culvertTechnicalStatusRowList = this.culvertTechnicalStatusRowService.findByRowParentId(recordReviewTable.getObjId());
+							List<String> imgListId = culvertTechnicalStatusRowList.stream().map(CulvertTechnicalStatusRow::getImgSessionId).collect(Collectors.toList());
+							List<String> photoListId = culvertTechnicalStatusRowList.stream().map(CulvertTechnicalStatusRow::getPhotoSessionId).collect(Collectors.toList());
+							sessionIdList.addAll(imgListId);
+							sessionIdList.addAll(photoListId);
+
+						}
+						if(recordReviewTable.getType().equals("TunnelTechnicalStatus"))
+						{
+							List<TunnelTechnicalStatusRow> tunnelTechnicalStatusRowList = this.tunnelTechnicalStatusRowService.findByRowParentId(recordReviewTable.getObjId());
+							List<String> imgListId = tunnelTechnicalStatusRowList.stream().map(TunnelTechnicalStatusRow::getImgSessionId).collect(Collectors.toList());
+							List<String> photoListId = tunnelTechnicalStatusRowList.stream().map(TunnelTechnicalStatusRow::getPhotoSessionId).collect(Collectors.toList());
+							sessionIdList.addAll(imgListId);
+							sessionIdList.addAll(photoListId);
+						}
+						if(recordReviewTable.getType().equals("BridgeTechnicalCondition"))
+						{
+							List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowList = this.bridgeTechnicalConditionRowService.findByRowParentId(recordReviewTable.getObjId());
+							List<String> imgListId = bridgeTechnicalConditionRowList.stream().map(BridgeTechnicalConditionRow::getPictureSessionId).collect(Collectors.toList());
+							List<String> photoListId = bridgeTechnicalConditionRowList.stream().map(BridgeTechnicalConditionRow::getPhotoSessionId).collect(Collectors.toList());
+							sessionIdList.addAll(imgListId);
+							sessionIdList.addAll(photoListId);
+						}
+
+						RestResult<List<AttachmentVO>> result = fileFeign.findBySessionIds(String.join(",", sessionIdList));
+						List<AttachmentVO> attachmentVOList = new ArrayList<>();
+						if(RestCode.FAILURE.getCode()!=result.getCode())
+						{
+							attachmentVOList = result.getData();
+						}
+						for(AttachmentVO attachment:attachmentVOList)
+						{
+//							String ids = attachment.getSessionId()+"-"+attachment.getId();
+							idList.add(attachment.getId());
+						}
+						//每四张图作为一页
+						//sum总页数
+						int sum = 0;
+						if(idList.size()%4==0) {
+							sum = idList.size()/4;
+						}
+						else
+						{
+							sum = idList.size()/4 +1;
+						}
+						for(int num =1;num<=idList.size();num++)
+						{
+							//pageNo第几页
+							int pageNo = ((num-1)/4)+1;
+							if(num%4==0)
+							{
+								String reportFileImg = pathProperties.getReportPath() + File.separator + name + "（附图）.rpx";
+								String exportFileImg = tmpPath + "/report-" + IdUtil.simpleUUID() + ".pdf";
+								Context cxtImg = new Context();
+								ReportDefine rdImg = (ReportDefine) ReportUtils.read(reportFileImg);
+								cxtImg.setParamValue("id", recordReviewTable.getObjId());
+								cxtImg.setParamValue("id1", idList.get(num-4));
+								cxtImg.setParamValue("id2", idList.get(num-3));
+								cxtImg.setParamValue("id3", idList.get(num-2));
+								cxtImg.setParamValue("id4", idList.get(num-1));
+								cxtImg.setParamValue("pageNo", pageNo);
+								cxtImg.setParamValue("totalPage", sum);
+								// 构造报表引擎
+								Engine engineImg = new Engine(rdImg, cxtImg);
+								// 运算报表
+								IReport iReportImg = engineImg.calc();
+								// 导出为分页的PDF
+								ReportExporter reImg = new ReportExporter(exportFileImg, ReportExporter.EXPORT_PDF);
+								reImg.export(iReportImg);
+								File fileImg = new File(exportFileImg);
+								filePaths.add(exportFileImg);
+							}
+							else if(num%4==1&&num==idList.size())
+							{
+								String reportFileImg = pathProperties.getReportPath() + File.separator + name + "（附图）.rpx";
+								String exportFileImg = tmpPath + "/report-" + IdUtil.simpleUUID() + ".pdf";
+								Context cxtImg = new Context();
+								ReportDefine rdImg = (ReportDefine) ReportUtils.read(reportFileImg);
+								cxtImg.setParamValue("id", recordReviewTable.getObjId());
+								cxtImg.setParamValue("id1", idList.get(num-1));
+								cxtImg.setParamValue("id2", null);
+								cxtImg.setParamValue("id3", null);
+								cxtImg.setParamValue("id4", null);
+								cxtImg.setParamValue("pageNo", pageNo);
+								cxtImg.setParamValue("totalPage", sum);
+								// 构造报表引擎
+								Engine engineImg = new Engine(rdImg, cxtImg);
+								// 运算报表
+								IReport iReportImg = engineImg.calc();
+								// 导出为分页的PDF
+								ReportExporter reImg = new ReportExporter(exportFileImg, ReportExporter.EXPORT_PDF);
+								reImg.export(iReportImg);
+								File fileImg = new File(exportFileImg);
+								filePaths.add(exportFileImg);
+							}
+							else if(num%4==2&&num==idList.size())
+							{
+								String reportFileImg = pathProperties.getReportPath() + File.separator + name + "（附图）.rpx";
+								String exportFileImg = tmpPath + "/report-" + IdUtil.simpleUUID() + ".pdf";
+								Context cxtImg = new Context();
+								ReportDefine rdImg = (ReportDefine) ReportUtils.read(reportFileImg);
+								cxtImg.setParamValue("id", recordReviewTable.getObjId());
+								cxtImg.setParamValue("id1", idList.get(num-2));
+								cxtImg.setParamValue("id2", idList.get(num-1));
+								cxtImg.setParamValue("id3", null);
+								cxtImg.setParamValue("id4", null);
+								cxtImg.setParamValue("pageNo", pageNo);
+								cxtImg.setParamValue("totalPage", sum);
+								// 构造报表引擎
+								Engine engineImg = new Engine(rdImg, cxtImg);
+								// 运算报表
+								IReport iReportImg = engineImg.calc();
+								// 导出为分页的PDF
+								ReportExporter reImg = new ReportExporter(exportFileImg, ReportExporter.EXPORT_PDF);
+								reImg.export(iReportImg);
+								File fileImg = new File(exportFileImg);
+								filePaths.add(exportFileImg);
+							}
+							else if(num%4==3&&num==idList.size())
+							{
+								String reportFileImg = pathProperties.getReportPath() + File.separator + name + "（附图）.rpx";
+								String exportFileImg = tmpPath + "/report-" + IdUtil.simpleUUID() + ".pdf";
+								Context cxtImg = new Context();
+								ReportDefine rdImg = (ReportDefine) ReportUtils.read(reportFileImg);
+								cxtImg.setParamValue("id", recordReviewTable.getObjId());
+								cxtImg.setParamValue("id1", idList.get(num-3));
+								cxtImg.setParamValue("id2", idList.get(num-2));
+								cxtImg.setParamValue("id3", idList.get(num-1));
+								cxtImg.setParamValue("id4", null);
+								cxtImg.setParamValue("pageNo", pageNo);
+								cxtImg.setParamValue("totalPage", sum);
+								// 构造报表引擎
+								Engine engineImg = new Engine(rdImg, cxtImg);
+								// 运算报表
+								IReport iReportImg = engineImg.calc();
+								// 导出为分页的PDF
+								ReportExporter reImg = new ReportExporter(exportFileImg, ReportExporter.EXPORT_PDF);
+								reImg.export(iReportImg);
+								File fileImg = new File(exportFileImg);
+								filePaths.add(exportFileImg);
+							}
+						}
+
 					}
 					else
 					{

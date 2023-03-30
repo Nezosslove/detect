@@ -43,6 +43,25 @@ public class CommonService
         return list;
     }
 
+    public List<byte[]> getImage(String attachmentId)
+    {
+
+        List<byte[]> list = new ArrayList<>();
+        if(Util.blank.isBlank(attachmentId))
+        {
+            return list;
+        }
+        // 下载图片
+        RestResult<byte[]> restResult = minioFeign.downloadByAttachmentId(attachmentId);
+        if (RestCode.OK.getCode() == restResult.getCode() && Util.blank.isNotBlank(restResult.getData()))
+        {
+            list.add(restResult.getData());
+            return list;
+        }
+        return list;
+    }
+
+
     public Map<String, List<byte[]>> getImagesMap(List<String> sessionIdList)
     {
         Map<String, List<byte[]>> map = new HashMap<>();

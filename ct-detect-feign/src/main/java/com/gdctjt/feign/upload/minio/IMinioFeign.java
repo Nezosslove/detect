@@ -92,6 +92,16 @@ public interface IMinioFeign {
 	RestResult<List<byte[]>> downloadBySessionId(@RequestParam("sessionId") String sessionId);
 
 	/**
+	 * 下载文件
+	 * @author zhangke
+	 * @date 2021/5/17 18:10
+	 * @param attachmentId 文件id
+	 * @return ResponseEntity<List<byte[]>>
+	 */
+	@RequestMapping(value = "downloadByAttachmentId", method = RequestMethod.GET)
+	RestResult<byte[]> downloadByAttachmentId(@RequestParam("attachmentId") String attachmentId);
+
+	/**
 	 * 批量下载文件
 	 * @author zhangke
 	 * @date 2021/5/17 18:10
