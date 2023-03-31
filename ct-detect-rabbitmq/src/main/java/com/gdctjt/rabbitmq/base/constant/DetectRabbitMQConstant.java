@@ -3,9 +3,9 @@ package com.gdctjt.rabbitmq.base.constant;
 import com.gdctjt.rabbitmq.base.entity.DeclareEntity;
 
 /**
- * 消息队列常量
- * @author chenguang
- * @date 2019-11-07 09:25:32
+ * rabbitmq配置
+ * @author yekuncai
+ * @date 2023/3/31 10:36
  */
 public class DetectRabbitMQConstant
 {

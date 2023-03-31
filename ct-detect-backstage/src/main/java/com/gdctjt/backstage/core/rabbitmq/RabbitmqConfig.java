@@ -11,9 +11,9 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * .
- * @author liyuci
- * @date 2021-06-06 15:59:13
+ * rabbitmq配置
+ * @author yekuncai
+ * @date 2023/3/31 10:36
  */
 @Configuration
 public class RabbitmqConfig
