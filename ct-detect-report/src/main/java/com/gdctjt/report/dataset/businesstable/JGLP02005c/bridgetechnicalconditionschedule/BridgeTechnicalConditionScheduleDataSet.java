@@ -111,7 +111,7 @@ public class BridgeTechnicalConditionScheduleDataSet extends BaseDataSet impleme
         //"桥梁名称", "路线名称", "检测日期", "检测环境"
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getBridgeName()) ? bridgeTechnicalCondition.getBridgeName() : "");
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getRouteName()) ? bridgeTechnicalCondition.getRouteName() : "");
-        rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getDetectDate()) ? bridgeTechnicalCondition.getDetectDate() : "");
+        rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getDetectDate()) ? simpleDateFormat.format(bridgeTechnicalCondition.getDetectDate()) : "");
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getDetectEnvironment()) ? bridgeTechnicalCondition.getDetectEnvironment() : "");
         //"示意图1", "示意图2", "示意图3", "示意图4"
         List<byte[]> images1 = new ArrayList<>();

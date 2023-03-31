@@ -105,7 +105,7 @@ public class BridgeTechnicalStatusDataSet extends BaseDataSet implements IDataSe
             // 检测依据
             stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getDetectBasis()) ? bridgeTechnicalStatus.getDetectBasis() : "");
             // 检测日期
-            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getDetectDate()) ? bridgeTechnicalStatus.getDetectDate() : "");
+            stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getDetectDate()) ? simpleDateFormat.format(bridgeTechnicalStatus.getDetectDate()) : "");
             // 跨径组合
             stringList.add(Util.blank.isNotBlank(bridgeTechnicalStatus.getSpanCombination()) ? bridgeTechnicalStatus.getSpanCombination() : "");
             // 结构形式

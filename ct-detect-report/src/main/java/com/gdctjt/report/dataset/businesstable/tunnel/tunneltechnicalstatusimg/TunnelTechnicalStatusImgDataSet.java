@@ -111,7 +111,7 @@ public class TunnelTechnicalStatusImgDataSet extends BaseDataSet implements IDat
         //"隧道名称", "路线名称", "检测日期", "检测环境",
         rowData.add(Util.blank.isNotBlank(tunnelTechnicalStatus.getTunnelName()) ? tunnelTechnicalStatus.getTunnelName() : "");
         rowData.add(Util.blank.isNotBlank(tunnelTechnicalStatus.getLineName()) ? tunnelTechnicalStatus.getLineName() : "");
-        rowData.add(Util.blank.isNotBlank(tunnelTechnicalStatus.getDetectDate()) ? tunnelTechnicalStatus.getDetectDate() : "");
+        rowData.add(Util.blank.isNotBlank(tunnelTechnicalStatus.getDetectDate()) ? simpleDateFormat.format(tunnelTechnicalStatus.getDetectDate()) : "");
         rowData.add(Util.blank.isNotBlank(tunnelTechnicalStatus.getDetectInstrument()) ? tunnelTechnicalStatus.getDetectInstrument() : "");
         //"示意图1", "示意图2", "示意图3", "示意图4"
         List<byte[]> images1 = new ArrayList<>();

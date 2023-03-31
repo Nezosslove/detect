@@ -110,7 +110,7 @@ public class CementWaterCondenseDataSet extends BaseDataSet implements IDataSetF
             // 盲样编号
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getBlindSampleCode()) ? cementWaterCondense.getBlindSampleCode() : "");
             // 试验日期
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getDetectDate()) ? cementWaterCondense.getDetectDate() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getDetectDate()) ? simpleDateFormat2.format(cementWaterCondense.getDetectDate()) : "");
             // 试验条件温度
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getTestConditionTemperature()) ? cementWaterCondense.getTestConditionTemperature() : "");
             // 试验条件湿度

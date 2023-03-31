@@ -82,7 +82,7 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 		RecordReview recordReview = recordReviewService.getOne(recordReviewId);
 		if(Util.blank.isNotBlank(recordReview))
 		{
-			cementWaterCondense.setRecordCode(recordReview.getRecordCode());
+//			cementWaterCondense.setRecordCode(recordReview.getRecordCode());
 			cementWaterCondense.setProjectName(recordReview.getProjectName());
 			cementWaterCondense.setDetectUserIds(recordReview.getUserIds());
 			cementWaterCondense.setDetectUserNames(recordReview.getUserNames());

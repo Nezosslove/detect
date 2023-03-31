@@ -139,7 +139,6 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 	{
 		// 导出前，查看是否存在封面记录
 		OriginalRecordExport originalRecordExport = originalRecordExportService.initOriginalRecordExport(taskRegisterId);
-
         TaskRegister taskRegister = taskRegisterService.getOne(taskRegisterId);
 		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdAndStatusOrderByRecordCode(taskRegister.getId(), DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
 		List<String> recordReviewIds = recordReviewList.stream().map(RecordReview::getId).collect(Collectors.toList());
@@ -163,36 +162,67 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 					Integer totalPage = (Integer) ReflectUtil.getFieldValue(object, "totalPage");
 					if (Util.blank.isNotBlank(totalPage))
 					{
+						String description = BusinessTableEnum.getDescription(bean.getType());
 						for (int i = 0; i < totalPage; i++)
 						{
 							ReflectUtil.setFieldValue(object, "pageNo", i+1);
 							map.put("object", object);
-							String description = BusinessTableEnum.getDescription(bean.getType());
 							map.put("description", description);
 							mapList.add(map);
 						}
+						String id = ReflectUtil.getFieldValue(object, "id").toString();
+						List<ReviseRecord>  reviseRecordList = this.reviseRecordService.listReviseRecord(description,id);
+						if(Util.blank.isNotBlank(reviseRecordList))
+						{
+							//修改痕迹
+							Map<String, Object> mapReviseRecord = new HashMap<>();
+							mapReviseRecord.put("object", object);
+							mapReviseRecord.put("description", "修改痕迹");
+							mapList.add(mapReviseRecord);
+						}
 					}
+
 				}
 				else
 				{
+					String id = ReflectUtil.getFieldValue(object, "id").toString();
 					map.put("object", object);
 					String description = BusinessTableEnum.getDescription(bean.getType());
 					map.put("description", description);
 					mapList.add(map);
+					List<ReviseRecord>  reviseRecordList = this.reviseRecordService.listReviseRecord(description,id);
+					if(Util.blank.isNotBlank(reviseRecordList))
+					{
+						//修改痕迹
+						Map<String, Object> mapReviseRecord = new HashMap<>();
+						mapReviseRecord.put("object", object);
+						mapReviseRecord.put("description", "修改痕迹");
+						mapList.add(mapReviseRecord);
+					}
 				}
 			}
 			else
 			{
+				String id = ReflectUtil.getFieldValue(object, "id").toString();
 				String description = BusinessTableEnum.getDescription(bean.getType());
 				map.put("description", description);
 				mapList.add(map);
+				List<ReviseRecord>  reviseRecordList = this.reviseRecordService.listReviseRecord(description,id);
+				if(Util.blank.isNotBlank(reviseRecordList))
+				{
+					//修改痕迹
+					Map<String, Object> mapReviseRecord = new HashMap<>();
+					mapReviseRecord.put("object", object);
+					mapReviseRecord.put("description", "修改痕迹");
+					mapList.add(mapReviseRecord);
+				}
 			}
 		}
-		//修改痕迹
-		Map<String, Object> mapReviseRecord = new HashMap<>();
-		mapReviseRecord.put("object", taskRegister);
-		mapReviseRecord.put("description", "修改痕迹");
-		mapList.add(mapReviseRecord);
+//		//修改痕迹
+//		Map<String, Object> mapReviseRecord = new HashMap<>();
+//		mapReviseRecord.put("object", taskRegister);
+//		mapReviseRecord.put("description", "修改痕迹");
+//		mapList.add(mapReviseRecord);
 
 		return RestResult.ok(mapList);
 	}

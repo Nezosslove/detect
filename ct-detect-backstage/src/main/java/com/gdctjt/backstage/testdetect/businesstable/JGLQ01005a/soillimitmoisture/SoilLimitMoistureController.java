@@ -85,7 +85,7 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 		RecordReview recordReview = recordReviewService.getOne(recordReviewId);
 		if(Util.blank.isNotBlank(recordReview))
 		{
-			soilLimitMoisture.setRecordCode(recordReview.getRecordCode());
+//			soilLimitMoisture.setRecordCode(recordReview.getRecordCode());
 			soilLimitMoisture.setProjectName(recordReview.getProjectName());
 			soilLimitMoisture.setDetectUserIds(recordReview.getUserIds());
 			soilLimitMoisture.setDetectUserNames(recordReview.getUserNames());

@@ -84,7 +84,7 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
         RecordReview recordReview = recordReviewService.getOne(recordReviewId);
         if(Util.blank.isNotBlank(recordReview))
         {
-            bridgeTechnicalStatus.setRecordCode(recordReview.getRecordCode());
+//            bridgeTechnicalStatus.setRecordCode(recordReview.getRecordCode());
             bridgeTechnicalStatus.setDetectUserIds(recordReview.getUserIds());
             bridgeTechnicalStatus.setDetectUserNames(recordReview.getUserNames());
             bridgeTechnicalStatus.setRecordReviewId(recordReviewId);

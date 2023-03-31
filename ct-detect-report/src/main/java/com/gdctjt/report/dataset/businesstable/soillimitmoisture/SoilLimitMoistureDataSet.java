@@ -120,7 +120,7 @@ public class SoilLimitMoistureDataSet extends BaseDataSet implements IDataSetFac
             // 盲样编号
             stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getBlindSampleCode()) ? soilLimitMoisture.getBlindSampleCode() : "");
             // 试验日期
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDetectDate()) ? soilLimitMoisture.getDetectDate() : "");
+            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDetectDate()) ? simpleDateFormat.format(soilLimitMoisture.getDetectDate()) : "");
             // 试验条件
             stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getTestCondition()) ? soilLimitMoisture.getTestCondition() : "");
             // 检测依据
