@@ -16,12 +16,14 @@
 	    <module>ct-detect-authority</module>
 	    <module>ct-detect-feign</module>
 	    <module>ct-detect-report</module>
+		<module>ct-detect-rabbitmq</module>
   </modules>
 
 	<properties>
 		<ct-detect-core.version>1.0.0.RELEASE</ct-detect-core.version>
 		<ct-detect-feign.version>1.0.0.RELEASE</ct-detect-feign.version>
 		<ct-detect-redis.version>1.0.0</ct-detect-redis.version>
+		<ct-detect-rabbitmq.version>1.0.0</ct-detect-rabbitmq.version>
 		<quartz.version>2.3.0</quartz.version>
 		<zipkin.version>2.0.2.RELEASE</zipkin.version>
 		<mybatisplus.version>3.0.7.1</mybatisplus.version>

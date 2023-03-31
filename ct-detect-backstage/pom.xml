@@ -24,6 +24,11 @@
 			<artifactId>ct-detect-feign</artifactId>
 			<version>${ct-detect-feign.version}</version>
 		</dependency>
+		<dependency>
+			<groupId>com.gdctjt</groupId>
+			<artifactId>ct-detect-rabbitmq</artifactId>
+			<version>${ct-detect-rabbitmq.version}</version>
+		</dependency>
 		<!-- 导入mysql 依赖 -->
 		<dependency>
 			<groupId>mysql</groupId>
