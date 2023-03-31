@@ -14,9 +14,9 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 
 /**
- * Activiti代办消费者.
+ * detect_mdb_queue消费者
  * @author yekuncai
- * @date 2023-03-31 10:30:09
+ * @date 2023/3/31 10:36
  */
 @Slf4j
 @Component
