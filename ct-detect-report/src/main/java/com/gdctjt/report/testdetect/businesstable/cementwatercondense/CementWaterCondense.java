@@ -106,7 +106,7 @@ public class CementWaterCondense extends BackEntity
 	@Length(max = 50)
 	@Column(columnDefinition = ("varchar(255) COMMENT '试验日期'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"试验日期"})
-	public String detectDate;
+	public Date detectDate;
 
 	@ApiModelProperty(value="试验条件温度")
 	@Length(max = 50)
