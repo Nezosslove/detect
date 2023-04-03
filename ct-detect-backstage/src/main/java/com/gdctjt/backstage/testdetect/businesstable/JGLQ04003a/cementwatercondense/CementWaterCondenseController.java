@@ -136,6 +136,7 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 	@ApiOperation(value = "保存")
 	public RestResult save(@Validated @RequestBody CementWaterCondense cementWaterCondense)
 	{
+		revise(cementWaterCondense);
 		//T023485
 		if(Util.blank.isNotBlank(cementWaterCondense.getRecordReviewId()))
 		{
@@ -144,7 +145,6 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 			recordReview.setRecordDate(detectDate);
 			this.recordReviewService.saveOrUpdate(recordReview);
 		}
-		revise(cementWaterCondense);
 		//保存中间表数据
 		recordReviewTableService.save(cementWaterCondense.getRecordReviewId(), cementWaterCondense.getId(), CementWaterCondense.class.getSimpleName());
 		//更新试验检测仪器设备编号

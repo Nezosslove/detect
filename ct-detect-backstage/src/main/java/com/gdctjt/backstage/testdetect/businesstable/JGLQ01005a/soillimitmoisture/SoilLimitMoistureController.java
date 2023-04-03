@@ -139,6 +139,7 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 	@ApiOperation(value = "保存")
 	public RestResult save(@Validated @RequestBody SoilLimitMoisture soilLimitMoisture)
 	{
+		revise(soilLimitMoisture);
 		//T023485
 		if(Util.blank.isNotBlank(soilLimitMoisture.getRecordReviewId()))
 		{
@@ -147,7 +148,6 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 			recordReview.setRecordDate(detectDate);
 			this.recordReviewService.saveOrUpdate(recordReview);
 		}
-		revise(soilLimitMoisture);
 		//保存中间表数据
 		recordReviewTableService.save(soilLimitMoisture.getRecordReviewId(), soilLimitMoisture.getId(), SoilLimitMoisture.class.getSimpleName());
 		//更新试验检测仪器设备编号

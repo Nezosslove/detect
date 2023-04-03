@@ -137,7 +137,7 @@ public class TunnelTechnicalStatusController extends BackController<TunnelTechni
     public RestResult save(@Validated @RequestBody TunnelTechnicalStatus tunnelTechnicalStatus)
     {
         RecordReview recordReview = recordReviewService.getOne(tunnelTechnicalStatus.getRecordReviewId());
-        if(Util.blank.isNotBlank(tunnelTechnicalStatus.getRecordDate()))
+        if(Util.blank.isNotBlank(tunnelTechnicalStatus.getDetectDate()))
         {
             recordReview.setRecordDate(tunnelTechnicalStatus.getRecordDate());
         }

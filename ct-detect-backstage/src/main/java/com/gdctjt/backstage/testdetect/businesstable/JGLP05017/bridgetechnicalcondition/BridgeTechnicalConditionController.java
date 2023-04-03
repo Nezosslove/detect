@@ -138,7 +138,7 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 	public RestResult save(@Validated @RequestBody BridgeTechnicalCondition bridgeTechnicalCondition)
 	{
 		RecordReview recordReview = recordReviewService.getOne(bridgeTechnicalCondition.getRecordReviewId());
-		if(Util.blank.isNotBlank(bridgeTechnicalCondition.getRecordDate()))
+		if(Util.blank.isNotBlank(bridgeTechnicalCondition.getDetectDate()))
 		{
 			recordReview.setRecordDate(bridgeTechnicalCondition.getRecordDate());
 		}

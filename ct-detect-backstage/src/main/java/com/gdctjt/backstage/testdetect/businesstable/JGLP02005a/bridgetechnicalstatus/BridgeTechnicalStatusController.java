@@ -137,6 +137,7 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
     @ApiOperation(value = "保存")
     public RestResult save(@Validated @RequestBody BridgeTechnicalStatus bridgeTechnicalStatus)
     {
+        revise(bridgeTechnicalStatus);
         if(Util.blank.isNotBlank(bridgeTechnicalStatus.getRecordReviewId()))
         {
             RecordReview recordReview = this.recordReviewService.getOne(bridgeTechnicalStatus.getRecordReviewId());
@@ -144,7 +145,6 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
             recordReview.setRecordDate(detectDate);
             this.recordReviewService.saveOrUpdate(recordReview);
         }
-        revise(bridgeTechnicalStatus);
         //保存中间表数据
         recordReviewTableService.save(bridgeTechnicalStatus.getRecordReviewId(), bridgeTechnicalStatus.getId(), BridgeTechnicalStatus.class.getSimpleName());
         //更新试验检测仪器设备编号

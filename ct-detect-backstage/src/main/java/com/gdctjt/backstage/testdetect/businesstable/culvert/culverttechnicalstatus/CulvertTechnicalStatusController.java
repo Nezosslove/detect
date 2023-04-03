@@ -136,7 +136,7 @@ public class CulvertTechnicalStatusController extends BackController<CulvertTech
 	public RestResult save(@Validated @RequestBody CulvertTechnicalStatus culvertTechnicalStatus)
 	{
 		RecordReview recordReview = recordReviewService.getOne(culvertTechnicalStatus.getRecordReviewId());
-		if(Util.blank.isNotBlank(culvertTechnicalStatus.getRecordDate()))
+		if(Util.blank.isNotBlank(culvertTechnicalStatus.getDetectDate()))
 		{
 			recordReview.setRecordDate(culvertTechnicalStatus.getRecordDate());
 		}

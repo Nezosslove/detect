@@ -138,6 +138,7 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 	@ApiOperation(value = "保存")
 	public RestResult save(@Validated @RequestBody BridgeTechnicalConditionSchedule bridgeTechnicalConditionSchedule)
 	{
+		revise(bridgeTechnicalConditionSchedule);
 		if(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getRecordReviewId()))
 		{
 			RecordReview recordReview = this.recordReviewService.getOne(bridgeTechnicalConditionSchedule.getRecordReviewId());
@@ -145,7 +146,6 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 			recordReview.setRecordDate(detectDate);
 			this.recordReviewService.saveOrUpdate(recordReview);
 		}
-		revise(bridgeTechnicalConditionSchedule);
 		//保存中间表数据
 		recordReviewTableService.save(bridgeTechnicalConditionSchedule.getRecordReviewId(), bridgeTechnicalConditionSchedule.getId(), BridgeTechnicalConditionSchedule.class.getSimpleName());
 		// 获取修订信息
