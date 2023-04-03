@@ -4,6 +4,7 @@ import com.gdctjt.backstage.core.service.BackService;
 import com.gdctjt.backstage.testdetect.businesstable.JGLP02005c.bridgetechnicalconditionschedule.BridgeTechnicalConditionSchedule;
 import com.gdctjt.backstage.testdetect.businesstable.JGLQ01005a.soillimitmoisture.SoilLimitMoisture;
 import com.gdctjt.backstage.testdetect.businesstable.JGLQ01005a.soillimitmoisture.SoilLimitMoistureRepository;
+import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus.CulvertTechnicalStatus;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTableRepository;
 import com.gdctjt.core.constants.Constant;
@@ -12,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -77,5 +79,18 @@ public class BridgeTechnicalConditionService extends BackService<BridgeTechnical
     public BridgeTechnicalCondition findTopById(String id)
     {
         return bridgeTechnicalConditionRepository.findTopById(id);
+    }
+
+    @Override
+    public Date findRecordDateByRecordReviewId(String recordReviewId)
+    {
+        List<BridgeTechnicalCondition> bridgeTechnicalConditionList = this.bridgeTechnicalConditionRepository.findByRecordReviewIdAndDelFlagOrderByDetectDate(recordReviewId,Constant.operate.YES);
+        Date detectDate = null;
+        if(Util.blank.isNotBlank(bridgeTechnicalConditionList))
+        {
+            BridgeTechnicalCondition bridgeTechnicalCondition = bridgeTechnicalConditionList.get(0);
+            detectDate = bridgeTechnicalCondition.getDetectDate();
+        }
+        return detectDate;
     }
 }

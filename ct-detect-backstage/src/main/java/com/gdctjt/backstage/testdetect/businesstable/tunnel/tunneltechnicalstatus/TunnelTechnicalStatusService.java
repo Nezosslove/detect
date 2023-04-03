@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus;
 
 import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.BridgeTechnicalCondition;
 import com.gdctjt.backstage.testdetect.businesstable.JGLQ04003a.cementwatercondense.CementWaterCondense;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTableRepository;
@@ -10,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -65,12 +67,25 @@ public class TunnelTechnicalStatusService extends BackService<TunnelTechnicalSta
         List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
         List<TunnelTechnicalStatus> tunnelTechnicalStatusList = tunnelTechnicalStatusRepository.findByIdInAndDelFlag(objIdList, Constant.entity.YES);
         int pageNo = 1;
-        //todo 重新设置记录编号
         for(TunnelTechnicalStatus tunnelTechnicalStatus:tunnelTechnicalStatusList)
         {
             // tunnelTechnicalStatus.setPageNo(pageNo++);
             tunnelTechnicalStatus.setTotalPage(tunnelTechnicalStatus.getTotalPage()-1);
         }
         this.tunnelTechnicalStatusRepository.saveAll(tunnelTechnicalStatusList);
+    }
+
+
+    @Override
+    public Date findRecordDateByRecordReviewId(String recordReviewId)
+    {
+        List<TunnelTechnicalStatus> tunnelTechnicalStatusList = this.tunnelTechnicalStatusRepository.findByRecordReviewIdAndDelFlagOrderByDetectDate(recordReviewId,Constant.operate.YES);
+        Date detectDate = null;
+        if(Util.blank.isNotBlank(tunnelTechnicalStatusList))
+        {
+            TunnelTechnicalStatus tunnelTechnicalStatus = tunnelTechnicalStatusList.get(0);
+            detectDate = tunnelTechnicalStatus.getDetectDate();
+        }
+        return detectDate;
     }
 }

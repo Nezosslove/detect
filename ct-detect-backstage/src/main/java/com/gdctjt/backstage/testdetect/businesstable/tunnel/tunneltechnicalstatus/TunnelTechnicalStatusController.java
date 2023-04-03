@@ -30,10 +30,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * @author houxiaohui
@@ -136,10 +133,14 @@ public class TunnelTechnicalStatusController extends BackController<TunnelTechni
     @ApiOperation(value = "保存")
     public RestResult save(@Validated @RequestBody TunnelTechnicalStatus tunnelTechnicalStatus)
     {
-        RecordReview recordReview = recordReviewService.getOne(tunnelTechnicalStatus.getRecordReviewId());
-        if(Util.blank.isNotBlank(tunnelTechnicalStatus.getDetectDate()))
+        revise(tunnelTechnicalStatus);
+        //T023485
+        if(Util.blank.isNotBlank(tunnelTechnicalStatus.getRecordReviewId()))
         {
-            recordReview.setRecordDate(tunnelTechnicalStatus.getRecordDate());
+            RecordReview recordReview = this.recordReviewService.getOne(tunnelTechnicalStatus.getRecordReviewId());
+            Date detectDate = this.tunnelTechnicalStatusService.findRecordDateByRecordReviewId(tunnelTechnicalStatus.getRecordReviewId());
+            recordReview.setRecordDate(detectDate);
+            this.recordReviewService.saveOrUpdate(recordReview);
         }
         revise(tunnelTechnicalStatus);
         //保存中间表数据

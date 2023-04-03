@@ -29,10 +29,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * JGLP05017桥梁技术状况试验检测记录表Controller
@@ -137,17 +134,20 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 	@ApiOperation(value = "保存")
 	public RestResult save(@Validated @RequestBody BridgeTechnicalCondition bridgeTechnicalCondition)
 	{
-		RecordReview recordReview = recordReviewService.getOne(bridgeTechnicalCondition.getRecordReviewId());
-		if(Util.blank.isNotBlank(bridgeTechnicalCondition.getDetectDate()))
-		{
-			recordReview.setRecordDate(bridgeTechnicalCondition.getRecordDate());
-		}
 		revise(bridgeTechnicalCondition);
+		if(Util.blank.isNotBlank(bridgeTechnicalCondition.getRecordReviewId()))
+		{
+			RecordReview recordReview = this.recordReviewService.getOne(bridgeTechnicalCondition.getRecordReviewId());
+			Date detectDate = this.bridgeTechnicalConditionService.findRecordDateByRecordReviewId(bridgeTechnicalCondition.getRecordReviewId());
+			recordReview.setRecordDate(detectDate);
+			this.recordReviewService.saveOrUpdate(recordReview);
+			//保存试验检测实体数据
+			recordReview.setInstrumentCode(bridgeTechnicalCondition.getInstrumentName());//主要仪器
+			recordReviewService.saveOrUpdate(recordReview);
+		}
 		//保存中间表数据
 		recordReviewTableService.save(bridgeTechnicalCondition.getRecordReviewId(), bridgeTechnicalCondition.getId(), BridgeTechnicalCondition.class.getSimpleName());
-		//保存试验检测实体数据
-		recordReview.setInstrumentCode(bridgeTechnicalCondition.getInstrumentName());//主要仪器
-		recordReviewService.saveOrUpdate(recordReview);
+
 
 		// 获取修订信息
 		Map<String, Object> extMap = getEditShowReviseMap(bridgeTechnicalCondition.getId());

@@ -29,10 +29,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * 涵洞技术状况试验检测记录表 Controller
@@ -135,12 +132,14 @@ public class CulvertTechnicalStatusController extends BackController<CulvertTech
 	@ApiOperation(value = "保存")
 	public RestResult save(@Validated @RequestBody CulvertTechnicalStatus culvertTechnicalStatus)
 	{
-		RecordReview recordReview = recordReviewService.getOne(culvertTechnicalStatus.getRecordReviewId());
-		if(Util.blank.isNotBlank(culvertTechnicalStatus.getDetectDate()))
-		{
-			recordReview.setRecordDate(culvertTechnicalStatus.getRecordDate());
-		}
 		revise(culvertTechnicalStatus);
+		if(Util.blank.isNotBlank(culvertTechnicalStatus.getRecordReviewId()))
+		{
+			RecordReview recordReview = this.recordReviewService.getOne(culvertTechnicalStatus.getRecordReviewId());
+			Date detectDate = this.culvertTechnicalStatusService.findRecordDateByRecordReviewId(culvertTechnicalStatus.getRecordReviewId());
+			recordReview.setRecordDate(detectDate);
+			this.recordReviewService.saveOrUpdate(recordReview);
+		}
 		//保存中间表数据
 		recordReviewTableService.save(culvertTechnicalStatus.getRecordReviewId(), culvertTechnicalStatus.getId(), CulvertTechnicalStatus.class.getSimpleName());
 		//更新试验检测仪器设备编号

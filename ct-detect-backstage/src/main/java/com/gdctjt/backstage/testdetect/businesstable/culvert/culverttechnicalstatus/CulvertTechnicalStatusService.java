@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -72,6 +73,19 @@ public class CulvertTechnicalStatusService extends BackService<CulvertTechnicalS
             culvertTechnicalStatus.setTotalPage(culvertTechnicalStatus.getTotalPage()-1);
         }
         this.culvertTechnicalStatusRepository.saveAll(culvertTechnicalStatusList);
+    }
+
+    @Override
+    public Date findRecordDateByRecordReviewId(String recordReviewId)
+    {
+        List<CulvertTechnicalStatus> culvertTechnicalStatusList = this.culvertTechnicalStatusRepository.findByRecordReviewIdAndDelFlagOrderByDetectDate(recordReviewId,Constant.operate.YES);
+        Date detectDate = null;
+        if(Util.blank.isNotBlank(culvertTechnicalStatusList))
+        {
+            CulvertTechnicalStatus culvertTechnicalStatus = culvertTechnicalStatusList.get(0);
+            detectDate = culvertTechnicalStatus.getDetectDate();
+        }
+        return detectDate;
     }
 
 }
