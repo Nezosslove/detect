@@ -114,7 +114,7 @@ public class BridgeTechnicalStatus extends BackEntity
     @JSONField(format="yyyy-MM-dd")
     @Column(columnDefinition = ("varchar(100) COMMENT '检测日期'"))
     @FieldMetadataAnno(keys = {"字段名称"}, values = {"检测日期"})
-    private String detectDate;
+    private Date detectDate;
 
     @ApiModelProperty(value="跨径组合")
     @Length(max = 100)
