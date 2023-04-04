@@ -51,16 +51,16 @@ public class RecordReviewViewService  implements IRecordReviewViewService
 	private final RecordReviewViewRepository recordReviewViewRepository;
 	@Override
 	public Page<RecordReviewView> listJsonTable(List<String> rangDeptIdList, String equipmentNo, String userNames, String record, String review,
-												String recordDateStart, String recordDateEnd,Pageable  pageable)
+												String detectDateStart, String detectDateEnd,Pageable  pageable)
 	{
-		if (Util.blank.isNotBlank(recordDateStart))
+		if (Util.blank.isNotBlank(detectDateStart))
 		{
-			recordDateStart = recordDateStart + " 00:00:00";
+			detectDateStart = detectDateStart + " 00:00:00";
 		}
 		//查询条件：记录日期-止
-		if (Util.blank.isNotBlank(recordDateEnd))
+		if (Util.blank.isNotBlank(detectDateEnd))
 		{
-			recordDateEnd = recordDateEnd + " 23:59:59";
+			detectDateEnd = detectDateEnd + " 23:59:59";
 		}
 		//获取用户可以查看的（下属）机构Id
 		List<String> rangDeptIdOriginList = deptAuthorityService.findByParentDeptIdIn(rangDeptIdList);
@@ -72,7 +72,7 @@ public class RecordReviewViewService  implements IRecordReviewViewService
 		List<String> taskRegisterIdList = taskRegisterDeptService.findByDeptIdIn(rangDeptIdProcessedList);
 		String taskRegisterIdStr = listConvertToString(taskRegisterIdList);
 
-		Page<Object[]> page = recordReviewViewRepository.findByHql(taskRegisterIdList,equipmentNo,userNames,record,review,recordDateStart,recordDateEnd,pageable);
+		Page<Object[]> page = recordReviewViewRepository.findByHql(taskRegisterIdList,equipmentNo,userNames,record,review,detectDateStart,detectDateEnd,pageable);
 
 
 		//转为相应实体
@@ -81,18 +81,18 @@ public class RecordReviewViewService  implements IRecordReviewViewService
 	}
 
 	@Override
-	public Page<RecordReviewView> listRecordReviewTable(String projectName, String deptName, String taskRegisterName, String tableName, String recordCode, String recordDateStart, String recordDateEnd, String equipmentNo, String userNames, Pageable pageable) {
-		if (Util.blank.isNotBlank(recordDateStart))
+	public Page<RecordReviewView> listRecordReviewTable(String projectName, String deptName, String taskRegisterName, String tableName, String recordCode, String detectDateStart, String detectDateEnd, String equipmentNo, String userNames, Pageable pageable) {
+		if (Util.blank.isNotBlank(detectDateStart))
 		{
-			recordDateStart = recordDateStart + " 00:00:00";
+			detectDateStart = detectDateStart + " 00:00:00";
 		}
 		//查询条件：记录日期-止
-		if (Util.blank.isNotBlank(recordDateEnd))
+		if (Util.blank.isNotBlank(detectDateEnd))
 		{
-			recordDateEnd = recordDateEnd + " 23:59:59";
+			detectDateEnd = detectDateEnd + " 23:59:59";
 		}
 
-		Page<Object[]> page = recordReviewViewRepository.listRecordReviewTable(projectName, deptName, taskRegisterName, tableName, recordCode, recordDateStart, recordDateEnd, equipmentNo, userNames, pageable);
+		Page<Object[]> page = recordReviewViewRepository.listRecordReviewTable(projectName, deptName, taskRegisterName, tableName, recordCode, detectDateStart, detectDateEnd, equipmentNo, userNames, pageable);
 
 		//转为相应实体
 		List<RecordReviewView> resultList = convertToRecordReviewView(page.getContent());
@@ -159,7 +159,7 @@ public class RecordReviewViewService  implements IRecordReviewViewService
 			//记录日期
 			if(Util.blank.isNotBlank(objects[9]))
 			{
-				recordReviewView.setRecordDate(DateTime.of(objects[9].toString(), format));
+				recordReviewView.setDetectDate(DateTime.of(objects[9].toString(), format));
 			}
 			//创建时间
 			if(Util.blank.isNotBlank(objects[10]))

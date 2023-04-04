@@ -35,7 +35,7 @@ select t6.*,f.dept_name from
 		(
 			select t3.*,c.user_name as record from
 			(
-				select t1.id as record_review_id,t1.obj_id,t1.project_name,t1.project_id,t1.task_register_name,t1.task_register_id,t1.record_code,t1.table_name,t2.equipment_no,t2.date as record_date,create_date from
+				select t1.id as record_review_id,t1.obj_id,t1.project_name,t1.project_id,t1.task_register_name,t1.task_register_id,t1.record_code,t1.table_name,t2.equipment_no,t2.date as detect_date,create_date from
 				(
 					select a.instrument_code,a.id,b.obj_id,a.project_name,a.project_id,a.task_register_name,a.task_register_id,a.record_code,a.table_name,a.create_date from bs_record_review a LEFT JOIN bs_tb_record_review_table b on b.record_review_id = a.id
 					where a.del_flag = 1 and b.del_flag = 1
@@ -44,23 +44,23 @@ select t6.*,f.dept_name from
 				(
 					select t.* from
 					(
-						SELECT id,record_date as date,record_review_id,instrument_name as equipment_no FROM bs_tb_bridge_technical_condition
+						SELECT id,detect_date as date,record_review_id,instrument_name as equipment_no FROM bs_tb_bridge_technical_condition
 						UNION all
-						SELECT id,record_date as date,record_review_id,instrument_code as equipment_no FROM bs_tb_culvert_technical_status
+						SELECT id,detect_date as date,record_review_id,instrument_code as equipment_no FROM bs_tb_culvert_technical_status
 						UNION all
-						SELECT id,record_date as date,record_review_id,null as equipment_no FROM bs_tb_culvert_technical_status_img
+						SELECT id,detect_date as date,record_review_id,null as equipment_no FROM bs_tb_culvert_technical_status_img
 						UNION all
-						SELECT id,record_date as date,record_review_id,instrument_code as equipment_no FROM bs_tb_bridge_technical_status
+						SELECT id,detect_date as date,record_review_id,instrument_code as equipment_no FROM bs_tb_bridge_technical_status
 						UNION all
-						SELECT id,record_date as date,record_review_id,null as equipment_no FROM bs_tb_bridge_technical_condition_schedule
+						SELECT id,detect_date as date,record_review_id,null as equipment_no FROM bs_tb_bridge_technical_condition_schedule
 						UNION all
-						SELECT id,record_date as date,record_review_id,equipment_no FROM bs_tb_soil_limit_moisture
+						SELECT id,detect_date as date,record_review_id,equipment_no FROM bs_tb_soil_limit_moisture
 						UNION all
-						SELECT id,record_date as date,record_review_id,equipment_no FROM bs_tb_cement_water_condense
+						SELECT id,detect_date as date,record_review_id,equipment_no FROM bs_tb_cement_water_condense
 						UNION all
-						SELECT id,record_date as date,record_review_id,instrument_code as equipment_no FROM bs_tb_tunnel_technical_status
+						SELECT id,detect_date as date,record_review_id,instrument_code as equipment_no FROM bs_tb_tunnel_technical_status
 						UNION all
-						SELECT id,record_date as date,record_review_id,null as equipment_no FROM bs_tb_tunnel_technical_status_img
+						SELECT id,detect_date as date,record_review_id,null as equipment_no FROM bs_tb_tunnel_technical_status_img
 					)t
 				)t2  on t1.id = t2.record_review_id and t1.obj_id=t2.id
 			)t3 LEFT JOIN bs_record_user c on c.bus_key = t3.obj_id
@@ -118,7 +118,7 @@ public class RecordReviewView implements Serializable
 	@JSONField(format="yyyy-MM-dd")
 	@Column(columnDefinition = ("datetime COMMENT '记录日期'"))
 	@ApiModelProperty(value="记录日期")
-	private Date recordDate;
+	private Date detectDate;
 
 	/**
 	 * 创建日期.
