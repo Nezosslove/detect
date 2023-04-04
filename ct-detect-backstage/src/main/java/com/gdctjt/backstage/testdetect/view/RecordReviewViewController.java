@@ -99,10 +99,10 @@ public class RecordReviewViewController extends SimpleController
 			@ApiImplicitParam(name = "userNames", value = "检测人"),
 			@ApiImplicitParam(name = "record", value = "记录人"),
 			@ApiImplicitParam(name = "review", value = "复核人"),
-			@ApiImplicitParam(name = "recordDateStart", value = "记录日期-起"),
-			@ApiImplicitParam(name = "recordDateEnd", value = "记录日期-止")})
+			@ApiImplicitParam(name = "detectDateStart", value = "记录日期-起"),
+			@ApiImplicitParam(name = "detectDateEnd", value = "记录日期-止")})
 	public RestPageResult listJsonTable(String equipmentNo, String userNames, String record, String review,
-										String recordDateStart, String recordDateEnd, GridPageInfo gridPageInfo)
+										String detectDateStart, String detectDateEnd, GridPageInfo gridPageInfo)
 	{
 		// 排序的方向
 		String direction = gridPageInfo.getDirection();
@@ -113,7 +113,7 @@ public class RecordReviewViewController extends SimpleController
 		}
 		Sort sort = Sort.by(sortDirection, "record_date");
 
-		Page<RecordReviewView> page = recordReviewViewService.listJsonTable(getDeptIds(),equipmentNo, userNames, record, review, recordDateStart, recordDateEnd,PageRequest.of(gridPageInfo.getPageNum() - 1, gridPageInfo.getPageSize(), sort));
+		Page<RecordReviewView> page = recordReviewViewService.listJsonTable(getDeptIds(),equipmentNo, userNames, record, review, detectDateStart, detectDateEnd,PageRequest.of(gridPageInfo.getPageNum() - 1, gridPageInfo.getPageSize(), sort));
 		//试验检测数据状态数据字典
 		Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
 		fieldNameAndDictValueMap.put("detectStatus", "detectStatus");
@@ -128,12 +128,12 @@ public class RecordReviewViewController extends SimpleController
 			@ApiImplicitParam(name = "taskRegisterName", value = "任务名称"),
 			@ApiImplicitParam(name = "tableName", value = "表名称"),
 			@ApiImplicitParam(name = "recordCode", value = "使用的表编号"),
-			@ApiImplicitParam(name = "recordDateStart", value = "试验检测日期-起"),
-			@ApiImplicitParam(name = "recordDateEnd", value = "试验检测日期-止"),
+			@ApiImplicitParam(name = "detectDateStart", value = "试验检测日期-起"),
+			@ApiImplicitParam(name = "detectDateEnd", value = "试验检测日期-止"),
 			@ApiImplicitParam(name = "equipmentNo", value = "仪器设备"),
 			@ApiImplicitParam(name = "userNames", value = "检测人")})
 	public RestPageResult recordReviewListJsonTable(String projectName, String deptName, String taskRegisterName, String tableName,
-										String recordCode, String recordDateStart, String recordDateEnd, String equipmentNo, String userNames, GridPageInfo gridPageInfo)
+										String recordCode, String detectDateStart, String detectDateEnd, String equipmentNo, String userNames, GridPageInfo gridPageInfo)
 	{
 		// 排序的方向
 		String direction = gridPageInfo.getDirection();
@@ -145,7 +145,7 @@ public class RecordReviewViewController extends SimpleController
 		Sort sort = Sort.by(sortDirection, "create_date");
 
 		Page<RecordReviewView> page = recordReviewViewService.listRecordReviewTable(projectName, deptName, taskRegisterName, tableName,
-				recordCode, recordDateStart, recordDateEnd, equipmentNo, userNames,PageRequest.of(gridPageInfo.getPageNum() - 1, gridPageInfo.getPageSize(), sort));
+				recordCode, detectDateStart, detectDateEnd, equipmentNo, userNames,PageRequest.of(gridPageInfo.getPageNum() - 1, gridPageInfo.getPageSize(), sort));
 		return RestPageResult.ok(page);
 	}
 
