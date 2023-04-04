@@ -61,8 +61,8 @@ public class RecordReview extends BackEntity
 
 	@JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
 	@JSONField(format="yyyy-MM-dd")
-	@Column(columnDefinition = ("datetime COMMENT '记录日期'"))
-	@ApiModelProperty(value="记录日期")
+	@Column(columnDefinition = ("datetime COMMENT '记录日期，检测日期'"))
+	@ApiModelProperty(value="记录日期，检测日期")
 	private Date recordDate;
 
 	@ApiModelProperty(value="记录表配置id")
