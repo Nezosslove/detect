@@ -632,6 +632,8 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		// 符合最少8行，且从第8行开始有18列的表格才能导入，否则提示"导入格式有误，请按【记录表查询】模块【导出数据】的表格格式进行导入"
 		if(BaseUtils.blank.isNotBlank(lineList) && lineList.size() >= 8 && lineList.get(7).size() == 18)
 		{
+			recordReview.setRecordDate(this.parseDate(String.valueOf(lineList.get(6).get(1))));
+			recordReview = this.saveOrUpdate(recordReview);
 			// 分三类：
 			switch(entityName)
 			{
