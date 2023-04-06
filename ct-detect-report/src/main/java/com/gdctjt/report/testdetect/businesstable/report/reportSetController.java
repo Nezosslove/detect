@@ -1,5 +1,6 @@
 package com.gdctjt.report.testdetect.businesstable.report;
 
+import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ClassUtil;
@@ -8,6 +9,8 @@ import cn.hutool.core.util.ReflectUtil;
 import com.gdctjt.core.enums.RestCode;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
+import com.gdctjt.feign.backstage.originalrecordexport.IOriginalRecordExportFeign;
+import com.gdctjt.feign.backstage.originalrecordexport.OriginalRecordExportVO;
 import com.gdctjt.feign.upload.file.AttachmentVO;
 import com.gdctjt.feign.upload.file.IFileFeign;
 import com.gdctjt.feign.upload.minio.IMinioFeign;
@@ -79,13 +82,17 @@ public class reportSetController
 	private final IBridgeTechnicalConditionRowService bridgeTechnicalConditionRowService;
 	private final ITunnelTechnicalStatusRowService tunnelTechnicalStatusRowService;
 	private final IFileFeign fileFeign;
+	private final IOriginalRecordExportFeign originalRecordExportFeign;
 
 	@GetMapping(value = "/generalPdfFile")
 	@ApiOperation(value = "生成pdf文件")
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "原始记录导出id", paramType = "query")})
 	public RestResult generalPdfFile(@RequestParam("id") String id, @RequestParam("employeeNumber") String employeeNumber, @ApiIgnore HttpServletRequest request, @ApiIgnore HttpServletResponse response)
 	{
-		OriginalRecordExport export = originalRecordExportService.getByTaskRegisterId(id);
+		RestResult<OriginalRecordExportVO> restResult = originalRecordExportFeign.getByTaskRegisterId(id);
+		OriginalRecordExportVO originalRecordExportVO = (OriginalRecordExportVO)restResult.getData();
+		OriginalRecordExport export = new OriginalRecordExport();
+		BeanUtil.copyProperties(originalRecordExportVO,export);
 		//OriginalRecordExport export = originalRecordExportService.getOne(id);
 //		TaskRegister taskRegister = taskRegisterService.getOne(export.getTaskRegisterId());
 		//List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdAndStatusOrderByRecordCode(export.getTaskRegisterId(), DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
