@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.bridgetechnicalconditionrow;
 
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.IBridgeTechnicalConditionService;
 import com.gdctjt.core.model.RestResult;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -24,6 +25,7 @@ import java.util.Map;
 public class BridgeTechnicalConditionRowController extends BackController<BridgeTechnicalConditionRow>
 {
 	private final IBridgeTechnicalConditionRowService bridgeTechnicalConditionRowService;
+	private final IBridgeTechnicalConditionService bridgeTechnicalConditionService;
 
 	@GetMapping(value = "addRow")
 	@ApiOperation(value = "新增行")
@@ -37,6 +39,7 @@ public class BridgeTechnicalConditionRowController extends BackController<Bridge
 	@ApiOperation(value = "保存")
 	public RestResult save(@Validated @RequestBody BridgeTechnicalConditionRow bridgeTechnicalConditionRow)
 	{
+		bridgeTechnicalConditionService.updateTotalPage(bridgeTechnicalConditionRow.getRecordReviewId(),bridgeTechnicalConditionRow.getRowParentId());
 		revise(bridgeTechnicalConditionRow);
 		// 获取修订信息
 		Map<String, Object> extMap = getEditShowReviseMap(bridgeTechnicalConditionRow.getId());

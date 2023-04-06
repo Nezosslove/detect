@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.tunneltechnicalstatusrow;
 
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.ITunnelTechnicalStatusService;
 import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.TunnelTechnicalStatus;
 import com.gdctjt.core.model.RestResult;
 import io.swagger.annotations.Api;
@@ -24,6 +25,7 @@ import java.util.Map;
 public class TunnelTechnicalStatusRowController extends BackController<TunnelTechnicalStatusRow>
 {
     private final ITunnelTechnicalStatusRowService tunnelTechnicalStatusRowService;
+    private final ITunnelTechnicalStatusService tunnelTechnicalStatusService;
 
     @GetMapping(value = "addRow")
     @ApiOperation(value = "新增行")
@@ -37,6 +39,7 @@ public class TunnelTechnicalStatusRowController extends BackController<TunnelTec
     @ApiOperation(value = "保存")
     public RestResult save(@Validated @RequestBody TunnelTechnicalStatusRow tunnelTechnicalStatusRow)
     {
+        tunnelTechnicalStatusService.updateTotalPage(tunnelTechnicalStatusRow.getRecordReviewId(),tunnelTechnicalStatusRow.getRowParentId());
         revise(tunnelTechnicalStatusRow);
         // 获取修订信息
         Map<String, Object> extMap = getEditShowReviseMap(tunnelTechnicalStatusRow.getId());

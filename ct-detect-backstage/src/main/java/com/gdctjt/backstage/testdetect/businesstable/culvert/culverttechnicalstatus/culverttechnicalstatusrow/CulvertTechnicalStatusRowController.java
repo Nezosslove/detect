@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus.culverttechnicalstatusrow;
 
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus.ICulvertTechnicalStatusService;
 import com.gdctjt.core.model.RestResult;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -24,6 +25,7 @@ import java.util.Map;
 public class CulvertTechnicalStatusRowController extends BackController<CulvertTechnicalStatusRow>
 {
 	private final ICulvertTechnicalStatusRowService culvertTechnicalStatusRowService;
+	private final ICulvertTechnicalStatusService culvertTechnicalStatusService;
 
 	@GetMapping(value = "addRow")
 	@ApiOperation(value = "新增行")
@@ -37,6 +39,7 @@ public class CulvertTechnicalStatusRowController extends BackController<CulvertT
 	@ApiOperation(value = "保存")
 	public RestResult save(@Validated @RequestBody CulvertTechnicalStatusRow culvertTechnicalStatusRow)
 	{
+		culvertTechnicalStatusService.updateTotalPage(culvertTechnicalStatusRow.getRecordReviewId(),culvertTechnicalStatusRow.getRowParentId());
 		revise(culvertTechnicalStatusRow);
 		// 获取修订信息
 		Map<String, Object> extMap = getEditShowReviseMap(culvertTechnicalStatusRow.getId());
