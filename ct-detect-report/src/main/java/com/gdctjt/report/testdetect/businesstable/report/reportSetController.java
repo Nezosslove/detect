@@ -128,7 +128,7 @@ public class reportSetController
 			try
 			{
 				ReportDefine rd = (ReportDefine) ReportUtils.read(reportFile);
-				cxt.setParamValue("id", export.getTaskRegisterId());
+				cxt.setParamValue("id", id);
 				// 构造报表引擎
 				Engine engine = new Engine(rd, cxt);
 				// 运算报表

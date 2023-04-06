@@ -131,7 +131,7 @@ public class BridgeTechnicalConditionScheduleDataSet extends BaseDataSet impleme
 
 
 
-        //"图片编号1", "图片编号2", "图片编号3", "图片编号4",
+        //"图片编号1", "图片编号2", "图片编号3", "图片编号4"(删除不显示)
         if(Util.blank.isNotBlank(bridgeTechnicalConditionRowMap1))
         {
             for (Map.Entry<String, BridgeTechnicalConditionRow> bridgeTechnicalConditionRow : bridgeTechnicalConditionRowMap1.entrySet()){
@@ -151,6 +151,10 @@ public class BridgeTechnicalConditionScheduleDataSet extends BaseDataSet impleme
                     rowData.add("");
                 }
             }
+        }
+        else
+        {
+            rowData.add("");
         }
         if(Util.blank.isNotBlank(bridgeTechnicalConditionRowMap2))
         {
@@ -172,6 +176,10 @@ public class BridgeTechnicalConditionScheduleDataSet extends BaseDataSet impleme
                 }
             }
         }
+        else
+        {
+            rowData.add("");
+        }
         if(Util.blank.isNotBlank(bridgeTechnicalConditionRowMap3))
         {
             for (Map.Entry<String, BridgeTechnicalConditionRow> bridgeTechnicalConditionRow : bridgeTechnicalConditionRowMap3.entrySet()){
@@ -192,6 +200,10 @@ public class BridgeTechnicalConditionScheduleDataSet extends BaseDataSet impleme
                 }
             }
         }
+        else
+        {
+            rowData.add("");
+        }
         if(Util.blank.isNotBlank(bridgeTechnicalConditionRowMap4))
         {
             for (Map.Entry<String, BridgeTechnicalConditionRow> bridgeTechnicalConditionRow : bridgeTechnicalConditionRowMap4.entrySet()){
@@ -211,6 +223,10 @@ public class BridgeTechnicalConditionScheduleDataSet extends BaseDataSet impleme
                     rowData.add("");
                 }
             }
+        }
+        else
+        {
+            rowData.add("");
         }
 
 

@@ -131,75 +131,104 @@ public class TunnelTechnicalStatusImgDataSet extends BaseDataSet implements IDat
 
 
 
-        //"图片编号1", "图片编号2", "图片编号3", "图片编号4",
-        for (Map.Entry<String, TunnelTechnicalStatusRow> tunnelTechnicalStatusRow : tunnelTechnicalStatusRowMap1.entrySet()){
-            if(tunnelTechnicalStatusRow.getKey().equals("photo"))
-            {
-                tunnelTechnicalStatusRow1 = tunnelTechnicalStatusRow.getValue();
-                rowData.add(Util.blank.isNotBlank(tunnelTechnicalStatusRow.getValue().getPhotoCode()) ? tunnelTechnicalStatusRow.getValue().getPhotoCode() : "");
-            }
-            else if(tunnelTechnicalStatusRow.getKey().equals("picture"))
-            {
-                tunnelTechnicalStatusRow1 = tunnelTechnicalStatusRow.getValue();
-                rowData.add(Util.blank.isNotBlank(tunnelTechnicalStatusRow.getValue().getImgCode()) ? tunnelTechnicalStatusRow.getValue().getImgCode() : "");
-            }
-            else
-            {
-                tunnelTechnicalStatusRow1 = new TunnelTechnicalStatusRow();
-                rowData.add("");
-            }
-        }
-        for (Map.Entry<String, TunnelTechnicalStatusRow> tunnelTechnicalStatusRow : tunnelTechnicalStatusRowMap2.entrySet()){
-            if(tunnelTechnicalStatusRow.getKey().equals("photo"))
-            {
-                tunnelTechnicalStatusRow2 = tunnelTechnicalStatusRow.getValue();
-                rowData.add(Util.blank.isNotBlank(tunnelTechnicalStatusRow.getValue().getPhotoCode()) ? tunnelTechnicalStatusRow.getValue().getPhotoCode() : "");
-            }
-            else if(tunnelTechnicalStatusRow.getKey().equals("picture"))
-            {
-                tunnelTechnicalStatusRow2 = tunnelTechnicalStatusRow.getValue();
-                rowData.add(Util.blank.isNotBlank(tunnelTechnicalStatusRow.getValue().getImgCode()) ? tunnelTechnicalStatusRow.getValue().getImgCode() : "");
-            }
-            else
-            {
-                tunnelTechnicalStatusRow2 = new TunnelTechnicalStatusRow();
-                rowData.add("");
+        //"图片编号1", "图片编号2", "图片编号3", "图片编号4"(删除不显示)
+        if(Util.blank.isNotBlank(tunnelTechnicalStatusRowMap1))
+        {
+            for (Map.Entry<String, TunnelTechnicalStatusRow> tunnelTechnicalStatusRow : tunnelTechnicalStatusRowMap1.entrySet()){
+                if(tunnelTechnicalStatusRow.getKey().equals("photo"))
+                {
+                    tunnelTechnicalStatusRow1 = tunnelTechnicalStatusRow.getValue();
+                    rowData.add(Util.blank.isNotBlank(tunnelTechnicalStatusRow.getValue().getPhotoCode()) ? tunnelTechnicalStatusRow.getValue().getPhotoCode() : "");
+                }
+                else if(tunnelTechnicalStatusRow.getKey().equals("picture"))
+                {
+                    tunnelTechnicalStatusRow1 = tunnelTechnicalStatusRow.getValue();
+                    rowData.add(Util.blank.isNotBlank(tunnelTechnicalStatusRow.getValue().getImgCode()) ? tunnelTechnicalStatusRow.getValue().getImgCode() : "");
+                }
+                else
+                {
+                    tunnelTechnicalStatusRow1 = new TunnelTechnicalStatusRow();
+                    rowData.add("");
+                }
             }
         }
-        for (Map.Entry<String, TunnelTechnicalStatusRow> tunnelTechnicalStatusRow : tunnelTechnicalStatusRowMap3.entrySet()){
-            if(tunnelTechnicalStatusRow.getKey().equals("photo"))
-            {
-                tunnelTechnicalStatusRow3 = tunnelTechnicalStatusRow.getValue();
-                rowData.add(Util.blank.isNotBlank(tunnelTechnicalStatusRow.getValue().getPhotoCode()) ? tunnelTechnicalStatusRow.getValue().getPhotoCode() : "");
-            }
-            else if(tunnelTechnicalStatusRow.getKey().equals("picture"))
-            {
-                tunnelTechnicalStatusRow3 = tunnelTechnicalStatusRow.getValue();
-                rowData.add(Util.blank.isNotBlank(tunnelTechnicalStatusRow.getValue().getImgCode()) ? tunnelTechnicalStatusRow.getValue().getImgCode() : "");
-            }
-            else
-            {
-                tunnelTechnicalStatusRow3 = new TunnelTechnicalStatusRow();
-                rowData.add("");
+        else
+        {
+            rowData.add("");
+        }
+        if(Util.blank.isNotBlank(tunnelTechnicalStatusRowMap2))
+        {
+            for (Map.Entry<String, TunnelTechnicalStatusRow> tunnelTechnicalStatusRow : tunnelTechnicalStatusRowMap2.entrySet()){
+                if(tunnelTechnicalStatusRow.getKey().equals("photo"))
+                {
+                    tunnelTechnicalStatusRow2 = tunnelTechnicalStatusRow.getValue();
+                    rowData.add(Util.blank.isNotBlank(tunnelTechnicalStatusRow.getValue().getPhotoCode()) ? tunnelTechnicalStatusRow.getValue().getPhotoCode() : "");
+                }
+                else if(tunnelTechnicalStatusRow.getKey().equals("picture"))
+                {
+                    tunnelTechnicalStatusRow2 = tunnelTechnicalStatusRow.getValue();
+                    rowData.add(Util.blank.isNotBlank(tunnelTechnicalStatusRow.getValue().getImgCode()) ? tunnelTechnicalStatusRow.getValue().getImgCode() : "");
+                }
+                else
+                {
+                    tunnelTechnicalStatusRow2 = new TunnelTechnicalStatusRow();
+                    rowData.add("");
+                }
             }
         }
-        for (Map.Entry<String, TunnelTechnicalStatusRow> tunnelTechnicalStatusRow : tunnelTechnicalStatusRowMap4.entrySet()){
-            if(tunnelTechnicalStatusRow.getKey().equals("photo"))
-            {
-                tunnelTechnicalStatusRow4 = tunnelTechnicalStatusRow.getValue();
-                rowData.add(Util.blank.isNotBlank(tunnelTechnicalStatusRow.getValue().getPhotoCode()) ? tunnelTechnicalStatusRow.getValue().getPhotoCode() : "");
-            }
-            else if(tunnelTechnicalStatusRow.getKey().equals("picture"))
-            {
-                tunnelTechnicalStatusRow4 = tunnelTechnicalStatusRow.getValue();
-                rowData.add(Util.blank.isNotBlank(tunnelTechnicalStatusRow.getValue().getImgCode()) ? tunnelTechnicalStatusRow.getValue().getImgCode() : "");
-            }
-            else
-            {
-                tunnelTechnicalStatusRow4 = new TunnelTechnicalStatusRow();
-                rowData.add("");
+        else
+        {
+            rowData.add("");
+        }
+        if(Util.blank.isNotBlank(tunnelTechnicalStatusRowMap3))
+        {
+            for (Map.Entry<String, TunnelTechnicalStatusRow> tunnelTechnicalStatusRow : tunnelTechnicalStatusRowMap3.entrySet()){
+                if(tunnelTechnicalStatusRow.getKey().equals("photo"))
+                {
+                    tunnelTechnicalStatusRow3 = tunnelTechnicalStatusRow.getValue();
+                    rowData.add(Util.blank.isNotBlank(tunnelTechnicalStatusRow.getValue().getPhotoCode()) ? tunnelTechnicalStatusRow.getValue().getPhotoCode() : "");
+                }
+                else if(tunnelTechnicalStatusRow.getKey().equals("picture"))
+                {
+                    tunnelTechnicalStatusRow3 = tunnelTechnicalStatusRow.getValue();
+                    rowData.add(Util.blank.isNotBlank(tunnelTechnicalStatusRow.getValue().getImgCode()) ? tunnelTechnicalStatusRow.getValue().getImgCode() : "");
+                }
+                else
+                {
+                    tunnelTechnicalStatusRow3 = new TunnelTechnicalStatusRow();
+                    rowData.add("");
+                }
             }
         }
+        else
+        {
+            rowData.add("");
+        }
+        if(Util.blank.isNotBlank(tunnelTechnicalStatusRowMap4))
+        {
+            for (Map.Entry<String, TunnelTechnicalStatusRow> tunnelTechnicalStatusRow : tunnelTechnicalStatusRowMap4.entrySet()){
+                if(tunnelTechnicalStatusRow.getKey().equals("photo"))
+                {
+                    tunnelTechnicalStatusRow4 = tunnelTechnicalStatusRow.getValue();
+                    rowData.add(Util.blank.isNotBlank(tunnelTechnicalStatusRow.getValue().getPhotoCode()) ? tunnelTechnicalStatusRow.getValue().getPhotoCode() : "");
+                }
+                else if(tunnelTechnicalStatusRow.getKey().equals("picture"))
+                {
+                    tunnelTechnicalStatusRow4 = tunnelTechnicalStatusRow.getValue();
+                    rowData.add(Util.blank.isNotBlank(tunnelTechnicalStatusRow.getValue().getImgCode()) ? tunnelTechnicalStatusRow.getValue().getImgCode() : "");
+                }
+                else
+                {
+                    tunnelTechnicalStatusRow4 = new TunnelTechnicalStatusRow();
+                    rowData.add("");
+                }
+            }
+        }
+        else
+        {
+            rowData.add("");
+        }
+
 
         //"部件名称1", "部件名称2", "部件名称3", "部件名称4"
         rowData.add(Util.blank.isNotBlank(tunnelTechnicalStatusRow1.getPartName()) ? tunnelTechnicalStatusRow1.getPartName() : "");
