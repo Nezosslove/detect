@@ -116,6 +116,7 @@ public class CulvertTechnicalStatusController extends BackController<CulvertTech
 			List<CulvertTechnicalStatusRow> culvertTechnicalStatusRowList = this.culvertTechnicalStatusRowService.findByRecordReviewIdAndRowParentId(recordReviewTableList.get(0)
 					.getRecordReviewId(), culvertTechnicalStatus.getId());
 			culvertTechnicalStatus.setRowList(culvertTechnicalStatusRowList);
+			this.culvertTechnicalStatusService.updateTotalPage(culvertTechnicalStatus.getRecordReviewId(),culvertTechnicalStatus.getId());
 			// 获取修订信息
 			Map<String, Object> extMap = getEditShowReviseMap(culvertTechnicalStatus.getId());
 			RecordUserVO recordUserVO = recordService.getByBusKey(culvertTechnicalStatus.getId());
@@ -135,6 +136,7 @@ public class CulvertTechnicalStatusController extends BackController<CulvertTech
 		revise(culvertTechnicalStatus);
 		if(Util.blank.isNotBlank(culvertTechnicalStatus.getRecordReviewId()))
 		{
+			this.culvertTechnicalStatusService.updateTotalPage(culvertTechnicalStatus.getRecordReviewId(),culvertTechnicalStatus.getId());
 			RecordReview recordReview = this.recordReviewService.getOne(culvertTechnicalStatus.getRecordReviewId());
 			Date detectDate = this.culvertTechnicalStatusService.findRecordDateByRecordReviewId(culvertTechnicalStatus.getRecordReviewId());
 			recordReview.setRecordDate(detectDate);

@@ -1,9 +1,14 @@
 package com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus;
 
+import com.gdctjt.backstage.core.constant.BusinessTableEnum;
 import com.gdctjt.backstage.core.service.BackService;
 import com.gdctjt.backstage.testdetect.businesstable.JGLP02005a.bridgetechnicalstatus.BridgeTechnicalStatus;
+import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus.culverttechnicalstatusrow.CulvertTechnicalStatusRow;
+import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus.culverttechnicalstatusrow.CulvertTechnicalStatusRowRepository;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTableRepository;
+import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.TunnelTechnicalStatus;
+import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.tunneltechnicalstatusrow.TunnelTechnicalStatusRow;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
@@ -25,6 +30,7 @@ public class CulvertTechnicalStatusService extends BackService<CulvertTechnicalS
 {
     private final CulvertTechnicalStatusRepository culvertTechnicalStatusRepository;
     private final RecordReviewTableRepository recordReviewTableRepository;
+    private final CulvertTechnicalStatusRowRepository culvertTechnicalStatusRowRepository;
 
     public CulvertTechnicalStatus findTopById(String id)
     {
@@ -86,6 +92,23 @@ public class CulvertTechnicalStatusService extends BackService<CulvertTechnicalS
             detectDate = culvertTechnicalStatus.getDetectDate();
         }
         return detectDate;
+    }
+
+    @Override
+    public void updateTotalPage(String recordReviewId,String id)
+    {
+        //只有第一次进入后调用，其他由前端计算
+        List<CulvertTechnicalStatusRow> culvertTechnicalStatusRowList = this.culvertTechnicalStatusRowRepository.findByRecordReviewIdAndRowParentIdOrderBySortOrder(recordReviewId, id);
+        if (Util.blank.isNotBlank(culvertTechnicalStatusRowList))
+        {
+            int size = culvertTechnicalStatusRowList.size();
+            int pageNo = size / BusinessTableEnum.TUNNELTECHNICALSTATUS.getRowTotal() + 1;
+            int rowNo = size - (size / BusinessTableEnum.TUNNELTECHNICALSTATUS.getRowTotal()) * BusinessTableEnum.TUNNELTECHNICALSTATUS.getRowTotal();
+            // 设置总页数
+            CulvertTechnicalStatus culvertTechnicalStatus = this.getOne(id);
+            culvertTechnicalStatus.setTotalPage(pageNo);
+            this.saveOrUpdate(culvertTechnicalStatus);
+        }
     }
 
 }

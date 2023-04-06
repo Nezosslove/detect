@@ -47,4 +47,14 @@ public interface IBridgeTechnicalConditionService extends IBackService<BridgeTec
      * @return com.gdctjt.backstage.testdetect.businesstable.JGLP02005a.bridgetechnicalstatus.BridgeTechnicalStatus
      */
     Date findRecordDateByRecordReviewId(String recordReviewId);
+
+    /**
+     * 更新总页数
+     * @author qianxinghui
+     * @date 2023/4/6 14:14
+     * @param recordReviewId	试验检测id
+     * @param id	id
+     * @return void
+     */
+    void updateTotalPage(String recordReviewId,String id);
 }

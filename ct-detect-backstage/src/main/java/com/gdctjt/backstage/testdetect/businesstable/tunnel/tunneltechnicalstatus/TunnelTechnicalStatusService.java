@@ -1,10 +1,14 @@
 package com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus;
 
+import com.gdctjt.backstage.core.constant.BusinessTableEnum;
 import com.gdctjt.backstage.core.service.BackService;
 import com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.BridgeTechnicalCondition;
 import com.gdctjt.backstage.testdetect.businesstable.JGLQ04003a.cementwatercondense.CementWaterCondense;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTableRepository;
+import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.tunneltechnicalstatusrow.ITunnelTechnicalStatusRowService;
+import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.tunneltechnicalstatusrow.TunnelTechnicalStatusRow;
+import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.tunneltechnicalstatusrow.TunnelTechnicalStatusRowRepository;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
@@ -25,6 +29,8 @@ public class TunnelTechnicalStatusService extends BackService<TunnelTechnicalSta
 {
     private final TunnelTechnicalStatusRepository tunnelTechnicalStatusRepository;
     private final RecordReviewTableRepository recordReviewTableRepository;
+    private final TunnelTechnicalStatusRowRepository tunnelTechnicalStatusRowRepository;
+
     @Override
     public TunnelTechnicalStatus findTopById(String id)
     {
@@ -73,6 +79,23 @@ public class TunnelTechnicalStatusService extends BackService<TunnelTechnicalSta
             tunnelTechnicalStatus.setTotalPage(tunnelTechnicalStatus.getTotalPage()-1);
         }
         this.tunnelTechnicalStatusRepository.saveAll(tunnelTechnicalStatusList);
+    }
+
+    @Override
+    public void updateTotalPage(String recordReviewId,String id)
+    {
+        //只有第一次进入后调用，其他由前端计算
+        List<TunnelTechnicalStatusRow> tunnelTechnicalStatusRowList = this.tunnelTechnicalStatusRowRepository.findByRecordReviewIdAndRowParentIdOrderBySortOrder(recordReviewId, id);
+        if (Util.blank.isNotBlank(tunnelTechnicalStatusRowList))
+        {
+            int size = tunnelTechnicalStatusRowList.size();
+            int pageNo = size / BusinessTableEnum.TUNNELTECHNICALSTATUS.getRowTotal() + 1;
+            int rowNo = size - (size / BusinessTableEnum.TUNNELTECHNICALSTATUS.getRowTotal()) * BusinessTableEnum.TUNNELTECHNICALSTATUS.getRowTotal();
+            // 设置总页数
+            TunnelTechnicalStatus tunnelTechnicalStatus = this.getOne(id);
+            tunnelTechnicalStatus.setTotalPage(pageNo);
+            this.saveOrUpdate(tunnelTechnicalStatus);
+        }
     }
 
 

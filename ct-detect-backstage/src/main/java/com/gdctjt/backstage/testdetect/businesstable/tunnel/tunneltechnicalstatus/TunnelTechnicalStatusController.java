@@ -113,6 +113,7 @@ public class TunnelTechnicalStatusController extends BackController<TunnelTechni
         else
         {
             TunnelTechnicalStatus tunnelTechnicalStatus = this.tunnelTechnicalStatusService.getOne(recordReviewTableList.get(0).getObjId());
+            this.tunnelTechnicalStatusService.updateTotalPage(tunnelTechnicalStatus.getRecordReviewId(),tunnelTechnicalStatus.getId());
             // 查询行数据
             List<TunnelTechnicalStatusRow> tunnelTechnicalStatusRowList = this.tunnelTechnicalStatusRowService.findByRecordReviewIdAndRowParentId(recordReviewTableList.get(0)
                     .getRecordReviewId(), tunnelTechnicalStatus.getId());
@@ -137,6 +138,7 @@ public class TunnelTechnicalStatusController extends BackController<TunnelTechni
         //T023485
         if(Util.blank.isNotBlank(tunnelTechnicalStatus.getRecordReviewId()))
         {
+            this.tunnelTechnicalStatusService.updateTotalPage(tunnelTechnicalStatus.getRecordReviewId(),tunnelTechnicalStatus.getId());
             RecordReview recordReview = this.recordReviewService.getOne(tunnelTechnicalStatus.getRecordReviewId());
             Date detectDate = this.tunnelTechnicalStatusService.findRecordDateByRecordReviewId(tunnelTechnicalStatus.getRecordReviewId());
             recordReview.setRecordDate(detectDate);

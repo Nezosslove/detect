@@ -137,6 +137,7 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 		revise(bridgeTechnicalCondition);
 		if(Util.blank.isNotBlank(bridgeTechnicalCondition.getRecordReviewId()))
 		{
+
 			RecordReview recordReview = this.recordReviewService.getOne(bridgeTechnicalCondition.getRecordReviewId());
 			Date detectDate = this.bridgeTechnicalConditionService.findRecordDateByRecordReviewId(bridgeTechnicalCondition.getRecordReviewId());
 			recordReview.setRecordDate(detectDate);
