@@ -65,6 +65,7 @@ public class CulvertTechnicalStatusController extends BackController<CulvertTech
 		fieldNameAndDictValueMap.put("scale", "scale");
 		fieldNameAndDictValueMap.put("importance", "importance");
 		fieldNameAndDictValueMap.put("featureUnit", "featureUnit");
+		fieldNameAndDictValueMap.put("detectBasis", "JCYJ");
 		// 第一次进入初始化
 		if (Util.blank.isBlank(recordReviewTableList))
 		{
