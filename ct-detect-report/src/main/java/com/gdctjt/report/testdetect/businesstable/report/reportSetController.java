@@ -96,7 +96,7 @@ public class reportSetController
 		//OriginalRecordExport export = originalRecordExportService.getOne(id);
 //		TaskRegister taskRegister = taskRegisterService.getOne(export.getTaskRegisterId());
 		//List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdAndStatusOrderByRecordCode(export.getTaskRegisterId(), DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
-		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdAndStatusOrderByRecordCode(id, DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
+		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdOrderByRecordCode(id);
 		List<String> recordReviewIdList = recordReviewList.stream().map(RecordReview::getId).collect(Collectors.toList());
 		List<RecordReviewTable> recordReviewTableList =  recordReviewTableService.findByRecordReviewIdIn(recordReviewIdList);
 		List<String> filePaths = new ArrayList<>();
@@ -366,7 +366,7 @@ public class reportSetController
 			try
 			{
 				ReportDefine rd = (ReportDefine) ReportUtils.read(reportFile);
-				cxt.setParamValue("id", export.getTaskRegisterId());
+				cxt.setParamValue("id", id);
 				// 构造报表引擎
 				Engine engine = new Engine(rd, cxt);
 				// 运算报表

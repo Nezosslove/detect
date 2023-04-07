@@ -131,7 +131,7 @@ public interface IRecordReviewService extends IBackService<RecordReview>
 	 * @param taskRegisterId	任务Id
 	 * @return List<RecordReview>
 	 */
-	List<RecordReview> findByTaskRegisterIdAndStatusOrderByRecordCode(String taskRegisterId,String status);
+	List<RecordReview> findByTaskRegisterIdOrderByRecordCode(String taskRegisterId);
 
 	/**
 	 * 列表

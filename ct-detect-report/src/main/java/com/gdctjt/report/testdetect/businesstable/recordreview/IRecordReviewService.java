@@ -18,5 +18,5 @@ public interface IRecordReviewService extends IService<RecordReview>
      * @param taskRegisterId	任务Id
      * @return List<RecordReview>
      */
-    List<RecordReview> findByTaskRegisterIdAndStatusOrderByRecordCode(String taskRegisterId,String status);
+    List<RecordReview> findByTaskRegisterIdOrderByRecordCode(String taskRegisterId);
 }

@@ -140,7 +140,7 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 		// 导出前，查看是否存在封面记录
 		OriginalRecordExport originalRecordExport = originalRecordExportService.initOriginalRecordExport(taskRegisterId);
         TaskRegister taskRegister = taskRegisterService.getOne(taskRegisterId);
-		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdAndStatusOrderByRecordCode(taskRegister.getId(), DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
+		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdOrderByRecordCode(taskRegister.getId());
 		List<String> recordReviewIds = recordReviewList.stream().map(RecordReview::getId).collect(Collectors.toList());
 		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdIn(recordReviewIds);
 		List<Map<String, Object>> mapList = new ArrayList<>();

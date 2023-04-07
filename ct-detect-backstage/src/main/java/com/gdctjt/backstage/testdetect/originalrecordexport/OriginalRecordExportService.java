@@ -95,7 +95,7 @@ public class OriginalRecordExportService extends BackService<OriginalRecordExpor
 		TaskRegister taskRegister = this.taskRegisterService.getOne(taskRegisterId);
 		ProjectRegister projectRegister = this.projectRegisterService.getOne(taskRegister.getProjectId());
 		//20230330记录页数需要用户手动输入，如果没有录入，则导出的封面上的记录页数字段为空。
-		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdAndStatusOrderByRecordCode(taskRegister.getId(), DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
+		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdOrderByRecordCode(taskRegister.getId());
 		List<String> recordReviewIds = recordReviewList.stream().map(RecordReview::getId).collect(Collectors.toList());
 		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdIn(recordReviewIds);
 		Map<String, List<String>> classNameAndRecordReviewIdListMap = new HashMap<>();

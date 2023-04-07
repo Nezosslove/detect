@@ -86,8 +86,8 @@ public interface RecordReviewRepository extends IBaseRepository<RecordReview, St
 	 * @date 2022/6/21 09:29
 	 * @param taskRegisterId	任务Id
 	 */
-	@Query(value = "SELECT * FROM bs_record_review WHERE task_register_id = :taskRegisterId and status != :status and del_flag = :delFlag  ORDER BY record_code ", nativeQuery = true)
-	List<RecordReview> findByTaskRegisterIdAndStatusOrderByRecordCode(@Param("taskRegisterId") String taskRegisterId,@Param("status") String status,@Param("delFlag") String delFlag);
+	@Query(value = "SELECT * FROM bs_record_review WHERE task_register_id = :taskRegisterId  and del_flag = :delFlag  ORDER BY record_code ", nativeQuery = true)
+	List<RecordReview> findByTaskRegisterIdOrderByRecordCode(@Param("taskRegisterId") String taskRegisterId,@Param("delFlag") String delFlag);
 
 	/**
 	 * 更新试验检测仪器编号
