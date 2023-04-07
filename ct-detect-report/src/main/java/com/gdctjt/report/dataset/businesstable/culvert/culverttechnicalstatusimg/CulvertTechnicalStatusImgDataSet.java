@@ -65,7 +65,7 @@ public class CulvertTechnicalStatusImgDataSet extends BaseDataSet implements IDa
     {
 
         // 构造一个数据集
-        DataSet ds = new DataSet("ds");
+        DataSet ds = new DataSet("contentDS");
         setTitle(ds, arrTitle);
         List<List<Object>> dataList = new ArrayList<>();
         List<Object> rowData = new ArrayList<>();
@@ -96,15 +96,12 @@ public class CulvertTechnicalStatusImgDataSet extends BaseDataSet implements IDa
         IDetectUserService detectUserService = applicationContext.getBean(IDetectUserService.class);
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
 
-
-
-
         // 页数
         rowData.add(Util.blank.isNotBlank(pageNo) ? String.valueOf(pageNo) : "");
         rowData.add(Util.blank.isNotBlank(totalPage) ? String.valueOf(totalPage) : "");
         // 表编号(报表写死)
         rowData.add("");
-        rowData.add("桥梁技术状况试验检测记录表(附图)");
+        rowData.add("涵洞技术状况试验检测记录表(附图)");
         rowData.add(Util.blank.isNotBlank(culvertTechnicalStatus.getDeptName()) ? culvertTechnicalStatus.getDeptName() : "");
         //记录编号为空
         String recordCode = "";
@@ -133,76 +130,103 @@ public class CulvertTechnicalStatusImgDataSet extends BaseDataSet implements IDa
 
 
 
-        //"图片编号1", "图片编号2", "图片编号3", "图片编号4",
-        for (Map.Entry<String, CulvertTechnicalStatusRow> culvertTechnicalStatusRow : culvertTechnicalStatusRowMap1.entrySet()){
-            if(culvertTechnicalStatusRow.getKey().equals("photo"))
-            {
-                culvertTechnicalStatusRow1 = culvertTechnicalStatusRow.getValue();
-                rowData.add(Util.blank.isNotBlank(culvertTechnicalStatusRow.getValue().getPhotoCode()) ? culvertTechnicalStatusRow.getValue().getPhotoCode() : "");
-            }
-            else if(culvertTechnicalStatusRow.getKey().equals("picture"))
-            {
-                culvertTechnicalStatusRow1 = culvertTechnicalStatusRow.getValue();
-                rowData.add(Util.blank.isNotBlank(culvertTechnicalStatusRow.getValue().getImgCode()) ? culvertTechnicalStatusRow.getValue().getImgCode() : "");
-            }
-            else
-            {
-                culvertTechnicalStatusRow1 = new CulvertTechnicalStatusRow();
-                rowData.add("");
-            }
-        }
-        for (Map.Entry<String, CulvertTechnicalStatusRow> culvertTechnicalStatusRow : culvertTechnicalStatusRowMap2.entrySet()){
-            if(culvertTechnicalStatusRow.getKey().equals("photo"))
-            {
-                culvertTechnicalStatusRow2 = culvertTechnicalStatusRow.getValue();
-                rowData.add(Util.blank.isNotBlank(culvertTechnicalStatusRow.getValue().getPhotoCode()) ? culvertTechnicalStatusRow.getValue().getPhotoCode() : "");
-            }
-            else if(culvertTechnicalStatusRow.getKey().equals("picture"))
-            {
-                culvertTechnicalStatusRow2 = culvertTechnicalStatusRow.getValue();
-                rowData.add(Util.blank.isNotBlank(culvertTechnicalStatusRow.getValue().getImgCode()) ? culvertTechnicalStatusRow.getValue().getImgCode() : "");
-            }
-            else
-            {
-                culvertTechnicalStatusRow2 = new CulvertTechnicalStatusRow();
-                rowData.add("");
+        //"图片编号1", "图片编号2", "图片编号3", "图片编号4"(删除不显示)
+        if(Util.blank.isNotBlank(culvertTechnicalStatusRowMap1))
+        {
+            for (Map.Entry<String, CulvertTechnicalStatusRow> culvertTechnicalStatusRow : culvertTechnicalStatusRowMap1.entrySet()){
+                if(culvertTechnicalStatusRow.getKey().equals("photo"))
+                {
+                    culvertTechnicalStatusRow1 = culvertTechnicalStatusRow.getValue();
+                    rowData.add(Util.blank.isNotBlank(culvertTechnicalStatusRow.getValue().getPhotoCode()) ? culvertTechnicalStatusRow.getValue().getPhotoCode() : "");
+                }
+                else if(culvertTechnicalStatusRow.getKey().equals("picture"))
+                {
+                    culvertTechnicalStatusRow1 = culvertTechnicalStatusRow.getValue();
+                    rowData.add(Util.blank.isNotBlank(culvertTechnicalStatusRow.getValue().getImgCode()) ? culvertTechnicalStatusRow.getValue().getImgCode() : "");
+                }
+                else
+                {
+                    culvertTechnicalStatusRow1 = new CulvertTechnicalStatusRow();
+                    rowData.add("");
+                }
             }
         }
-        for (Map.Entry<String, CulvertTechnicalStatusRow> culvertTechnicalStatusRow : culvertTechnicalStatusRowMap3.entrySet()){
-            if(culvertTechnicalStatusRow.getKey().equals("photo"))
-            {
-                culvertTechnicalStatusRow3 = culvertTechnicalStatusRow.getValue();
-                rowData.add(Util.blank.isNotBlank(culvertTechnicalStatusRow.getValue().getPhotoCode()) ? culvertTechnicalStatusRow.getValue().getPhotoCode() : "");
-            }
-            else if(culvertTechnicalStatusRow.getKey().equals("picture"))
-            {
-                culvertTechnicalStatusRow3 = culvertTechnicalStatusRow.getValue();
-                rowData.add(Util.blank.isNotBlank(culvertTechnicalStatusRow.getValue().getImgCode()) ? culvertTechnicalStatusRow.getValue().getImgCode() : "");
-            }
-            else
-            {
-                culvertTechnicalStatusRow3 = new CulvertTechnicalStatusRow();
-                rowData.add("");
+        else
+        {
+            rowData.add("");
+        }
+        if(Util.blank.isNotBlank(culvertTechnicalStatusRowMap2))
+        {
+            for (Map.Entry<String, CulvertTechnicalStatusRow> culvertTechnicalStatusRow : culvertTechnicalStatusRowMap2.entrySet()){
+                if(culvertTechnicalStatusRow.getKey().equals("photo"))
+                {
+                    culvertTechnicalStatusRow2 = culvertTechnicalStatusRow.getValue();
+                    rowData.add(Util.blank.isNotBlank(culvertTechnicalStatusRow.getValue().getPhotoCode()) ? culvertTechnicalStatusRow.getValue().getPhotoCode() : "");
+                }
+                else if(culvertTechnicalStatusRow.getKey().equals("picture"))
+                {
+                    culvertTechnicalStatusRow2 = culvertTechnicalStatusRow.getValue();
+                    rowData.add(Util.blank.isNotBlank(culvertTechnicalStatusRow.getValue().getImgCode()) ? culvertTechnicalStatusRow.getValue().getImgCode() : "");
+                }
+                else
+                {
+                    culvertTechnicalStatusRow2 = new CulvertTechnicalStatusRow();
+                    rowData.add("");
+                }
             }
         }
-        for (Map.Entry<String, CulvertTechnicalStatusRow> culvertTechnicalStatusRow : culvertTechnicalStatusRowMap4.entrySet()){
-            if(culvertTechnicalStatusRow.getKey().equals("photo"))
-            {
-                culvertTechnicalStatusRow4 = culvertTechnicalStatusRow.getValue();
-                rowData.add(Util.blank.isNotBlank(culvertTechnicalStatusRow.getValue().getPhotoCode()) ? culvertTechnicalStatusRow.getValue().getPhotoCode() : "");
-            }
-            else if(culvertTechnicalStatusRow.getKey().equals("picture"))
-            {
-                culvertTechnicalStatusRow4 = culvertTechnicalStatusRow.getValue();
-                rowData.add(Util.blank.isNotBlank(culvertTechnicalStatusRow.getValue().getImgCode()) ? culvertTechnicalStatusRow.getValue().getImgCode() : "");
-            }
-            else
-            {
-                culvertTechnicalStatusRow4 = new CulvertTechnicalStatusRow();
-                rowData.add("");
+        else
+        {
+            rowData.add("");
+        }
+        if(Util.blank.isNotBlank(culvertTechnicalStatusRowMap3))
+        {
+            for (Map.Entry<String, CulvertTechnicalStatusRow> culvertTechnicalStatusRow : culvertTechnicalStatusRowMap3.entrySet()){
+                if(culvertTechnicalStatusRow.getKey().equals("photo"))
+                {
+                    culvertTechnicalStatusRow3 = culvertTechnicalStatusRow.getValue();
+                    rowData.add(Util.blank.isNotBlank(culvertTechnicalStatusRow.getValue().getPhotoCode()) ? culvertTechnicalStatusRow.getValue().getPhotoCode() : "");
+                }
+                else if(culvertTechnicalStatusRow.getKey().equals("picture"))
+                {
+                    culvertTechnicalStatusRow3 = culvertTechnicalStatusRow.getValue();
+                    rowData.add(Util.blank.isNotBlank(culvertTechnicalStatusRow.getValue().getImgCode()) ? culvertTechnicalStatusRow.getValue().getImgCode() : "");
+                }
+                else
+                {
+                    culvertTechnicalStatusRow3 = new CulvertTechnicalStatusRow();
+                    rowData.add("");
+                }
             }
         }
-
+        else
+        {
+            rowData.add("");
+        }
+        if(Util.blank.isNotBlank(culvertTechnicalStatusRowMap4))
+        {
+            for (Map.Entry<String, CulvertTechnicalStatusRow> culvertTechnicalStatusRow : culvertTechnicalStatusRowMap4.entrySet()){
+                if(culvertTechnicalStatusRow.getKey().equals("photo"))
+                {
+                    culvertTechnicalStatusRow4 = culvertTechnicalStatusRow.getValue();
+                    rowData.add(Util.blank.isNotBlank(culvertTechnicalStatusRow.getValue().getPhotoCode()) ? culvertTechnicalStatusRow.getValue().getPhotoCode() : "");
+                }
+                else if(culvertTechnicalStatusRow.getKey().equals("picture"))
+                {
+                    culvertTechnicalStatusRow4 = culvertTechnicalStatusRow.getValue();
+                    rowData.add(Util.blank.isNotBlank(culvertTechnicalStatusRow.getValue().getImgCode()) ? culvertTechnicalStatusRow.getValue().getImgCode() : "");
+                }
+                else
+                {
+                    culvertTechnicalStatusRow4 = new CulvertTechnicalStatusRow();
+                    rowData.add("");
+                }
+            }
+        }
+        else
+        {
+            rowData.add("");
+        }
 
 
         //"构件名称1", "构件名称2", "构件名称3", "构件名称4",

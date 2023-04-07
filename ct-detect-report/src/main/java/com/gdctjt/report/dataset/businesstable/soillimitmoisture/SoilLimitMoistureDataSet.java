@@ -106,7 +106,14 @@ public class SoilLimitMoistureDataSet extends BaseDataSet implements IDataSetFac
             {
                 SimpleDateFormat sf = new SimpleDateFormat("yyyyMMdd");
                 Format formatCount = new DecimalFormat("000");
-                recordCode = recordReview.getRecordCode().substring(0, 9) +"-"+ sf.format(soilLimitMoisture.getRecordDate())+"-"+employeeNumber+formatCount.format(soilLimitMoisture.getPageNo());
+                if(recordReview.getRecordCode().length()>=9)
+                {
+                    recordCode = recordReview.getRecordCode().substring(0, 9) +"-"+ sf.format(soilLimitMoisture.getRecordDate())+"-"+employeeNumber+formatCount.format(soilLimitMoisture.getPageNo());
+                }
+                else
+                {
+                    recordCode = recordReview.getRecordCode() +"-"+ sf.format(soilLimitMoisture.getRecordDate())+"-"+employeeNumber+formatCount.format(soilLimitMoisture.getPageNo());
+                }
             }
             stringList.add(Util.blank.isNotBlank(recordCode) ? recordCode : "");
             //stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getRecordCode()) ? soilLimitMoisture.getRecordCode() : "");

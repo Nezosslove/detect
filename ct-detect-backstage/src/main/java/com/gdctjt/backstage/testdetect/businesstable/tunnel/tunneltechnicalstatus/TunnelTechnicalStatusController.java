@@ -67,6 +67,7 @@ public class TunnelTechnicalStatusController extends BackController<TunnelTechni
         fieldNameAndDictValueMap.put("scale", "scale");
         fieldNameAndDictValueMap.put("importance", "importance");
         fieldNameAndDictValueMap.put("featureUnit", "featureUnit");
+        fieldNameAndDictValueMap.put("detectBasis", "JCYJ");
         // 第一次进入初始化
         if (Util.blank.isBlank(recordReviewTableList))
         {
@@ -103,6 +104,7 @@ public class TunnelTechnicalStatusController extends BackController<TunnelTechni
             extMap.put("detectUserVO", detectUserVO);
             tunnelTechnicalStatus.setTotalPage(1);
             this.tunnelTechnicalStatusService.saveOrUpdate(tunnelTechnicalStatus);
+            this.tunnelTechnicalStatusService.updateTotalPage(tunnelTechnicalStatus.getRecordReviewId(),tunnelTechnicalStatus.getId());
             // 默认创建一行（设置sortOrder为1）
             TunnelTechnicalStatusRow tunnelTechnicalStatusRow = this.tunnelTechnicalStatusRowService.addRow(recordReviewId, tunnelTechnicalStatus.getId());
             tunnelTechnicalStatus.setRowList(Collections.singletonList(tunnelTechnicalStatusRow));

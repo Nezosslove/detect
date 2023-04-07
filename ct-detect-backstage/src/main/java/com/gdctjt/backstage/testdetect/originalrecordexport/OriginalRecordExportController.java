@@ -140,7 +140,7 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 		// 导出前，查看是否存在封面记录
 		OriginalRecordExport originalRecordExport = originalRecordExportService.initOriginalRecordExport(taskRegisterId);
         TaskRegister taskRegister = taskRegisterService.getOne(taskRegisterId);
-		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdAndStatusOrderByRecordCode(taskRegister.getId(), DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
+		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdOrderByRecordCode(taskRegister.getId());
 		List<String> recordReviewIds = recordReviewList.stream().map(RecordReview::getId).collect(Collectors.toList());
 		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdIn(recordReviewIds);
 		List<Map<String, Object>> mapList = new ArrayList<>();
@@ -171,7 +171,7 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 							mapList.add(map);
 						}
 						String id = ReflectUtil.getFieldValue(object, "id").toString();
-						List<ReviseRecord>  reviseRecordList = this.reviseRecordService.listReviseRecord(description,id);
+						List<ReviseRecord>  reviseRecordList = this.reviseRecordService.listReviseRecord(bean.getType(),id);
 						if(Util.blank.isNotBlank(reviseRecordList))
 						{
 							//修改痕迹
@@ -190,7 +190,7 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 					String description = BusinessTableEnum.getDescription(bean.getType());
 					map.put("description", description);
 					mapList.add(map);
-					List<ReviseRecord>  reviseRecordList = this.reviseRecordService.listReviseRecord(description,id);
+					List<ReviseRecord>  reviseRecordList = this.reviseRecordService.listReviseRecord(bean.getType(),id);
 					if(Util.blank.isNotBlank(reviseRecordList))
 					{
 						//修改痕迹
@@ -207,7 +207,7 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 				String description = BusinessTableEnum.getDescription(bean.getType());
 				map.put("description", description);
 				mapList.add(map);
-				List<ReviseRecord>  reviseRecordList = this.reviseRecordService.listReviseRecord(description,id);
+				List<ReviseRecord>  reviseRecordList = this.reviseRecordService.listReviseRecord(bean.getType(),id);
 				if(Util.blank.isNotBlank(reviseRecordList))
 				{
 					//修改痕迹
@@ -302,6 +302,7 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 							reviseRecordVO.setRecordCode(recordReview.getRecordCode());
 							reviseRecordVO.setReviseDate(reviseRecord.getReviseDate());
 							reviseRecordVO.setFieldName(reviseRecord.getFieldName());
+							reviseRecordVO.setFieldChineseName(reviseRecord.getFieldChineseName());
 							reviseRecordVO.setFieldValue(reviseRecord.getCellLocation());
 							reviseRecordVO.setReviseBefore(reviseRecord.getReviseBefore());
 							reviseRecordVO.setReviseAfter(reviseRecord.getReviseAfter());

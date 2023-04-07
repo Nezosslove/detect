@@ -65,7 +65,7 @@ public class ReviseRecordDataSet extends BaseDataSet implements IDataSetFactory
                 // 修改时间
                 stringList.add(Util.blank.isNotBlank(reviseRecordVO.getReviseDate()) ? df.format(reviseRecordVO.getReviseDate()) : "");
                 // 字段名称
-                stringList.add(Util.blank.isNotBlank(reviseRecordVO.getFieldName()) ? reviseRecordVO.getFieldName() : "");
+                stringList.add(Util.blank.isNotBlank(reviseRecordVO.getFieldChineseName()) ? reviseRecordVO.getFieldChineseName() : "");
                 // 单元格位置
                 stringList.add(Util.blank.isNotBlank(reviseRecordVO.getFieldValue()) ? reviseRecordVO.getFieldValue() : "");
                 // 修改前内容
