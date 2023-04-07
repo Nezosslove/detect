@@ -106,7 +106,7 @@ public class OriginalRecordExportService extends BackService<OriginalRecordExpor
 			classNameAndRecordReviewIdListMap.put(recordReviewTable.getType(), recordReviewIdList);
 		}
 		Set<String> classNameSet = classNameAndRecordReviewIdListMap.keySet();
-		Set<String> detectDateStrSet = new HashSet<>();
+		List<Date> detectDateList = new ArrayList<>();
 		Integer totalPage = 1;
 		for (String className : classNameSet)
 		{
@@ -116,7 +116,10 @@ public class OriginalRecordExportService extends BackService<OriginalRecordExpor
 				try
 				{
 					Date detectDate = Util.reflect.getDate(object, "detectDate");
-					detectDateStrSet.add(DateUtil.format(detectDate, "yyyy-MM-dd"));
+					if(Util.blank.isNotBlank(detectDate))
+					{
+						detectDateList.add(detectDate);
+					}
 
 					Integer totalPageTmp = Util.reflect.getInt(object, "totalPage");
 					if(Util.blank.isNotBlank(totalPageTmp))
@@ -142,6 +145,19 @@ public class OriginalRecordExportService extends BackService<OriginalRecordExpor
 		if(Util.blank.isBlank(originalRecordExport.getTrustDept()))
 		{
 			originalRecordExport.setTrustDept(projectRegister.getTrustDept());
+		}
+
+		// 排序日期
+		Set<String> detectDateStrSet = new LinkedHashSet<>();
+		if(Util.blank.isNotBlank(detectDateList))
+		{
+			detectDateList = detectDateList.stream().sorted().collect(Collectors.toList());
+
+			for (Date detectDate : detectDateList)
+			{
+				String detectDateStr = DateUtil.format(detectDate, "yyyy-MM-dd");
+				detectDateStrSet.add(detectDateStr);
+			}
 		}
 		originalRecordExport.setDetectDate(detectDateStrSet.stream().collect(Collectors.joining(",")));
 //		originalRecordExport.setPages(totalPage + "");
