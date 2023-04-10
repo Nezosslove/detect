@@ -144,25 +144,27 @@ public class reportSetController
 				e.printStackTrace();
 			}
 		}
+		//有没有按页
+		boolean flag = false;
 		//试验检测
-		for(RecordReviewTable recordReviewTable:recordReviewTableList)
+		for(int j=0;j<recordReviewTableList.size();j++)
 		{
-			String name = BusinessTableEnum.getDescription(recordReviewTable.getType());
+			String name = BusinessTableEnum.getDescription(recordReviewTableList.get(j).getType());
 
-			String reportFile = pathProperties.getReportPath() + File.separator + name + ".rpx";;
+			String reportFile = pathProperties.getReportPath() + File.separator + name + ".rpx";
 			Context cxt = new Context();
 			try
 			{
 				ReportDefine rd = (ReportDefine) ReportUtils.read(reportFile);
-				Object object = recordReviewService.findByClassNameAndId(recordReviewTable.getType(),recordReviewTable.getObjId());
-				cxt.setParamValue("id", recordReviewTable.getObjId());
+				Object object = recordReviewService.findByClassNameAndId(recordReviewTableList.get(j).getType(),recordReviewTableList.get(j).getObjId());
+				cxt.setParamValue("id", recordReviewTableList.get(j).getObjId());
 				cxt.setParamValue("employeeNumber", employeeNumber);
 				String exportFile = tmpPath  + "/report-" + IdUtil.simpleUUID() + ".pdf";
 				if(Util.blank.isNotBlank(object))
 				{
 					Class<Object> aClass = ClassUtil.getClass(object);
 					// 判断是否为行表
-					if (Util.blank.isNotBlank(BusinessTableEnum.getRowTotal(recordReviewTable.getType())) && ReflectUtil.hasField(aClass, "totalPage"))
+					if (Util.blank.isNotBlank(BusinessTableEnum.getRowTotal(recordReviewTableList.get(j).getType())) && ReflectUtil.hasField(aClass, "totalPage"))
 					{
 						Integer totalPage = (Integer) ReflectUtil.getFieldValue(object, "totalPage");
 						if (Util.blank.isNotBlank(totalPage))
@@ -184,26 +186,26 @@ public class reportSetController
 						//行表附图
 						List<String> sessionIdList = new ArrayList<>();
 						List<String> idList = new ArrayList<>();
-						if(recordReviewTable.getType().equals("CulvertTechnicalStatus"))
+						if(recordReviewTableList.get(j).getType().equals("CulvertTechnicalStatus"))
 						{
-							List<CulvertTechnicalStatusRow> culvertTechnicalStatusRowList = this.culvertTechnicalStatusRowService.findByRowParentId(recordReviewTable.getObjId());
+							List<CulvertTechnicalStatusRow> culvertTechnicalStatusRowList = this.culvertTechnicalStatusRowService.findByRowParentId(recordReviewTableList.get(j).getObjId());
 							List<String> imgListId = culvertTechnicalStatusRowList.stream().map(CulvertTechnicalStatusRow::getImgSessionId).collect(Collectors.toList());
 							List<String> photoListId = culvertTechnicalStatusRowList.stream().map(CulvertTechnicalStatusRow::getPhotoSessionId).collect(Collectors.toList());
 							sessionIdList.addAll(imgListId);
 							sessionIdList.addAll(photoListId);
 
 						}
-						if(recordReviewTable.getType().equals("TunnelTechnicalStatus"))
+						if(recordReviewTableList.get(j).getType().equals("TunnelTechnicalStatus"))
 						{
-							List<TunnelTechnicalStatusRow> tunnelTechnicalStatusRowList = this.tunnelTechnicalStatusRowService.findByRowParentId(recordReviewTable.getObjId());
+							List<TunnelTechnicalStatusRow> tunnelTechnicalStatusRowList = this.tunnelTechnicalStatusRowService.findByRowParentId(recordReviewTableList.get(j).getObjId());
 							List<String> imgListId = tunnelTechnicalStatusRowList.stream().map(TunnelTechnicalStatusRow::getImgSessionId).collect(Collectors.toList());
 							List<String> photoListId = tunnelTechnicalStatusRowList.stream().map(TunnelTechnicalStatusRow::getPhotoSessionId).collect(Collectors.toList());
 							sessionIdList.addAll(imgListId);
 							sessionIdList.addAll(photoListId);
 						}
-						if(recordReviewTable.getType().equals("BridgeTechnicalCondition"))
+						if(recordReviewTableList.get(j).getType().equals("BridgeTechnicalCondition"))
 						{
-							List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowList = this.bridgeTechnicalConditionRowService.findByRowParentId(recordReviewTable.getObjId());
+							List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowList = this.bridgeTechnicalConditionRowService.findByRowParentId(recordReviewTableList.get(j).getObjId());
 							List<String> imgListId = bridgeTechnicalConditionRowList.stream().map(BridgeTechnicalConditionRow::getPictureSessionId).collect(Collectors.toList());
 							List<String> photoListId = bridgeTechnicalConditionRowList.stream().map(BridgeTechnicalConditionRow::getPhotoSessionId).collect(Collectors.toList());
 							sessionIdList.addAll(imgListId);
@@ -241,7 +243,7 @@ public class reportSetController
 								String exportFileImg = tmpPath + "/report-" + IdUtil.simpleUUID() + ".pdf";
 								Context cxtImg = new Context();
 								ReportDefine rdImg = (ReportDefine) ReportUtils.read(reportFileImg);
-								cxtImg.setParamValue("id", recordReviewTable.getObjId());
+								cxtImg.setParamValue("id", recordReviewTableList.get(j).getObjId());
 								cxtImg.setParamValue("id1", idList.get(num-4));
 								cxtImg.setParamValue("id2", idList.get(num-3));
 								cxtImg.setParamValue("id3", idList.get(num-2));
@@ -264,7 +266,7 @@ public class reportSetController
 								String exportFileImg = tmpPath + "/report-" + IdUtil.simpleUUID() + ".pdf";
 								Context cxtImg = new Context();
 								ReportDefine rdImg = (ReportDefine) ReportUtils.read(reportFileImg);
-								cxtImg.setParamValue("id", recordReviewTable.getObjId());
+								cxtImg.setParamValue("id", recordReviewTableList.get(j).getObjId());
 								cxtImg.setParamValue("id1", idList.get(num-1));
 								cxtImg.setParamValue("id2", null);
 								cxtImg.setParamValue("id3", null);
@@ -287,7 +289,7 @@ public class reportSetController
 								String exportFileImg = tmpPath + "/report-" + IdUtil.simpleUUID() + ".pdf";
 								Context cxtImg = new Context();
 								ReportDefine rdImg = (ReportDefine) ReportUtils.read(reportFileImg);
-								cxtImg.setParamValue("id", recordReviewTable.getObjId());
+								cxtImg.setParamValue("id", recordReviewTableList.get(j).getObjId());
 								cxtImg.setParamValue("id1", idList.get(num-2));
 								cxtImg.setParamValue("id2", idList.get(num-1));
 								cxtImg.setParamValue("id3", null);
@@ -310,7 +312,7 @@ public class reportSetController
 								String exportFileImg = tmpPath + "/report-" + IdUtil.simpleUUID() + ".pdf";
 								Context cxtImg = new Context();
 								ReportDefine rdImg = (ReportDefine) ReportUtils.read(reportFileImg);
-								cxtImg.setParamValue("id", recordReviewTable.getObjId());
+								cxtImg.setParamValue("id", recordReviewTableList.get(j).getObjId());
 								cxtImg.setParamValue("id1", idList.get(num-3));
 								cxtImg.setParamValue("id2", idList.get(num-2));
 								cxtImg.setParamValue("id3", idList.get(num-1));
@@ -361,29 +363,45 @@ public class reportSetController
 			//修改痕迹
 			if(Util.blank.isNotBlank(export))
 			{
-				RestResult<List<ReviseRecordVO>> restResult1 = originalRecordExportFeign.getReviseRecord(recordReviewTable.getRecordReviewId());
+				RestResult<List<ReviseRecordVO>> restResult1 = originalRecordExportFeign.getReviseRecord(recordReviewTableList.get(j).getRecordReviewId());
 				List<ReviseRecordVO> reviseRecordVOList = restResult1.getData();
-				if(Util.blank.isNotBlank(reviseRecordVOList))
+				if(j<recordReviewTableList.size()-1)
 				{
-					String reportFileRevise = pathProperties.getReportPath() + File.separator + "修改痕迹.rpx";
-					String exportFileRevise = tmpPath + "/report-" + IdUtil.simpleUUID() + ".pdf";
-					Context cxtRevise = new Context();
-					try
+					String id1 =  recordReviewTableList.get(j).getRecordReviewId();
+					String id2 =  recordReviewTableList.get(j+1).getRecordReviewId();
+					if(!id1.equals(id2))
 					{
-						ReportDefine rd = (ReportDefine) ReportUtils.read(reportFileRevise);
-						cxtRevise.setParamValue("id", recordReviewTable.getRecordReviewId());
-						// 构造报表引擎
-						Engine engine = new Engine(rd, cxtRevise);
-						// 运算报表
-						IReport iReport = engine.calc();
-						// 导出为分页的PDF
-						ReportExporter re = new ReportExporter(exportFileRevise, ReportExporter.EXPORT_PDF_PAGE_TEXT);
-						re.export(iReport);
-						File file = new File(exportFileRevise);
-						filePaths.add(exportFileRevise);
-					} catch (Throwable e)
+						if(flag)
+						{
+							String reportFileRevise = pathProperties.getReportPath() + File.separator + "修改痕迹.rpx";
+							String exportFileRevise = tmpPath + "/report-" + IdUtil.simpleUUID() + ".pdf";
+							Context cxtRevise = new Context();
+							try
+							{
+								ReportDefine rd = (ReportDefine) ReportUtils.read(reportFileRevise);
+								cxtRevise.setParamValue("id", recordReviewTableList.get(j).getRecordReviewId());
+								// 构造报表引擎
+								Engine engine = new Engine(rd, cxtRevise);
+								// 运算报表
+								IReport iReport = engine.calc();
+								// 导出为分页的PDF
+								ReportExporter re = new ReportExporter(exportFileRevise, ReportExporter.EXPORT_PDF_PAGE_TEXT);
+								re.export(iReport);
+								File file = new File(exportFileRevise);
+								filePaths.add(exportFileRevise);
+							} catch (Throwable e)
+							{
+								e.printStackTrace();
+							}
+							flag = false;
+						}
+					}
+					else
 					{
-						e.printStackTrace();
+						if(Util.blank.isNotBlank(reviseRecordVOList))
+						{
+							flag = true;
+						}
 					}
 				}
 			}

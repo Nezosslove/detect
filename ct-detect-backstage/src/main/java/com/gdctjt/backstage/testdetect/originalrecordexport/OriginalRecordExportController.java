@@ -149,20 +149,22 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 		mapOriginalRecordExport.put("object", taskRegister);
 		mapOriginalRecordExport.put("description", "封面");
 		mapList.add(mapOriginalRecordExport);
-		for(RecordReviewTable bean:recordReviewTableList)
+		//有没有多页数据
+		boolean flag = false;
+		for(int j=0;j<recordReviewTableList.size();j++)
 		{
 			Map<String, Object> map = new HashMap<>();
-			Object object = recordReviewService.findByClassNameAndId(bean.getType(),bean.getObjId());
+			Object object = recordReviewService.findByClassNameAndId(recordReviewTableList.get(j).getType(),recordReviewTableList.get(j).getObjId());
 			if(Util.blank.isNotBlank(object))
 			{
 				Class<Object> aClass = ClassUtil.getClass(object);
 				// 判断是否为行表
-				if (Util.blank.isNotBlank(BusinessTableEnum.getRowTotal(bean.getType())) && ReflectUtil.hasField(aClass, "totalPage")&& ReflectUtil.hasField(aClass, "pageNo"))
+				if (Util.blank.isNotBlank(BusinessTableEnum.getRowTotal(recordReviewTableList.get(j).getType())) && ReflectUtil.hasField(aClass, "totalPage")&& ReflectUtil.hasField(aClass, "pageNo"))
 				{
 					Integer totalPage = (Integer) ReflectUtil.getFieldValue(object, "totalPage");
 					if (Util.blank.isNotBlank(totalPage))
 					{
-						String description = BusinessTableEnum.getDescription(bean.getType());
+						String description = BusinessTableEnum.getDescription(recordReviewTableList.get(j).getType());
 						for (int i = 0; i < totalPage; i++)
 						{
 							ReflectUtil.setFieldValue(object, "pageNo", i+1);
@@ -171,7 +173,7 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 							mapList.add(map);
 						}
 						String id = ReflectUtil.getFieldValue(object, "id").toString();
-						List<ReviseRecord>  reviseRecordList = this.reviseRecordService.listReviseRecord(bean.getType(),id);
+						List<ReviseRecord>  reviseRecordList = this.reviseRecordService.listReviseRecord(recordReviewTableList.get(j).getType(),id);
 						if(Util.blank.isNotBlank(reviseRecordList))
 						{
 							//修改痕迹
@@ -187,27 +189,43 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 				{
 					String id = ReflectUtil.getFieldValue(object, "id").toString();
 					map.put("object", object);
-					String description = BusinessTableEnum.getDescription(bean.getType());
+					String description = BusinessTableEnum.getDescription(recordReviewTableList.get(j).getType());
 					map.put("description", description);
 					mapList.add(map);
-					List<ReviseRecord>  reviseRecordList = this.reviseRecordService.listReviseRecord(bean.getType(),id);
-					if(Util.blank.isNotBlank(reviseRecordList))
+					List<ReviseRecord>  reviseRecordList = this.reviseRecordService.listReviseRecord(recordReviewTableList.get(j).getType(),id);
+					if(j<recordReviewTableList.size()-1)
 					{
-						//修改痕迹
-						Map<String, Object> mapReviseRecord = new HashMap<>();
-						mapReviseRecord.put("object", object);
-						mapReviseRecord.put("description", "修改痕迹");
-						mapList.add(mapReviseRecord);
+						String id1 =  recordReviewTableList.get(j).getRecordReviewId();
+						String id2 =  recordReviewTableList.get(j+1).getRecordReviewId();
+						if(!id1.equals(id2))
+						{
+							if(flag)
+							{
+								//修改痕迹
+								Map<String, Object> mapReviseRecord = new HashMap<>();
+								mapReviseRecord.put("object", object);
+								mapReviseRecord.put("description", "修改痕迹");
+								mapList.add(mapReviseRecord);
+								flag = false;
+							}
+						}
+						else
+						{
+							if(Util.blank.isNotBlank(reviseRecordList))
+							{
+								flag = true;
+							}
+						}
 					}
 				}
 			}
 			else
 			{
 				String id = ReflectUtil.getFieldValue(object, "id").toString();
-				String description = BusinessTableEnum.getDescription(bean.getType());
+				String description = BusinessTableEnum.getDescription(recordReviewTableList.get(j).getType());
 				map.put("description", description);
 				mapList.add(map);
-				List<ReviseRecord>  reviseRecordList = this.reviseRecordService.listReviseRecord(bean.getType(),id);
+				List<ReviseRecord>  reviseRecordList = this.reviseRecordService.listReviseRecord(recordReviewTableList.get(j).getType(),id);
 				if(Util.blank.isNotBlank(reviseRecordList))
 				{
 					//修改痕迹
