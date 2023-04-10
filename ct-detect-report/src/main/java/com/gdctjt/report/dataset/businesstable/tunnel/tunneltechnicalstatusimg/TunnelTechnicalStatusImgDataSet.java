@@ -65,7 +65,7 @@ public class TunnelTechnicalStatusImgDataSet extends BaseDataSet implements IDat
     {
 
         // 构造一个数据集
-        DataSet ds = new DataSet("ds");
+        DataSet ds = new DataSet("contentDS");
         setTitle(ds, arrTitle);
         List<List<Object>> dataList = new ArrayList<>();
         List<Object> rowData = new ArrayList<>();
