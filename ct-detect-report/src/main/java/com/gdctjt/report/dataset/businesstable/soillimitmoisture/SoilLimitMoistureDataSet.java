@@ -96,8 +96,12 @@ public class SoilLimitMoistureDataSet extends BaseDataSet implements IDataSetFac
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
         RecordUser recordUser  = recordUserService.getRecordUser(id);
         IUserFeign userFeign = applicationContext.getBean(IUserFeign.class);
-        RestResult<String> restResult = userFeign.getEmployeeNumber(recordUser.getUserId());
-        String employeeNumber = restResult.getData().toString();
+        String employeeNumber ="";
+        if(Util.blank.isNotBlank(recordUser))
+        {
+            RestResult<String> restResult = userFeign.getEmployeeNumber(recordUser.getUserId());
+            employeeNumber = restResult.getData();
+        }
         if (Util.blank.isNotBlank(soilLimitMoisture))
         {
             // 页数

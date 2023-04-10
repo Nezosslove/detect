@@ -93,8 +93,12 @@ public class BridgeTechnicalConditionDataSet extends BaseDataSet implements IDat
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
         RecordUser recordUser  = recordUserService.getRecordUser(id);
         IUserFeign userFeign = applicationContext.getBean(IUserFeign.class);
-        RestResult<String> restResult = userFeign.getEmployeeNumber(recordUser.getUserId());
-        String employeeNumber = restResult.getData().toString();
+        String employeeNumber ="";
+        if(Util.blank.isNotBlank(recordUser))
+        {
+            RestResult<String> restResult = userFeign.getEmployeeNumber(recordUser.getUserId());
+            employeeNumber = restResult.getData();
+        }
         // 页数
         rowData.add(pageNo);
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getTotalPage()) ? String.valueOf(bridgeTechnicalCondition.getTotalPage()) : "");
