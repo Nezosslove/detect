@@ -11,6 +11,7 @@ import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
 import com.gdctjt.feign.backstage.originalrecordexport.IOriginalRecordExportFeign;
 import com.gdctjt.feign.backstage.originalrecordexport.OriginalRecordExportVO;
+import com.gdctjt.feign.backstage.originalrecordexport.ReviseRecordVO;
 import com.gdctjt.feign.upload.file.AttachmentVO;
 import com.gdctjt.feign.upload.file.IFileFeign;
 import com.gdctjt.feign.upload.minio.IMinioFeign;
@@ -356,29 +357,35 @@ public class reportSetController
 			{
 				e.printStackTrace();
 			}
-		}
-		//修改痕迹
-		if(Util.blank.isNotBlank(export))
-		{
-			String reportFile = pathProperties.getReportPath() + File.separator + "修改痕迹.rpx";
-			String exportFile = tmpPath + "/report-" + IdUtil.simpleUUID() + ".pdf";
-			Context cxt = new Context();
-			try
+
+			//修改痕迹
+			if(Util.blank.isNotBlank(export))
 			{
-				ReportDefine rd = (ReportDefine) ReportUtils.read(reportFile);
-				cxt.setParamValue("id", id);
-				// 构造报表引擎
-				Engine engine = new Engine(rd, cxt);
-				// 运算报表
-				IReport iReport = engine.calc();
-				// 导出为分页的PDF
-				ReportExporter re = new ReportExporter(exportFile, ReportExporter.EXPORT_PDF_PAGE_TEXT);
-				re.export(iReport);
-				File file = new File(exportFile);
-				filePaths.add(exportFile);
-			} catch (Throwable e)
-			{
-				e.printStackTrace();
+				RestResult<List<ReviseRecordVO>> restResult1 = originalRecordExportFeign.getReviseRecord(recordReviewTable.getRecordReviewId());
+				List<ReviseRecordVO> reviseRecordVOList = restResult1.getData();
+				if(Util.blank.isNotBlank(reviseRecordVOList))
+				{
+					String reportFileRevise = pathProperties.getReportPath() + File.separator + "修改痕迹.rpx";
+					String exportFileRevise = tmpPath + "/report-" + IdUtil.simpleUUID() + ".pdf";
+					Context cxtRevise = new Context();
+					try
+					{
+						ReportDefine rd = (ReportDefine) ReportUtils.read(reportFileRevise);
+						cxtRevise.setParamValue("id", recordReviewTable.getRecordReviewId());
+						// 构造报表引擎
+						Engine engine = new Engine(rd, cxtRevise);
+						// 运算报表
+						IReport iReport = engine.calc();
+						// 导出为分页的PDF
+						ReportExporter re = new ReportExporter(exportFileRevise, ReportExporter.EXPORT_PDF_PAGE_TEXT);
+						re.export(iReport);
+						File file = new File(exportFileRevise);
+						filePaths.add(exportFileRevise);
+					} catch (Throwable e)
+					{
+						e.printStackTrace();
+					}
+				}
 			}
 		}
 

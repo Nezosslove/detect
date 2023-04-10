@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationListener;
 import org.springframework.stereotype.Component;
 
+import javax.persistence.Transient;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.*;
@@ -311,9 +312,12 @@ public class ReviseEventListener implements ApplicationListener<ReviseEvent>
 				{
 					cellLocation = fieldNameMap.getOrDefault("单元格位置", "");
 					Integer pageNo = null;
-					if (ReflectUtil.hasField(newObj.getClass(), "pageNo"))
+					if (ReflectUtil.hasField(newObj.getClass(), "pageNo")&&!ReflectUtil.getField(newObj.getClass(),"pageNo").isAnnotationPresent(Transient.class))
 					{
-						pageNo = Convert.toInt(ReflectUtil.getFieldValue(newObj, "pageNo"));
+						if(Util.blank.isNotBlank(ReflectUtil.getFieldValue(newObj, "pageNo")))
+						{
+							pageNo = Convert.toInt(ReflectUtil.getFieldValue(newObj, "pageNo"));
+						}
 					}
 					reviseRecord.setPageNo(pageNo);
 				}
