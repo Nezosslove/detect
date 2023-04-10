@@ -129,6 +129,14 @@ public class UserController extends BackController<User>
 		return RestResult.ok();
 	}
 
+	@PostMapping("getEmployeeNumber")
+	@ApiOperation(value = "获取用户雇佣号.")
+	public RestResult<String> getEmployeeNumber(String userId)
+	{
+		User user = userService.getOne(userId);
+		return RestResult.ok(user.getEmployeeNumber());
+	}
+
 	@GetMapping("/show")
 	@ApiOperation(value = "查看用户详细信息.")
 	public RestResult<Map<String, Object>> show(@NotBlank String id)

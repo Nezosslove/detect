@@ -145,7 +145,6 @@ public class TunnelTechnicalStatusController extends BackController<TunnelTechni
             recordReview.setRecordDate(detectDate);
             this.recordReviewService.saveOrUpdate(recordReview);
         }
-        revise(tunnelTechnicalStatus);
         //保存中间表数据
         recordReviewTableService.save(tunnelTechnicalStatus.getRecordReviewId(), tunnelTechnicalStatus.getId(), TunnelTechnicalStatus.class.getSimpleName());
         //更新试验检测仪器设备编号

@@ -2,7 +2,10 @@ package com.gdctjt.report.dataset.businesstable.cementwatercondense;
 
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.convert.Convert;
+import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
+import com.gdctjt.feign.backstage.originalrecordexport.ReviseRecordVO;
+import com.gdctjt.feign.backstage.user.IUserFeign;
 import com.gdctjt.report.core.entity.BaseDataSet;
 import com.gdctjt.report.testdetect.businesstable.cementwatercondense.CementWaterCondense;
 import com.gdctjt.report.testdetect.businesstable.cementwatercondense.ICementWaterCondenseService;
@@ -10,6 +13,7 @@ import com.gdctjt.report.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.report.testdetect.businesstable.recordreview.IRecordReviewService;
 import com.gdctjt.report.testdetect.businesstable.recordreview.RecordReview;
 import com.gdctjt.report.testdetect.businesstable.recorduser.IRecordUserService;
+import com.gdctjt.report.testdetect.businesstable.recorduser.RecordUser;
 import com.gdctjt.report.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.raqsoft.report.dataset.DataSet;
 import com.raqsoft.report.dataset.IDataSetFactory;
@@ -68,7 +72,7 @@ public class CementWaterCondenseDataSet extends BaseDataSet implements IDataSetF
         //获取参数
         String id = getParamValue(context, "id");
         String saveAsName = getParamValue(context, "saveAsName");
-        Integer employeeNumber = Convert.toInt(getParamValue(context, "employeeNumber"));
+        Integer employeeNumber1 = Convert.toInt(getParamValue(context, "employeeNumber"));
 
         ApplicationContext applicationContext = WebApplicationContextUtils
                 .getRequiredWebApplicationContext(context.getApplication());
@@ -81,13 +85,18 @@ public class CementWaterCondenseDataSet extends BaseDataSet implements IDataSetF
         IDetectUserService detectUserService = applicationContext.getBean(IDetectUserService.class);
         SimpleDateFormat simpleDateFormat1 = new SimpleDateFormat("yyyy-MM-dd HH:mm");
         SimpleDateFormat simpleDateFormat2 = new SimpleDateFormat("yyyy-MM-dd");
+        RecordUser recordUser  = recordUserService.getRecordUser(id);
+        IUserFeign userFeign = applicationContext.getBean(IUserFeign.class);
+        RestResult<String> restResult = userFeign.getEmployeeNumber(recordUser.getUserId());
+        String employeeNumber = restResult.getData().toString();
+
         if (Util.blank.isNotBlank(cementWaterCondense))
         {
             // 页数
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getPageNo()) ? String.valueOf(cementWaterCondense.getPageNo()) : "");
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getTotalPage()) ? String.valueOf(cementWaterCondense.getTotalPage()) : "");
             // 表编号
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getTableCodes()) ? cementWaterCondense.getTableCodes() : "");
+            stringList.add(Util.blank.isNotBlank(recordReview.getRecordCode()) ? recordReview.getRecordCode() : "");
             // 检测单位
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getDeptName()) ? cementWaterCondense.getDeptName() : "");
             // 记录编号

@@ -2,12 +2,15 @@ package com.gdctjt.report.dataset.businesstable.soillimitmoisture;
 
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.convert.Convert;
+import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
+import com.gdctjt.feign.backstage.user.IUserFeign;
 import com.gdctjt.report.core.entity.BaseDataSet;
 import com.gdctjt.report.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.report.testdetect.businesstable.recordreview.IRecordReviewService;
 import com.gdctjt.report.testdetect.businesstable.recordreview.RecordReview;
 import com.gdctjt.report.testdetect.businesstable.recorduser.IRecordUserService;
+import com.gdctjt.report.testdetect.businesstable.recorduser.RecordUser;
 import com.gdctjt.report.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.gdctjt.report.testdetect.businesstable.soillimitmoisture.ISoilLimitMoistureService;
 import com.gdctjt.report.testdetect.businesstable.soillimitmoisture.SoilLimitMoisture;
@@ -79,7 +82,7 @@ public class SoilLimitMoistureDataSet extends BaseDataSet implements IDataSetFac
         //获取参数
         String id = getParamValue(context, "id");
         String saveAsName = getParamValue(context, "saveAsName");
-        Integer employeeNumber = Convert.toInt(getParamValue(context, "employeeNumber"));
+        Integer employeeNumber1 = Convert.toInt(getParamValue(context, "employeeNumber"));
 
         ApplicationContext applicationContext = WebApplicationContextUtils
                 .getRequiredWebApplicationContext(context.getApplication());
@@ -91,13 +94,17 @@ public class SoilLimitMoistureDataSet extends BaseDataSet implements IDataSetFac
         IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
         IDetectUserService detectUserService = applicationContext.getBean(IDetectUserService.class);
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
+        RecordUser recordUser  = recordUserService.getRecordUser(id);
+        IUserFeign userFeign = applicationContext.getBean(IUserFeign.class);
+        RestResult<String> restResult = userFeign.getEmployeeNumber(recordUser.getUserId());
+        String employeeNumber = restResult.getData().toString();
         if (Util.blank.isNotBlank(soilLimitMoisture))
         {
             // 页数
             stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getPageNo()) ? String.valueOf(soilLimitMoisture.getPageNo()) : "");
             stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getTotalPage()) ? String.valueOf(soilLimitMoisture.getTotalPage()) : "");
             // 表编号
-            stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getTableCodes()) ? soilLimitMoisture.getTableCodes() : "");
+            stringList.add(Util.blank.isNotBlank(recordReview.getRecordCode()) ? recordReview.getRecordCode() : "");
             // 检测单位
             stringList.add(Util.blank.isNotBlank(soilLimitMoisture.getDeptName()) ? soilLimitMoisture.getDeptName() : "");
             // 记录编号

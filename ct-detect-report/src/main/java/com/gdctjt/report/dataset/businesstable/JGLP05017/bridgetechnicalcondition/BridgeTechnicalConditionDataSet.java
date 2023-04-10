@@ -2,7 +2,9 @@ package com.gdctjt.report.dataset.businesstable.JGLP05017.bridgetechnicalconditi
 
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.convert.Convert;
+import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
+import com.gdctjt.feign.backstage.user.IUserFeign;
 import com.gdctjt.report.core.constants.BusinessTableEnum;
 import com.gdctjt.report.core.entity.BaseDataSet;
 import com.gdctjt.report.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.BridgeTechnicalCondition;
@@ -13,6 +15,7 @@ import com.gdctjt.report.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.report.testdetect.businesstable.recordreview.IRecordReviewService;
 import com.gdctjt.report.testdetect.businesstable.recordreview.RecordReview;
 import com.gdctjt.report.testdetect.businesstable.recorduser.IRecordUserService;
+import com.gdctjt.report.testdetect.businesstable.recorduser.RecordUser;
 import com.gdctjt.report.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.raqsoft.report.dataset.DataSet;
 import com.raqsoft.report.dataset.IDataSetFactory;
@@ -77,7 +80,7 @@ public class BridgeTechnicalConditionDataSet extends BaseDataSet implements IDat
         //获取参数
         String id = getParamValue(ctx, "id");
         Integer pageNo = Convert.toInt(getParamValue(ctx, "pageNo"));
-        Integer employeeNumber = Convert.toInt(getParamValue(ctx, "employeeNumber"));
+        Integer employeeNumber1 = Convert.toInt(getParamValue(ctx, "employeeNumber"));
 
         BridgeTechnicalCondition bridgeTechnicalCondition = bridgeTechnicalConditionService.findTopById(id);
         List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowList = bridgeTechnicalConditionRowService.
@@ -88,11 +91,15 @@ public class BridgeTechnicalConditionDataSet extends BaseDataSet implements IDat
         IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
         IDetectUserService detectUserService = applicationContext.getBean(IDetectUserService.class);
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
+        RecordUser recordUser  = recordUserService.getRecordUser(id);
+        IUserFeign userFeign = applicationContext.getBean(IUserFeign.class);
+        RestResult<String> restResult = userFeign.getEmployeeNumber(recordUser.getUserId());
+        String employeeNumber = restResult.getData().toString();
         // 页数
         rowData.add(pageNo);
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getTotalPage()) ? String.valueOf(bridgeTechnicalCondition.getTotalPage()) : "");
         // 表编号
-        rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getTableCodes()) ? bridgeTechnicalCondition.getTableCodes() : "");
+        rowData.add(Util.blank.isNotBlank(recordReview.getRecordCode()) ? recordReview.getRecordCode() : "");
         rowData.add("桥梁技术状况试验检测记录表");
         rowData.add(Util.blank.isNotBlank(bridgeTechnicalCondition.getDeptName()) ? bridgeTechnicalCondition.getDeptName() : "");
         // 记录编号

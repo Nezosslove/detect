@@ -19,4 +19,6 @@ public interface IRecordUserService extends IService<RecordUser>
      * @return java.util.List<byte[]>
      */
     List<byte[]> getSignData(String busKey);
+
+    RecordUser getRecordUser(String busKey);
 }
