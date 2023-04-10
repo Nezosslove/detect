@@ -118,6 +118,7 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 			List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowList = this.bridgeTechnicalConditionRowService.findByRecordReviewIdAndRowParentId(recordReviewTableList.get(0)
 					.getRecordReviewId(), bridgeTechnicalCondition.getId());
 			bridgeTechnicalCondition.setRowList(bridgeTechnicalConditionRowList);
+			this.bridgeTechnicalConditionService.updateTotalPage(bridgeTechnicalCondition.getRecordReviewId(),bridgeTechnicalCondition.getId());
 			// 获取修订信息
 			Map<String, Object> extMap = getEditShowReviseMap(bridgeTechnicalCondition.getId());
 			RecordUserVO recordUserVO = recordService.getByBusKey(bridgeTechnicalCondition.getId());
@@ -137,7 +138,7 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 		revise(bridgeTechnicalCondition);
 		if(Util.blank.isNotBlank(bridgeTechnicalCondition.getRecordReviewId()))
 		{
-
+			this.bridgeTechnicalConditionService.updateTotalPage(bridgeTechnicalCondition.getRecordReviewId(),bridgeTechnicalCondition.getId());
 			RecordReview recordReview = this.recordReviewService.getOne(bridgeTechnicalCondition.getRecordReviewId());
 			Date detectDate = this.bridgeTechnicalConditionService.findRecordDateByRecordReviewId(bridgeTechnicalCondition.getRecordReviewId());
 			recordReview.setRecordDate(detectDate);
