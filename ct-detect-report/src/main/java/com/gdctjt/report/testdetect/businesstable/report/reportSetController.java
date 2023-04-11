@@ -144,8 +144,6 @@ public class reportSetController
 				e.printStackTrace();
 			}
 		}
-		//有没有按页
-		boolean flag = false;
 		//试验检测
 		for(int j=0;j<recordReviewTableList.size();j++)
 		{
@@ -155,7 +153,7 @@ public class reportSetController
 			Context cxt = new Context();
 			try
 			{
-				ReportDefine rd = (ReportDefine) ReportUtils.read(reportFile);
+
 				Object object = recordReviewService.findByClassNameAndId(recordReviewTableList.get(j).getType(),recordReviewTableList.get(j).getObjId());
 				cxt.setParamValue("id", recordReviewTableList.get(j).getObjId());
 				cxt.setParamValue("employeeNumber", employeeNumber);
@@ -171,10 +169,14 @@ public class reportSetController
 						{
 							for (int i = 0; i < totalPage; i++)
 							{
+								Context context = new Context();
+								ReportDefine rdTotalPage = (ReportDefine) ReportUtils.read(reportFile);
 								exportFile = tmpPath  + "/report-" + IdUtil.simpleUUID() + ".pdf";
-								cxt.setParamValue("pageNo", i+1);
+								context.setParamValue("pageNo", i+1);
+								context.setParamValue("id", recordReviewTableList.get(j).getObjId());
+								context.setParamValue("employeeNumber", employeeNumber);
 								// 构造报表引擎
-								Engine engine = new Engine(rd, cxt);
+								Engine engine = new Engine(rdTotalPage, context);
 								// 运算报表
 								IReport iReport = engine.calc();
 								// 导出为分页的PDF
@@ -334,6 +336,7 @@ public class reportSetController
 					}
 					else
 					{
+						ReportDefine rd = (ReportDefine) ReportUtils.read(reportFile);
 						// 构造报表引擎
 						Engine engine = new Engine(rd, cxt);
 						// 运算报表
@@ -346,6 +349,7 @@ public class reportSetController
 				}
 				else
 				{
+					ReportDefine rd = (ReportDefine) ReportUtils.read(reportFile);
 					// 构造报表引擎
 					Engine engine = new Engine(rd, cxt);
 					// 运算报表
@@ -371,7 +375,7 @@ public class reportSetController
 					String id2 =  recordReviewTableList.get(j+1).getRecordReviewId();
 					if(!id1.equals(id2))
 					{
-						if(flag)
+						if(Util.blank.isNotBlank(reviseRecordVOList))
 						{
 							String reportFileRevise = pathProperties.getReportPath() + File.separator + "修改痕迹.rpx";
 							String exportFileRevise = tmpPath + "/report-" + IdUtil.simpleUUID() + ".pdf";
@@ -393,14 +397,32 @@ public class reportSetController
 							{
 								e.printStackTrace();
 							}
-							flag = false;
 						}
 					}
-					else
+				}
+				else
+				{
+					if(Util.blank.isNotBlank(reviseRecordVOList))
 					{
-						if(Util.blank.isNotBlank(reviseRecordVOList))
+						String reportFileRevise = pathProperties.getReportPath() + File.separator + "修改痕迹.rpx";
+						String exportFileRevise = tmpPath + "/report-" + IdUtil.simpleUUID() + ".pdf";
+						Context cxtRevise = new Context();
+						try
 						{
-							flag = true;
+							ReportDefine rd = (ReportDefine) ReportUtils.read(reportFileRevise);
+							cxtRevise.setParamValue("id", recordReviewTableList.get(j).getRecordReviewId());
+							// 构造报表引擎
+							Engine engine = new Engine(rd, cxtRevise);
+							// 运算报表
+							IReport iReport = engine.calc();
+							// 导出为分页的PDF
+							ReportExporter re = new ReportExporter(exportFileRevise, ReportExporter.EXPORT_PDF_PAGE_TEXT);
+							re.export(iReport);
+							File file = new File(exportFileRevise);
+							filePaths.add(exportFileRevise);
+						} catch (Throwable e)
+						{
+							e.printStackTrace();
 						}
 					}
 				}

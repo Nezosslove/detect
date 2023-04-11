@@ -167,10 +167,13 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 						String description = BusinessTableEnum.getDescription(recordReviewTableList.get(j).getType());
 						for (int i = 0; i < totalPage; i++)
 						{
-							ReflectUtil.setFieldValue(object, "pageNo", i+1);
-							map.put("object", object);
-							map.put("description", description);
-							mapList.add(map);
+							Map<String, Object> mapObject = new HashMap<>();
+							Object object1 = ReflectUtil.newInstance(aClass);
+							BeanUtil.copyProperties(object,object1);
+							ReflectUtil.setFieldValue(object1, "pageNo", i+1);
+							mapObject.put("object", object1);
+							mapObject.put("description", description);
+							mapList.add(mapObject);
 						}
 						String id = ReflectUtil.getFieldValue(object, "id").toString();
 						List<ReviseRecord>  reviseRecordList = this.reviseRecordService.listReviseRecord(recordReviewTableList.get(j).getType(),id);
