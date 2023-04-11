@@ -53,7 +53,7 @@ public class BridgeTechnicalConditionRowService extends BaseService<BridgeTechni
             BridgeTechnicalConditionRow  bridgeTechnicalConditionRowPicture = this.bridgeTechnicalConditionRowRepository.findByPictureSessionIdAndDelFlag(restResult.getData(),Constant.operate.YES);
             if(Util.blank.isNotBlank(bridgeTechnicalConditionRowPicture))
             {
-                map.put("picture",bridgeTechnicalConditionRowPhoto);
+                map.put("picture",bridgeTechnicalConditionRowPicture);
                 return map;
             }
         }
