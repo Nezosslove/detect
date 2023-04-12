@@ -242,7 +242,7 @@ public class offlineDetectController extends BackController<ProjectRegister>
                 {
                     Object bean = BeanUtil.toBeanIgnoreError(object, aClass);
                     tableList.add(bean);
-                    String id = (String) ReflectUtil.getFieldValue(object, "id");
+                    String id = (String) ReflectUtil.getFieldValue(bean, "id");
                     rowParentIdMap.put(id, bean);
                 }
                 // 按照tableRealId排序
