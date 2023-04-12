@@ -223,8 +223,8 @@ public class offlineDetectController extends BackController<ProjectRegister>
         {
             // 实验检测信息
             RecordReview recordReview = new RecordReview();
-            String tableRealId = recordReview.getTableRealId();
             BeanUtil.copyProperties(offlineDetectUploadDTO, recordReview);
+            String tableRealId = recordReview.getTableRealId();
             recordReview.setUpdateBy(offlineDetectUploadDTO.getCreateBy());
             // 对应页表类
             String entityName = BusinessTableEnum.getEntityName(recordReview.getTemplate());

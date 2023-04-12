@@ -91,6 +91,8 @@ public class OfflineDetectUploadDTO extends BaseEntityVO
     @ApiModelProperty(value = "复核id")
     private String reviewUserId;
 
+    @ApiModelProperty(value = "页id排序")
+    private String tableRealId;
     /**
      * 记录表
      */
