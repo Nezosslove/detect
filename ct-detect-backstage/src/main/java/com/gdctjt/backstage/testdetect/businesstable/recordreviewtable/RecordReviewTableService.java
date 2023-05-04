@@ -62,7 +62,7 @@ public class RecordReviewTableService extends BackService<RecordReviewTable> imp
 
     public List<RecordReviewTable> findByRecordReviewIdIn(List<String> recordReviewIdList)
     {
-        return recordReviewTableRepository.findByRecordReviewIdInOrderBySortOrder(recordReviewIdList);
+        return recordReviewTableRepository.findByRecordReviewIdInOrderBySortOrder(recordReviewIdList,Constant.operate.YES);
     }
 
     public List<RecordReviewTable> findByRecordReviewIdInAndStatus(List<String> recordReviewIdList,String status)
