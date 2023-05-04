@@ -223,8 +223,8 @@ public class offlineDetectController extends BackController<ProjectRegister>
         {
             // 实验检测信息
             RecordReview recordReview = new RecordReview();
-            String tableRealId = recordReview.getTableRealId();
             BeanUtil.copyProperties(offlineDetectUploadDTO, recordReview);
+            String tableRealId = recordReview.getTableRealId();
             recordReview.setUpdateBy(offlineDetectUploadDTO.getCreateBy());
             // 对应页表类
             String entityName = BusinessTableEnum.getEntityName(recordReview.getTemplate());
@@ -242,7 +242,7 @@ public class offlineDetectController extends BackController<ProjectRegister>
                 {
                     Object bean = BeanUtil.toBeanIgnoreError(object, aClass);
                     tableList.add(bean);
-                    String id = (String) ReflectUtil.getFieldValue(object, "id");
+                    String id = (String) ReflectUtil.getFieldValue(bean, "id");
                     rowParentIdMap.put(id, bean);
                 }
                 // 按照tableRealId排序
