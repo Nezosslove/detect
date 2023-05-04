@@ -1,5 +1,6 @@
 package com.gdctjt.report.testdetect.businesstable.recordreviewtable;
 
+import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.service.BaseService;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
@@ -49,6 +50,6 @@ public class RecordReviewTableService extends BaseService<RecordReviewTable> imp
 
     public List<RecordReviewTable> findByRecordReviewIdIn(List<String> recordReviewIdList)
     {
-        return recordReviewTableRepository.findByRecordReviewIdInOrderBySortOrder(recordReviewIdList);
+        return recordReviewTableRepository.findByRecordReviewIdInOrderBySortOrder(recordReviewIdList, Constant.operate.YES);
     }
 }
