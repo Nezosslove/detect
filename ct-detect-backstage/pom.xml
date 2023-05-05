@@ -24,6 +24,11 @@
 			<artifactId>ct-detect-feign</artifactId>
 			<version>${ct-detect-feign.version}</version>
 		</dependency>
+		<dependency>
+			<groupId>com.gdctjt</groupId>
+			<artifactId>ct-detect-rabbitmq</artifactId>
+			<version>${ct-detect-rabbitmq.version}</version>
+		</dependency>
 		<!-- 导入mysql 依赖 -->
 		<dependency>
 			<groupId>mysql</groupId>
@@ -82,11 +87,22 @@
 			<artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
 			<version>${spring-nacos.version}</version>
 		</dependency>
-
+		<!-- https://mvnrepository.com/artifact/io.minio/minio -->
+		<dependency>
+			<groupId>io.minio</groupId>
+			<artifactId>minio</artifactId>
+			<version>6.0.8</version>
+		</dependency>
 		<!-- websocket -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-websocket</artifactId>
+		</dependency>
+		<!-- jsoup-->
+		<dependency>
+			<groupId>org.jsoup</groupId>
+			<artifactId>jsoup</artifactId>
+			<version>1.10.3</version>
 		</dependency>
 	</dependencies>
 	<build>
@@ -95,6 +111,18 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-resources-plugin</artifactId>
+				<configuration>
+					<encoding>UTF-8</encoding>
+					<!-- 过滤后缀文件 -->
+					<nonFilteredFileExtensions>
+						<nonFilteredFileExtension>xlsx</nonFilteredFileExtension>
+						<nonFilteredFileExtension>xls</nonFilteredFileExtension>
+					</nonFilteredFileExtensions>
+				</configuration>
+			</plugin>
         </plugins>
     </build>
 </project>

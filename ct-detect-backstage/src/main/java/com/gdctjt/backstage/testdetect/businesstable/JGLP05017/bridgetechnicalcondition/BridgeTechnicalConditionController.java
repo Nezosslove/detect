@@ -4,11 +4,8 @@ import com.gdctjt.backstage.basicdata.companyinfo.CompanyInfo;
 import com.gdctjt.backstage.basicdata.companyinfo.ICompanyInfoService;
 import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
-import com.gdctjt.backstage.sys.bs.user.IUserService;
-import com.gdctjt.backstage.sys.bs.user.User;
-import com.gdctjt.backstage.testdetect.businesstable.JGLQ01005a.soillimitmoisture.SoilLimitMoisture;
-import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus.CulvertTechnicalStatus;
-import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatusimg.CulvertTechnicalStatusImg;
+import com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.bridgetechnicalconditionrow.BridgeTechnicalConditionRow;
+import com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.bridgetechnicalconditionrow.IBridgeTechnicalConditionRowService;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
@@ -32,14 +29,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
-import java.text.DecimalFormat;
-import java.text.Format;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
+import java.util.*;
 
 /**
  * JGLP05017桥梁技术状况试验检测记录表Controller
@@ -61,73 +51,84 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 	private final IRecordReviewService recordReviewService;
 	private final CommonService commonService;
 	private final ICompanyInfoService companyInfoService;
-	private final IUserService userService;
 	private final RecordReviewTableRepository recordReviewTableRepository;
+	private final IBridgeTechnicalConditionRowService bridgeTechnicalConditionRowService;
 
 	@GetMapping(value = "add")
 	@ApiOperation(value = "新增")
 	public RestResult add(@NotBlank @RequestParam("recordReviewId") String recordReviewId)
 	{
-		// 处理默认值信息
-		BridgeTechnicalCondition bridgeTechnicalCondition = getDefaultValueEntity();
-		CompanyInfo companyInfo = companyInfoService.getCompanyInfo();
-		//初始化检测单位
-		if(Util.blank.isNotBlank(companyInfo))
+		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewId(recordReviewId);
+		// 数据字典
+		Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
+		fieldNameAndDictValueMap.put("isAdd", "isAdd");
+		fieldNameAndDictValueMap.put("trend", "trend");
+		fieldNameAndDictValueMap.put("scale", "scale");
+		fieldNameAndDictValueMap.put("importance", "importance");
+		fieldNameAndDictValueMap.put("featureUnit", "featureUnit");
+		fieldNameAndDictValueMap.put("detectBasis", "JCYJ");
+		// 第一次进入初始化
+		if (Util.blank.isBlank(recordReviewTableList))
 		{
-			bridgeTechnicalCondition.setDeptName(companyInfo.getCompanyName());
-		}
-		String tableCodes = commonService.getTableCodes(CulvertTechnicalStatus.class.getSimpleName());
-		if(Util.blank.isNotBlank(tableCodes))
-		{
-			bridgeTechnicalCondition.setTableCodes(tableCodes);
-		}
-		//设置记录编号
-		RecordReview recordReview = recordReviewService.getOne(recordReviewId);
-		if(Util.blank.isNotBlank(recordReview))
-		{
-			bridgeTechnicalCondition.setRecordCode(recordReview.getRecordCode());
-			bridgeTechnicalCondition.setDetectUserIds(recordReview.getUserIds());
-			bridgeTechnicalCondition.setDetectUserNames(recordReview.getUserNames());
-		}
-		Map<String, Object> extMap = new HashMap<>();
-		RecordUserVO recordUserVO = recordService.getDefaultData();
-		ReviewUserVO reviewUserVO = reviewService.getDefaultData();
-		DetectUserVO detectUserVO = detectUserService.getDefaultData();
-		extMap.put("recordUserVO", recordUserVO);
-		extMap.put("reviewUserVO", reviewUserVO);
-		extMap.put("detectUserVO", detectUserVO);
-		//修改第几页共几页
-		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdAndStatus(recordReviewId,"正常");
-		List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
-		List<BridgeTechnicalCondition> bridgeTechnicalConditionList = this.bridgeTechnicalConditionService.findByIdIn(objIdList);
-		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyyMMdd");
-		Format formatCount = new DecimalFormat("000");
-		User user = this.userService.getOne(getUserId());
-		if(Util.blank.isNotBlank(bridgeTechnicalConditionList))
-		{
-			BridgeTechnicalCondition entity = bridgeTechnicalConditionList.get(0);
-			int num = entity.getTotalPage()+1;
-			bridgeTechnicalCondition.setTotalPage(num);
-			bridgeTechnicalCondition.setPageNo(num);
-			for(BridgeTechnicalCondition bean:bridgeTechnicalConditionList)
+			// 处理默认值信息
+			BridgeTechnicalCondition bridgeTechnicalCondition = getDefaultValueEntity();
+			CompanyInfo companyInfo = companyInfoService.getCompanyInfo();
+			//初始化检测单位
+			if(Util.blank.isNotBlank(companyInfo))
 			{
-				bean.setTotalPage(num);
-				this.bridgeTechnicalConditionService.saveOrUpdate(bean);
+				bridgeTechnicalCondition.setDeptName(companyInfo.getCompanyName());
 			}
-			if(Util.blank.isNotBlank(recordReview)) {
-				bridgeTechnicalCondition.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(num));
+			//设置表编号
+			String tableCodes = commonService.getTableCodes(BridgeTechnicalCondition.class.getSimpleName());
+			if(Util.blank.isNotBlank(tableCodes))
+			{
+				bridgeTechnicalCondition.setTableCodes(tableCodes);
 			}
+			//设置记录编号
+			RecordReview recordReview = recordReviewService.getOne(recordReviewId);
+			if(Util.blank.isNotBlank(recordReview))
+			{
+				// bridgeTechnicalCondition.setRecordCode(recordReview.getRecordCode());
+				bridgeTechnicalCondition.setDetectUserIds(recordReview.getUserIds());
+				bridgeTechnicalCondition.setDetectUserNames(recordReview.getUserNames());
+				bridgeTechnicalCondition.setRecordReviewId(recordReviewId);
+//				bridgeTechnicalCondition.setRecordDate(recordReview.getRecordDate());
+			}
+			Map<String, Object> extMap = new HashMap<>();
+			RecordUserVO recordUserVO = recordService.getDefaultData();
+			ReviewUserVO reviewUserVO = reviewService.getDefaultData();
+			DetectUserVO detectUserVO = detectUserService.getDefaultData();
+			extMap.put("recordUserVO", recordUserVO);
+			extMap.put("reviewUserVO", reviewUserVO);
+			extMap.put("detectUserVO", detectUserVO);
+			bridgeTechnicalCondition.setTotalPage(1);
+			this.bridgeTechnicalConditionService.saveOrUpdate(bridgeTechnicalCondition);
+			// 默认创建一行（设置sortOrder为1）
+			BridgeTechnicalConditionRow bridgeTechnicalConditionRow = this.bridgeTechnicalConditionRowService.addRow(recordReviewId, bridgeTechnicalCondition.getId());
+			bridgeTechnicalCondition.setRowList(Collections.singletonList(bridgeTechnicalConditionRow));
+			//保存中间表数据
+			recordReviewTableService.save(recordReviewId, bridgeTechnicalCondition.getId(), BridgeTechnicalCondition.class.getSimpleName());
+			return toAddEditExt(bridgeTechnicalCondition, fieldNameAndDictValueMap, extMap);
 		}
+		// 后续进入查询
 		else
 		{
-			if(Util.blank.isNotBlank(recordReview)) {
-				bridgeTechnicalCondition.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(1));
-			}
-			bridgeTechnicalCondition.setTotalPage(1);
-			bridgeTechnicalCondition.setPageNo(1);
+			BridgeTechnicalCondition bridgeTechnicalCondition = this.bridgeTechnicalConditionService.getOne(recordReviewTableList.get(0).getObjId());
+			// 查询行数据
+			List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowList = this.bridgeTechnicalConditionRowService.findByRecordReviewIdAndRowParentId(recordReviewTableList.get(0)
+					.getRecordReviewId(), bridgeTechnicalCondition.getId());
+			bridgeTechnicalCondition.setRowList(bridgeTechnicalConditionRowList);
+			this.bridgeTechnicalConditionService.updateTotalPage(bridgeTechnicalCondition.getRecordReviewId(),bridgeTechnicalCondition.getId());
+			// 获取修订信息
+			Map<String, Object> extMap = getEditShowReviseMap(bridgeTechnicalCondition.getId());
+			RecordUserVO recordUserVO = recordService.getByBusKey(bridgeTechnicalCondition.getId());
+			ReviewUserVO reviewUserVO = reviewService.getByBusKey(bridgeTechnicalCondition.getId());
+			DetectUserVO detectUserVO = detectUserService.getByBusKey(bridgeTechnicalCondition.getId());
+			extMap.put("recordUserVO", recordUserVO);
+			extMap.put("reviewUserVO", reviewUserVO);
+			extMap.put("detectUserVO", detectUserVO);
+			return toAddEditExt(bridgeTechnicalCondition, fieldNameAndDictValueMap, extMap);
 		}
-		this.bridgeTechnicalConditionService.saveOrUpdate(bridgeTechnicalCondition);
-		return toAddEditExt(bridgeTechnicalCondition, extMap);
 	}
 
 	@PostMapping(value = "save")
@@ -135,12 +136,20 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 	public RestResult save(@Validated @RequestBody BridgeTechnicalCondition bridgeTechnicalCondition)
 	{
 		revise(bridgeTechnicalCondition);
+		if(Util.blank.isNotBlank(bridgeTechnicalCondition.getRecordReviewId()))
+		{
+			this.bridgeTechnicalConditionService.updateTotalPage(bridgeTechnicalCondition.getRecordReviewId(),bridgeTechnicalCondition.getId());
+			RecordReview recordReview = this.recordReviewService.getOne(bridgeTechnicalCondition.getRecordReviewId());
+			Date detectDate = this.bridgeTechnicalConditionService.findRecordDateByRecordReviewId(bridgeTechnicalCondition.getRecordReviewId());
+			recordReview.setRecordDate(detectDate);
+			this.recordReviewService.saveOrUpdate(recordReview);
+			//保存试验检测实体数据
+			recordReview.setInstrumentCode(bridgeTechnicalCondition.getInstrumentName());//主要仪器
+			recordReviewService.saveOrUpdate(recordReview);
+		}
 		//保存中间表数据
 		recordReviewTableService.save(bridgeTechnicalCondition.getRecordReviewId(), bridgeTechnicalCondition.getId(), BridgeTechnicalCondition.class.getSimpleName());
-		//保存试验检测实体数据
-		RecordReview recordReview = recordReviewService.getOne(bridgeTechnicalCondition.getRecordReviewId());
-		recordReview.setInstrumentCode(bridgeTechnicalCondition.getInstrumentName());//主要仪器
-		recordReviewService.saveOrUpdate(recordReview);
+
 
 		// 获取修订信息
 		Map<String, Object> extMap = getEditShowReviseMap(bridgeTechnicalCondition.getId());
@@ -166,7 +175,7 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true, paramType = "query")})
 	public RestResult edit(@NotBlank @RequestParam(value = "id") String id)
 	{
-		BridgeTechnicalCondition bridgeTechnicalCondition = bridgeTechnicalConditionService.getOne(id);
+		BridgeTechnicalCondition bridgeTechnicalCondition = bridgeTechnicalConditionService.findTopById(id);
 		// 获取修订信息
 		Map<String, Object> extMap = getEditShowReviseMap(id);
 		RecordUserVO recordUserVO = recordService.getByBusKey(id);
@@ -184,13 +193,13 @@ public class BridgeTechnicalConditionController extends BackController<BridgeTec
 	public RestResult cancel(@NotBlank @RequestParam(value = "id") String id)
 	{
 		RecordReviewTable recordReviewTable = recordReviewTableRepository.findByObjId(id);
-		if(Util.blank.isNotBlank(recordReviewTable))
+		if(Util.blank.isBlank(recordReviewTable))
 		{
-			return RestResult.failure("该表未进行编辑过，不会保存到服务器，仅作删除处理。");
+			return RestResult.ok("该表未进行编辑过，不会保存到服务器，仅作删除处理。");
 		}
 		//设置状态为已作废
 		recordReviewTableService.updateStatus(id, DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
-		//重新排序
+		//作废重新排序
 		bridgeTechnicalConditionService.updatePageNum(id);
 		return toOpSuccess();
 	}

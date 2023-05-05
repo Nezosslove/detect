@@ -66,6 +66,14 @@ public interface IDeptService extends IBackService<Dept>
 	Map<String, Object> getUserTree(String userIds);
 
 	/**
+	 * 获取启用的用户树
+	 * @author leiyunhong
+	 * @date 2023-02-23 16:23:51
+	 * @param userIds
+	 */
+	Map<String, Object> getEnableUserTree(String userIds);
+
+	/**
 	 * 获取部门信息
 	 * @author houxiaohui
 	 * @date 2022/3/23 11:44
@@ -91,6 +99,8 @@ public interface IDeptService extends IBackService<Dept>
 	 * @return java.util.Map<java.lang.String,java.lang.String>
 	 */
 	Map<String, String> getDeptIdAndNameMap(List<String> deptIdList);
+
+	Map<String, String> getNameAndDeptIdMap(List<String> deptNameList);
 
 	/**
 	 * 获取指定部门信息
@@ -119,4 +129,20 @@ public interface IDeptService extends IBackService<Dept>
 	 * @return java.util.List<java.lang.String>
 	 */
 	List<String> getAllSubId(List<String> idList);
+
+	/**
+	 * 根据部门名称查询
+	 * @author liuxuxin
+	 * @date 2023-02-20 11:05:54
+	 * @param deptName 部门名称
+	 */
+	List<String> findIdListByNameLike(String deptName);
+
+	/**
+	 * 获取部门名称
+	 * @author liuxuxin
+	 * @date 2023-02-20 15:10:38
+	 * @param id
+	 */
+    String getNameById(String id);
 }

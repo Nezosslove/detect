@@ -1,12 +1,19 @@
 package com.gdctjt.report.dataset.businesstable.cementwatercondense;
 
 import cn.hutool.core.collection.CollectionUtil;
+import cn.hutool.core.convert.Convert;
+import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
+import com.gdctjt.feign.backstage.originalrecordexport.ReviseRecordVO;
+import com.gdctjt.feign.backstage.user.IUserFeign;
 import com.gdctjt.report.core.entity.BaseDataSet;
 import com.gdctjt.report.testdetect.businesstable.cementwatercondense.CementWaterCondense;
 import com.gdctjt.report.testdetect.businesstable.cementwatercondense.ICementWaterCondenseService;
 import com.gdctjt.report.testdetect.businesstable.detectuser.IDetectUserService;
+import com.gdctjt.report.testdetect.businesstable.recordreview.IRecordReviewService;
+import com.gdctjt.report.testdetect.businesstable.recordreview.RecordReview;
 import com.gdctjt.report.testdetect.businesstable.recorduser.IRecordUserService;
+import com.gdctjt.report.testdetect.businesstable.recorduser.RecordUser;
 import com.gdctjt.report.testdetect.businesstable.reviewUser.IReviewUserService;
 import com.raqsoft.report.dataset.DataSet;
 import com.raqsoft.report.dataset.IDataSetFactory;
@@ -15,8 +22,11 @@ import com.raqsoft.report.usermodel.DataSetConfig;
 import org.springframework.context.ApplicationContext;
 import org.springframework.web.context.support.WebApplicationContextUtils;
 
+import java.text.DecimalFormat;
+import java.text.Format;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -62,27 +72,54 @@ public class CementWaterCondenseDataSet extends BaseDataSet implements IDataSetF
         //获取参数
         String id = getParamValue(context, "id");
         String saveAsName = getParamValue(context, "saveAsName");
+        Integer employeeNumber1 = Convert.toInt(getParamValue(context, "employeeNumber"));
 
         ApplicationContext applicationContext = WebApplicationContextUtils
                 .getRequiredWebApplicationContext(context.getApplication());
         ICementWaterCondenseService cementWaterCondenseService = applicationContext.getBean(ICementWaterCondenseService.class);
         CementWaterCondense cementWaterCondense = cementWaterCondenseService.findTopById(id);
+        IRecordReviewService recordReviewService = applicationContext.getBean(IRecordReviewService.class);
+        RecordReview recordReview = recordReviewService.getOne(cementWaterCondense.getRecordReviewId());
         IRecordUserService recordUserService = applicationContext.getBean(IRecordUserService.class);
         IReviewUserService reviewUserService = applicationContext.getBean(IReviewUserService.class);
         IDetectUserService detectUserService = applicationContext.getBean(IDetectUserService.class);
         SimpleDateFormat simpleDateFormat1 = new SimpleDateFormat("yyyy-MM-dd HH:mm");
         SimpleDateFormat simpleDateFormat2 = new SimpleDateFormat("yyyy-MM-dd");
+        RecordUser recordUser  = recordUserService.getRecordUser(id);
+        IUserFeign userFeign = applicationContext.getBean(IUserFeign.class);
+        String employeeNumber ="";
+        if(Util.blank.isNotBlank(recordUser))
+        {
+            RestResult<String> restResult = userFeign.getEmployeeNumber(recordUser.getUserId());
+            employeeNumber = restResult.getData();
+        }
+
         if (Util.blank.isNotBlank(cementWaterCondense))
         {
             // 页数
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getPageNo()) ? String.valueOf(cementWaterCondense.getPageNo()) : "");
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getTotalPage()) ? String.valueOf(cementWaterCondense.getTotalPage()) : "");
             // 表编号
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getTableCodes()) ? cementWaterCondense.getTableCodes() : "");
+            stringList.add(Util.blank.isNotBlank(recordReview.getRecordCode()) ? recordReview.getRecordCode() : "");
             // 检测单位
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getDeptName()) ? cementWaterCondense.getDeptName() : "");
             // 记录编号
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getRecordCode()) ? cementWaterCondense.getRecordCode() : "");
+            String recordCode = "";
+            if(CollectionUtil.isNotEmpty(recordUserService.getSignData(cementWaterCondense.getId())) && Util.blank.isNotBlank(cementWaterCondense.getRecordDate()))
+            {
+                SimpleDateFormat sf = new SimpleDateFormat("yyyyMMdd");
+                Format formatCount = new DecimalFormat("000");
+                if(recordReview.getRecordCode().length()>=9)
+                {
+                    recordCode = recordReview.getRecordCode().substring(0, 9) +"-"+ sf.format(cementWaterCondense.getRecordDate())+"-"+employeeNumber+formatCount.format(cementWaterCondense.getPageNo());
+                }
+                else
+                {
+                    recordCode = recordReview.getRecordCode() +"-"+ sf.format(cementWaterCondense.getRecordDate())+"-"+employeeNumber+formatCount.format(cementWaterCondense.getPageNo());
+                }
+            }
+            stringList.add(Util.blank.isNotBlank(recordCode) ? recordCode : "");
+            //stringList.add(Util.blank.isNotBlank(cementWaterCondense.getRecordCode()) ? cementWaterCondense.getRecordCode() : "");
             // 工程名称
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getProjectName()) ? cementWaterCondense.getProjectName() : "");
             // 工程部位
@@ -93,7 +130,7 @@ public class CementWaterCondenseDataSet extends BaseDataSet implements IDataSetF
             // 盲样编号
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getBlindSampleCode()) ? cementWaterCondense.getBlindSampleCode() : "");
             // 试验日期
-            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getDetectDate()) ? cementWaterCondense.getDetectDate() : "");
+            stringList.add(Util.blank.isNotBlank(cementWaterCondense.getDetectDate()) ? simpleDateFormat2.format(cementWaterCondense.getDetectDate()) : "");
             // 试验条件温度
             stringList.add(Util.blank.isNotBlank(cementWaterCondense.getTestConditionTemperature()) ? cementWaterCondense.getTestConditionTemperature() : "");
             // 试验条件湿度

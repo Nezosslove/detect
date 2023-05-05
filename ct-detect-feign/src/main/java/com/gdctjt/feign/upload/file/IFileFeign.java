@@ -32,4 +32,8 @@ public interface IFileFeign {
 	@GetMapping(value = "findBySessionId")
 	@ApiOperation(value = "通过sessionId查询关联文件", notes = "根据sessionId查询关联的附件信息")
 	RestResult<List<AttachmentVO>> findBySessionId(@RequestParam("sessionId")String sessionId);
+
+	@GetMapping(value = "findBySessionIds")
+	@ApiOperation(value = "通过sessionIds查询关联文件", notes = "根据sessionIds查询关联的附件信息")
+	RestResult<List<AttachmentVO>> findBySessionIds(@RequestParam("sessionIds")String sessionIds);
 }

@@ -26,6 +26,7 @@ import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import lombok.AllArgsConstructor;
+import lombok.Data;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -83,9 +84,11 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
         RecordReview recordReview = recordReviewService.getOne(recordReviewId);
         if(Util.blank.isNotBlank(recordReview))
         {
-            bridgeTechnicalStatus.setRecordCode(recordReview.getRecordCode());
+//            bridgeTechnicalStatus.setRecordCode(recordReview.getRecordCode());
             bridgeTechnicalStatus.setDetectUserIds(recordReview.getUserIds());
             bridgeTechnicalStatus.setDetectUserNames(recordReview.getUserNames());
+            bridgeTechnicalStatus.setRecordReviewId(recordReviewId);
+//            bridgeTechnicalStatus.setRecordDate(recordReview.getRecordDate());
         }
         Map<String, Object> extMap = new HashMap<>();
         RecordUserVO recordUserVO = recordService.getDefaultData();
@@ -112,19 +115,21 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
                 bean.setTotalPage(num);
                 this.bridgeTechnicalStatusService.saveOrUpdate(bean);
             }
-            if(Util.blank.isNotBlank(recordReview)) {
-                bridgeTechnicalStatus.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(num));
-            }
+//            if(Util.blank.isNotBlank(recordReview)) {
+//                bridgeTechnicalStatus.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(num));
+//            }
         }
         else
         {
-            if(Util.blank.isNotBlank(recordReview)) {
-                bridgeTechnicalStatus.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(1));
-            }
+//            if(Util.blank.isNotBlank(recordReview)) {
+//                bridgeTechnicalStatus.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(1));
+//            }
             bridgeTechnicalStatus.setTotalPage(1);
             bridgeTechnicalStatus.setPageNo(1);
         }
         this.bridgeTechnicalStatusService.saveOrUpdate(bridgeTechnicalStatus);
+        //保存中间表数据
+        recordReviewTableService.save(recordReviewId, bridgeTechnicalStatus.getId(), BridgeTechnicalStatus.class.getSimpleName());
         return toAddEditExt(bridgeTechnicalStatus, extMap);
     }
 
@@ -133,6 +138,13 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
     public RestResult save(@Validated @RequestBody BridgeTechnicalStatus bridgeTechnicalStatus)
     {
         revise(bridgeTechnicalStatus);
+        if(Util.blank.isNotBlank(bridgeTechnicalStatus.getRecordReviewId()))
+        {
+            RecordReview recordReview = this.recordReviewService.getOne(bridgeTechnicalStatus.getRecordReviewId());
+            Date detectDate = this.bridgeTechnicalStatusService.findRecordDateByRecordReviewId(bridgeTechnicalStatus.getRecordReviewId());
+            recordReview.setRecordDate(detectDate);
+            this.recordReviewService.saveOrUpdate(recordReview);
+        }
         //保存中间表数据
         recordReviewTableService.save(bridgeTechnicalStatus.getRecordReviewId(), bridgeTechnicalStatus.getId(), BridgeTechnicalStatus.class.getSimpleName());
         //更新试验检测仪器设备编号
@@ -179,13 +191,13 @@ public class BridgeTechnicalStatusController extends BackController<BridgeTechni
     public RestResult cancel(@NotBlank @RequestParam(value = "id") String id)
     {
         RecordReviewTable recordReviewTable = recordReviewTableRepository.findByObjId(id);
-        if(Util.blank.isNotBlank(recordReviewTable))
+        if(Util.blank.isBlank(recordReviewTable))
         {
-            return RestResult.failure("该表未进行编辑过，不会保存到服务器，仅作删除处理。");
+            return RestResult.ok("该表未进行编辑过，不会保存到服务器，仅作删除处理。");
         }
         //设置状态为已作废
         recordReviewTableService.updateStatus(id, DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
-        //重新排序
+        //作废重新排序
         bridgeTechnicalStatusService.updatePageNum(id);
         return toOpSuccess();
     }

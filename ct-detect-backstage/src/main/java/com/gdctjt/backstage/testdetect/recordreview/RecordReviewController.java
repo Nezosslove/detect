@@ -1,26 +1,27 @@
 package com.gdctjt.backstage.testdetect.recordreview;
 
-import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.constant.BusinessTableEnum;
 import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.core.util.BaseUtils;
+import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.IRecordChartConfigService;
+import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.RecordChartConfig;
+import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.tablecode.ITableCodeService;
+import com.gdctjt.backstage.sys.bs.recordchart.recordchartconfig.tablecode.TableCode;
 import com.gdctjt.backstage.sys.bs.user.IUserService;
 import com.gdctjt.backstage.sys.bs.user.UserSimpleVo;
-import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUser;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.DetectUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.detectuser.IDetectUserService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.IRecordReviewTableService;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTableRepository;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.IRecordUserService;
-import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUserVO;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.IReviewUserService;
-import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUserVO;
-import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.ITunnelTechnicalStatusService;
-import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.TunnelTechnicalStatus;
+import com.gdctjt.backstage.testdetect.taskregister.ITaskRegisterService;
+import com.gdctjt.backstage.testdetect.taskregister.TaskRegister;
 import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.GridPageInfo;
@@ -35,12 +36,12 @@ import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.constraints.NotBlank;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.text.Collator;
+import java.text.SimpleDateFormat;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -62,6 +63,9 @@ public class RecordReviewController extends BackController<RecordReview>
 	private final RecordReviewTableRepository recordReviewTableRepository;
 	private final IRecordReviewTableService recordReviewTableService;
 	private final IDetectUserService detectUserService;
+	private final ITaskRegisterService taskRegisterService;
+	private final IRecordChartConfigService recordChartConfigService;
+	private final ITableCodeService tableCodeService;
 
 	@GetMapping(value = "/listJson")
 	@ApiOperation(value = "列表")
@@ -78,7 +82,7 @@ public class RecordReviewController extends BackController<RecordReview>
 	{
 		if(Util.blank.isBlank(gridPageInfo.getSort()))
 		{
-			gridPageInfo.setSort("recordCode");
+			gridPageInfo.setSort("createDate");
 			gridPageInfo.setDirection(Constant.sortDirection.DESC);
 		}
 		Page<RecordReview> page = recordReviewService.listJson(search, taskRegisterId, recordCode, status, tableName, userNames, recordDateStart, recordDateEnd, buildPageRequest(gridPageInfo));
@@ -129,11 +133,12 @@ public class RecordReviewController extends BackController<RecordReview>
 	public RestResult save(@Validated @RequestBody RecordReview recordReview)
 	{
 		//设置记录时间
-		recordReview.setRecordDate(DateUtil.date());
+//		recordReview.setRecordDate(DateUtil.date());
 		if(Util.blank.isBlank(recordReview.getCreateUserId()))
 		{
 			recordReview.setCreateUserId(getUserId());
 		}
+		recordReview.setUpdateUserId(getUserId());
 		recordReviewService.saveOrUpdate(recordReview);
 		//返回试验检测对应业务表实体Id
 		recordReview.setTableRealId(recordReviewTableService.getObjId(recordReview.getId()));
@@ -156,7 +161,8 @@ public class RecordReviewController extends BackController<RecordReview>
 		RecordReview recordReview = recordReviewService.getOne(id);
 		//返回试验检测对应业务表实体Id
 		recordReview.setTableRealId(recordReviewTableService.getObjId(id));
-		return toAddEdit(recordReview);
+		Map<String, Object> map = this.setWebParams();
+		return toAddEditExt(recordReview, map);
 	}
 
 	//弃用
@@ -253,5 +259,145 @@ public class RecordReviewController extends BackController<RecordReview>
 		map.put("description", description);
 		return toOpExt(map);
 	}
+
+	/***********20230217新增（T023151）********************/
+	@GetMapping(value = "/web/getTaskRegisterList")
+	@ApiOperation(value = "web端-我的任务列表")
+	public RestResult getTaskRegisterList()
+	{
+		Map<String, Object> map = new HashMap<>();
+		// 1、指派的检测人含有我的任务；2、任务完成状态=未完成；3、按任务日期的开始日期进行排序，最早的日期在前面。
+		List<TaskRegister> taskRegisterList = this.taskRegisterService.findByUserIdAndStatus(this.getUserId(), DetectConstant.TASK_REGISTER_STATUS_NOTCOMPLETE);
+		map.put("tableList", taskRegisterList);
+		return toOpExt(map);
+	}
+
+	@GetMapping(value = "/web/listJson")
+	@ApiOperation(value = "web端-列表")
+	@ApiImplicitParams(@ApiImplicitParam(name = "taskRegisterId", value = "任务登记id", required = true))
+	public RestPageResult listJsonWeb(@NotBlank @RequestParam(value = "taskRegisterId")String taskRegisterId, GridPageInfo gridPageInfo)
+	{
+		// 默认排序：按创建时间降序，最新的在前面。
+		if(Util.blank.isBlank(gridPageInfo.getSort()))
+		{
+			gridPageInfo.setSort("createDate");
+			gridPageInfo.setDirection(Constant.sortDirection.DESC);
+		}
+		Page<RecordReview> page = recordReviewService.listJson("", taskRegisterId, "", "", "", "", "", "", buildPageRequest(gridPageInfo));
+
+		List<RecordChartConfig> recordChartConfigList = this.recordChartConfigService.findAll();
+		Map<String, String> recordChartConfigIdAndIsExportMap = new HashMap<>();
+		for (RecordChartConfig chartConfig : recordChartConfigList)
+		{
+			recordChartConfigIdAndIsExportMap.put(chartConfig.getId(), chartConfig.getIsExport());
+		}
+		for (RecordReview recordReview : page.getContent())
+		{
+			recordReview.getShowTableBtns().add("show");
+			recordReview.getShowTableBtns().add("edit");
+			if(Constant.operate.YES.equals(recordChartConfigIdAndIsExportMap.get(recordReview.getRecordChartConfigId())))
+			{
+				recordReview.getShowTableBtns().add("import");
+			}
+		}
+		Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
+		return toList(page, fieldNameAndDictValueMap);
+	}
+
+	@GetMapping(value = "/web/add")
+	@ApiOperation(value = "web端-新增")
+	@ApiImplicitParams(@ApiImplicitParam(name = "taskRegisterId", value = "任务登记id", required = true))
+	public RestResult addWeb(@NotBlank @RequestParam(value = "taskRegisterId")String taskRegisterId)
+	{
+
+		RecordReview recordReview = new RecordReview();
+		recordReview.setStatus(DetectConstant.RECORD_REVIEW_STATUS_NOT_DETECT);
+
+		// 项目和任务的id、名称
+		TaskRegister taskRegister = this.taskRegisterService.getOne(taskRegisterId);
+		recordReview.setProjectId(taskRegister.getProjectId());
+		recordReview.setProjectName(taskRegister.getProjectName());
+		recordReview.setTaskRegisterId(taskRegister.getId());
+		recordReview.setTaskRegisterName(taskRegister.getTaskRegisterName());
+
+		Map<String, Object> map = this.setWebParams();
+		return toAddEditExt(recordReview, map);
+	}
+
+	/**
+	  * 设置web端新增、编辑、查看参数
+	  * @author: yekuncai
+	  * @date: 2023/2/23 11:58
+	  * @param
+	  * @return:
+	  */
+	private Map<String, Object> setWebParams()
+	{
+		Map<String, Object> map = new HashMap<>();
+		// 记录表list，按中文名称排序
+		List<RecordChartConfig> recordChartConfigList = this.recordChartConfigService.findAll();
+		Comparator comparator = Collator.getInstance(Locale.CHINA);
+		Collections.sort(recordChartConfigList, (config1, config2) -> {
+			return comparator.compare(config1.getTableName(), config2.getTableName());
+		});
+
+		// 设置表编码
+		List<TableCode> tableCodeList = this.tableCodeService.findAll();
+		Map<String, List<String>> recordChartConfigIdAndTableCodeListMap = new HashMap<>();
+		for (TableCode tableCode : tableCodeList)
+		{
+			List<String> tableCodeListTmp = recordChartConfigIdAndTableCodeListMap.get(tableCode.getRecordChartConfigId());
+			if(BaseUtils.blank.isBlank(tableCodeListTmp))
+			{
+				tableCodeListTmp = new ArrayList<>();
+			}
+			tableCodeListTmp.add(tableCode.getTableCode());
+			recordChartConfigIdAndTableCodeListMap.put(tableCode.getRecordChartConfigId(), tableCodeListTmp);
+		}
+		for (RecordChartConfig recordChartConfig : recordChartConfigList)
+		{
+			recordChartConfig.setTableCodeList(recordChartConfigIdAndTableCodeListMap.get(recordChartConfig.getId()));
+		}
+		map.put("recordChartConfigList", recordChartConfigList);
+		return map;
+	}
+
+	@PostMapping(value = "/web/save")
+	@ApiOperation(value = "web端-保存")
+	public RestResult saveWeb(@Validated @RequestBody RecordReview recordReview)
+	{
+		if(Util.blank.isBlank(recordReview.getCreateUserId()))
+		{
+			recordReview.setCreateUserId(getUserId());
+		}
+		recordReview.setUpdateUserId(getUserId());
+		recordReviewService.saveOrUpdate(recordReview);
+		return toOpSuccess();
+	}
+
+	@PostMapping(value = "/web/import")
+	@ApiOperation(value = "导入excel文件")
+	@ApiImplicitParams(@ApiImplicitParam(name = "recordReviewId", value = "试验检测id", required = true))
+	public RestResult importFile(@NotBlank @RequestParam(value = "recordReviewId")String recordReviewId, MultipartFile multipartFile)
+	{
+		ImportResultVo importResultVo = this.recordReviewService.importExcel(recordReviewId, multipartFile);
+		if(Util.blank.isNotBlank(importResultVo) && Util.blank.isNotBlank(importResultVo.getFailMsg()))
+		{
+			return toOpFailure(importResultVo.getFailMsg());
+		}
+		return toOpSuccess();
+	}
+
+	@Ignore
+	@GetMapping(value = "/web/remove")
+	@ApiOperation(value = "删除(web端，App公用)")
+	@ApiImplicitParams(@ApiImplicitParam(name = "ids", value = "ids", required = true))
+	public RestResult<String> removeWeb(@NotBlank @RequestParam(value = "ids")String ids)
+	{
+		this.recordReviewService.removeRecordReview(ids);
+		return toOpSuccess();
+	}
+
+	/*******************************/
 
 }

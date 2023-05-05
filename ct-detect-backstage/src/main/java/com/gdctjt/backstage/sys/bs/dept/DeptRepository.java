@@ -82,4 +82,13 @@ public interface DeptRepository extends IBaseRepository<Dept, String>
 	 * @return com.gdctjt.backstage.sys.bs.dept.Dept
 	 */
 	Dept findByIdAndDelFlag(String id, String delFlag);
+
+	@Query("select id from Dept where name like %?1% and delFlag = ?2")
+    List<String> findIdListByNameLike(String deptName, String delFlag);
+
+	@Query("select id from Dept where name in (?1) and delFlag = ?2")
+	List<Dept> findByNameIn(List<String> names, String delFlag);
+
+	@Query("select name from Dept where id = ?1")
+    String getNameById(String id);
 }

@@ -1,9 +1,9 @@
 package com.gdctjt.backstage.testdetect.taskregister;
 
 import com.gdctjt.backstage.core.service.IBackService;
-import com.gdctjt.backstage.testdetect.projectregister.ProjectRegister;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -24,14 +24,11 @@ public interface ITaskRegisterService extends IBackService<TaskRegister>
 
     /**
      * 列表
-     * @author houxiaohui
-     * @date 2022/8/16 14:32
-     * @param search	搜索词
-     * @param projectId 项目登记Id
-     * @param pageable	分页信息
-     * @return org.springframework.data.domain.Page<com.gdctjt.backstage.testdetect.taskregister.TaskRegister>
+     * @author liuxuxin
+     * @date 2023-02-15 11:08:19
      */
-    Page<TaskRegister> listJson(String search, String projectId, Pageable pageable);
+    Page<TaskRegister> listJson(List<String> deptIds, String search, String projectName, String taskRegisterName, String taskDateStart, String taskDateEnd,
+                                String userName, String status, Pageable pageable);
 
     /**
      * 获取列表
@@ -58,4 +55,69 @@ public interface ITaskRegisterService extends IBackService<TaskRegister>
      * @param taskRegisterName 任务名称搜索关键字
      */
     List<TaskRegister> findByProjectIdAndTaskRegisterName(String projectId,String taskRegisterName);
+
+    TaskRegister findById(String id);
+
+    /**
+     * 根据检测人id和任务状态查询任务列表
+     * @author leiyunhong
+     * @date 2023-02-15 13:59:34
+     * @param userId 检测人id
+     * @param status 任务状态
+     * @param pageable 分页信息
+     */
+    Page<TaskRegister> listByUserIdAndStatus(String userId, String status, Pageable pageable);
+
+    /**
+     * 根据项目id删除任务及关联数据
+     * @author liuxuxin
+     * @date 2023-02-15 14:33:07
+     */
+    void deleteByProjectRegisterIds(List<String> projectIds);
+
+    /**
+     * 获取任务导出实体
+     * @author liuxuxin
+     * @date 2023-02-15 16:08:09
+     */
+    List<TaskRegisterExcelForm> getExcelFormByProjectId(String projectId);
+
+    /**
+      * 根据检测人id和任务状态查询任务列表
+      * @author: yekuncai
+      * @date: 2023/2/17 10:50
+      * @param userId
+      * @param status
+      * @return:
+      */
+    List<TaskRegister> findByUserIdAndStatus(String userId, String status);
+
+    /**
+     * 查询今年开始的任务
+     * @author: yekuncai
+     * @date: 2023/2/17 10:50
+     * @param year
+     * @return:
+     */
+    List<TaskRegister> findByYear(String year);
+
+    /**
+      * 导入任务
+      * @author: yekuncai
+      * @date: 2023/2/23 16:48
+      * @param projectId
+      * @param projectName
+      * @param multipartFile
+      * @return:
+      */
+    ImportResultVo importTaskExcel(String projectId, String projectName, MultipartFile multipartFile);
+
+    /**
+     * 更新项目名称
+     * @author yeguanhong
+     * @date 2023-03-24 10:49:28
+     * @param projectId projectId
+     * @param projectName 项目名称
+     */
+    void updateProjectName(String projectId, String projectName);
 }

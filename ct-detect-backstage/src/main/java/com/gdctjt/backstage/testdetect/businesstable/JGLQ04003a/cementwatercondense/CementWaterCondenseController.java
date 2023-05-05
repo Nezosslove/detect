@@ -82,10 +82,12 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 		RecordReview recordReview = recordReviewService.getOne(recordReviewId);
 		if(Util.blank.isNotBlank(recordReview))
 		{
-			cementWaterCondense.setRecordCode(recordReview.getRecordCode());
+//			cementWaterCondense.setRecordCode(recordReview.getRecordCode());
 			cementWaterCondense.setProjectName(recordReview.getProjectName());
 			cementWaterCondense.setDetectUserIds(recordReview.getUserIds());
 			cementWaterCondense.setDetectUserNames(recordReview.getUserNames());
+			cementWaterCondense.setRecordReviewId(recordReviewId);
+//			cementWaterCondense.setRecordDate(recordReview.getRecordDate());
 		}
 		Map<String, Object> extMap = new HashMap<>();
 		RecordUserVO recordUserVO = recordService.getDefaultData();
@@ -112,19 +114,21 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 				bean.setTotalPage(num);
 				this.cementWaterCondenseService.saveOrUpdate(bean);
 			}
-			if(Util.blank.isNotBlank(recordReview)) {
-				cementWaterCondense.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(num));
-			}
+//			if(Util.blank.isNotBlank(recordReview)) {
+//				cementWaterCondense.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(num));
+//			}
 		}
 		else
 		{
-			if(Util.blank.isNotBlank(recordReview)) {
-				cementWaterCondense.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(1));
-			}
+//			if(Util.blank.isNotBlank(recordReview)) {
+//				cementWaterCondense.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(1));
+//			}
 			cementWaterCondense.setTotalPage(1);
 			cementWaterCondense.setPageNo(1);
 		}
 		this.cementWaterCondenseService.saveOrUpdate(cementWaterCondense);
+		//保存中间表数据
+		recordReviewTableService.save(recordReviewId, cementWaterCondense.getId(), CementWaterCondense.class.getSimpleName());
 		return toAddEditExt(cementWaterCondense, extMap);
 	}
 
@@ -133,6 +137,14 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 	public RestResult save(@Validated @RequestBody CementWaterCondense cementWaterCondense)
 	{
 		revise(cementWaterCondense);
+		//T023485
+		if(Util.blank.isNotBlank(cementWaterCondense.getRecordReviewId()))
+		{
+			RecordReview recordReview = this.recordReviewService.getOne(cementWaterCondense.getRecordReviewId());
+			Date detectDate = this.cementWaterCondenseService.findRecordDateByRecordReviewId(cementWaterCondense.getRecordReviewId());
+			recordReview.setRecordDate(detectDate);
+			this.recordReviewService.saveOrUpdate(recordReview);
+		}
 		//保存中间表数据
 		recordReviewTableService.save(cementWaterCondense.getRecordReviewId(), cementWaterCondense.getId(), CementWaterCondense.class.getSimpleName());
 		//更新试验检测仪器设备编号
@@ -180,14 +192,15 @@ public class CementWaterCondenseController extends BackController<CementWaterCon
 	public RestResult cancel(@NotBlank @RequestParam(value = "id") String id)
 	{
 		RecordReviewTable recordReviewTable = recordReviewTableRepository.findByObjId(id);
-		if(Util.blank.isNotBlank(recordReviewTable))
+		if(Util.blank.isBlank(recordReviewTable))
 		{
-			return RestResult.failure("该表未进行编辑过，不会保存到服务器，仅作删除处理。");
+			return RestResult.ok("该表未进行编辑过，不会保存到服务器，仅作删除处理。");
 		}
 		//设置状态为已作废
 		recordReviewTableService.updateStatus(id, DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
-		//重新排序
+		//作废重新排序
 		cementWaterCondenseService.updatePageNum(id);
 		return toOpSuccess();
 	}
+
 }

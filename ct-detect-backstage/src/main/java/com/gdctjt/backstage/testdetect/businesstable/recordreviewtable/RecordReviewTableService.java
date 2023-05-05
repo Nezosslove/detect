@@ -6,6 +6,7 @@ import com.gdctjt.backstage.testdetect.recordreview.RecordReview;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,7 +24,8 @@ import java.util.stream.Collectors;
 public class RecordReviewTableService extends BackService<RecordReviewTable> implements IRecordReviewTableService
 {
     private final RecordReviewTableRepository recordReviewTableRepository;
-    private final IRecordReviewService recordReviewService;
+    @Autowired
+    private IRecordReviewService recordReviewService;
 
     @Override
     public void save(String recordReviewId, String objId, String type)
@@ -60,7 +62,7 @@ public class RecordReviewTableService extends BackService<RecordReviewTable> imp
 
     public List<RecordReviewTable> findByRecordReviewIdIn(List<String> recordReviewIdList)
     {
-        return recordReviewTableRepository.findByRecordReviewIdIn(recordReviewIdList);
+        return recordReviewTableRepository.findByRecordReviewIdInOrderBySortOrder(recordReviewIdList,Constant.operate.YES);
     }
 
     public List<RecordReviewTable> findByRecordReviewIdInAndStatus(List<String> recordReviewIdList,String status)
@@ -117,7 +119,8 @@ public class RecordReviewTableService extends BackService<RecordReviewTable> imp
         {
             RecordReviewTable recordReviewTable = recordReviewTableList.get(0);
             List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
-            return this.findByClassNameAndRecordReviewIdIn(recordReviewTable.getType(),objIdList);
+            List<Object> objList = this.findByClassNameAndRecordReviewIdIn(recordReviewTable.getType(),objIdList);
+            return objList;
         }
         return null;
     }
@@ -128,4 +131,5 @@ public class RecordReviewTableService extends BackService<RecordReviewTable> imp
         //作废中间表
         recordReviewTableRepository.updateStatusById(id, status, Constant.operate.YES);
     }
+
 }

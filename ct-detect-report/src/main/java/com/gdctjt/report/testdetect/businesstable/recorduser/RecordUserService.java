@@ -30,4 +30,11 @@ public class RecordUserService extends BaseService<RecordUser> implements IRecor
 		}
 		return new ArrayList<>();
 	}
+
+	@Override
+	public RecordUser getRecordUser(String busKey)
+	{
+		RecordUser recordUser = recordUserRepository.findTopByBusKey(busKey);
+		return recordUser;
+	}
 }

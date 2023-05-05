@@ -87,6 +87,8 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 		{
 			bridgeTechnicalConditionSchedule.setDetectUserIds(recordReview.getUserIds());
 			bridgeTechnicalConditionSchedule.setDetectUserNames(recordReview.getUserNames());
+			bridgeTechnicalConditionSchedule.setRecordReviewId(recordReviewId);
+//			bridgeTechnicalConditionSchedule.setRecordDate(recordReview.getRecordDate());
 		}
 		RecordUserVO recordUserVO = recordService.getDefaultData();
 		ReviewUserVO reviewUserVO = reviewService.getDefaultData();
@@ -114,19 +116,21 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 				this.bridgeTechnicalConditionScheduleService.saveOrUpdate(bean);
 			}
 
-			if(Util.blank.isNotBlank(recordReview)) {
-				bridgeTechnicalConditionSchedule.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(num));
-			}
+//			if(Util.blank.isNotBlank(recordReview)) {
+//				bridgeTechnicalConditionSchedule.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(num));
+//			}
 		}
 		else
 		{
-			if(Util.blank.isNotBlank(recordReview)) {
-				bridgeTechnicalConditionSchedule.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(1));
-			}
+//			if(Util.blank.isNotBlank(recordReview)) {
+//				bridgeTechnicalConditionSchedule.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(1));
+//			}
 			bridgeTechnicalConditionSchedule.setTotalPage(1);
 			bridgeTechnicalConditionSchedule.setPageNo(1);
 		}
 		this.bridgeTechnicalConditionScheduleService.saveOrUpdate(bridgeTechnicalConditionSchedule);
+		//保存中间表数据
+		recordReviewTableService.save(recordReviewId, bridgeTechnicalConditionSchedule.getId(), BridgeTechnicalConditionSchedule.class.getSimpleName());
 		return toAddEditExt(bridgeTechnicalConditionSchedule, extMap);
 	}
 
@@ -135,6 +139,13 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 	public RestResult save(@Validated @RequestBody BridgeTechnicalConditionSchedule bridgeTechnicalConditionSchedule)
 	{
 		revise(bridgeTechnicalConditionSchedule);
+		if(Util.blank.isNotBlank(bridgeTechnicalConditionSchedule.getRecordReviewId()))
+		{
+			RecordReview recordReview = this.recordReviewService.getOne(bridgeTechnicalConditionSchedule.getRecordReviewId());
+			Date detectDate = this.bridgeTechnicalConditionScheduleService.findRecordDateByRecordReviewId(bridgeTechnicalConditionSchedule.getRecordReviewId());
+			recordReview.setRecordDate(detectDate);
+			this.recordReviewService.saveOrUpdate(recordReview);
+		}
 		//保存中间表数据
 		recordReviewTableService.save(bridgeTechnicalConditionSchedule.getRecordReviewId(), bridgeTechnicalConditionSchedule.getId(), BridgeTechnicalConditionSchedule.class.getSimpleName());
 		// 获取修订信息
@@ -179,13 +190,13 @@ public class BridgeTechnicalConditionScheduleController extends BackController<B
 	public RestResult cancel(@NotBlank @RequestParam(value = "id") String id)
 	{
 		RecordReviewTable recordReviewTable = recordReviewTableRepository.findByObjId(id);
-		if(Util.blank.isNotBlank(recordReviewTable))
+		if(Util.blank.isBlank(recordReviewTable))
 		{
-			return RestResult.failure("该表未进行编辑过，不会保存到服务器，仅作删除处理。");
+			return RestResult.ok("该表未进行编辑过，不会保存到服务器，仅作删除处理。");
 		}
 		//设置状态为已作废
 		recordReviewTableService.updateStatus(id, DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
-		//重新排序
+		//作废重新排序
 		bridgeTechnicalConditionScheduleService.updatePageNum(id);
 		return toOpSuccess();
 	}

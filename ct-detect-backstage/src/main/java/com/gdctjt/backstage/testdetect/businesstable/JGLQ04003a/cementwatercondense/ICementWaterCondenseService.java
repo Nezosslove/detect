@@ -2,6 +2,7 @@ package com.gdctjt.backstage.testdetect.businesstable.JGLQ04003a.cementwatercond
 
 import com.gdctjt.backstage.core.service.IBackService;
 
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -37,4 +38,13 @@ public interface ICementWaterCondenseService extends IBackService<CementWaterCon
      * @return void
      */
     void updatePageNum(String id);
+
+    /**
+     * 查询最早日期
+     * @author qianxinghui
+     * @date 2022/6/27 9:01
+     * @param recordReviewId	试验检测id
+     * @return com.gdctjt.backstage.testdetect.businesstable.JGLP02005a.bridgetechnicalstatus.BridgeTechnicalStatus
+     */
+    Date findRecordDateByRecordReviewId(String recordReviewId);
 }

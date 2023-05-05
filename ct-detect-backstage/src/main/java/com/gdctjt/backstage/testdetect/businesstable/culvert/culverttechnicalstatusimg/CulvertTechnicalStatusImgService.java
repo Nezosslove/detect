@@ -2,6 +2,9 @@ package com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalst
 
 import com.gdctjt.backstage.core.service.BackService;
 import com.gdctjt.backstage.testdetect.businesstable.JGLP02005a.bridgetechnicalstatus.BridgeTechnicalStatus;
+import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus.CulvertTechnicalStatus;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
+import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTableRepository;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
@@ -9,6 +12,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  *涵洞技术状况试验检测记录表(附图）
@@ -20,6 +24,7 @@ import java.util.List;
 public class CulvertTechnicalStatusImgService extends BackService<CulvertTechnicalStatusImg> implements ICulvertTechnicalStatusImgService
 {
     private final CulvertTechnicalStatusImgRepository culvertTechnicalStatusImgRepository;
+    private final RecordReviewTableRepository recordReviewTableRepository;
 
     @Override
     public CulvertTechnicalStatusImg findTopById(String id)
@@ -51,5 +56,23 @@ public class CulvertTechnicalStatusImgService extends BackService<CulvertTechnic
     public List<CulvertTechnicalStatusImg> findByIdIn(List<String> idList)
     {
         return culvertTechnicalStatusImgRepository.findByIdInAndDelFlag(idList, Constant.entity.YES);
+    }
+
+    @Override
+    public void updatePageNum(String id)
+    {
+        //重新排页码
+        RecordReviewTable recordReviewTable = this.recordReviewTableRepository.findByObjId(id);
+        List<RecordReviewTable> recordReviewTableList =this.recordReviewTableRepository.findByRecordReviewIdAndStatusAndDelFlagOrderBySortOrder(recordReviewTable.getRecordReviewId(),"正常",Constant.entity.YES);
+        List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
+        List<CulvertTechnicalStatusImg> culvertTechnicalStatusImgList = culvertTechnicalStatusImgRepository.findByIdInAndDelFlagOrderByPageNo(objIdList, Constant.entity.YES);
+        int pageNo = 1;
+        //重新设置记录编号
+        for(CulvertTechnicalStatusImg culvertTechnicalStatusImg:culvertTechnicalStatusImgList)
+        {
+            culvertTechnicalStatusImg.setPageNo(pageNo++);
+            culvertTechnicalStatusImg.setTotalPage(culvertTechnicalStatusImg.getTotalPage()-1);
+        }
+        this.culvertTechnicalStatusImgRepository.saveAll(culvertTechnicalStatusImgList);
     }
 }

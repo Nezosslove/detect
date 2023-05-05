@@ -28,10 +28,10 @@ public interface IOriginalRecordExportFeign {
 	 * 获取修改痕迹
 	 * @author linjianhui
 	 * @date 2022年6月28日
-	 * @param taskRegisterId taskRegisterId
+	 * @param id 任务id或者recordReviewId
 	 * @return RestResult
 	 */
 	@PostMapping("/feign/getReviseRecord")
-	RestResult<List<ReviseRecordVO>> getReviseRecord(@RequestParam("taskRegisterId") String taskRegisterId);
+	RestResult<List<ReviseRecordVO>> getReviseRecord(@RequestParam("id") String id);
 
 }

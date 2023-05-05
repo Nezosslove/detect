@@ -35,6 +35,7 @@ import java.util.stream.Collectors;
  * @date 2019-06-25 14:37:58
  */
 @Service
+@Transactional
 public class UserService extends BaseService<User> implements IUserService
 {
 	@Autowired
@@ -778,5 +779,11 @@ public class UserService extends BaseService<User> implements IUserService
 	public List<String> findIdsByUserNameLike(String userName)
 	{
 		return this.userRepository.findIdsByUserNameLike(userName);
+	}
+
+	@Override
+	public List<User> findByUsernameIn(List<String> usernameList)
+	{
+		return this.userRepository.findByUsernameInAndDelFlag(usernameList, Constant.operate.YES);
 	}
 }

@@ -54,6 +54,18 @@ public class ReviseRecord extends DetectEntity
 
 	@Column(name="reviseAfter", columnDefinition=("varchar(200) COMMENT '修订后值.'"))
 	private String reviseAfter;
+
+	@Column(name="fieldChineseName", columnDefinition=("varchar(200) COMMENT '字段中文名.'"))
+	private String fieldChineseName;
+
+	@Column(name="cellLocation", columnDefinition=("varchar(200) COMMENT '单元格位置.'"))
+	private String cellLocation;
+
+	@Column(columnDefinition = ("integer(5) COMMENT '第几页'"))
+	private Integer pageNo;
+
+	@Column(columnDefinition = ("integer(5) COMMENT '第几页'"))
+	private Integer rowNo;
 	
 	@Override
 	public Object toVO()

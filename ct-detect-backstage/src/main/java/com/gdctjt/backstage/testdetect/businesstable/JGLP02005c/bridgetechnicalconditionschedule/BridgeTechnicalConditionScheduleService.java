@@ -12,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -69,5 +70,18 @@ public class BridgeTechnicalConditionScheduleService extends BackService<BridgeT
             bridgeTechnicalConditionSchedule.setTotalPage(bridgeTechnicalConditionSchedule.getTotalPage()-1);
         }
         this.bridgeTechnicalConditionScheduleRepository.saveAll(bridgeTechnicalConditionScheduleList);
+    }
+
+    @Override
+    public Date findRecordDateByRecordReviewId(String recordReviewId)
+    {
+        List<BridgeTechnicalConditionSchedule> bridgeTechnicalConditionScheduleList = this.bridgeTechnicalConditionScheduleRepository.findByRecordReviewIdAndDelFlagOrderByDetectDate(recordReviewId,Constant.operate.YES);
+        Date detectDate = null;
+        if(Util.blank.isNotBlank(bridgeTechnicalConditionScheduleList))
+        {
+            BridgeTechnicalConditionSchedule bridgeTechnicalStatus = bridgeTechnicalConditionScheduleList.get(0);
+            detectDate = bridgeTechnicalStatus.getDetectDate();
+        }
+        return detectDate;
     }
 }

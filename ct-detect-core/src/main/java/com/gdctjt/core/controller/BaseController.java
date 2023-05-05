@@ -207,7 +207,7 @@ public class BaseController<T>
 		// 排序的方向
 		String direction = gridPageInfo.getDirection();
 		Direction sortDirection = Direction.DESC;
-		if (Util.blank.isNotBlank(direction) && direction.equals(Constant.operate.ASC))
+		if (Util.blank.isNotBlank(direction) && direction.toLowerCase().equals(Constant.operate.ASC))
 		{
 			sortDirection = Direction.ASC;
 		}
@@ -217,6 +217,41 @@ public class BaseController<T>
 		if (Util.blank.isNotBlank(fieldName) && Util.reflect.isExistField(clazz, fieldName))
 		{
 			sort = Sort.by(sortDirection, fieldName);
+		}
+		else if (Util.blank.isBlank(fieldName) && Util.reflect.isExistField(clazz, Constant.field.FIELD_SORTORDER))
+		{
+			sort = Sort.by(Direction.ASC, Constant.field.FIELD_SORTORDER);
+		}
+		else
+		{
+			sort = Sort.by(sortDirection, Constant.field.FIELD_CREATEDATE);
+		}
+		return PageRequest.of(gridPageInfo.getPageNum() - 1, gridPageInfo.getPageSize(), sort);
+	}
+
+	/**
+	 * 原生SQL排序字段处理
+	 * @author leiyunhong
+	 * @date 2023-02-27 15:07:20
+	 * @param gridPageInfo
+	 */
+	public Pageable buildNativePageRequest(GridPageInfo gridPageInfo)
+	{
+		// 排序的字段名称
+		String fieldName = gridPageInfo.getSort();
+		// 排序的方向
+		String direction = gridPageInfo.getDirection();
+		Direction sortDirection = Direction.DESC;
+		if(Util.blank.isNotBlank(direction) && direction.toLowerCase().equals(Constant.sortDirection.ASC))
+		{
+			sortDirection = Direction.ASC;
+		}
+		Class<? super T> clazz = this.service.getClazz();
+
+		Sort sort = null;
+		if(Util.blank.isNotBlank(fieldName) && Util.reflect.isExistField(clazz, fieldName))
+		{
+			sort = Sort.by(sortDirection, StrUtil.toUnderlineCase(fieldName));
 		}
 		else if (Util.blank.isBlank(fieldName) && Util.reflect.isExistField(clazz, Constant.field.FIELD_SORTORDER))
 		{

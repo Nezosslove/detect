@@ -1,5 +1,8 @@
 package com.gdctjt.backstage.core.util;
 
+import cn.afterturn.easypoi.excel.ExcelExportUtil;
+import cn.afterturn.easypoi.excel.entity.TemplateExportParams;
+import com.gdctjt.core.utils.Util;
 import org.apache.poi.hssf.usermodel.*;
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.ss.util.CellRangeAddress;
@@ -13,6 +16,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Excel 工具类(兼容xls和xlsx)
@@ -283,7 +287,7 @@ public class ExcelUtils {
             // 数值类型
             else {
                 // 默认返回double，创建BigDecimal返回准确值
-                value = new BigDecimal(cell.getNumericCellValue());
+                value = BigDecimal.valueOf(cell.getNumericCellValue());
             }
             break;
 
@@ -553,5 +557,52 @@ public class ExcelUtils {
             }
         }
         return false;
+    }
+
+    /**
+     * 获取Excel模版导出流.
+     * @param dataMap 数据map
+     * @param path 模版路径
+     * @author 刘靖
+     * @throws IOException 异常
+     * @date 2018年12月7日 上午9:08:06
+     */
+    public static byte[] getExcelTemplateByte(Map<String, Object> dataMap, String path) throws IOException
+    {
+        TemplateExportParams params = new TemplateExportParams(
+                path);
+        Workbook workbook = ExcelExportUtil.exportExcel(params, dataMap);
+        ByteArrayOutputStream os = new ByteArrayOutputStream();
+        workbook.write(os);
+        byte[] fileContent = os.toByteArray();
+        return fileContent;
+    }
+
+    /**
+     * 通过Excel模板导出文件
+     * @author yeguanhong
+     * @date 2023-02-22 12:31:03
+     * @param dataMap 数据map
+     * @param templateFilePath 模版路径
+     * @param excelFilePath 导出的excel路径
+     */
+    public static void getExcelFileByTemplate(Map<String, Object> dataMap, String templateFilePath, String excelFilePath) throws IOException
+    {
+        System.out.println("=============================================");
+        System.out.println("templateFilePath" + templateFilePath);
+        File file = new File(templateFilePath);
+        System.out.println("file.exists():" + file.exists());
+        TemplateExportParams params = new TemplateExportParams(templateFilePath);
+        System.out.println("params" + params);
+        System.out.println("=============================================");
+        Workbook workbook = ExcelExportUtil.exportExcel(params, dataMap);
+        File excelFile = new File(excelFilePath);
+        File parent = new File(excelFile.getParent());
+        if (!parent.exists()) {
+            parent.mkdirs();
+        }
+        FileOutputStream fos = new FileOutputStream(excelFilePath);
+        workbook.write(fos);
+        fos.close();
     }
 }

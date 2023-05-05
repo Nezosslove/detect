@@ -37,4 +37,13 @@ public interface IDeptAuthorityService extends IBackService<DeptAuthority>
      * @return java.util.List<java.lang.String>
      */
     List<String> findByParentDeptIdIn(List<String> parentDeptIdList);
+
+    /**
+     * 获取用户有权限的组织架构树
+     * @author leiyunhong
+     * @date 2023-02-20 14:46:38
+     * @param parentDeptIdList 用户所在机构
+     * @param choiceDeptIds 选中的机构ids
+     */
+    List getDeptAuthorityTree(List<String> parentDeptIdList, String choiceDeptIds);
 }

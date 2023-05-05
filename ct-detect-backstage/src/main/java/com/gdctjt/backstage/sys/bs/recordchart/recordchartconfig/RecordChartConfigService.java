@@ -75,4 +75,10 @@ public class RecordChartConfigService extends BackService<RecordChartConfig> imp
     {
         return this.recordChartConfigRepository.findByIsOffline(isOffline);
     }
+
+    @Override
+    public List<RecordChartConfig> findAll()
+    {
+        return this.recordChartConfigRepository.findAll();
+    }
 }

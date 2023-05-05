@@ -154,36 +154,35 @@ public class FileController extends BaseController<File>
 	@PostMapping(value = "mobileUpload")
 	@ResponseBody
 	@ApiOperation(value = "上传文件.")
-	public RestResult<List<Attachment>> uploadFile(@RequestPart(value = "files") MultipartFile[] files, String identifier,
+	public RestResult<List<Attachment>> uploadFile(@RequestPart(value = "files") MultipartFile file,
 			String sessionId, String bucket, String confirmFlag) throws Exception
 	{
-		List<Attachment> attachmentList = new ArrayList<Attachment>();
-		for (int i = 0; i < files.length; i++)
-		{
-			String originalFileName = files[i].getOriginalFilename();// 文件原始名
-			String suffixFileName = originalFileName.substring(originalFileName.lastIndexOf('.') + 1).toLowerCase();// 文件后缀名
-			java.io.File tempFile = java.io.File.createTempFile("tmp", null);
-			files[0].transferTo(tempFile);
-			FileInputStream fis = new FileInputStream(tempFile);
-			long size = files[i].getSize();// 获取文件大小
-			String objectName = "file-" + IdUtil.simpleUUID() + "." + suffixFileName;
-			this.minioClient.putObject(bucket, objectName, fis, size, null, null, "application/octet-stream");
-			Attachment attachment = new Attachment();
-			attachment.setIdentifier(FileUtil.getMD5(fis)); // 文件md5值
-			attachment.setCreateDate(new Date()); // 上传时间
-			attachment.setFileName(objectName); // 上传后的文件名
-			attachment.setFileSize(size); // 文件大小
-			attachment.setFileType(suffixFileName); // 文件类型
-			attachment.setOriginalFileName(originalFileName); // 原文件名
-			attachment.setBucketName(bucket); // 文件存储桶名
-			attachment.setUploadTime(new Date()); // 上传时间
-			attachment.setStatus(Constant.file.FILE_FINISHED); // 状态设置为已完成
-			attachment.setSessionId(sessionId); // 相关联sessionId
-			attachment.setUserId(getUserId()); // 用户Id
-			attachment.setConfirmFlag(confirmFlag); // 用户确认标识
-			attachmentService.saveOrUpdate(attachment); // 将文件上传信息保存到数据库
-			attachmentList.add(attachment);
-		}
+		List<Attachment> attachmentList = new ArrayList<>();
+		String originalFileName = file.getOriginalFilename();// 文件原始名
+		String suffixFileName = originalFileName.substring(originalFileName.lastIndexOf('.') + 1).toLowerCase();// 文件后缀名
+		InputStream fis = file.getInputStream();
+		long size = file.getSize();// 获取文件大小
+		String objectName = "file-" + IdUtil.simpleUUID() + "." + suffixFileName;
+		this.minioClient.putObject(bucket, objectName, fis, size, null, null, "application/octet-stream");
+		Attachment attachment = new Attachment();
+		attachment.setCreateDate(new Date());                                          // 上传时间
+		attachment.setFileName(objectName);                                            // 上传后的文件名
+		attachment.setFileSize(size);                                                  // 文件大小
+		attachment.setFileType(suffixFileName);                                        // 文件类型
+		attachment.setOriginalFileName(originalFileName);                              // 原文件名
+		attachment.setBucketName(bucket);                                              // 文件存储桶名
+		attachment.setUploadTime(new Date());                                          // 上传时间
+		attachment.setStatus(Constant.file.FILE_FINISHED);                             // 状态设置为已完成
+		attachment.setSessionId(sessionId);                                            // 相关联sessionId
+		attachment.setUserId(getUserId());                                             // 用户Id
+		attachment.setConfirmFlag(confirmFlag);                                        // 用户确认标识
+		java.io.File tempFile = java.io.File.createTempFile("tmp", null);
+		file.transferTo(tempFile);
+		fis = new FileInputStream(tempFile);
+		String md5 = FileUtil.getMD5(fis);
+		attachment.setIdentifier(md5);                                				   // 文件md5值
+		attachmentService.saveOrUpdate(attachment);                                    // 将文件上传信息保存到数据库
+		attachmentList.add(attachment);
 		return RestResult.ok(attachmentList);
 	}
 
@@ -408,6 +407,35 @@ public class FileController extends BaseController<File>
 	public RestResult<List<Attachment>> findBySessionId(String sessionId)
 	{
 		List<Attachment> listAttachment = attachmentService.findBySessionId(sessionId);
+		log.info("publicBucketName值为{}", publicBucketName);
+		if(Util.blank.isNotBlank(publicBucketName))
+		{
+			for(Attachment attachment : listAttachment)
+			{
+				if(publicBucketName.equals(attachment.getBucketName()))
+				{
+					attachment.setIsPublic(Constant.entity.YES);
+				}
+			}
+		}
+		return RestResult.ok(listAttachment);
+	}
+
+	@GetMapping(value = "findBySessionIds")
+	@ApiOperation(value = "通过sessionIds查询关联文件", notes = "根据sessionId查询关联的附件信息")
+	public RestResult<List<Attachment>> findBySessionIds(String sessionIds)
+	{
+		String[] sessionIdArr = sessionIds.split(",");
+		List<Attachment> listAttachment = new ArrayList<>();
+		for(String sessionId : sessionIdArr)
+		{
+			List<Attachment> list = attachmentService.findBySessionId(sessionId);
+			if(Util.blank.isNotBlank(list))
+			{
+				listAttachment.addAll(list);
+			}
+		}
+
 		log.info("publicBucketName值为{}", publicBucketName);
 		if(Util.blank.isNotBlank(publicBucketName))
 		{

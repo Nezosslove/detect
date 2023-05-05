@@ -600,6 +600,15 @@ public class BaseService<T> implements IService<T>
 					Util.reflect.setProperty(t, Constant.field.FIELD_SORTORDER, nextSortOrder());
 				}
 			}
+			// 存在delFlag字段
+			if(Util.reflect.isExistField(clazz, Constant.field.FIELD_DELFLAG))
+			{
+				String delFlag = Util.reflect.getString(t, Constant.field.FIELD_DELFLAG);
+				if(Util.blank.isBlank(delFlag))
+				{
+					Util.reflect.setProperty(t, Constant.field.FIELD_DELFLAG, Constant.operate.YES);
+				}
+			}
 		}
 		catch(Exception e)
 		{
@@ -1422,7 +1431,7 @@ public class BaseService<T> implements IService<T>
 	 */
 	@SuppressWarnings("unchecked")
 	public Object findByClassNameAndId(String className, String id) {
-		Object object = new Object();
+		Object object = null;
 		EntityManager em = null;
 		try {
 			em = getEntityManager();

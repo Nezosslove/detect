@@ -18,6 +18,7 @@ import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.persistence.Transient;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -60,8 +61,8 @@ public class RecordReview extends BackEntity
 
 	@JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
 	@JSONField(format="yyyy-MM-dd")
-	@Column(columnDefinition = ("datetime COMMENT '记录日期'"))
-	@ApiModelProperty(value="记录日期")
+	@Column(columnDefinition = ("datetime COMMENT '记录日期，检测日期'"))
+	@ApiModelProperty(value="记录日期，检测日期")
 	private Date recordDate;
 
 	@ApiModelProperty(value="记录表配置id")
@@ -119,6 +120,13 @@ public class RecordReview extends BackEntity
 	@Column(columnDefinition = ("text COMMENT '复核id'"))
 	private String reviewUserId;
 
+	/*******************************/
+	@ApiModelProperty(value = "更新人用户id")
+	@Column(name = "updateUserId", columnDefinition = ("varchar(64) COMMENT '更新人用户id'"))
+	private String updateUserId;
+	/*****************************/
+
+
 	@Transient
 	@ApiModelProperty("对应的业务表表实体Id")
 	private String tableRealId;
@@ -135,6 +143,12 @@ public class RecordReview extends BackEntity
 	@Transient
 	@ApiModelProperty("路径拼接")
 	private String recordType;
+
+	/**
+	 * 自定义按钮.
+	 */
+	@Transient
+	private List<String> showTableBtns = new ArrayList<String>();
 
 	public ZtreeEntity toZtree()
 	{

@@ -281,7 +281,7 @@ public class DictionaryService extends BaseService<Dictionary> implements IDicti
 	@Override
 	public List<Dictionary> getMapByValues(List<String> values)
 	{
-		return dictionaryRepository.findByValueInAndDelFlag(values, Constant.operate.YES);
+		return dictionaryRepository.findByValueInAndDelFlagOrderBySortOrderAsc(values, Constant.operate.YES);
     }
 
 
@@ -291,5 +291,10 @@ public class DictionaryService extends BaseService<Dictionary> implements IDicti
 		String condition = "value = '" + value + "' AND ";
 		return fuzzySearch(search, pageable, condition, null, null);
 	}
-	
+
+	@Override
+	public Map<String, String> getMapByValue(String value) {
+		List<Dictionary> dictionaryList = this.dictionaryRepository.findByValueAndDelFlagOrderBySortOrderAsc(value, Constant.operate.YES);
+		return dictionaryList.stream().collect(Collectors.toMap(Dictionary::getDisplayValue,Dictionary::getDisplayName));
+	}
 }

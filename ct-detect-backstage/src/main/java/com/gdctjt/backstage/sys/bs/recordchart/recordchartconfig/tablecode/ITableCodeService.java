@@ -36,4 +36,13 @@ public interface ITableCodeService extends IBackService<TableCode>
      * @param recordChartConfigIdList 记录表配置idList
      */
     List<TableCode> findByRecordChartConfigIdList(List<String> recordChartConfigIdList);
+
+    /**
+      * 获取所有记录表编号
+      * @author: yekuncai
+      * @date: 2023/2/17 11:52
+      * @param
+      * @return:
+      */
+    List<TableCode> findAll();
 }

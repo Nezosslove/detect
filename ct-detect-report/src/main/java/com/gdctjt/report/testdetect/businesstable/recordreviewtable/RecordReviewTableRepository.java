@@ -1,6 +1,7 @@
 package com.gdctjt.report.testdetect.businesstable.recordreviewtable;
 
 import com.gdctjt.core.repository.IBaseRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -28,5 +29,6 @@ public interface RecordReviewTableRepository extends IBaseRepository<RecordRevie
      * @date 2022/6/21 09:41
      * @param recordReviewIdList 试验检测IdList
      */
-    List<RecordReviewTable> findByRecordReviewIdInOrderByRecordCode(List<String> recordReviewIdList);
+    @Query(value = "select * from bs_tb_record_review_table where record_review_id in ?1 and del_flag = ?2 order by record_review_id ,sort_order ", nativeQuery = true)
+    List<RecordReviewTable> findByRecordReviewIdInOrderBySortOrder(List<String> recordReviewIdList,String delFlag);
 }

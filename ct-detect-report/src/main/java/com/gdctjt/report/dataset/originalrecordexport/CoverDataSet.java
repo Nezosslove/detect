@@ -63,7 +63,7 @@ public class CoverDataSet extends BaseDataSet implements IDataSetFactory
             // 检测时间
             stringList.add(Util.blank.isNotBlank(originalRecordExportVO.getDetectDate()) ? originalRecordExportVO.getDetectDate() : "");
             // 记录页数
-            stringList.add(Util.blank.isNotBlank(originalRecordExportVO.getPages()) ? originalRecordExportVO.getProjectName() : "");
+            stringList.add(Util.blank.isNotBlank(originalRecordExportVO.getPages()) ? originalRecordExportVO.getPages() : "");
             // 电子记录
             stringList.add(Util.blank.isNotBlank(originalRecordExportVO.getElectronicRecord()) ? originalRecordExportVO.getElectronicRecord().toString() : "");
             listData.add(stringList);

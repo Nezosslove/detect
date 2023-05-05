@@ -33,6 +33,14 @@ public interface IProjectRegisterService extends IBackService<ProjectRegister>
 								   String trustDateStart, String trustDateEnd, String createBy, List<String> rangDeptIdList, Pageable pageable);
 
 	/**
+	 * 获取用户允许查看的项目登记id字符串
+	 * @author liuxuxin
+	 * @date 2023-02-15 11:17:54
+	 * @param deptIds 部门ids
+	 */
+	String getProjectRegisterIdStrByDeptIds(List<String> deptIds);
+
+	/**
 	 * 查询项目注册分页列表
 	 * @author yeguanhong
 	 * @date 2022-08-30 10:09:49
@@ -91,4 +99,21 @@ public interface IProjectRegisterService extends IBackService<ProjectRegister>
 	 * @param  rangDeptIdList 用户所属部门s
 	 */
 	List<ProjectRegister> findAllByRangDeptIdList(List<String> rangDeptIdList);
+
+	/**
+	 * 根据项目id获取名称
+	 * @author liuxuxin
+	 * @date 2023-02-15 15:57:54
+	 * @param id 项目id
+	 */
+    String getNameById(String id);
+
+	/**
+	 * 查询今年开始的项目
+	 * @author: yekuncai
+	 * @date: 2023/2/17 10:50
+	 * @param year
+	 * @return:
+	 */
+	List<ProjectRegister> findByYear(String year);
 }

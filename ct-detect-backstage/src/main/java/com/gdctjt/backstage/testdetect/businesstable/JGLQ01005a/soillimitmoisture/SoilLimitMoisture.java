@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
 import com.gdctjt.backstage.testdetect.businesstable.recorduser.RecordUser;
 import com.gdctjt.backstage.testdetect.businesstable.reviewUser.ReviewUser;
+import com.gdctjt.core.annotation.Dict;
 import com.gdctjt.core.annotation.FieldMetadataAnno;
 import com.gdctjt.core.annotation.SearchField;
 import com.gdctjt.core.annotation.TableMetadataAnno;
@@ -101,21 +102,25 @@ public class SoilLimitMoisture extends BackEntity
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"盲样编号"})
 	private String blindSampleCode;
 
-	@Column(columnDefinition = ("varchar(255) COMMENT '试验日期'"))
+	@JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
+	@JSONField(format="yyyy-MM-dd")
+	@Column(columnDefinition = ("datetime COMMENT '试验日期'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"试验日期"})
 	@ApiModelProperty(value="试验日期")
-	public String detectDate;
+	public Date detectDate;
 
 	@Column(columnDefinition = ("varchar(255) COMMENT '试验条件'"))
 	@ApiModelProperty(value="试验条件")
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"试验条件"})
 	public String testCondition;
 
+	@Dict("JCYJ")
 	@ApiModelProperty(value="检测依据")
 	@Column(columnDefinition = ("varchar(255) COMMENT '检测依据'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"检测依据"}, defaultValue = "JTG 3430-2020")
-	private String detectBasis;
+	private String detectBasis = "JTG 3430-2020";
 
+	@Dict("PDYJ")
 	@ApiModelProperty(value="判定依据")
 	@Column(columnDefinition = ("varchar(255) COMMENT '判定依据'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"判定依据"})
@@ -124,7 +129,7 @@ public class SoilLimitMoisture extends BackEntity
 	@ApiModelProperty(value="主要仪器编号")
 	@Column(columnDefinition = ("varchar(255) COMMENT '主要仪器编号'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"主要仪器编号"}, defaultValue = "CB08-001、CB18-002、CF43-001")
-	private String equipmentNo;
+	private String equipmentNo = "CB08-001、CB18-002、CF43-001";
 
 	@Range(min = 0)
 	@ApiModelProperty(value="入土深度：第一次试验h1_1")

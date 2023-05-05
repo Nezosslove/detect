@@ -25,7 +25,7 @@ import java.util.List;
 public class ReviseRecordDataSet extends BaseDataSet implements IDataSetFactory
 {
 
-    String[] arrTitle = {"序号","记录编号","修改时间","字段名称","单元格位置","修改前内容","修改后内容","修改人","签名"};
+    String[] arrTitle = {"序号","第几页","修改时间","字段名称","单元格位置","修改前内容","修改后内容","修改人","签名"};
 
     @Override
     public DataSet createDataSet(Context ctx, DataSetConfig dsc, boolean retrieve) {
@@ -61,11 +61,11 @@ public class ReviseRecordDataSet extends BaseDataSet implements IDataSetFactory
                 // 序号
                 stringList.add(Util.blank.isNotBlank(reviseRecordVO.getSort()) ? reviseRecordVO.getSort() : "");
                 // 记录编号
-                stringList.add(Util.blank.isNotBlank(reviseRecordVO.getRecordCode()) ? reviseRecordVO.getRecordCode() : "");
+                stringList.add(Util.blank.isNotBlank(reviseRecordVO.getPageNo()) ? reviseRecordVO.getPageNo() : "");
                 // 修改时间
                 stringList.add(Util.blank.isNotBlank(reviseRecordVO.getReviseDate()) ? df.format(reviseRecordVO.getReviseDate()) : "");
                 // 字段名称
-                stringList.add(Util.blank.isNotBlank(reviseRecordVO.getFieldName()) ? reviseRecordVO.getFieldName() : "");
+                stringList.add(Util.blank.isNotBlank(reviseRecordVO.getFieldChineseName()) ? reviseRecordVO.getFieldChineseName() : "");
                 // 单元格位置
                 stringList.add(Util.blank.isNotBlank(reviseRecordVO.getFieldValue()) ? reviseRecordVO.getFieldValue() : "");
                 // 修改前内容

@@ -6,6 +6,7 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import javax.persistence.Column;
 import java.time.LocalDateTime;
 
 /**
@@ -19,6 +20,9 @@ public class ReviseRecordVO
     @ApiModelProperty(value = "序号")
     String sort;
 
+    @ApiModelProperty(value = "第几页")
+    Integer pageNo;
+
     @ApiModelProperty(value = "记录编号")
     String recordCode;
 
@@ -26,6 +30,9 @@ public class ReviseRecordVO
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", locale = "zh", timezone = "GMT+8")
     @JSONField(format="yyyy-MM-dd HH:mm:ss")
     LocalDateTime reviseDate;
+
+    @ApiModelProperty(value = "字段名称(中文)")
+    private String fieldChineseName;
 
     @ApiModelProperty(value = "字段名称")
     String fieldName;

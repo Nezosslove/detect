@@ -31,4 +31,13 @@ public interface CulvertTechnicalStatusImgRepository extends IBaseRepository<Cul
      * @return com.gdctjt.backstage.testdetect.businesstable.cementwatercondense.CementWaterCondense
      */
     List<CulvertTechnicalStatusImg> findByIdInAndDelFlag(List<String> idList, String delFlag);
+
+    /**
+     * 根据试验检测Id获取列表
+     * @author qianxinghui
+     * @date 2022/8/5 8:39
+     * @param idList 试验检测id
+     * @return com.gdctjt.backstage.testdetect.businesstable.cementwatercondense.CementWaterCondense
+     */
+    List<CulvertTechnicalStatusImg> findByIdInAndDelFlagOrderByPageNo(List<String> idList, String delFlag);
 }

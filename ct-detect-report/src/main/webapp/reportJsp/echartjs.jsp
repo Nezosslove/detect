@@ -6,24 +6,24 @@
 	request.setCharacterEncoding( "UTF-8" );
 	String appmap = request.getContextPath();
 %>
- <script type="text/javascript" src="/report<%=appmap%><%=ReportConfig.raqsoftDir%>/echarts3/dist/echarts.js"></script>
+ <script type="text/javascript" src="/api/report<%=appmap%><%=ReportConfig.raqsoftDir%>/echarts3/dist/echarts.js"></script>
 <%--<script type="text/javascript" src="<%=appmap%><%=ReportConfig.raqsoftDir%>/echarts3/update/echarts.min.js"></script>--%> 
-<script type="text/javascript" src="/report<%=appmap%><%=ReportConfig.raqsoftDir%>/echarts3/dist/extension/dataTool.min.js"></script>
-<script type="text/javascript" src="/report<%=appmap%><%=ReportConfig.raqsoftDir%>/echarts3/map/js/china.js"></script>
-<script type="text/javascript" src="/report<%=appmap%><%=ReportConfig.raqsoftDir%>/echarts3/map/js/world.js"></script>
-<script type="text/javascript" src="/report<%=appmap%><%=ReportConfig.raqsoftDir%>/echarts3/dist/extension/bmap.min.js"></script>
+<script type="text/javascript" src="/api/report<%=appmap%><%=ReportConfig.raqsoftDir%>/echarts3/dist/extension/dataTool.min.js"></script>
+<script type="text/javascript" src="/api/report<%=appmap%><%=ReportConfig.raqsoftDir%>/echarts3/map/js/china.js"></script>
+<script type="text/javascript" src="/api/report<%=appmap%><%=ReportConfig.raqsoftDir%>/echarts3/map/js/world.js"></script>
+<script type="text/javascript" src="/api/report<%=appmap%><%=ReportConfig.raqsoftDir%>/echarts3/dist/extension/bmap.min.js"></script>
 
-<script src="/report<%=appmap%><%=ReportConfig.raqsoftDir%>/echarts2/dist/echarts.js"></script>
+<script src="/api/report<%=appmap%><%=ReportConfig.raqsoftDir%>/echarts2/dist/echarts.js"></script>
 <script language=javascript>
     require.config({
         paths: {
-            echarts: '/report<%=appmap%><%=ReportConfig.raqsoftDir%>/echarts2/dist',
-            zrender: '/report<%=appmap%><%=ReportConfig.raqsoftDir%>/echarts2/dist/zrender'
+            echarts: '/api/report<%=appmap%><%=ReportConfig.raqsoftDir%>/echarts2/dist',
+            zrender: '/api/report<%=appmap%><%=ReportConfig.raqsoftDir%>/echarts2/dist/zrender'
         },
         packages: [
             {
                 name: 'BMap',
-                location: '/report<%=appmap%><%=ReportConfig.raqsoftDir%>/echarts2/dist/extension/BMap/src',
+                location: '/api/report<%=appmap%><%=ReportConfig.raqsoftDir%>/echarts2/dist/extension/BMap/src',
                 main: 'main'
             }
         ]

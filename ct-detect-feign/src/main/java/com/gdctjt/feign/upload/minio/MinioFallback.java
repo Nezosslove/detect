@@ -141,6 +141,13 @@ public class MinioFallback implements FallbackFactory<IMinioFeign>
 			}
 
 			@Override
+			public RestResult<byte[]> downloadByAttachmentId(String attachmentId)
+			{
+				MinioFallback.LOGGER.info("下载文件失败 :", arg0);
+				return RestResult.failure(RestCode.FEIGN_FAILURE);
+			}
+
+			@Override
 			public RestResult<Map<String, List<byte[]>>> downloadBySessionIds(List<String> sessionIds)
 			{
 				MinioFallback.LOGGER.info("下载文件失败 :", arg0);

@@ -1,0 +1,65 @@
+package com.gdctjt.backstage.testdetect.laboratorymanager;
+
+import cn.hutool.core.util.StrUtil;
+import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.core.constants.Constant;
+import com.gdctjt.core.model.DictionaryData;
+import com.gdctjt.core.utils.Util;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * 实验室信息管理 Service
+ * @author leiyunhong
+ * @date 2023-02-20 11:44:32
+ */
+@Service
+@RequiredArgsConstructor
+public class LaboratoryManagerService extends BackService<LaboratoryManager> implements ILaboratoryManagerService
+{
+    private final LaboratoryManagerRepository laboratoryManagerRepository;
+
+    @Override
+    public Page<LaboratoryManager> listJson(String deptName, String location, List<String> deptIds, Pageable pageable)
+    {
+        return laboratoryManagerRepository.findByDeptNameAndLocationAndDeptIdInAndDelFlag(deptName, location, deptIds, Constant.operate.YES, pageable);
+    }
+
+    @Override
+    public List<DictionaryData> dictList(List<String> deptIds)
+    {
+        List<DictionaryData> dictionaryDataList = new ArrayList<>();
+        List<LaboratoryManager> laboratoryManagerList = laboratoryManagerRepository.findByDeptIdInAndDelFlagOrderByCreateDateDesc(deptIds, Constant.operate.YES);
+        if (Util.blank.isNotBlank(laboratoryManagerList))
+        {
+            for (LaboratoryManager laboratoryManager : laboratoryManagerList)
+            {
+                DictionaryData dictionaryData = new DictionaryData();
+                dictionaryData.setDisplayName(laboratoryManager.getDeptName());
+                dictionaryData.setDisplayValue(laboratoryManager.getDeptId());
+                dictionaryDataList.add(dictionaryData);
+            }
+        }
+        return dictionaryDataList;
+    }
+
+    @Override
+    public boolean validateDeptId(String id, String deptId)
+    {
+        Integer count = 0;
+        if(StrUtil.isBlank(id))
+        { // 新增
+            count= laboratoryManagerRepository.countByDeptIdAndDelFlag(deptId,Constant.operate.YES);
+        }
+        else
+        { // 更新
+            count= laboratoryManagerRepository.countByDeptIdAndIdNotAndDelFlag(deptId,id,Constant.operate.YES);
+        }
+        return count == 0;
+    }
+}

@@ -4,6 +4,7 @@ import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.gdctjt.core.annotation.Dict;
 import com.gdctjt.core.annotation.FieldMetadataAnno;
 import com.gdctjt.core.annotation.TableMetadataAnno;
 import com.gdctjt.core.model.BackEntity;
@@ -101,6 +102,7 @@ public class BridgeTechnicalStatus extends BackEntity
     @Column(columnDefinition = ("varchar(20) COMMENT '检测环境'"))
     private String detectInstrument;
 
+    @Dict("JCYJ")
     @ApiModelProperty(value="检测依据")
     @Length(max = 100)
     @Column(columnDefinition = ("varchar(100) COMMENT '检测依据'"))
@@ -112,7 +114,7 @@ public class BridgeTechnicalStatus extends BackEntity
     @JSONField(format="yyyy-MM-dd")
     @Column(columnDefinition = ("varchar(100) COMMENT '检测日期'"))
     @FieldMetadataAnno(keys = {"字段名称"}, values = {"检测日期"})
-    private String detectDate;
+    private Date detectDate;
 
     @ApiModelProperty(value="跨径组合")
     @Length(max = 100)

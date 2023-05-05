@@ -30,4 +30,7 @@ public interface IUserFeign
 	public RestResult<?> updateAvatar(@RequestParam("userId") String userId,
 			@RequestParam("avatar") String avatar);
 
+	@PostMapping("getEmployeeNumber")
+	public RestResult<String> getEmployeeNumber(@RequestParam("userId") String userId);
+
 }

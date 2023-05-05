@@ -1,15 +1,21 @@
 package com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus;
 
+import com.gdctjt.backstage.core.constant.BusinessTableEnum;
 import com.gdctjt.backstage.core.service.BackService;
 import com.gdctjt.backstage.testdetect.businesstable.JGLP02005a.bridgetechnicalstatus.BridgeTechnicalStatus;
+import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus.culverttechnicalstatusrow.CulvertTechnicalStatusRow;
+import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus.culverttechnicalstatusrow.CulvertTechnicalStatusRowRepository;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTableRepository;
+import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.TunnelTechnicalStatus;
+import com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus.tunneltechnicalstatusrow.TunnelTechnicalStatusRow;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -24,6 +30,7 @@ public class CulvertTechnicalStatusService extends BackService<CulvertTechnicalS
 {
     private final CulvertTechnicalStatusRepository culvertTechnicalStatusRepository;
     private final RecordReviewTableRepository recordReviewTableRepository;
+    private final CulvertTechnicalStatusRowRepository culvertTechnicalStatusRowRepository;
 
     public CulvertTechnicalStatus findTopById(String id)
     {
@@ -53,7 +60,7 @@ public class CulvertTechnicalStatusService extends BackService<CulvertTechnicalS
     @Override
     public List<CulvertTechnicalStatus> findByIdIn(List<String> idList)
     {
-        return culvertTechnicalStatusRepository.findByIdInAndDelFlagOrderByPageNo(idList, Constant.entity.YES);
+        return culvertTechnicalStatusRepository.findByIdInAndDelFlag(idList, Constant.entity.YES);
     }
 
     @Override
@@ -63,15 +70,45 @@ public class CulvertTechnicalStatusService extends BackService<CulvertTechnicalS
         RecordReviewTable recordReviewTable = this.recordReviewTableRepository.findByObjId(id);
         List<RecordReviewTable> recordReviewTableList =this.recordReviewTableRepository.findByRecordReviewIdAndStatusAndDelFlagOrderBySortOrder(recordReviewTable.getRecordReviewId(),"正常",Constant.entity.YES);
         List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
-        List<CulvertTechnicalStatus> culvertTechnicalStatusList = culvertTechnicalStatusRepository.findByIdInAndDelFlagOrderByPageNo(objIdList, Constant.entity.YES);
+        List<CulvertTechnicalStatus> culvertTechnicalStatusList = culvertTechnicalStatusRepository.findByIdInAndDelFlag(objIdList, Constant.entity.YES);
         int pageNo = 1;
-        //todo 重新设置记录编号
+        //重新设置记录编号
         for(CulvertTechnicalStatus culvertTechnicalStatus:culvertTechnicalStatusList)
         {
-            culvertTechnicalStatus.setPageNo(pageNo++);
+            // culvertTechnicalStatus.setPageNo(pageNo++);
             culvertTechnicalStatus.setTotalPage(culvertTechnicalStatus.getTotalPage()-1);
         }
         this.culvertTechnicalStatusRepository.saveAll(culvertTechnicalStatusList);
+    }
+
+    @Override
+    public Date findRecordDateByRecordReviewId(String recordReviewId)
+    {
+        List<CulvertTechnicalStatus> culvertTechnicalStatusList = this.culvertTechnicalStatusRepository.findByRecordReviewIdAndDelFlagOrderByDetectDate(recordReviewId,Constant.operate.YES);
+        Date detectDate = null;
+        if(Util.blank.isNotBlank(culvertTechnicalStatusList))
+        {
+            CulvertTechnicalStatus culvertTechnicalStatus = culvertTechnicalStatusList.get(0);
+            detectDate = culvertTechnicalStatus.getDetectDate();
+        }
+        return detectDate;
+    }
+
+    @Override
+    public void updateTotalPage(String recordReviewId,String id)
+    {
+        //只有第一次进入后调用，其他由前端计算
+        List<CulvertTechnicalStatusRow> culvertTechnicalStatusRowList = this.culvertTechnicalStatusRowRepository.findByRecordReviewIdAndRowParentIdOrderBySortOrder(recordReviewId, id);
+        if (Util.blank.isNotBlank(culvertTechnicalStatusRowList))
+        {
+            int size = culvertTechnicalStatusRowList.size();
+            int pageNo = size / BusinessTableEnum.TUNNELTECHNICALSTATUS.getRowTotal() + 1;
+            int rowNo = size - (size / BusinessTableEnum.TUNNELTECHNICALSTATUS.getRowTotal()) * BusinessTableEnum.TUNNELTECHNICALSTATUS.getRowTotal();
+            // 设置总页数
+            CulvertTechnicalStatus culvertTechnicalStatus = this.getOne(id);
+            culvertTechnicalStatus.setTotalPage(pageNo);
+            this.saveOrUpdate(culvertTechnicalStatus);
+        }
     }
 
 }

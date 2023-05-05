@@ -28,6 +28,12 @@ public class ReviseRecordService extends BackService<ReviseRecord> implements IR
 	}
 
 	@Override
+	public List<ReviseRecord> listReviseRecord(String type, String objId)
+	{
+		return this.reviseRecordRepository.listField(type, objId, Constant.entity.YES);
+	}
+
+	@Override
 	public List<ReviseRecord> listReviseRecord(String type, String objId, String fieldName)
 	{
 		//特殊处理记录人和复核人，获取指定Id的全部修改数据

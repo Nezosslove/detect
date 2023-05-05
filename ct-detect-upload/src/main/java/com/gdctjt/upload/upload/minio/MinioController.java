@@ -63,6 +63,23 @@ public class MinioController extends BaseController<Minio>
 
 	@ResponseBody
 	@ApiOperation(value = "下载文件.")
+	@GetMapping(value = "downloadByAttachmentId")
+	public RestResult<byte[]> downloadByAttachmentId(@RequestParam("attachmentId") String attachmentId)
+	{
+		byte[] fileByte = null;
+		if (StrUtil.isBlank(attachmentId))
+		{
+			return RestResult.failure(fileByte);
+		}
+		Attachment attachment = attachmentService.getOne(attachmentId);
+		fileByte = this.minioService.getDownloadByte(attachment.getBucketName(), attachment.getFileName(),
+				60 * 60 * 24);
+
+		return RestResult.ok(fileByte);
+	}
+
+	@ResponseBody
+	@ApiOperation(value = "下载文件.")
 	@GetMapping(value = "downloadBySessionIds")
 	public RestResult<Map<String, List<byte[]>>> downloadBySessionIds(@RequestParam("sessionIds") List<String> sessionIds)
 	{

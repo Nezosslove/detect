@@ -5,11 +5,12 @@ import cn.afterturn.easypoi.excel.entity.ExportParams;
 import cn.hutool.core.date.DateUtil;
 import com.gdctjt.backstage.core.config.ExcelExportStylerColor;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.sys.bs.dept.IDeptService;
+import com.gdctjt.backstage.sys.bs.deptauthority.IDeptAuthorityService;
 import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
-import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -31,6 +32,7 @@ import java.io.IOException;
 import java.net.URLEncoder;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author houxiaohui
@@ -44,6 +46,8 @@ import java.util.List;
 public class InstrumentController extends BackController<Instrument>
 {
     private final IInstrumentService instrumentService;
+    private final IDeptService deptService;
+    private final IDeptAuthorityService deptAuthorityService;
 
     @GetMapping(value = "/add")
     @ApiOperation(value = "新增")
@@ -67,6 +71,7 @@ public class InstrumentController extends BackController<Instrument>
     public RestResult edit(@NotBlank @RequestParam(value = "id") String id)
     {
         Instrument instrument = instrumentService.getOne(id);
+        instrument.setDeptName(this.deptService.getNameById(instrument.getDeptId()));
         return toAddEdit(instrument);
     }
 
@@ -76,6 +81,7 @@ public class InstrumentController extends BackController<Instrument>
     public RestResult show(@NotBlank @RequestParam(value = "id") String id)
     {
         Instrument instrument = instrumentService.getOne(id);
+        instrument.setDeptName(this.deptService.getNameById(instrument.getDeptId()));
         return toShow(instrument);
     }
 
@@ -99,24 +105,24 @@ public class InstrumentController extends BackController<Instrument>
     @ApiOperation(value = "导入")
     public RestResult importFile(MultipartFile[] files)
     {
-        ImportResultVo importResultVo = instrumentService.importFile(files);
-        if(Util.blank.isBlank(importResultVo))
+        Map<String, Object> map = instrumentService.importFile(files, getDeptIds());
+        if(Integer.valueOf(map.getOrDefault("code", "400").toString()) != 200)
         {
-            return toOpFailure("模板错误");
+            return toOpFailure(map.getOrDefault("msg", "导入格式有误，请按【导出】的表格格式进行导入。").toString());
         }
-        return toOp(importResultVo);
+        return toOp(map.get("data"));
     }
 
     @PostMapping("/export")
     @ApiOperation(value = "导出")
-    public ResponseEntity<byte[]> export(String search, String name, String code, String createBy, String sort, String direction) throws IOException
+    public ResponseEntity<byte[]> export(String name, String code, String deptName, String sort, String direction) throws IOException
     {
         // 导出仪器设备数据
         Workbook workbook;
-        String title = "仪器设备";
-        ExportParams exportParams = new ExportParams(title, null, title);
+        String title = "仪器设备管理";
+        ExportParams exportParams = new ExportParams(null, null, title);
         exportParams.setStyle(ExcelExportStylerColor.class);
-        List<InstrumentExcelForm> list = instrumentService.exposeExcelForm(search, name, code, createBy, sort, direction);
+        List<InstrumentExcelForm> list = instrumentService.exposeExcelForm(getDeptIds(), name, code, deptName, sort, direction);
         workbook = ExcelExportUtil.exportExcel(exportParams, InstrumentExcelForm.class, list);
         ByteArrayOutputStream os = new ByteArrayOutputStream();
         workbook.write(os);
@@ -135,14 +141,13 @@ public class InstrumentController extends BackController<Instrument>
     @GetMapping(value = "/listJson")
     @ApiOperation(value = "列表")
     @ApiImplicitParams({
-            @ApiImplicitParam(name = "search", value = "模糊查询"),
             @ApiImplicitParam(name = "name", value = "名称"),
             @ApiImplicitParam(name = "code", value = "编码"),
-            @ApiImplicitParam(name = "createBy", value = "创建人"),
+            @ApiImplicitParam(name = "deptName", value = "管理部门名称"),
     })
-    public RestPageResult list(String search, String name, String code, String createBy, GridPageInfo gridPageInfo)
+    public RestPageResult listJson(String name, String code, String deptName, GridPageInfo gridPageInfo)
     {
-        Page<Instrument> page = instrumentService.listJson(search, name, code, createBy, gridPageInfo.getSort(), gridPageInfo.getDirection(), buildPageRequest(gridPageInfo));
+        Page<Instrument> page = instrumentService.listJson(getDeptIds(), name, code, deptName, gridPageInfo.getSort(), gridPageInfo.getDirection(), buildPageRequest(gridPageInfo));
         return toList(page);
     }
 
@@ -155,13 +160,33 @@ public class InstrumentController extends BackController<Instrument>
         return toList(nameList);
     }
 
+    @Ignore
     @GetMapping(value = "/getInstrumentList")
     @ApiOperation(value = "获取编号名称列表")
-    @Ignore
     public RestResult getInstrumentList()
     {
+        //获取用户可以查看的（下属）机构Id
+        List<String> rangDeptIdOriginList = deptAuthorityService.findByParentDeptIdIn(this.getDeptIds());
         //形式：名称+编号
-        List<String> list = instrumentService.getInstrumentList();
+        List<String> list = instrumentService.getInstrumentList(rangDeptIdOriginList);
         return toOp(list);
+    }
+
+    @GetMapping(value = "/getTree")
+    @ApiOperation(value = "获取树")
+    @ApiImplicitParams({@ApiImplicitParam(name = "choiceDeptIds", value = "默认勾选的节点id，逗号拼接，可不传", paramType = "query")})
+    public RestResult getTree(String choiceDeptIds)
+    {
+        return toList(deptAuthorityService.getDeptAuthorityTree(getDeptIds(), choiceDeptIds));
+    }
+
+    @GetMapping(value = "/statistics")
+    @ApiOperation(value = "统计仪器设备数量")
+    @ApiImplicitParams({@ApiImplicitParam(name = "deptId", value = "部门id", paramType = "query")})
+    public RestResult statistics(String deptId)
+    {
+
+        List<Instrument> instrumentList = instrumentService.findByDeptld(deptId);
+        return RestResult.ok(instrumentList.size());
     }
 }

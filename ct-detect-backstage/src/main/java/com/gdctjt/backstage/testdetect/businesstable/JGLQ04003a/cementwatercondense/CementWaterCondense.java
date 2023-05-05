@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
+import com.gdctjt.core.annotation.Dict;
 import com.gdctjt.core.annotation.FieldMetadataAnno;
 import com.gdctjt.core.annotation.TableMetadataAnno;
 import com.gdctjt.core.model.BackEntity;
@@ -102,11 +103,12 @@ public class CementWaterCondense extends BackEntity
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"盲样编号"})
 	private String blindSampleCode;
 
-	@ApiModelProperty(value="试验日期")
-	@Length(max = 50)
-	@Column(columnDefinition = ("varchar(255) COMMENT '试验日期'"))
+	@JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
+	@JSONField(format="yyyy-MM-dd")
+	@Column(columnDefinition = ("datetime COMMENT '试验日期'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"试验日期"})
-	public String detectDate;
+	@ApiModelProperty(value="试验日期")
+	public Date detectDate;
 
 	@ApiModelProperty(value="试验条件温度")
 	@Length(max = 50)
@@ -120,11 +122,13 @@ public class CementWaterCondense extends BackEntity
 	@Column(columnDefinition = ("varchar(64) COMMENT '试验条件湿度'"))
 	public String testConditionHumidity;
 
+	@Dict("JCYJ")
 	@ApiModelProperty(value="检测依据")
 	@Column(columnDefinition = ("varchar(255) COMMENT '检测依据'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"检测依据"}, defaultValue = "GB/T 1346-2011")
-	private String detectBasis;
+	private String detectBasis = "GB/T 1346-2011";
 
+	@Dict("PDYJ")
 	@ApiModelProperty(value="判定依据")
 	@Length(max = 50)
 	@Column(columnDefinition = ("varchar(255) COMMENT '判定依据'"))
@@ -134,7 +138,7 @@ public class CementWaterCondense extends BackEntity
 	@ApiModelProperty(value="主要仪器设备名称编号")
 	@Column(columnDefinition = ("varchar(255) COMMENT '主要仪器设备名称编号'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"主要仪器设备名称编号"}, defaultValue = "CG02-002;CG18-001;CG18-002;CG12-001;CF42-001;CD30-002")
-	private String equipmentNo;
+	private String equipmentNo = "CG02-002;CG18-001;CG18-002;CG12-001;CF42-001;CD30-002";
 
 	@Range(min = 0)
 	@ApiModelProperty(value="标准法-调整水量法-加水量第1行")

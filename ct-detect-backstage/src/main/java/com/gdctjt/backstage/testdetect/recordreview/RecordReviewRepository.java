@@ -86,8 +86,8 @@ public interface RecordReviewRepository extends IBaseRepository<RecordReview, St
 	 * @date 2022/6/21 09:29
 	 * @param taskRegisterId	任务Id
 	 */
-	@Query(value = "SELECT * FROM bs_record_review WHERE task_register_id = :taskRegisterId and status != :status and del_flag = :delFlag  ORDER BY record_code ", nativeQuery = true)
-	List<RecordReview> findByTaskRegisterIdAndStatusOrderByRecordCode(@Param("taskRegisterId") String taskRegisterId,@Param("status") String status,@Param("delFlag") String delFlag);
+	@Query(value = "SELECT * FROM bs_record_review WHERE task_register_id = :taskRegisterId  and del_flag = :delFlag  ORDER BY record_code ", nativeQuery = true)
+	List<RecordReview> findByTaskRegisterIdOrderByRecordCode(@Param("taskRegisterId") String taskRegisterId,@Param("delFlag") String delFlag);
 
 	/**
 	 * 更新试验检测仪器编号
@@ -102,6 +102,28 @@ public interface RecordReviewRepository extends IBaseRepository<RecordReview, St
 	void updateInstrumentCode(@Param("id") String id, @Param("instrumentCode") String instrumentCode);
 
 	/**
+	 * 跟新试验检测项目名称
+	 * @author yeguanhong
+	 * @date 2023-03-24 10:47:38
+	 * @param projectId projectId
+	 * @param projectName 项目名称
+	 */
+	@Query(value = "UPDATE bs_record_review SET project_name = :projectName WHERE project_id = :projectId AND del_flag = '1'", nativeQuery = true)
+	@Modifying
+	void updateProjectName(@Param("projectId") String projectId, @Param("projectName") String projectName);
+
+	/**
+	 * 跟新试验检测任务名称
+	 * @author yeguanhong
+	 * @date 2023-03-24 10:47:38
+	 * @param taskRegisterId taskRegisterId
+	 * @param taskRegisterName 任务名称
+	 */
+	@Query(value = "UPDATE bs_record_review SET task_register_name = :taskRegisterName WHERE task_register_id = :taskRegisterId AND del_flag = '1'", nativeQuery = true)
+	@Modifying
+	void updateTaskRegisterName(@Param("taskRegisterId") String taskRegisterId, @Param("taskRegisterName") String taskRegisterName);
+
+	/**
 	 * 查找任务登记Id列表对应的试验检测
 	 * @author houxiaohui
 	 * @date 2022/8/16 14:09
@@ -109,4 +131,8 @@ public interface RecordReviewRepository extends IBaseRepository<RecordReview, St
 	 * @return java.util.List<com.gdctjt.backstage.testdetect.recordreview.RecordReview>
 	 */
 	List<RecordReview> findByTaskRegisterIdIn(List<String> taskRegisterIdList);
+
+	@Modifying
+	@Query(value = "update RecordReview set delFlag = 0 where projectId in (?1)")
+	void deleteByProjectRegisterIds(List<String> projectIds);
 }

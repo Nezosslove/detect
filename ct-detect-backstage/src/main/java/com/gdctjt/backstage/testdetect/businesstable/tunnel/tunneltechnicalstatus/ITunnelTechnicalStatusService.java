@@ -1,8 +1,8 @@
 package com.gdctjt.backstage.testdetect.businesstable.tunnel.tunneltechnicalstatus;
 
 import com.gdctjt.backstage.core.service.IBackService;
-import com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.BridgeTechnicalCondition;
 
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -37,4 +37,23 @@ public interface ITunnelTechnicalStatusService extends IBackService<TunnelTechni
      * @return void
      */
     void updatePageNum(String id);
+
+    /**
+     * 获取指定id的实体数据
+     * @author houxiaohui
+     * @date 2022/6/27 9:01
+     * @param recordReviewId	试验检测id
+     * @return com.gdctjt.backstage.testdetect.businesstable.JGLP02005a.bridgetechnicalstatus.BridgeTechnicalStatus
+     */
+    Date findRecordDateByRecordReviewId(String recordReviewId);
+
+    /**
+     * 更新总页数
+     * @author qianxinghui
+     * @date 2023/4/6 14:14
+     * @param recordReviewId	试验检测id
+     * @param id	id
+     * @return void
+     */
+    void updateTotalPage(String recordReviewId,String id);
 }

@@ -1,6 +1,8 @@
 package com.gdctjt.backstage.testdetect.originalrecordexport;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.util.ClassUtil;
+import cn.hutool.core.util.ReflectUtil;
 import com.gdctjt.backstage.core.constant.BusinessTableEnum;
 import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.controller.BackController;
@@ -123,11 +125,6 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 	public RestResult<?> findByTaskRegisterId(@NotBlank String taskRegisterId)
 	{
 		OriginalRecordExport originalRecordExport = originalRecordExportService.getByTaskRegisterId(taskRegisterId);
-		if(Util.blank.isBlank(originalRecordExport))
-		{
-			originalRecordExport = new OriginalRecordExport();
-			originalRecordExport.setTaskRegisterId(taskRegisterId);
-		}
 		return toAddEdit(originalRecordExportService.getByTaskRegisterId(taskRegisterId));
 	}
 
@@ -140,8 +137,10 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 	@ApiImplicitParams({@ApiImplicitParam(name = "taskRegisterId", value = "taskRegisterId", required = true)})
 	public RestResult<?> export(@NotBlank String taskRegisterId)
 	{
+		// 导出前，查看是否存在封面记录
+		OriginalRecordExport originalRecordExport = originalRecordExportService.initOriginalRecordExport(taskRegisterId);
         TaskRegister taskRegister = taskRegisterService.getOne(taskRegisterId);
-		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdAndStatusOrderByRecordCode(taskRegister.getId(), DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
+		List<RecordReview> recordReviewList = this.recordReviewService.findByTaskRegisterIdOrderByRecordCode(taskRegister.getId());
 		List<String> recordReviewIds = recordReviewList.stream().map(RecordReview::getId).collect(Collectors.toList());
 		List<RecordReviewTable> recordReviewTableList = this.recordReviewTableService.findByRecordReviewIdIn(recordReviewIds);
 		List<Map<String, Object>> mapList = new ArrayList<>();
@@ -150,34 +149,128 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 		mapOriginalRecordExport.put("object", taskRegister);
 		mapOriginalRecordExport.put("description", "封面");
 		mapList.add(mapOriginalRecordExport);
-		for(RecordReviewTable bean:recordReviewTableList)
+		//有没有多页数据
+		boolean flag = false;
+		for(int j=0;j<recordReviewTableList.size();j++)
 		{
 			Map<String, Object> map = new HashMap<>();
-			Object object = recordReviewService.findByClassNameAndId(bean.getType(),bean.getObjId());
+			Object object = recordReviewService.findByClassNameAndId(recordReviewTableList.get(j).getType(),recordReviewTableList.get(j).getObjId());
 			if(Util.blank.isNotBlank(object))
 			{
-				map.put("object", object);
+				Class<Object> aClass = ClassUtil.getClass(object);
+				// 判断是否为行表
+				if (Util.blank.isNotBlank(BusinessTableEnum.getRowTotal(recordReviewTableList.get(j).getType())) && ReflectUtil.hasField(aClass, "totalPage")&& ReflectUtil.hasField(aClass, "pageNo"))
+				{
+					Integer totalPage = (Integer) ReflectUtil.getFieldValue(object, "totalPage");
+					if (Util.blank.isNotBlank(totalPage))
+					{
+						String description = BusinessTableEnum.getDescription(recordReviewTableList.get(j).getType());
+						for (int i = 0; i < totalPage; i++)
+						{
+							Map<String, Object> mapObject = new HashMap<>();
+							Object object1 = ReflectUtil.newInstance(aClass);
+							BeanUtil.copyProperties(object,object1);
+							ReflectUtil.setFieldValue(object1, "pageNo", i+1);
+							mapObject.put("object", object1);
+							mapObject.put("description", description);
+							mapList.add(mapObject);
+						}
+						String id = ReflectUtil.getFieldValue(object, "id").toString();
+						List<ReviseRecord>  reviseRecordList = this.reviseRecordService.listReviseRecord(recordReviewTableList.get(j).getType(),id);
+						if(Util.blank.isNotBlank(reviseRecordList))
+						{
+							//修改痕迹
+							Map<String, Object> mapReviseRecord = new HashMap<>();
+							mapReviseRecord.put("object", object);
+							mapReviseRecord.put("description", "修改痕迹");
+							mapList.add(mapReviseRecord);
+						}
+					}
+
+				}
+				else
+				{
+					String id = ReflectUtil.getFieldValue(object, "id").toString();
+					map.put("object", object);
+					String description = BusinessTableEnum.getDescription(recordReviewTableList.get(j).getType());
+					map.put("description", description);
+					mapList.add(map);
+					List<ReviseRecord>  reviseRecordList = this.reviseRecordService.listReviseRecord(recordReviewTableList.get(j).getType(),id);
+					if(j<recordReviewTableList.size()-1)
+					{
+						String id1 =  recordReviewTableList.get(j).getRecordReviewId();
+						String id2 =  recordReviewTableList.get(j+1).getRecordReviewId();
+						if(!id1.equals(id2))
+						{
+							if(flag)
+							{
+								//修改痕迹
+								Map<String, Object> mapReviseRecord = new HashMap<>();
+								mapReviseRecord.put("object", object);
+								mapReviseRecord.put("description", "修改痕迹");
+								mapList.add(mapReviseRecord);
+								flag = false;
+							}
+						}
+						else
+						{
+							if(Util.blank.isNotBlank(reviseRecordList))
+							{
+								flag = true;
+							}
+						}
+					}
+				}
 			}
-			String description = BusinessTableEnum.getDescription(bean.getType());
-			map.put("description", description);
-			mapList.add(map);
+			else
+			{
+				String id = ReflectUtil.getFieldValue(object, "id").toString();
+				String description = BusinessTableEnum.getDescription(recordReviewTableList.get(j).getType());
+				map.put("description", description);
+				mapList.add(map);
+				List<ReviseRecord>  reviseRecordList = this.reviseRecordService.listReviseRecord(recordReviewTableList.get(j).getType(),id);
+				if(Util.blank.isNotBlank(reviseRecordList))
+				{
+					//修改痕迹
+					Map<String, Object> mapReviseRecord = new HashMap<>();
+					mapReviseRecord.put("object", object);
+					mapReviseRecord.put("description", "修改痕迹");
+					mapList.add(mapReviseRecord);
+				}
+			}
 		}
-		//修改痕迹
-		Map<String, Object> mapReviseRecord = new HashMap<>();
-		mapReviseRecord.put("object", taskRegister);
-		mapReviseRecord.put("description", "修改痕迹");
-		mapList.add(mapReviseRecord);
+//		//修改痕迹
+//		Map<String, Object> mapReviseRecord = new HashMap<>();
+//		mapReviseRecord.put("object", taskRegister);
+//		mapReviseRecord.put("description", "修改痕迹");
+//		mapList.add(mapReviseRecord);
 
 		return RestResult.ok(mapList);
 	}
 
 	@PostMapping(value = "/feign/getReviseRecord")
 	@ApiOperation(value = "获取修改痕迹")
-	@ApiImplicitParams({@ApiImplicitParam(name = "taskRegisterId", value = "任务登记id", required = true)})
+	@ApiImplicitParams({@ApiImplicitParam(name = "taskRegisterId", value = "任务登记id或者试验检测id", required = true)})
     @ApiIgnore
-	public RestResult<?> getReviseRecord(@NotBlank String taskRegisterId)
+	public RestResult<?> getReviseRecord(@NotBlank String id)
 	{
-		List<RecordReview> recordReviewList = recordReviewService.findByTaskRegisterId(taskRegisterId);
+		List<RecordReview> recordReviewList;
+		TaskRegister taskRegister = taskRegisterService.findById(id);
+		// id为任务登记id
+		if(Util.blank.isNotBlank(taskRegister))
+		{
+			recordReviewList = recordReviewService.findByTaskRegisterId(id);
+		}
+		else
+		{
+			recordReviewList = new ArrayList<>();
+			RecordReview recordReview = recordReviewService.getOne(id);
+			if(Util.blank.isNotBlank(recordReview))
+			{
+				recordReviewList.add(recordReview);
+			}
+		}
+
 //		List<RecordReview> recordReviewList = Collections.singletonList(recordReviewService.getOne("8a80cb8180f931b90180f93409bb0011"));
 		// 试验检测数据
 		List<String> recordReviewIdList = recordReviewList.stream().map(RecordReview::getId).collect(Collectors.toList());
@@ -226,9 +319,12 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 						{
 							ReviseRecordVO reviseRecordVO = new ReviseRecordVO();
                             reviseRecordVO.setSort(sort++ + "");
+							reviseRecordVO.setPageNo(reviseRecord.getPageNo());
 							reviseRecordVO.setRecordCode(recordReview.getRecordCode());
 							reviseRecordVO.setReviseDate(reviseRecord.getReviseDate());
 							reviseRecordVO.setFieldName(reviseRecord.getFieldName());
+							reviseRecordVO.setFieldChineseName(reviseRecord.getFieldChineseName());
+							reviseRecordVO.setFieldValue(reviseRecord.getCellLocation());
 							reviseRecordVO.setReviseBefore(reviseRecord.getReviseBefore());
 							reviseRecordVO.setReviseAfter(reviseRecord.getReviseAfter());
 							reviseRecordVO.setReviseUserName(reviseRecord.getReviseUserName());
@@ -271,6 +367,10 @@ public class OriginalRecordExportController extends BackController<OriginalRecor
 	public RestResult<?> getByTaskRegisterId(@NotBlank String taskRegisterId)
 	{
 		OriginalRecordExport originalRecordExport = originalRecordExportService.getByTaskRegisterId(taskRegisterId);
+		if(Util.blank.isBlank(originalRecordExport))
+		{
+			originalRecordExport = this.originalRecordExportService.initOriginalRecordExport(taskRegisterId);
+		}
 		OriginalRecordExportVO originalRecordExportVO = new OriginalRecordExportVO();
 		if(Util.blank.isNotBlank(originalRecordExport))
 		{

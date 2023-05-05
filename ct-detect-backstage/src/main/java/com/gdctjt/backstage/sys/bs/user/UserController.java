@@ -89,6 +89,7 @@ public class UserController extends BackController<User>
 			deptName = Objects.isNull(dept) ? "" : dept.getName();
 		}
 		map.put("userId", getUserId());
+		map.put("employeeNumber", user.getEmployeeNumber());
 		map.put("deptId", deptId);
 		map.put("deptName", deptName);
 		map.put("loginName", user.getLoginname());
@@ -126,6 +127,14 @@ public class UserController extends BackController<User>
 	{
 		userService.updateAvator(userId, avatar);
 		return RestResult.ok();
+	}
+
+	@PostMapping("getEmployeeNumber")
+	@ApiOperation(value = "获取用户雇佣号.")
+	public RestResult<String> getEmployeeNumber(String userId)
+	{
+		User user = userService.getOne(userId);
+		return RestResult.ok(user.getEmployeeNumber());
 	}
 
 	@GetMapping("/show")

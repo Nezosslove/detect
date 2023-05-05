@@ -5,9 +5,11 @@ import com.gdctjt.backstage.testdetect.businesstable.JGLQ01005a.soillimitmoistur
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTableRepository;
 import com.gdctjt.core.constants.Constant;
+import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -50,6 +52,19 @@ public class CementWaterCondenseService extends BackService<CementWaterCondense>
             cementWaterCondense.setTotalPage(cementWaterCondense.getTotalPage()-1);
         }
         this.cementWaterCondenseRepository.saveAll(cementWaterCondenseList);
+    }
+
+    @Override
+    public Date findRecordDateByRecordReviewId(String recordReviewId)
+    {
+        List<CementWaterCondense> cementWaterCondenseList = this.cementWaterCondenseRepository.findByRecordReviewIdAndDelFlagOrderByDetectDate(recordReviewId,Constant.operate.YES);
+        Date detectDate = null;
+        if(Util.blank.isNotBlank(cementWaterCondenseList))
+        {
+            CementWaterCondense cementWaterCondense = cementWaterCondenseList.get(0);
+            detectDate = cementWaterCondense.getDetectDate();
+        }
+        return detectDate;
     }
 
 }

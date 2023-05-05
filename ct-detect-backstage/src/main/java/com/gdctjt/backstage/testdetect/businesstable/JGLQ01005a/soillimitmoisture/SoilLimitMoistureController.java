@@ -85,10 +85,12 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 		RecordReview recordReview = recordReviewService.getOne(recordReviewId);
 		if(Util.blank.isNotBlank(recordReview))
 		{
-			soilLimitMoisture.setRecordCode(recordReview.getRecordCode());
+//			soilLimitMoisture.setRecordCode(recordReview.getRecordCode());
 			soilLimitMoisture.setProjectName(recordReview.getProjectName());
 			soilLimitMoisture.setDetectUserIds(recordReview.getUserIds());
 			soilLimitMoisture.setDetectUserNames(recordReview.getUserNames());
+			soilLimitMoisture.setRecordReviewId(recordReviewId);
+//			soilLimitMoisture.setRecordDate(recordReview.getRecordDate());
 		}
 		Map<String, Object> extMap = new HashMap<>();
 		RecordUserVO recordUserVO = recordService.getDefaultData();
@@ -115,19 +117,21 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 				bean.setTotalPage(num);
 				this.soilLimitMoistureService.saveOrUpdate(bean);
 			}
-			if(Util.blank.isNotBlank(recordReview)) {
-				soilLimitMoisture.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(num));
-			}
+//			if(Util.blank.isNotBlank(recordReview)) {
+//				soilLimitMoisture.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(num));
+//			}
 		}
 		else
 		{
-			if(Util.blank.isNotBlank(recordReview)) {
-				soilLimitMoisture.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(1));
-			}
+//			if(Util.blank.isNotBlank(recordReview)) {
+//				soilLimitMoisture.setRecordCode(recordReview.getRecordCode() +"-"+ simpleDateFormat.format(new Date())+"-"+user.getEmployeeNumber()+formatCount.format(1));
+//			}
 			soilLimitMoisture.setTotalPage(1);
 			soilLimitMoisture.setPageNo(1);
 		}
 		this.soilLimitMoistureService.saveOrUpdate(soilLimitMoisture);
+		//保存中间表数据
+		recordReviewTableService.save(recordReviewId, soilLimitMoisture.getId(), SoilLimitMoisture.class.getSimpleName());
 		return toAddEditExt(soilLimitMoisture, extMap);
 	}
 
@@ -136,6 +140,14 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 	public RestResult save(@Validated @RequestBody SoilLimitMoisture soilLimitMoisture)
 	{
 		revise(soilLimitMoisture);
+		//T023485
+		if(Util.blank.isNotBlank(soilLimitMoisture.getRecordReviewId()))
+		{
+			RecordReview recordReview = this.recordReviewService.getOne(soilLimitMoisture.getRecordReviewId());
+			Date detectDate = this.soilLimitMoistureService.findRecordDateByRecordReviewId(soilLimitMoisture.getRecordReviewId());
+			recordReview.setRecordDate(detectDate);
+			this.recordReviewService.saveOrUpdate(recordReview);
+		}
 		//保存中间表数据
 		recordReviewTableService.save(soilLimitMoisture.getRecordReviewId(), soilLimitMoisture.getId(), SoilLimitMoisture.class.getSimpleName());
 		//更新试验检测仪器设备编号
@@ -182,13 +194,13 @@ public class SoilLimitMoistureController extends BackController<SoilLimitMoistur
 	public RestResult cancel(@NotBlank @RequestParam(value = "id") String id)
 	{
 		RecordReviewTable recordReviewTable = recordReviewTableRepository.findByObjId(id);
-		if(Util.blank.isNotBlank(recordReviewTable))
+		if(Util.blank.isBlank(recordReviewTable))
 		{
-			return RestResult.failure("该表未进行编辑过，不会保存到服务器，仅作删除处理。");
+			return RestResult.ok("该表未进行编辑过，不会保存到服务器，仅作删除处理。");
 		}
 		//设置状态为已作废
 		recordReviewTableService.updateStatus(id, DetectConstant.RECORD_REVIEW_STATUS_CANCEL);
-		//重新排序
+		//作废重新排序
 		soilLimitMoistureService.updatePageNum(id);
 		return toOpSuccess();
 	}

@@ -1,9 +1,15 @@
 package com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition;
 
+import com.gdctjt.backstage.core.constant.BusinessTableEnum;
 import com.gdctjt.backstage.core.service.BackService;
 import com.gdctjt.backstage.testdetect.businesstable.JGLP02005c.bridgetechnicalconditionschedule.BridgeTechnicalConditionSchedule;
+import com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.bridgetechnicalconditionrow.BridgeTechnicalConditionRow;
+import com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.bridgetechnicalconditionrow.BridgeTechnicalConditionRowRepository;
+import com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.bridgetechnicalconditionrow.IBridgeTechnicalConditionRowService;
 import com.gdctjt.backstage.testdetect.businesstable.JGLQ01005a.soillimitmoisture.SoilLimitMoisture;
 import com.gdctjt.backstage.testdetect.businesstable.JGLQ01005a.soillimitmoisture.SoilLimitMoistureRepository;
+import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus.CulvertTechnicalStatus;
+import com.gdctjt.backstage.testdetect.businesstable.culvert.culverttechnicalstatus.culverttechnicalstatusrow.CulvertTechnicalStatusRow;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTable;
 import com.gdctjt.backstage.testdetect.businesstable.recordreviewtable.RecordReviewTableRepository;
 import com.gdctjt.core.constants.Constant;
@@ -12,6 +18,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -26,6 +33,7 @@ public class BridgeTechnicalConditionService extends BackService<BridgeTechnical
 {
     private final BridgeTechnicalConditionRepository bridgeTechnicalConditionRepository;
     private final RecordReviewTableRepository recordReviewTableRepository;
+    private final BridgeTechnicalConditionRowRepository bridgeTechnicalConditionRowRepository;
     //获取前缀相同所有字段名称
     @Override
     public List<String> generateFieldNameList(String fieldName)
@@ -52,7 +60,7 @@ public class BridgeTechnicalConditionService extends BackService<BridgeTechnical
     @Override
     public List<BridgeTechnicalCondition> findByIdIn(List<String> idList)
     {
-        return bridgeTechnicalConditionRepository.findByIdInAndDelFlagOrderByPageNo(idList, Constant.entity.YES);
+        return bridgeTechnicalConditionRepository.findByIdInAndDelFlag(idList, Constant.entity.YES);
     }
 
     @Override
@@ -62,14 +70,50 @@ public class BridgeTechnicalConditionService extends BackService<BridgeTechnical
         RecordReviewTable recordReviewTable = this.recordReviewTableRepository.findByObjId(id);
         List<RecordReviewTable> recordReviewTableList =this.recordReviewTableRepository.findByRecordReviewIdAndStatusAndDelFlagOrderBySortOrder(recordReviewTable.getRecordReviewId(),"正常",Constant.entity.YES);
         List<String> objIdList = recordReviewTableList.stream().map(RecordReviewTable::getObjId).collect(Collectors.toList());
-        List<BridgeTechnicalCondition> bridgeTechnicalConditionList = bridgeTechnicalConditionRepository.findByIdInAndDelFlagOrderByPageNo(objIdList, Constant.entity.YES);
+        List<BridgeTechnicalCondition> bridgeTechnicalConditionList = bridgeTechnicalConditionRepository.findByIdInAndDelFlag(objIdList, Constant.entity.YES);
         int pageNo = 1;
         //todo 重新设置记录编号
         for(BridgeTechnicalCondition bridgeTechnicalCondition:bridgeTechnicalConditionList)
         {
-            bridgeTechnicalCondition.setPageNo(pageNo++);
+            // bridgeTechnicalCondition.setPageNo(pageNo++);
             bridgeTechnicalCondition.setTotalPage(bridgeTechnicalCondition.getTotalPage()-1);
         }
         this.bridgeTechnicalConditionRepository.saveAll(bridgeTechnicalConditionList);
+    }
+
+    @Override
+    public BridgeTechnicalCondition findTopById(String id)
+    {
+        return bridgeTechnicalConditionRepository.findTopById(id);
+    }
+
+    @Override
+    public Date findRecordDateByRecordReviewId(String recordReviewId)
+    {
+        List<BridgeTechnicalCondition> bridgeTechnicalConditionList = this.bridgeTechnicalConditionRepository.findByRecordReviewIdAndDelFlagOrderByDetectDate(recordReviewId,Constant.operate.YES);
+        Date detectDate = null;
+        if(Util.blank.isNotBlank(bridgeTechnicalConditionList))
+        {
+            BridgeTechnicalCondition bridgeTechnicalCondition = bridgeTechnicalConditionList.get(0);
+            detectDate = bridgeTechnicalCondition.getDetectDate();
+        }
+        return detectDate;
+    }
+
+    @Override
+    public void updateTotalPage(String recordReviewId,String id)
+    {
+        //只有第一次进入后调用，其他由前端计算
+        List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowList = this.bridgeTechnicalConditionRowRepository.findByRecordReviewIdAndRowParentIdOrderBySortOrder(recordReviewId, id);
+        if (Util.blank.isNotBlank(bridgeTechnicalConditionRowList))
+        {
+            int size = bridgeTechnicalConditionRowList.size();
+            int pageNo = size / BusinessTableEnum.TUNNELTECHNICALSTATUS.getRowTotal() + 1;
+            int rowNo = size - (size / BusinessTableEnum.TUNNELTECHNICALSTATUS.getRowTotal()) * BusinessTableEnum.TUNNELTECHNICALSTATUS.getRowTotal();
+            // 设置总页数
+            BridgeTechnicalCondition bridgeTechnicalCondition = this.getOne(id);
+            bridgeTechnicalCondition.setTotalPage(pageNo);
+            this.saveOrUpdate(bridgeTechnicalCondition);
+        }
     }
 }
