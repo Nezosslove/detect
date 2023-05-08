@@ -25,9 +25,9 @@ public class LaboratoryManagerService extends BackService<LaboratoryManager> imp
     private final LaboratoryManagerRepository laboratoryManagerRepository;
 
     @Override
-    public Page<LaboratoryManager> listJson(String deptName, String location, List<String> deptIds, Pageable pageable)
+    public Page<LaboratoryManager> listJson(String deptName, String type, String location, List<String> deptIds, Pageable pageable)
     {
-        return laboratoryManagerRepository.findByDeptNameAndLocationAndDeptIdInAndDelFlag(deptName, location, deptIds, Constant.operate.YES, pageable);
+        return laboratoryManagerRepository.findByDeptNameAndLocationAndDeptIdInAndDelFlag(deptName, type, location, deptIds, Constant.operate.YES, pageable);
     }
 
     @Override
