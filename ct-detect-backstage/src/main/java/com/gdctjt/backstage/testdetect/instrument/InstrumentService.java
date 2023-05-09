@@ -171,9 +171,9 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
                 String name = String.valueOf(objects.get(0)).trim();
                 String code = String.valueOf(objects.get(1)).trim();
                 String deptName = String.valueOf(objects.get(2)).trim();
-                String brandModel = String.valueOf(objects0.get(3)).trim();
-                String purchasingDate = String.valueOf(objects0.get(4)).trim();
-                String testType = String.valueOf(objects0.get(5)).trim();
+                String brandModel = String.valueOf(objects.get(3)).trim();
+                String purchasingDate = String.valueOf(objects.get(4)).trim();
+                String testType = String.valueOf(objects.get(5)).trim();
                 //长度校验
                 boolean lengthErrorFlag = false;
                 String lengthErrorMsg = null;
