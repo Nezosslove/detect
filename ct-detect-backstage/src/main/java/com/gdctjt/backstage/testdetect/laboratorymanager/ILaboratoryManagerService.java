@@ -42,4 +42,18 @@ public interface ILaboratoryManagerService extends IBackService<LaboratoryManage
      * @param deptId 部门id
      */
     boolean validateDeptId(String id, String deptId);
+
+    /**
+     * 根据id获取
+     * @author liuxuxin
+     * @date 2023-05-09 10:13:06
+     */
+    LaboratoryManager findById(String id);
+
+    /**
+     * 根据部门id查找
+     * @author liuxuxin
+     * @date 2023-05-09 10:12:52
+     */
+    List<LaboratoryManager> findByDeptIdIn(List<String> deptIds);
 }

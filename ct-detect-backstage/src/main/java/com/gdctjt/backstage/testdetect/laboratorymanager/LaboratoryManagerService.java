@@ -62,4 +62,14 @@ public class LaboratoryManagerService extends BackService<LaboratoryManager> imp
         }
         return count == 0;
     }
+
+    @Override
+    public LaboratoryManager findById(String id) {
+        return this.laboratoryManagerRepository.findById(id).orElse(null);
+    }
+
+    @Override
+    public List<LaboratoryManager> findByDeptIdIn(List<String> deptIds) {
+        return this.laboratoryManagerRepository.findByDeptIdInAndDelFlagOrderByCreateDateDesc(deptIds, Constant.operate.YES);
+    }
 }

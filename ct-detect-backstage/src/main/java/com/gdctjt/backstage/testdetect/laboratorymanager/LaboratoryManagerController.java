@@ -75,7 +75,7 @@ public class LaboratoryManagerController extends BackController<LaboratoryManage
     @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "实验室信息id", required = true)})
     public RestResult edit(@NotBlank @RequestParam(value = "id") String id)
     {
-        LaboratoryManager laboratoryManager = this.laboratoryManagerService.getOne(id);
+        LaboratoryManager laboratoryManager = this.laboratoryManagerService.findById(id);
         Map<String, Object> map = new HashMap<>();
         //获取用户可以查看的（下属）机构Id
         List deptAuthorityTree = this.deptAuthorityService.getDeptAuthorityTree(this.getDeptIds(), null);
@@ -88,7 +88,7 @@ public class LaboratoryManagerController extends BackController<LaboratoryManage
     @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "实验室信息id", required = true)})
     public RestResult show(@NotBlank @RequestParam(value = "id") String id)
     {
-        LaboratoryManager laboratoryManager = this.laboratoryManagerService.getOne(id);
+        LaboratoryManager laboratoryManager = this.laboratoryManagerService.findById(id);
         Map<String, Object> map = new HashMap<>();
         //获取用户可以查看的（下属）机构Id
         List deptAuthorityTree = this.deptAuthorityService.getDeptAuthorityTree(this.getDeptIds(), null);
