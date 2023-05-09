@@ -46,7 +46,7 @@ public interface IInstrumentService extends IService<Instrument>
      * @param pageable	分页信息
      * @return org.springframework.data.domain.Page<com.gdctjt.backstage.testdetect.instrument.Instrument>
      */
-    Page<Instrument> listJson(List<String> deptIds, String name, String code, String deptName, String sort, String direction, Pageable pageable);
+    Page<Instrument> listJson(List<String> deptIds, String name, String code, String brandModel, String deptName, String sort, String direction, Pageable pageable);
 
     /**
      * 导出
@@ -60,7 +60,7 @@ public interface IInstrumentService extends IService<Instrument>
      * @param direction	排序方向
      * @return java.util.List<com.gdctjt.backstage.testdetect.instrument.InstrumentExcelForm>
      */
-    List<InstrumentExcelForm> exposeExcelForm(List<String> deptIds, String name, String code, String deptName, String sort, String direction);
+    List<InstrumentExcelForm> exposeExcelForm(List<String> deptIds, String name, String code,  String brandModel, String deptName, String sort, String direction);
 
     /**
      * 模糊搜索名称

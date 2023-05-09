@@ -115,14 +115,14 @@ public class InstrumentController extends BackController<Instrument>
 
     @PostMapping("/export")
     @ApiOperation(value = "导出")
-    public ResponseEntity<byte[]> export(String name, String code, String deptName, String sort, String direction) throws IOException
+    public ResponseEntity<byte[]> export(String name, String code, String brandModel, String deptName, String sort, String direction) throws IOException
     {
         // 导出仪器设备数据
         Workbook workbook;
         String title = "仪器设备管理";
         ExportParams exportParams = new ExportParams(null, null, title);
         exportParams.setStyle(ExcelExportStylerColor.class);
-        List<InstrumentExcelForm> list = instrumentService.exposeExcelForm(getDeptIds(), name, code, deptName, sort, direction);
+        List<InstrumentExcelForm> list = instrumentService.exposeExcelForm(getDeptIds(),name,code,brandModel,deptName,sort,direction);
         workbook = ExcelExportUtil.exportExcel(exportParams, InstrumentExcelForm.class, list);
         ByteArrayOutputStream os = new ByteArrayOutputStream();
         workbook.write(os);
@@ -143,11 +143,12 @@ public class InstrumentController extends BackController<Instrument>
     @ApiImplicitParams({
             @ApiImplicitParam(name = "name", value = "名称"),
             @ApiImplicitParam(name = "code", value = "编码"),
-            @ApiImplicitParam(name = "deptName", value = "管理部门名称"),
+            @ApiImplicitParam(name = "brandModel", value = "品牌型号"),
+            @ApiImplicitParam(name = "deptName", value = "所属机构")
     })
-    public RestPageResult listJson(String name, String code, String deptName, GridPageInfo gridPageInfo)
+    public RestPageResult listJson(String name, String code, String brandModel, String deptName, GridPageInfo gridPageInfo)
     {
-        Page<Instrument> page = instrumentService.listJson(getDeptIds(), name, code, deptName, gridPageInfo.getSort(), gridPageInfo.getDirection(), buildPageRequest(gridPageInfo));
+        Page<Instrument> page = instrumentService.listJson(getDeptIds(), name, code, brandModel, deptName, gridPageInfo.getSort(), gridPageInfo.getDirection(), buildPageRequest(gridPageInfo));
         return toList(page);
     }
 

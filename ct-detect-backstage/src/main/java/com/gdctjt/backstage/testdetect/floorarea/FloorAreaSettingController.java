@@ -72,7 +72,7 @@ public class FloorAreaSettingController extends BackController<FloorAreaSetting>
     }
 
     @GetMapping(value = "/edit")
-    @ApiOperation(value = "新增")
+    @ApiOperation(value = "编辑")
     @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
     public RestResult edit(@NotBlank @RequestParam(value = "id") String id)
     {
@@ -109,7 +109,6 @@ public class FloorAreaSettingController extends BackController<FloorAreaSetting>
 
     @PostMapping(value = "/remove")
     @ApiOperation(value = "删除")
-    @ApiImplicitParams({@ApiImplicitParam(name = "ids", value = "ids", required = true)})
     public RestResult remove(@RequestBody @NotNull List<String> ids)
     {
         this.floorAreaSettingService.removeByIds(ids);
