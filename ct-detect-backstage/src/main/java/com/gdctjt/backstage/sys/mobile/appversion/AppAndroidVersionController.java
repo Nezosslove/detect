@@ -18,6 +18,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.gdctjt.backstage.core.constant.AppSystemTypeEnum;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.sys.bs.role.IRoleService;
+import com.gdctjt.backstage.sys.bs.role.Role;
 import com.gdctjt.backstage.sys.bs.user.IUserService;
 import com.gdctjt.backstage.sys.bs.user.User;
 import com.gdctjt.backstage.sys.mobile.appupdate.AppUpdate;
@@ -53,6 +55,7 @@ public class AppAndroidVersionController extends BackController<AppVersion>
 	private final IAppVersionService appVersionService;
 	private final IAppUpdateService appUpdateService;
 	private final IUserService userService;
+	private final IRoleService roleService;
 
 	@PostMapping(value = "listPage")
 	@ResponseBody
@@ -72,8 +75,10 @@ public class AppAndroidVersionController extends BackController<AppVersion>
 		AppVersion appVersion = new AppVersion();
 		appVersion.setPlatform(AppSystemTypeEnum.IOS.getValue());
 		List<ZtreeEntity> userTree = this.userService.list().stream().map(User::toZtree).collect(Collectors.toList());
-		Map<String, Object> extMap = new HashMap<>(1);
+		List<ZtreeEntity> roleTree = this.roleService.list().stream().map(Role::toZtree).collect(Collectors.toList());
+		Map<String, Object> extMap = new HashMap<>(2);
 		extMap.put("userTree", userTree);
+		extMap.put("roleTree", roleTree);
 		return toAddEditExt(appVersion, extMap);
 	}
 
@@ -83,9 +88,16 @@ public class AppAndroidVersionController extends BackController<AppVersion>
 	{
 		AppVersion appVersion = this.appVersionService.getOne(id);
 		List<ZtreeEntity> userTree = this.userService.list().stream().map(User::toZtree).collect(Collectors.toList());
+		List<ZtreeEntity> roleTree = this.roleService.list().stream().map(Role::toZtree).collect(Collectors.toList());
 		List<AppUpdate> appUpdateList = this.appUpdateService.findByObjectId(id);
 		if (Util.blank.isNotBlank(appUpdateList))
 		{
+			List<String> roleIdList = appUpdateList.stream().map(AppUpdate::getRoleId).distinct().collect(Collectors.toList());
+			appVersion.setRoleIds(CollectionUtil.isNotEmpty(roleIdList) ? StrUtil.join(StrUtil.COMMA, roleIdList) : "");
+			if (CollectionUtil.isNotEmpty(roleIdList))
+			{
+				roleTree.forEach(tree -> {if(roleIdList.contains(tree.getId())){tree.setChecked(true);}});
+			}
 			List<String> userIdList = appUpdateList.stream().map(AppUpdate::getUserId).collect(Collectors.toList());
 			appVersion.setUserIds(CollectionUtil.isNotEmpty(userIdList) ? StrUtil.join(StrUtil.COMMA, userIdList) : "");
 			if (CollectionUtil.isNotEmpty(userIdList))
@@ -101,6 +113,7 @@ public class AppAndroidVersionController extends BackController<AppVersion>
 		}
 		Map<String, Object> extMap = new HashMap<>(2);
 		extMap.put("userTree", userTree);
+		extMap.put("roleTree", roleTree);
 		return toShowExt(appVersion, extMap);
 	}
 
@@ -110,9 +123,16 @@ public class AppAndroidVersionController extends BackController<AppVersion>
 	{
 		AppVersion appVersion = this.appVersionService.getOne(id);
 		List<ZtreeEntity> userTree = this.userService.list().stream().map(User::toZtree).collect(Collectors.toList());
+		List<ZtreeEntity> roleTree = this.roleService.list().stream().map(Role::toZtree).collect(Collectors.toList());
 		List<AppUpdate> appUpdateList = this.appUpdateService.findByObjectId(id);
 		if (Util.blank.isNotBlank(appUpdateList))
 		{
+			List<String> roleIdList = appUpdateList.stream().map(AppUpdate::getRoleId).distinct().collect(Collectors.toList());
+			appVersion.setRoleIds(CollectionUtil.isNotEmpty(roleIdList) ? StrUtil.join(StrUtil.COMMA, roleIdList) : "");
+			if (CollectionUtil.isNotEmpty(roleIdList))
+			{
+				roleTree.forEach(tree -> {if(roleIdList.contains(tree.getId())){tree.setChecked(true);}});
+			}
 			List<String> userIdList = appUpdateList.stream().filter(app -> StrUtil.isNotBlank(app.getUserId()))
 					.map(AppUpdate::getUserId).collect(Collectors.toList());
 			appVersion.setUserIds(CollectionUtil.isNotEmpty(userIdList) ? StrUtil.join(StrUtil.COMMA, userIdList) : "");
@@ -129,6 +149,7 @@ public class AppAndroidVersionController extends BackController<AppVersion>
 		}
 		Map<String, Object> extMap = new HashMap<>(1);
 		extMap.put("userTree", userTree);
+		extMap.put("roleTree", roleTree);
 		return toAddEditExt(appVersion, extMap);
 	}
 

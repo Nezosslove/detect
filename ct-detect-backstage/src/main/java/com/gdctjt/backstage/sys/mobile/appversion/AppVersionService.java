@@ -64,9 +64,9 @@ public class AppVersionService extends BaseService<AppVersion> implements IAppVe
 
 
 	@Override
-	public AppVersion findLatest()
+	public AppVersion findLatest(String platform)
 	{
-		return appVersionRepository.findFirstByDelFlagOrderByCreateDateDesc(Constant.operate.YES);
+		return appVersionRepository.findFirstByPlatformAndDelFlagOrderByCreateDateDesc(platform, Constant.operate.YES);
 	}
 
 }

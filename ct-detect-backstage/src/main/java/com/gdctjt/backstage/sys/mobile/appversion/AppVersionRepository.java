@@ -1,7 +1,8 @@
 package com.gdctjt.backstage.sys.mobile.appversion;
 
-import com.gdctjt.core.repository.IBaseRepository;
 import org.springframework.stereotype.Repository;
+
+import com.gdctjt.core.repository.IBaseRepository;
 
 /**
  * android版本控制 持久层
@@ -17,7 +18,7 @@ public interface AppVersionRepository extends IBaseRepository<AppVersion, String
 	 * @date 2020年6月18日
 	 * @return AndroidVersionManage
 	 */
-	AppVersion findFirstByDelFlagOrderByCreateDateDesc(String delFlag);
+	AppVersion findFirstByPlatformAndDelFlagOrderByCreateDateDesc(String platform, String delFlag);
 	
 	/**
 	 * @MethodName: findLatestByPlatformAndUserId

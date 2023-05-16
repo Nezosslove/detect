@@ -23,6 +23,8 @@ import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.core.util.BaseUtils;
 import com.gdctjt.backstage.core.util.ExcelInUtils;
 import com.gdctjt.backstage.core.util.ExcelUtils;
+import com.gdctjt.backstage.sys.bs.role.IRoleService;
+import com.gdctjt.backstage.sys.bs.role.Role;
 import com.gdctjt.backstage.sys.bs.user.IUserService;
 import com.gdctjt.backstage.sys.bs.user.User;
 import com.gdctjt.backstage.sys.mobile.appupdate.AppUpdate;
@@ -64,6 +66,7 @@ public class AppIOSVersionController extends BackController<AppVersion>
 	private final IAppUpdateService appUpdateService;
 	private final IUserService userService;
 	private final IIosCodeService iosCodeService;
+	private final IRoleService roleService;
 
 	@PostMapping(value = "listPage")
 	@ResponseBody
@@ -82,9 +85,12 @@ public class AppIOSVersionController extends BackController<AppVersion>
 	{
 		AppVersion appVersion = new AppVersion();
 		appVersion.setPlatform(AppSystemTypeEnum.IOS.getValue());
+		appVersion.setDownloadLink("https://apps.apple.com/redeem?ctx=apps&code=");
 		List<ZtreeEntity> userTree = this.userService.list().stream().map(User::toZtree).collect(Collectors.toList());
-		Map<String, Object> extMap = new HashMap<>(1);
+		List<ZtreeEntity> roleTree = this.roleService.list().stream().map(Role::toZtree).collect(Collectors.toList());
+		Map<String, Object> extMap = new HashMap<>(2);
 		extMap.put("userTree", userTree);
+		extMap.put("roleTree", roleTree);
 		return toAddEditExt(appVersion, extMap);
 	}
 
@@ -94,9 +100,16 @@ public class AppIOSVersionController extends BackController<AppVersion>
 	{
 		AppVersion appVersion = this.appVersionService.getOne(id);
 		List<ZtreeEntity> userTree = this.userService.list().stream().map(User::toZtree).collect(Collectors.toList());
+		List<ZtreeEntity> roleTree = this.roleService.list().stream().map(Role::toZtree).collect(Collectors.toList());
 		List<AppUpdate> appUpdateList = this.appUpdateService.findByObjectId(id);
 		if (Util.blank.isNotBlank(appUpdateList))
 		{
+			List<String> roleIdList = appUpdateList.stream().map(AppUpdate::getRoleId).distinct().collect(Collectors.toList());
+			appVersion.setRoleIds(CollectionUtil.isNotEmpty(roleIdList) ? StrUtil.join(StrUtil.COMMA, roleIdList) : "");
+			if (CollectionUtil.isNotEmpty(roleIdList))
+			{
+				roleTree.forEach(tree -> {if(roleIdList.contains(tree.getId())){tree.setChecked(true);}});
+			}
 			List<String> userIdList = appUpdateList.stream().map(AppUpdate::getUserId).collect(Collectors.toList());
 			appVersion.setUserIds(CollectionUtil.isNotEmpty(userIdList) ? StrUtil.join(StrUtil.COMMA, userIdList) : "");
 			if (CollectionUtil.isNotEmpty(userIdList))
@@ -112,6 +125,7 @@ public class AppIOSVersionController extends BackController<AppVersion>
 		}
 		Map<String, Object> extMap = new HashMap<>(2);
 		extMap.put("userTree", userTree);
+		extMap.put("roleTree", roleTree);
 		return toShowExt(appVersion, extMap);
 	}
 
@@ -121,9 +135,16 @@ public class AppIOSVersionController extends BackController<AppVersion>
 	{
 		AppVersion appVersion = this.appVersionService.getOne(id);
 		List<ZtreeEntity> userTree = this.userService.list().stream().map(User::toZtree).collect(Collectors.toList());
+		List<ZtreeEntity> roleTree = this.roleService.list().stream().map(Role::toZtree).collect(Collectors.toList());
 		List<AppUpdate> appUpdateList = this.appUpdateService.findByObjectId(id);
 		if (Util.blank.isNotBlank(appUpdateList))
 		{
+			List<String> roleIdList = appUpdateList.stream().map(AppUpdate::getRoleId).distinct().collect(Collectors.toList());
+			appVersion.setRoleIds(CollectionUtil.isNotEmpty(roleIdList) ? StrUtil.join(StrUtil.COMMA, roleIdList) : "");
+			if (CollectionUtil.isNotEmpty(roleIdList))
+			{
+				roleTree.forEach(tree -> {if(roleIdList.contains(tree.getId())){tree.setChecked(true);}});
+			}
 			List<String> userIdList = appUpdateList.stream().filter(app -> StrUtil.isNotBlank(app.getUserId()))
 					.map(AppUpdate::getUserId).collect(Collectors.toList());
 			appVersion.setUserIds(CollectionUtil.isNotEmpty(userIdList) ? StrUtil.join(StrUtil.COMMA, userIdList) : "");
@@ -140,6 +161,7 @@ public class AppIOSVersionController extends BackController<AppVersion>
 		}
 		Map<String, Object> extMap = new HashMap<>(1);
 		extMap.put("userTree", userTree);
+		extMap.put("roleTree", roleTree);
 		return toAddEditExt(appVersion, extMap);
 	}
 
@@ -203,7 +225,7 @@ public class AppIOSVersionController extends BackController<AppVersion>
 			@ApiImplicitParam(name = "updateType", value = "是否主动更新，1是0否", required = true) })
 	public RestResult getIosCode(String versionNum, String updateType)
 	{
-		AppVersion version = appVersionService.findLatest();
+		AppVersion version = appVersionService.findLatest(AppSystemTypeEnum.IOS.getValue());
 		String versionNumOld = versionNum.replace(".", "");
 		Integer versionNumOldInt = Integer.valueOf(versionNumOld);
 		String versionNumNew = version.getVersionNum();
@@ -277,7 +299,7 @@ public class AppIOSVersionController extends BackController<AppVersion>
 	public RestResult getErWeiMa()
 	{
 		String iosDownloadLink = "";
-		AppVersion appVersion = appVersionService.findLatest();
+		AppVersion appVersion = appVersionService.findLatest(AppSystemTypeEnum.IOS.getValue());
 		if (BaseUtils.blank.isNotBlank(appVersion))
 		{
 			IosCode iosCode = null;
