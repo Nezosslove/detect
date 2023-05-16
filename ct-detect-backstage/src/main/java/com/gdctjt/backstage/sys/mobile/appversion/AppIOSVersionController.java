@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import org.apache.commons.collections4.CollectionUtils;
+import org.apache.commons.collections4.PredicateUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -105,12 +107,14 @@ public class AppIOSVersionController extends BackController<AppVersion>
 		if (Util.blank.isNotBlank(appUpdateList))
 		{
 			List<String> roleIdList = appUpdateList.stream().map(AppUpdate::getRoleId).distinct().collect(Collectors.toList());
+			CollectionUtils.filter(roleIdList, PredicateUtils.notNullPredicate());
 			appVersion.setRoleIds(CollectionUtil.isNotEmpty(roleIdList) ? StrUtil.join(StrUtil.COMMA, roleIdList) : "");
 			if (CollectionUtil.isNotEmpty(roleIdList))
 			{
 				roleTree.forEach(tree -> {if(roleIdList.contains(tree.getId())){tree.setChecked(true);}});
 			}
 			List<String> userIdList = appUpdateList.stream().map(AppUpdate::getUserId).collect(Collectors.toList());
+			CollectionUtils.filter(userIdList, PredicateUtils.notNullPredicate());
 			appVersion.setUserIds(CollectionUtil.isNotEmpty(userIdList) ? StrUtil.join(StrUtil.COMMA, userIdList) : "");
 			if (CollectionUtil.isNotEmpty(userIdList))
 			{
@@ -140,6 +144,7 @@ public class AppIOSVersionController extends BackController<AppVersion>
 		if (Util.blank.isNotBlank(appUpdateList))
 		{
 			List<String> roleIdList = appUpdateList.stream().map(AppUpdate::getRoleId).distinct().collect(Collectors.toList());
+			CollectionUtils.filter(roleIdList, PredicateUtils.notNullPredicate());
 			appVersion.setRoleIds(CollectionUtil.isNotEmpty(roleIdList) ? StrUtil.join(StrUtil.COMMA, roleIdList) : "");
 			if (CollectionUtil.isNotEmpty(roleIdList))
 			{
@@ -147,6 +152,7 @@ public class AppIOSVersionController extends BackController<AppVersion>
 			}
 			List<String> userIdList = appUpdateList.stream().filter(app -> StrUtil.isNotBlank(app.getUserId()))
 					.map(AppUpdate::getUserId).collect(Collectors.toList());
+			CollectionUtils.filter(userIdList, PredicateUtils.notNullPredicate());
 			appVersion.setUserIds(CollectionUtil.isNotEmpty(userIdList) ? StrUtil.join(StrUtil.COMMA, userIdList) : "");
 			if (CollectionUtil.isNotEmpty(userIdList))
 			{
@@ -159,7 +165,7 @@ public class AppIOSVersionController extends BackController<AppVersion>
 				});
 			}
 		}
-		Map<String, Object> extMap = new HashMap<>(1);
+		Map<String, Object> extMap = new HashMap<>(2);
 		extMap.put("userTree", userTree);
 		extMap.put("roleTree", roleTree);
 		return toAddEditExt(appVersion, extMap);
@@ -185,7 +191,11 @@ public class AppIOSVersionController extends BackController<AppVersion>
 			iosCodeService.removeByVersionNum();
 			return toOpFailure("兑换码数量不足，请重新上传兑换码");
 		}
+		String userIds = appVersion.getUserIds();
+		String roleIds = appVersion.getRoleIds();
 		appVersion = this.appVersionService.saveOrUpdate(appVersion);
+		appVersion.setUserIds(userIds);
+		appVersion.setRoleIds(roleIds);
 		this.appUpdateService.save(appVersion);
 		return toShow(appVersion);
 	}

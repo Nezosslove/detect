@@ -53,7 +53,7 @@ public class AppUpdateService extends BaseService<AppUpdate> implements IAppUpda
 		List<AppUpdate> appUpdateList = new ArrayList<>();
 		AppUpdate appUpdate;
 		// 全部人员
-		if (Constant.entity.YES.equals(appVersion.getScopeType()))
+		if (Constant.entity.NO.equals(appVersion.getScopeType()))
 		{
 			List<User> userList = userService.list();
 			for (User user : userList)
