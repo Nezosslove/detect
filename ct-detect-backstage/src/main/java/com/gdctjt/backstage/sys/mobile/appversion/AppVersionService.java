@@ -5,6 +5,7 @@ import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.sys.bs.user.IUserService;
+import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.service.BaseService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -27,6 +28,7 @@ public class AppVersionService extends BaseService<AppVersion> implements IAppVe
 {
 
 	private final IUserService userService;
+	private final AppVersionRepository appVersionRepository;
 
 
 	@Override
@@ -58,6 +60,13 @@ public class AppVersionService extends BaseService<AppVersion> implements IAppVe
 			condition.append("DATE_FORMAT(createDate,'%Y-%m-%d') <= '").append(DateUtil.format(endCreateDate, "yyyy-MM-dd")).append("' and ");
 		}
 		return this.fuzzySearch(search, pageable, condition.toString(), null, null);
+	}
+
+
+	@Override
+	public AppVersion findLatest()
+	{
+		return appVersionRepository.findFirstByDelFlagOrderByCreateDateDesc(Constant.operate.YES);
 	}
 
 }
