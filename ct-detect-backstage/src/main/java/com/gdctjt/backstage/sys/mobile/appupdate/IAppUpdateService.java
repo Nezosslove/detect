@@ -2,10 +2,11 @@ package com.gdctjt.backstage.sys.mobile.appupdate;
 
 
 
+import java.util.List;
+
+import com.gdctjt.backstage.sys.mobile.appversion.AppVersion;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.service.IService;
-
-import java.util.List;
 
 /**
  * @author xiaoqiang
@@ -31,7 +32,7 @@ public interface IAppUpdateService extends IService<AppUpdate>
 	 * @param userId 用户id
 	 * @return AppUpdate
 	 */
-	AppUpdate findFirstByUserIdOrderByCreateDateDesc(String userId);
+	AppUpdate findFirstByObjectTypeAndUserIdOrderByCreateDateDesc(String type, String userId);
 
 	/**
 	 * 保存
@@ -40,7 +41,7 @@ public interface IAppUpdateService extends IService<AppUpdate>
 	 * @param appUpdate 保存参数
 	 * @return RestResult
 	 */
-	RestResult<?> save(AppUpdate appUpdate);
+	RestResult<?> save(AppVersion appVersion);
 
 	/**
 	 * 删除版本
@@ -50,4 +51,13 @@ public interface IAppUpdateService extends IService<AppUpdate>
 	 * @return void
 	 */
 	void removeByObjectId(String objectId);
+	
+	/**
+	 * @MethodName: removeByObjectIdIn
+	 * @Description: TODO
+	 * @author durenniu
+	 * @param objectId void
+	 * @date 2023-05-15 10:39:38
+	 */
+	void removeByObjectIdIn(List<String> objectId);
 }

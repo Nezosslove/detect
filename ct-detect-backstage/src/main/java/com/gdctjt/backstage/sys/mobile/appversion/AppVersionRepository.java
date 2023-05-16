@@ -19,4 +19,14 @@ public interface AppVersionRepository extends IBaseRepository<AppVersion, String
 	 */
 	AppVersion findFirstByDelFlagOrderByCreateDateDesc(String delFlag);
 	
+	/**
+	 * @MethodName: findLatestByPlatformAndUserId
+	 * @Description: 查询当前用户最新的
+	 * @author durenniu
+	 * @param delFlag
+	 * @return AppVersion
+	 * @date 2023-05-15 11:35:44
+	 */
+//	AppVersion findLatestByPlatformAndUserId(String delFlag);
+	
 }
