@@ -71,6 +71,10 @@ public class AppVersion extends BaseEntity
 	private String userIds;
 	
 	@Transient
+	@ApiModelProperty(value="授权的角色ids")
+	private String roleIds;
+	
+	@Transient
 	private String iosCode;
 
 }

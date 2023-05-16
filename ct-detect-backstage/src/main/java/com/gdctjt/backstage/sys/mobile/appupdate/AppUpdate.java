@@ -47,5 +47,9 @@ public class AppUpdate extends BaseSortEntity
 	@Column(columnDefinition = ("varchar(64) COMMENT '用户id'"))
 	@ApiModelProperty(value="用户id")
 	private String userId;
+	
+	@Column(columnDefinition = ("varchar(64) COMMENT '授权的角色id'"))
+	@ApiModelProperty(value="授权的角色id")
+	private String roleId;
 
 }

@@ -32,5 +32,5 @@ public interface IAppVersionService extends IService<AppVersion>
 	 * @return AppVersion
 	 * @date 2023-05-15 11:50:25
 	 */
-	AppVersion findLatest();
+	AppVersion findLatest(String platform);
 }
