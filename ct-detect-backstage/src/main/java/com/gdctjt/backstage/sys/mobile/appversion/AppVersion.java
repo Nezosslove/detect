@@ -63,7 +63,7 @@ public class AppVersion extends BaseEntity
 	@Column(columnDefinition = ("varchar(255) COMMENT '附件id'"))
 	private String sessionId;
 
-	@ApiModelProperty(value = "查看人范围类型, 0代表全部人，1代表部分人")
+	@ApiModelProperty(value = "查看人范围类型, 1代表全部人，0代表部分人")
 	private String scopeType;
 	
 	@Transient
