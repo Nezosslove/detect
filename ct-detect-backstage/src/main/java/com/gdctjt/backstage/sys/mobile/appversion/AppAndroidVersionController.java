@@ -65,7 +65,7 @@ public class AppAndroidVersionController extends BackController<AppVersion>
 	public RestPageResult listPage(String search, String platform, String versionNum, Date startCreateDate,
 			Date endCreateDate, String createBy, GridPageInfo gridPageInfo)
 	{
-		Page<AppVersion> page = appVersionService.listJson(search, platform, versionNum, startCreateDate, endCreateDate,
+		Page<AppVersion> page = appVersionService.listJson(search, AppSystemTypeEnum.ANDROID.getValue(), versionNum, startCreateDate, endCreateDate,
 				createBy, buildPageRequest(gridPageInfo));
 		return toList(page);
 	}
@@ -75,7 +75,7 @@ public class AppAndroidVersionController extends BackController<AppVersion>
 	public RestResult<?> add()
 	{
 		AppVersion appVersion = new AppVersion();
-		appVersion.setPlatform(AppSystemTypeEnum.IOS.getValue());
+		appVersion.setPlatform(AppSystemTypeEnum.ANDROID.getValue());
 		List<ZtreeEntity> userTree = this.userService.list().stream().map(User::toZtree).collect(Collectors.toList());
 		List<ZtreeEntity> roleTree = this.roleService.list().stream().map(Role::toZtree).collect(Collectors.toList());
 		Map<String, Object> extMap = new HashMap<>(2);
@@ -190,7 +190,7 @@ public class AppAndroidVersionController extends BackController<AppVersion>
 	@Ignore
 	public RestResult<AppVersion> getLastEntity()
 	{
-		AppUpdate appUpdate = appUpdateService.findFirstByObjectTypeAndUserIdOrderByCreateDateDesc(AppSystemTypeEnum.IOS.getValue(), getUserId());
+		AppUpdate appUpdate = appUpdateService.findFirstByObjectTypeAndUserIdOrderByCreateDateDesc(AppSystemTypeEnum.ANDROID.getValue(), getUserId());
 		AppVersion appVersion = null;
 		if (ObjectUtil.isNotNull(appUpdate))
 		{
