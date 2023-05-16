@@ -1,21 +1,18 @@
 package com.gdctjt.backstage.sys.mobile.appversion;
 
-import cn.hutool.core.collection.CollectionUtil;
-import cn.hutool.core.date.DateUtil;
-import cn.hutool.core.util.ObjectUtil;
-import cn.hutool.core.util.StrUtil;
-import com.gdctjt.backstage.sys.bs.user.IUserService;
-import com.gdctjt.core.constants.Constant;
-import com.gdctjt.core.service.BaseService;
-import lombok.RequiredArgsConstructor;
+import java.util.Date;
+
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
+import com.gdctjt.core.constants.Constant;
+import com.gdctjt.core.service.BaseService;
+
+import cn.hutool.core.date.DateUtil;
+import cn.hutool.core.util.ObjectUtil;
+import cn.hutool.core.util.StrUtil;
+import lombok.RequiredArgsConstructor;
 
 /**
  * android版本控制 service
@@ -27,7 +24,6 @@ import java.util.List;
 public class AppVersionService extends BaseService<AppVersion> implements IAppVersionService
 {
 
-	private final IUserService userService;
 	private final AppVersionRepository appVersionRepository;
 
 
@@ -44,12 +40,7 @@ public class AppVersionService extends BaseService<AppVersion> implements IAppVe
 		}
 		if (StrUtil.isNotBlank(createBy))
 		{
-			List<String> userIds = this.userService.findIdsByUserNameLike(createBy.trim());
-			if (CollectionUtil.isEmpty(userIds))
-			{
-				return new PageImpl<>(new ArrayList<>(), pageable, 0);
-			}
-			condition.append("createUserId in ('").append(StrUtil.join("','", userIds)).append("') and ");
+			condition.append("createBy = '").append(createBy).append("' and ");
 		}
 		if (ObjectUtil.isNotNull(startCreateDate))
 		{

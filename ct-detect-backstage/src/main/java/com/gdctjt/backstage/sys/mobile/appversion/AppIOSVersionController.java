@@ -76,7 +76,7 @@ public class AppIOSVersionController extends BackController<AppVersion>
 	public RestPageResult listPage(String search, String platform, String versionNum, Date startCreateDate,
 			Date endCreateDate, String createBy, GridPageInfo gridPageInfo)
 	{
-		Page<AppVersion> page = appVersionService.listJson(search, platform, versionNum, startCreateDate, endCreateDate,
+		Page<AppVersion> page = appVersionService.listJson(search, AppSystemTypeEnum.IOS.getValue(), versionNum, startCreateDate, endCreateDate,
 				createBy, buildPageRequest(gridPageInfo));
 		return toList(page);
 	}
