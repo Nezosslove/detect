@@ -1,25 +1,31 @@
 package com.gdctjt.backstage.testdetect.videorecordermanager;
 
-import com.alibaba.fastjson.annotation.JSONField;
-import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.gdctjt.core.annotation.Dict;
-import com.gdctjt.core.constants.Constant;
-import com.gdctjt.core.model.BackEntity;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
+import java.time.LocalDate;
+import java.util.List;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Table;
+import javax.persistence.Transient;
+import javax.validation.constraints.NotBlank;
+
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.SQLDeleteAll;
 import org.hibernate.annotations.Where;
 import org.hibernate.validator.constraints.Length;
 
-import java.time.LocalDate;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Table;
-import javax.validation.constraints.NotBlank;
+import com.alibaba.fastjson.annotation.JSONField;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
+import com.gdctjt.core.annotation.Dict;
+import com.gdctjt.core.constants.Constant;
+import com.gdctjt.core.model.BackEntity;
+
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 /**
  * 录像机管理
@@ -104,4 +110,8 @@ public class VideoRecorderManager extends BackEntity
     @ApiModelProperty(value = "用于外业监控,1开0关，默认0")
     @Column(columnDefinition = ("varchar(1) COMMENT '用于外业监控,1开0关，默认0'"))
     private String isOutMonitor = Constant.entity.NO;
+	
+	@Transient
+    @ApiModelProperty(value = "监控对象id")
+	private List<ChannelManager> channelManagerList;
 }

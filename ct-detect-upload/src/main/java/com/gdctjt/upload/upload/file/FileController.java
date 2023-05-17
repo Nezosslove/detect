@@ -194,6 +194,29 @@ public class FileController extends BaseController<File>
 		FileUtil.deleteChunk(FileUtil.getPath() + "/" + identifier + "/" + getUserId());
 		return RestResult.ok();
 	}
+	
+	@PostMapping(value = "/open/getPreviewUrl")
+	@ResponseBody
+	@ApiOperation(value = "通过附件id生成预览路径")
+	public RestResult<Map<String, Object>> getOpenPreviewUrl(String dt, String sessionId, String attachmentId)
+	{
+		if (StrUtil.isBlank(dt) || !tokenUtil.validateKey(dt))
+		{
+			return RestResult.customError("token校验失败！");
+		}
+		else 
+		{
+			if(StrUtil.isBlank(attachmentId)) 
+			{
+				List<Attachment> listAttachment = attachmentService.findBySessionId(sessionId);
+				if(!listAttachment.isEmpty()) 
+				{
+					attachmentId = listAttachment.get(0).getId();
+				}
+			}
+			return this.getPreviewUrl(attachmentId);
+		}
+	}
 
 	@GetMapping("/download")
 	@ApiOperation(value = "下载文件.")
