@@ -1,0 +1,107 @@
+package com.gdctjt.backstage.testdetect.videorecordermanager;
+
+import com.alibaba.fastjson.annotation.JSONField;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.gdctjt.core.annotation.Dict;
+import com.gdctjt.core.constants.Constant;
+import com.gdctjt.core.model.BackEntity;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.SQLDeleteAll;
+import org.hibernate.annotations.Where;
+import org.hibernate.validator.constraints.Length;
+
+import java.time.LocalDate;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Table;
+import javax.validation.constraints.NotBlank;
+
+/**
+ * 录像机管理
+ * @author xiaoqiang
+ * @date 2023年5月12日
+ */
+@SuppressWarnings("serial")
+@Entity
+@Data
+@ApiModel("录像机管理")
+@Table(name = "bs_video_recorder_manager")
+@EqualsAndHashCode(callSuper = true)
+@JsonIgnoreProperties(value = {"hibernateLazyInitializer","handler"})
+@SQLDelete(sql = "update bs_video_recorder_manager set del_flag= '0' where id=?")
+@SQLDeleteAll(sql = "update bs_video_recorder_manager set del_flag= '0' where id=?")
+@Where(clause = "del_flag='1' ")
+public class VideoRecorderManager extends BackEntity
+{
+	@NotBlank
+    @ApiModelProperty(value = "场所id")
+    @Column(columnDefinition = ("varchar(36) COMMENT '场所id'"))
+    private String deptId;
+
+	@NotBlank
+    @ApiModelProperty(value = "场所名称")
+    @Column(columnDefinition = ("varchar(255) COMMENT '场所名称'"))
+    private String deptName;
+
+	@NotBlank
+    @Length(max = 50)
+    @ApiModelProperty(value = "录像机名称")
+    @Column(columnDefinition = ("varchar(50) COMMENT '录像机名称'"))
+    private String name;
+
+	@NotBlank
+    @Length(max = 50)
+    @ApiModelProperty(value = "ip地址")
+    @Column(columnDefinition = ("varchar(50) COMMENT 'ip地址'"))
+    private String ip;
+
+	@NotBlank
+    @Length(max = 50)
+    @ApiModelProperty(value = "RTSP端口")
+    @Column(columnDefinition = ("varchar(50) COMMENT 'RTSP端口'"))
+    private String rtsp;
+    
+	@NotBlank
+    @Dict(value = "codeStream")
+    @ApiModelProperty(value = "码流")
+    @Column(columnDefinition = ("varchar(2) COMMENT '码流'"))
+    private String codeStream;
+    
+	@NotBlank
+    @Length(max = 50)
+    @ApiModelProperty(value = "用户名")
+    @Column(columnDefinition = ("varchar(50) COMMENT '用户名'"))
+    private String userName;
+    
+	@NotBlank
+    @Length(max = 50)
+    @ApiModelProperty(value = "密码")
+    @Column(columnDefinition = ("varchar(50) COMMENT '密码'"))
+    private String password;
+	
+    @Length(max = 50)
+    @ApiModelProperty(value = "品牌型号")
+    @Column(columnDefinition = ("varchar(50) COMMENT '品牌型号'"))
+    private String brandModel;
+    
+    @Length(max = 50)
+    @ApiModelProperty(value = "设备序列号")
+    @Column(columnDefinition = ("varchar(50) COMMENT '设备序列号'"))
+    private String equipmentSerialNumber;
+    
+	@JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
+	@JSONField(format="yyyy-MM-dd")
+	@Column(columnDefinition = ("datetime COMMENT '购买日期'"))
+	@ApiModelProperty(value="购买日期")
+	public LocalDate buyDate;
+	
+	@NotBlank
+    @ApiModelProperty(value = "用于外业监控,1开0关，默认0")
+    @Column(columnDefinition = ("varchar(1) COMMENT '用于外业监控,1开0关，默认0'"))
+    private String isOutMonitor = Constant.entity.NO;
+}

@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.testdetect.instrument;
 
 import com.gdctjt.core.service.IService;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.web.multipart.MultipartFile;
@@ -96,4 +97,22 @@ public interface IInstrumentService extends IService<Instrument>
      * @return
      */
     List<Instrument> findByDeptld(String deptId);
+
+	/**
+	 *
+	 * @author xiaoqiang
+	 * @date 2023年5月12日
+	 * @param deptIdList
+	 * @return List<Instrument>
+	 */
+	List<Instrument> findByDeptIdInOrderByCodeAsc(List<String> deptIdList);
+
+	/**
+	 *
+	 * @author xiaoqiang
+	 * @date 2023年5月12日
+	 * @param idList
+	 * @return List<Instrument>
+	 */
+	List<Instrument> findByIdIn(List<String> idList);
 }

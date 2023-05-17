@@ -1,7 +1,7 @@
 package com.gdctjt.backstage.testdetect.instrument;
 
 import com.gdctjt.core.repository.IBaseRepository;
-import org.springframework.data.domain.Sort;
+
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -52,4 +52,14 @@ public interface InstrumentRepository extends IBaseRepository<Instrument, String
      * @param delFlag 删除标识
      */
     List<Instrument> findByDeptIdAndDelFlagOrderByCodeAsc(String deptId, String delFlag);
+
+	/**
+	 *
+	 * @author xiaoqiang
+	 * @date 2023年5月12日
+	 * @param idList
+	 * @param delFlag
+	 * @return List<Instrument>
+	 */
+	List<Instrument> findByIdInAndDelFlag(List<String> idList, String delFlag);
 }

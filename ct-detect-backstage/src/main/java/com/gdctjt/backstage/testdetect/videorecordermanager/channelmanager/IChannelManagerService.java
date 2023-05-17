@@ -1,0 +1,121 @@
+package com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
+import com.gdctjt.backstage.core.service.IBackService;
+
+/**
+ * 通道管理
+ * @author xiaoqiang
+ * @date 2023年5月12日
+ */
+public interface IChannelManagerService extends IBackService<ChannelManager>
+{
+
+	/**
+	 * @author xiaoqiang
+	 * @date 2023年5月12日
+	 * @param pageable
+	 * @return Page<ChannelManager>
+	 */
+	Page<ChannelManager> listJson(String search, Pageable pageable);
+
+	/**
+	 *
+	 * @author xiaoqiang
+	 * @date 2023年5月15日
+	 * @param videoRecorderManagerId 录像机管理id
+	 * @return List<ChannelManager>
+	 */
+	List<ChannelManager> findByVideoRecorderManagerId(@NotBlank String videoRecorderManagerId);
+
+	/**
+	 *
+	 * @author xiaoqiang
+	 * @date 2023年5月15日
+	 * @param channelManager
+	 * @return void
+	 */
+	void save(ChannelManager channelManager);
+	
+	/**
+	 * 保存拉流代理
+	 * @author xiaoqiang
+	 * @date 2023年5月15日
+	 * @param id 通道id
+	 * @param app 应用名，可为空，默认录像机管理id
+	 * @param stream 流id，可为空，默认通道管理id
+	 * @return boolean
+	 */
+	boolean saveStreamProxy(String id, String app, String stream);
+	
+	/**
+	 * 保存回放的拉流代理
+	 * @author xiaoqiang
+	 * @date 2023年5月15日
+	 * @param id 通道id
+	 * @param app 应用名，可为空，默认录像机管理id
+	 * @param stream 流id，可为空，默认通道管理id
+	 * @param userId 用户id
+	 * @param startTime 开始时间
+	 * @param endTime 结束时间
+	 * @return boolean
+	 */
+	boolean savePlaybackStreamProxy(String id, String app, String stream, String userId, LocalDateTime startTime, LocalDateTime endTime);
+	
+	/**
+	 * 删除拉流代理
+	 * @author xiaoqiang
+	 * @date 2023年5月15日
+	 * @param id 通道id
+	 * @return void
+	 */
+	boolean delStreamProxy(String id);
+
+	/**
+	 * 删除
+	 * @author xiaoqiang
+	 * @date 2023年5月15日
+	 * @param idList
+	 * @return void
+	 */
+	void removeChannelManagerByIdList(@NotNull List<String> idList);
+
+	/**
+	 *
+	 * @author xiaoqiang
+	 * @date 2023年5月15日
+	 * @param videoRecorderManagerIdList
+	 * @return List<ChannelManager>
+	 */
+	List<ChannelManager> findByVideoRecorderManagerIdIn(@NotNull List<String> videoRecorderManagerIdList);
+
+	/**
+	 * 直播
+	 * @author xiaoqiang
+	 * @date 2023年5月15日
+	 * @param id 通道id
+	 * @return String 摄像头播放地址
+	 */
+	String live(@NotBlank String id);
+
+	/**
+	 * 回放
+	 * @author xiaoqiang
+	 * @date 2023年5月15日
+	 * @param id 通道id
+	 * @param userId 用户id 
+	 * @param endTime 
+	 * @param startTime 
+	 * @return String 摄像头播放地址
+	 */
+	String playback(@NotBlank String id, String userId, LocalDateTime startTime, LocalDateTime endTime);
+	
+}
