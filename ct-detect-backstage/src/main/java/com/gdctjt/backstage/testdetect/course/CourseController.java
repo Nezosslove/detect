@@ -72,6 +72,18 @@ public class CourseController extends BackController<Course>
         }
         return toList(page);
     }
+    
+    
+    @GetMapping(value = "/listPage")
+    @ApiOperation(value = "模块列表")
+    @ApiImplicitParams({@ApiImplicitParam(name = "search", value = "模糊查询"),
+            @ApiImplicitParam(name = "recordChartConfigId", value = "记录表配置id")})
+    @Ignore
+    public RestPageResult listPage(String search, String recordChartConfigId, GridPageInfo gridPageInfo)
+    {
+
+        return this.listJson(search, recordChartConfigId, gridPageInfo);
+    }
 
     @GetMapping(value = "/add")
     @ApiOperation(value = "新增")

@@ -3,6 +3,8 @@ package com.gdctjt.backstage.sys.mobile.appupdate;
 
 import com.gdctjt.core.repository.IBaseRepository;
 import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -32,15 +34,28 @@ public interface AppUpdateRepository extends IBaseRepository<AppUpdate, String>
 	 * @param userId 用户id
 	 * @return AppUpdate
 	 */
-	AppUpdate findFirstByUserIdOrderByCreateDateDesc(String userId);
-
+	AppUpdate findFirstByObjectTypeAndUserIdOrderByCreateDateDesc(String objectType, String userId);
+	
 	/**
-	 * 删除版本
-	 * @author zhangke
-	 * @date 2021/8/14 16:21
-	 * @param objectId 对象id
-	 * @return void
+	 * @MethodName: removeByObjectId
+	 * @Description: 刪除版本
+	 * @author durenniu
+	 * @param objectId void
+	 * @date 2023-05-15 10:23:19
 	 */
-	@Modifying
-	void deleteByObjectId(String objectId);
+	@Query("delete from AppUpdate t where t.objectId =:objectId ")
+	@Modifying(clearAutomatically = true)
+	void removeByObjectId(@Param("objectId")String objectId);
+	
+	
+	/**
+	 * @MethodName: removeByObjectId
+	 * @Description: 刪除版本
+	 * @author durenniu
+	 * @param objectId void
+	 * @date 2023-05-15 10:23:19
+	 */
+	@Query("delete from AppUpdate t where t.objectId IN :objectIdList ")
+	@Modifying(clearAutomatically = true)
+	void removeByObjectIdIn(@Param("objectIdList")List<String> objectId);
 }
