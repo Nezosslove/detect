@@ -3,7 +3,10 @@ package com.gdctjt.backstage.testdetect.videorecordermanager;
 import com.gdctjt.backstage.core.service.BackService;
 import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
 import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.IChannelManagerService;
+import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.utils.Util;
+
+import cn.hutool.core.collection.CollectionUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,6 +32,8 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 {
 	@Autowired
 	private IChannelManagerService channelManagerService;
+	@Autowired
+	private VideoRecorderManagerRepository repository;
 	
 	@Override
 	public Page<VideoRecorderManager> listJson(String search, String deptName, String name, String ip, String brandModel,
@@ -70,6 +75,27 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 			List<String> channelManagerIdList = channelManagerList.stream().map(ChannelManager::getId).collect(Collectors.toList());
 			channelManagerService.removeChannelManagerByIdList(channelManagerIdList);
 		}
+	}
+
+	@Override
+	public List<VideoRecorderManager> findIsOutMonitorListAndChannelManagerList()
+	{
+		List<VideoRecorderManager> list = repository.findByIsOutMonitorAndDelFlag(Constant.operate.YES, Constant.operate.YES);
+		if(CollectionUtil.isNotEmpty(list)) 
+		{
+			List<String> IdList = list.stream().map(VideoRecorderManager::getId).collect(Collectors.toList());
+			List<ChannelManager> channelManagerList = channelManagerService.findByVideoRecorderManagerIdIn(IdList);
+			if(CollectionUtil.isNotEmpty(channelManagerList)) 
+			{
+				List<ChannelManager> subList = null;
+				for (VideoRecorderManager videoRecorderManager : list)
+				{
+					subList = channelManagerList.stream().filter(o -> videoRecorderManager.getId().equals(o.getVideoRecorderManagerId())).collect(Collectors.toList());
+					videoRecorderManager.setChannelManagerList(subList);
+				}
+			}
+		}
+		return list;
 	}
 	
 }

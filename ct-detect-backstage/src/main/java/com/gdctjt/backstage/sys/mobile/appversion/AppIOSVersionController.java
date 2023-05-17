@@ -9,6 +9,7 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.collections4.PredicateUtils;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,6 +26,7 @@ import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.core.util.BaseUtils;
 import com.gdctjt.backstage.core.util.ExcelInUtils;
 import com.gdctjt.backstage.core.util.ExcelUtils;
+import com.gdctjt.backstage.core.util.TokenUtil;
 import com.gdctjt.backstage.sys.bs.role.IRoleService;
 import com.gdctjt.backstage.sys.bs.role.Role;
 import com.gdctjt.backstage.sys.bs.user.IUserService;
@@ -35,6 +37,7 @@ import com.gdctjt.backstage.sys.mobile.ioscode.IIosCodeService;
 import com.gdctjt.backstage.sys.mobile.ioscode.IosCode;
 import com.gdctjt.core.annotation.Ignore;
 import com.gdctjt.core.constants.Constant;
+import com.gdctjt.core.enums.RestCode;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
@@ -69,7 +72,11 @@ public class AppIOSVersionController extends BackController<AppVersion>
 	private final IUserService userService;
 	private final IIosCodeService iosCodeService;
 	private final IRoleService roleService;
-
+	private final TokenUtil tokenUtil;
+	
+	@Value("${business.ioslink:https://apps.apple.com/redeem?ctx=apps&code=}")
+	private String ioslink;
+	
 	@PostMapping(value = "listPage")
 	@ResponseBody
 	@ApiOperation(value = "列表")
@@ -87,7 +94,7 @@ public class AppIOSVersionController extends BackController<AppVersion>
 	{
 		AppVersion appVersion = new AppVersion();
 		appVersion.setPlatform(AppSystemTypeEnum.IOS.getValue());
-		appVersion.setDownloadLink("https://apps.apple.com/redeem?ctx=apps&code=");
+		appVersion.setDownloadLink(ioslink);
 		List<ZtreeEntity> userTree = this.userService.list().stream().map(User::toZtree).collect(Collectors.toList());
 		List<ZtreeEntity> roleTree = this.roleService.list().stream().map(Role::toZtree).collect(Collectors.toList());
 		Map<String, Object> extMap = new HashMap<>(2);
@@ -303,11 +310,23 @@ public class AppIOSVersionController extends BackController<AppVersion>
 		return RestResult.ok();
 	}
 	
-	@PostMapping(value = "getErWeiMa")
+	@PostMapping(value = "/open/token")
+	@ResponseBody
+	@ApiOperation(value = "生成下载文件的token.")
+	public RestResult<String> token()
+	{
+		return RestResult.ok(RestCode.OK, tokenUtil.getToken());
+	}
+	
+	@PostMapping(value = "/open/getErWeiMa")
 	@ResponseBody
 	@ApiOperation(value = "二维码")
-	public RestResult getErWeiMa()
+	public RestResult getErWeiMa(String dt)
 	{
+		if (StrUtil.isBlank(dt) || !tokenUtil.validateKey(dt))
+		{
+			return RestResult.customError("token校验失败！");
+		}
 		String iosDownloadLink = "";
 		AppVersion appVersion = appVersionService.findLatest(AppSystemTypeEnum.IOS.getValue());
 		if (BaseUtils.blank.isNotBlank(appVersion))
@@ -323,5 +342,6 @@ public class AppIOSVersionController extends BackController<AppVersion>
 		}
 		return RestResult.ok(iosDownloadLink);
 	}
+	
 
 }

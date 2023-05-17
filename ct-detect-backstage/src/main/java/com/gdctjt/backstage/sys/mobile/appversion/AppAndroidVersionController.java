@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.gdctjt.backstage.core.constant.AppSystemTypeEnum;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.core.util.TokenUtil;
 import com.gdctjt.backstage.sys.bs.role.IRoleService;
 import com.gdctjt.backstage.sys.bs.role.Role;
 import com.gdctjt.backstage.sys.bs.user.IUserService;
@@ -58,6 +59,7 @@ public class AppAndroidVersionController extends BackController<AppVersion>
 	private final IAppUpdateService appUpdateService;
 	private final IUserService userService;
 	private final IRoleService roleService;
+	private final TokenUtil tokenUtil;
 
 	@PostMapping(value = "listPage")
 	@ResponseBody
@@ -167,7 +169,11 @@ public class AppAndroidVersionController extends BackController<AppVersion>
 		{
 			return new RestResult<>(500, "版本号长度最多8位");
 		}
+		String userIds = appVersion.getUserIds();
+		String roleIds = appVersion.getRoleIds();
 		appVersion = this.appVersionService.saveOrUpdate(appVersion);
+		appVersion.setUserIds(userIds);
+		appVersion.setRoleIds(roleIds);
 		this.appUpdateService.save(appVersion);
 		return toShow(appVersion);
 	}
@@ -197,5 +203,18 @@ public class AppAndroidVersionController extends BackController<AppVersion>
 			appVersion = appVersionService.getOne(appUpdate.getObjectId());
 		}
 		return RestResult.ok(appVersion);
+	}
+	
+	@PostMapping(value = "/open/androidDownloadLink")
+	@ResponseBody
+	@ApiOperation(value = "二维码")
+	public RestResult getAndroidErWeiMa(String dt)
+	{
+		if (StrUtil.isBlank(dt) || !tokenUtil.validateKey(dt))
+		{
+			return RestResult.customError("token校验失败！");
+		}
+		AppVersion appVersion = appVersionService.findLatest(AppSystemTypeEnum.ANDROID.getValue());
+		return toShow(appVersion);
 	}
 }

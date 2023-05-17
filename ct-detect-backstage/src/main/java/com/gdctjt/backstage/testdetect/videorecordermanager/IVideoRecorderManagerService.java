@@ -41,4 +41,13 @@ public interface IVideoRecorderManagerService extends IBackService<VideoRecorder
 	 */
 	void removeVideoRecorderManager(@NotNull List<String> idList);
 	
+	/**
+	 * @MethodName: findListAndChannelManagerList
+	 * @Description: TODO
+	 * @author durenniu
+	 * @return List<VideoRecorderManager>
+	 * @date 2023-05-17 03:24:08
+	 */
+	List<VideoRecorderManager> findIsOutMonitorListAndChannelManagerList();
+	
 }
