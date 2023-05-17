@@ -15,6 +15,7 @@ import com.gdctjt.core.service.BaseService;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+
 import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -487,4 +488,16 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
         List<Instrument> instrumentList = instrumentRepository.findByDeptIdInAndDelFlagOrderByCodeAsc(deptIdList, Constant.operate.YES);
         return instrumentList.stream().map(i -> i.getName() + i.getCode()).collect(Collectors.toList());
     }
+
+	@Override
+	public List<Instrument> findByDeptIdInOrderByCodeAsc(List<String> deptIdList)
+	{
+		return instrumentRepository.findByDeptIdInAndDelFlagOrderByCodeAsc(deptIdList, Constant.entity.YES);
+	}
+
+	@Override
+	public List<Instrument> findByIdIn(List<String> idList)
+	{
+		return instrumentRepository.findByIdInAndDelFlag(idList, Constant.entity.YES);
+	}
 }
