@@ -50,4 +50,25 @@ public interface IVideoRecorderManagerService extends IBackService<VideoRecorder
 	 */
 	List<VideoRecorderManager> findIsOutMonitorListAndChannelManagerList();
 	
+	
+	/**
+	 * @MethodName: findByDeptId
+	 * @Description: TODO
+	 * @author durenniu
+	 * @param deptId
+	 * @return List<VideoRecorderManager>
+	 * @date 2023-05-18 09:44:57
+	 */
+	List<VideoRecorderManager> findByDeptIdAndChannelManagerList(String deptId);
+
+	/**
+	 * @MethodName: findByIdIn
+	 * @Description: TODO
+	 * @author durenniu
+	 * @param idList
+	 * @return List<VideoRecorderManager>
+	 * @date 2023-05-18 09:58:16
+	 */
+	List<VideoRecorderManager> findByIdIn(List<String> idList);
+	
 }

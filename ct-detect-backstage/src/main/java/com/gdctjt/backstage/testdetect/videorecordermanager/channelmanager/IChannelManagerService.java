@@ -118,4 +118,14 @@ public interface IChannelManagerService extends IBackService<ChannelManager>
 	 */
 	String playback(@NotBlank String id, String userId, LocalDateTime startTime, LocalDateTime endTime);
 	
+	/**
+	 * @MethodName: findByIdInAndDelFlag
+	 * @Description: TODO
+	 * @author durenniu
+	 * @param idList
+	 * @return List<ChannelManager>
+	 * @date 2023-05-18 09:56:40
+	 */
+	List<ChannelManager> findByIdIn(List<String> idList);
+	
 }

@@ -18,8 +18,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.gdctjt.backstage.core.constant.AppSystemTypeEnum;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.core.enums.AppSystemTypeEnum;
 import com.gdctjt.backstage.core.util.TokenUtil;
 import com.gdctjt.backstage.sys.bs.role.IRoleService;
 import com.gdctjt.backstage.sys.bs.role.Role;

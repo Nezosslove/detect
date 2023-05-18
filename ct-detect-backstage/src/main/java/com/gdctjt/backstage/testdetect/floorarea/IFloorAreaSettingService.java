@@ -17,4 +17,14 @@ public interface IFloorAreaSettingService extends IBackService<FloorAreaSetting>
      * @date 2023-02-20 13:41:42
      */
     Page<FloorAreaSetting> listJson(String name, List<String> deptIds, Pageable pageable);
+    
+    /**
+     * @MethodName: findByLaboratoryManagerId
+     * @Description: TODO
+     * @author durenniu
+     * @param laboratoryManagerIdList
+     * @return List<FloorAreaSetting>
+     * @date 2023-05-17 05:15:24
+     */
+    List<FloorAreaSetting> findByLaboratoryManagerId(List<String> laboratoryManagerIdList);
 }
