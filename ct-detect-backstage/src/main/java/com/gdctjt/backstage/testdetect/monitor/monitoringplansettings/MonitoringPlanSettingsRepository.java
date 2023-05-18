@@ -25,4 +25,15 @@ public interface MonitoringPlanSettingsRepository extends IBaseRepository<Monito
 	 * @date 2023-05-18 09:52:48
 	 */
 	List<MonitoringPlanSettings> findByFloorAreaSettingIdAndDelFlag(String floorAreaSettingId, String delFlag);
+	
+	/**
+	 * @MethodName: findByFloorAreaSettingIdInAndDelFlag
+	 * @Description: TODO
+	 * @author durenniu
+	 * @param floorAreaSettingId
+	 * @param delFlag
+	 * @return List<MonitoringPlanSettings>
+	 * @date 2023-05-18 10:41:21
+	 */
+	List<MonitoringPlanSettings> findByFloorAreaSettingIdInAndDelFlag(List<String> floorAreaSettingId, String delFlag);
 }
