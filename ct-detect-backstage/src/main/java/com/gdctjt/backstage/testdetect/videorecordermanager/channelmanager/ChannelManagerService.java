@@ -174,7 +174,7 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
 	@Override
 	public List<ChannelManager> findByVideoRecorderManagerIdIn(@NotNull List<String> videoRecorderManagerIdList)
 	{
-		return channelManagerRepository.findByVideoRecorderManagerIdInAndDelFlag(videoRecorderManagerIdList, Constant.entity.YES);
+		return channelManagerRepository.findByVideoRecorderManagerIdInAndDelFlagOrderByChannelName(videoRecorderManagerIdList, Constant.entity.YES);
 	}
 
 	@Override
@@ -249,6 +249,12 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
         Date startDate = Date.from(startTime.atZone(zoneId).toInstant());
         Date endDate = Date.from(endTime.atZone(zoneId).toInstant());
         return WvpApiUtil.saveTracksProxy(address, saveApi, httpCookie, wvpConfigPropertier.getMediaServerId(), app + "-playback", stream + "-" + userId, stream, url, startDate, endDate);
+	}
+
+	@Override
+	public List<ChannelManager> findByIdIn(List<String> idList)
+	{
+		return channelManagerRepository.findByIdInAndDelFlag(idList, Constant.operate.YES);
 	}
 	
 }

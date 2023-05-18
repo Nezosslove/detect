@@ -64,4 +64,25 @@ public interface DetectConstant
 	 * 任务状态：已完成
 	 */
 	String TASK_REGISTER_STATUS_COMPLETED = "1";
+	
+	
+	/**
+	 * 场所类型：实验室
+	 */
+	String LABORATORYMANAGER_LAB = "实验室";
+	
+	/**
+	 * 场所类型：监测项目
+	 */
+	String LABORATORYMANAGER_MONITORING_PROJECT = "监测项目";
+	
+	/**
+	 * 项目完成状态：未完成
+	 */
+	String PROJECT_STATUS_UNCOMPLETE = "未完成";
+	
+	/**
+	 * 项目完成状态：已完成
+	 */
+	String PROJECT_STATUS_COMPLETE = "已完成";
 }

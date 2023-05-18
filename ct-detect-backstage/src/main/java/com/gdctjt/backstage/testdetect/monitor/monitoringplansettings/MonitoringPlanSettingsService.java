@@ -1,0 +1,106 @@
+package com.gdctjt.backstage.testdetect.monitor.monitoringplansettings;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import javax.validation.constraints.NotEmpty;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.gdctjt.backstage.core.constant.DetectConstant;
+import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.backstage.testdetect.floorarea.FloorAreaSetting;
+import com.gdctjt.backstage.testdetect.floorarea.IFloorAreaSettingService;
+import com.gdctjt.backstage.testdetect.laboratorymanager.ILaboratoryManagerService;
+import com.gdctjt.backstage.testdetect.laboratorymanager.LaboratoryManager;
+import com.gdctjt.backstage.testdetect.videorecordermanager.IVideoRecorderManagerService;
+import com.gdctjt.backstage.testdetect.videorecordermanager.VideoRecorderManager;
+import com.gdctjt.core.constants.Constant;
+import com.gdctjt.core.model.ZtreeEntity;
+
+import cn.hutool.core.collection.CollectionUtil;
+
+/**
+ * @ClassName: MonitoringPlanSettingsService
+ * @Description: 监控平面图设置
+ * @author durenniu
+ * @date 2023-05-17 01:49:26
+ */
+@Service
+@Transactional(rollbackFor = Exception.class)
+public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSettings> implements IMonitoringPlanSettingsService
+{
+
+	@Autowired
+	private MonitoringPlanSettingsRepository repository;
+	@Autowired
+	private ILaboratoryManagerService laboratoryManagerService;
+	@Autowired
+	private IFloorAreaSettingService floorAreaSettingService;
+	@Autowired
+	private IVideoRecorderManagerService videoRecorderManagerService;
+	@Override
+	public List<ZtreeEntity> getTree(List<String> rangDeptIdOriginList)
+	{
+		List<ZtreeEntity> ztreeEntityList = new ArrayList<ZtreeEntity>();
+		List<String> zidList = new ArrayList<String>();
+		List<LaboratoryManager> laboratoryManagerList = laboratoryManagerService.findByDeptIdIn(rangDeptIdOriginList);
+		if(CollectionUtil.isNotEmpty(laboratoryManagerList)) 
+		{
+			//只显示我有权限看到的场所。如果场所类型=监测项目，则只显示项目完成状态=未完成的。
+			laboratoryManagerList = laboratoryManagerList.stream().filter(o -> DetectConstant.LABORATORYMANAGER_LAB.equals(o.getType()) 
+					|| (DetectConstant.LABORATORYMANAGER_MONITORING_PROJECT.equals(o.getType()) 
+							&& DetectConstant.PROJECT_STATUS_UNCOMPLETE.equals(o.getProjectCompleteStatus()))).collect(Collectors.toList());
+			if(CollectionUtil.isNotEmpty(laboratoryManagerList)) 
+			{
+				ZtreeEntity ztree = null;
+				for (LaboratoryManager laboratoryManager : laboratoryManagerList)
+				{
+					ztree = laboratoryManager.toTypeZtree();
+					if(!zidList.contains(ztree.getText())) 
+					{
+						ztreeEntityList.add(ztree);
+					}
+					ztree = laboratoryManager.toZtree();
+					if(!zidList.contains(ztree.getId())) 
+					{
+						ztreeEntityList.add(ztree);
+					}
+				}
+				List<String> laboratoryManagerIdList = laboratoryManagerList.stream().map(LaboratoryManager::getId).collect(Collectors.toList());
+				List<FloorAreaSetting> floorAreaSettingList = floorAreaSettingService.findByLaboratoryManagerId(laboratoryManagerIdList);
+				if(CollectionUtil.isNotEmpty(floorAreaSettingList)) 
+				{
+					for (FloorAreaSetting floorAreaSetting : floorAreaSettingList)
+					{
+						ztree = floorAreaSetting.toZtree();
+						if(!zidList.contains(ztree.getId())) 
+						{
+							ztreeEntityList.add(ztree);
+						}
+					}
+				}
+			}
+		}
+		return ztreeEntityList;
+	}
+
+	@Override
+	public List<VideoRecorderManager> getVideoRecorderManager(@NotEmpty String deptId)
+	{
+		List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findByDeptIdAndChannelManagerList(deptId);
+		return videoRecorderManagerList;
+	}
+
+	@Override
+	public List<MonitoringPlanSettings> list(@NotEmpty String floorAreaSettingId)
+	{
+		List<MonitoringPlanSettings> monitoringPlanSettingList = repository.findByFloorAreaSettingIdAndDelFlag(floorAreaSettingId, Constant.operate.YES);
+		return null;
+	}
+
+	
+}

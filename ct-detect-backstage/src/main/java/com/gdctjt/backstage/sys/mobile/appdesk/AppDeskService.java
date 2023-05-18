@@ -1,19 +1,21 @@
 package com.gdctjt.backstage.sys.mobile.appdesk;
 
 
-import cn.hutool.core.util.StrUtil;
-import com.gdctjt.backstage.core.constant.AppSystemTypeEnum;
-import com.gdctjt.core.constants.Constant;
-import com.gdctjt.core.model.ZtreeEntity;
-import com.gdctjt.core.service.BaseService;
-import com.gdctjt.core.utils.Util;
+import java.util.ArrayList;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
+import com.gdctjt.backstage.core.enums.AppSystemTypeEnum;
+import com.gdctjt.core.constants.Constant;
+import com.gdctjt.core.model.ZtreeEntity;
+import com.gdctjt.core.service.BaseService;
+import com.gdctjt.core.utils.Util;
+
+import cn.hutool.core.util.StrUtil;
 
 /**
  * app工作台

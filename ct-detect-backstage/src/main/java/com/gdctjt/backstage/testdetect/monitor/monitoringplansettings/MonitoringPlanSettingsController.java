@@ -1,0 +1,89 @@
+package com.gdctjt.backstage.testdetect.monitor.monitoringplansettings;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import javax.validation.constraints.NotEmpty;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.testdetect.videorecordermanager.VideoRecorderManager;
+import com.gdctjt.core.model.RestResult;
+import com.gdctjt.core.model.ZtreeEntity;
+
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+
+/**
+ * @ClassName: MonitoringPlanSettingsController
+ * @Description: 监控平面图设置
+ * @author durenniu
+ * @date 2023-05-17 04:33:38
+ */
+@SuppressWarnings("rawtypes")
+@Validated
+@RestController
+@RequestMapping("/testdetect/monitoringPlanSettings")
+@Api(value = "外业计划", tags = "外业计划")
+public class MonitoringPlanSettingsController extends BackController<MonitoringPlanSettings>
+{
+	@Autowired
+	private IMonitoringPlanSettingsService monitoringPlanSettingsService;
+
+	@PostMapping(value = "getTree")
+	@ApiOperation(value = "获取左侧场所楼层区域")
+	public RestResult getTree()
+	{
+		//获取用户可以查看的（下属）机构Id
+        List<String> rangDeptIdOriginList = getCurUserDeptAuthorityDeptId();
+		List<ZtreeEntity> list = monitoringPlanSettingsService.getTree(rangDeptIdOriginList);
+		Map<String, Object> extMap = new HashMap<String, Object>(1);
+		extMap.put("list", list);
+		return toOpExt(extMap);
+	}
+
+	@PostMapping(value = "getVideoRecorderManager")
+	@ApiOperation(value = "获取场所录像机和通道")
+	public RestResult getVideoRecorderManager(@NotEmpty @RequestParam String deptId)
+	{
+		List<VideoRecorderManager> list = monitoringPlanSettingsService.getVideoRecorderManager(deptId);
+		Map<String, Object> extMap = new HashMap<String, Object>(1);
+		extMap.put("list", list);
+		return toOpExt(extMap);
+	}
+	
+	
+	@PostMapping(value = "list")
+	@ApiOperation(value = "获取已经配置的摄像机通道")
+	public RestResult list(@NotEmpty @RequestParam String floorAreaSettingId)
+	{
+		List<MonitoringPlanSettings> list = monitoringPlanSettingsService.list(floorAreaSettingId);
+		return toList(list);
+	}
+	
+	
+	@PostMapping(value = "save")
+	@ApiOperation(value = "获取已经配置的摄像机通道")
+	public RestResult save(@RequestBody MonitoringPlanSettings monitoringPlanSettings)
+	{
+		monitoringPlanSettings = monitoringPlanSettingsService.saveOrUpdate(monitoringPlanSettings);
+		return toOp(monitoringPlanSettings);
+	}
+	
+	@PostMapping(value = "remove")
+	@ApiOperation(value = "获取已经配置的摄像机通道")
+	public RestResult remove(@RequestBody List<String> ids)
+	{
+		boolean result = this.monitoringPlanSettingsService.removeByIds(ids);
+        return result ? toOpSuccess() : toOpFailure();
+	}
+
+}

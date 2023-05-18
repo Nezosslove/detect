@@ -1,20 +1,21 @@
 package com.gdctjt.backstage.testdetect.floorarea;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.gdctjt.core.annotation.Dict;
-import com.gdctjt.core.model.BackEntity;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Table;
+
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.SQLDeleteAll;
 import org.hibernate.annotations.Where;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Table;
-import java.math.BigDecimal;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.gdctjt.core.model.BackEntity;
+import com.gdctjt.core.model.ZtreeEntity;
+
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 /**
  * 楼层区域设置
@@ -47,4 +48,16 @@ public class FloorAreaSetting extends BackEntity
     @ApiModelProperty(value = "平面图附件id")
     @Column(columnDefinition=("varchar(255) COMMENT '平面图附件id'"))
     private String sessionId;
+    
+    public ZtreeEntity toZtree()
+  	{
+  		ZtreeEntity ztree = new ZtreeEntity();
+  		ztree.setId(getId());
+  		ztree.setParentId(getLaboratoryManagerId());
+  		ztree.setParentIds(getLaboratoryManagerId());
+  		ztree.setText(getFloorArea());
+  		ztree.setIconSkin("id card");
+  		ztree.setType("FloorAreaSetting");
+  		return ztree;
+  	}
 }
