@@ -56,6 +56,7 @@ public class FloorAreaSetting extends BackEntity
   		ztree.setParentId(getLaboratoryManagerId());
   		ztree.setParentIds(getLaboratoryManagerId());
   		ztree.setText(getFloorArea());
+  		ztree.setSourceId(getSessionId());
   		ztree.setIconSkin("id card");
   		ztree.setType("FloorAreaSetting");
   		return ztree;

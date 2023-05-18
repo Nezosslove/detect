@@ -48,5 +48,24 @@ public interface IMonitoringPlanSettingsService extends IBackService<MonitoringP
 	List<MonitoringPlanSettings> list(@NotEmpty String floorAreaSettingId);
 
 	
-	
+	/**
+	 * @MethodName: getSiteMonitoringTree
+	 * @Description: TODO
+	 * @author durenniu
+	 * @param rangDeptIdOriginList
+	 * @return List<ZtreeEntity>
+	 * @date 2023-05-18 11:35:05
+	 */
+	List<ZtreeEntity> getSiteMonitoringTree(List<String> rangDeptIdOriginList);
+
+	/**
+	 * @MethodName: siteMonitoringlist
+	 * @Description: TODO
+	 * @author durenniu
+	 * @param floorAreaSettingId
+	 * @return List<MonitoringPlanSettings>
+	 * @date 2023-05-18 11:38:11
+	 */
+	List<MonitoringPlanSettings> siteMonitoringlist(@NotEmpty String floorAreaSettingId);
+
 }
