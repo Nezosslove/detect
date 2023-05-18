@@ -2,7 +2,10 @@ package com.gdctjt.backstage.testdetect.laboratorymanager;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.gdctjt.core.annotation.Dict;
+import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.BackEntity;
+import com.gdctjt.core.model.ZtreeEntity;
+
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -78,4 +81,30 @@ public class LaboratoryManager extends BackEntity
     @ApiModelProperty(value = "项目完成状态")
     @Column(columnDefinition = ("varchar(36) COMMENT '项目完成状态'"))
     private String projectCompleteStatus;
+    
+    
+    public ZtreeEntity toTypeZtree()
+	{
+		ZtreeEntity ztree = new ZtreeEntity();
+		ztree.setId(getId() + Constant.operate.ROOT);
+		ztree.setParentId("");
+		ztree.setParentIds("");
+		ztree.setText(getType());
+		ztree.setIconSkin("id card");
+		ztree.setType("type");
+		return ztree;
+	}
+    
+    public ZtreeEntity toZtree()
+	{
+		ZtreeEntity ztree = new ZtreeEntity();
+		ztree.setId(getId());
+		ztree.setSourceId(getDeptId());
+		ztree.setParentId(getId() + Constant.operate.ROOT);
+		ztree.setParentIds(getId() + Constant.operate.ROOT);
+		ztree.setText(getDeptName());
+		ztree.setIconSkin("id card");
+		ztree.setType("LaboratoryManager");
+		return ztree;
+	}
 }

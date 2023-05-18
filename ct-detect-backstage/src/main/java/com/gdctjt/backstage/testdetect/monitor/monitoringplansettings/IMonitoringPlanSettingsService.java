@@ -1,0 +1,52 @@
+package com.gdctjt.backstage.testdetect.monitor.monitoringplansettings;
+
+import java.util.List;
+
+import javax.validation.constraints.NotEmpty;
+
+import com.gdctjt.backstage.core.service.IBackService;
+import com.gdctjt.backstage.testdetect.videorecordermanager.VideoRecorderManager;
+import com.gdctjt.core.model.ZtreeEntity;
+
+/**
+ * @ClassName: IMonitoringPlanSettingsService
+ * @Description: 监控平面图设置
+ * @author durenniu
+ * @date 2023-05-17 01:49:36
+ */
+public interface IMonitoringPlanSettingsService extends IBackService<MonitoringPlanSettings>
+{
+
+	/**
+	 * @MethodName: getTree
+	 * @Description: TODO
+	 * @author durenniu
+	 * @param rangDeptIdOriginList
+	 * @return List<ZtreeEntity>
+	 * @date 2023-05-17 04:54:27
+	 */
+	List<ZtreeEntity> getTree(List<String> rangDeptIdOriginList);
+
+	/**
+	 * @MethodName: getVideoRecorderManager
+	 * @Description: 获取场所录像机和通道
+	 * @author durenniu
+	 * @param deptId
+	 * @return List<VideoRecorderManager>
+	 * @date 2023-05-17 05:00:50
+	 */
+	List<VideoRecorderManager> getVideoRecorderManager(@NotEmpty String deptId);
+
+	/**
+	 * @MethodName: list
+	 * @Description: TODO
+	 * @author durenniu
+	 * @param floorAreaSettingId
+	 * @return List<MonitoringPlanSettings>
+	 * @date 2023-05-17 05:03:32
+	 */
+	List<MonitoringPlanSettings> list(@NotEmpty String floorAreaSettingId);
+
+	
+	
+}

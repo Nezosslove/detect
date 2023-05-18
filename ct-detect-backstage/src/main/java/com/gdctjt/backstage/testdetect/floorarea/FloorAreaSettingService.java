@@ -1,6 +1,8 @@
 package com.gdctjt.backstage.testdetect.floorarea;
 
 import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.core.constants.Constant;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -19,4 +21,10 @@ public class FloorAreaSettingService extends BackService<FloorAreaSetting> imple
     {
         return floorAreaSettingRepository.listJson(name, deptIds, pageable);
     }
+
+	@Override
+	public List<FloorAreaSetting> findByLaboratoryManagerId(List<String> laboratoryManagerIdList)
+	{
+		return floorAreaSettingRepository.findByLaboratoryManagerIdInAndDelFlagOrderByCreateDateDesc(laboratoryManagerIdList, Constant.operate.YES);
+	}
 }

@@ -1,8 +1,31 @@
 package com.gdctjt.backstage.sys.mobile.appdesk;
 
-import cn.hutool.core.util.StrUtil;
-import com.gdctjt.backstage.core.constant.AppSystemTypeEnum;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+import javax.validation.constraints.NotBlank;
+
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.core.enums.AppSystemTypeEnum;
 import com.gdctjt.backstage.sys.bs.role.IRoleService;
 import com.gdctjt.backstage.sys.bs.role.Role;
 import com.gdctjt.backstage.sys.bs.user.IUserService;
@@ -17,19 +40,11 @@ import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.model.ZtreeEntity;
 import com.gdctjt.core.utils.TreeUtil;
 import com.gdctjt.core.utils.Util;
+
+import cn.hutool.core.util.StrUtil;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
-
-import javax.validation.constraints.NotBlank;
-import java.util.*;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 /**
  * app工作台 视图层

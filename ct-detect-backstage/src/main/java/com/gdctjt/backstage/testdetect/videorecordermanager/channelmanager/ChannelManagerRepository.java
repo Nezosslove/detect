@@ -1,13 +1,13 @@
 package com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager;
 
-import com.gdctjt.core.repository.IBaseRepository;
-
 import java.util.List;
 
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
 import org.springframework.stereotype.Repository;
+
+import com.gdctjt.core.repository.IBaseRepository;
 
 /**
  * 通道管理
@@ -36,7 +36,18 @@ public interface ChannelManagerRepository extends IBaseRepository<ChannelManager
 	 * @param delFlag
 	 * @return List<ChannelManager>
 	 */
-	List<ChannelManager> findByVideoRecorderManagerIdInAndDelFlag(@NotNull List<String> videoRecorderManagerIdList,
+	List<ChannelManager> findByVideoRecorderManagerIdInAndDelFlagOrderByChannelName(@NotNull List<String> videoRecorderManagerIdList,
 			String delFlag);
+	
+	/**
+	 * @MethodName: findByIdInAndDelFlag
+	 * @Description: TODO
+	 * @author durenniu
+	 * @param idList
+	 * @param delFlag
+	 * @return List<ChannelManager>
+	 * @date 2023-05-18 09:56:16
+	 */
+	List<ChannelManager> findByIdInAndDelFlag(List<String> idList, String delFlag);
 	
 }
