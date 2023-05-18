@@ -18,6 +18,8 @@ import com.gdctjt.backstage.testdetect.laboratorymanager.ILaboratoryManagerServi
 import com.gdctjt.backstage.testdetect.laboratorymanager.LaboratoryManager;
 import com.gdctjt.backstage.testdetect.videorecordermanager.IVideoRecorderManagerService;
 import com.gdctjt.backstage.testdetect.videorecordermanager.VideoRecorderManager;
+import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
+import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.IChannelManagerService;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.ZtreeEntity;
 
@@ -42,6 +44,8 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 	private IFloorAreaSettingService floorAreaSettingService;
 	@Autowired
 	private IVideoRecorderManagerService videoRecorderManagerService;
+	@Autowired
+	private IChannelManagerService channelManagerService;
 	@Override
 	public List<ZtreeEntity> getTree(List<String> rangDeptIdOriginList)
 	{
@@ -74,11 +78,16 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 				List<FloorAreaSetting> floorAreaSettingList = floorAreaSettingService.findByLaboratoryManagerId(laboratoryManagerIdList);
 				if(CollectionUtil.isNotEmpty(floorAreaSettingList)) 
 				{
+					List<String> floorAreaSettingIdList = floorAreaSettingList.stream().map(FloorAreaSetting::getId).collect(Collectors.toList());
+					List<MonitoringPlanSettings> monitoringPlanSettingList = repository.findByFloorAreaSettingIdInAndDelFlag(floorAreaSettingIdList, Constant.operate.YES);
+					List<MonitoringPlanSettings> monitoringPlanSettingListSub = null;
 					for (FloorAreaSetting floorAreaSetting : floorAreaSettingList)
 					{
 						ztree = floorAreaSetting.toZtree();
 						if(!zidList.contains(ztree.getId())) 
 						{
+							monitoringPlanSettingListSub = monitoringPlanSettingList.stream().filter(o -> o.getFloorAreaSettingId().equals(floorAreaSetting.getId())).collect(Collectors.toList());
+							ztree.setFlag(String.valueOf(monitoringPlanSettingListSub.size()));
 							ztreeEntityList.add(ztree);
 						}
 					}
@@ -99,7 +108,32 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 	public List<MonitoringPlanSettings> list(@NotEmpty String floorAreaSettingId)
 	{
 		List<MonitoringPlanSettings> monitoringPlanSettingList = repository.findByFloorAreaSettingIdAndDelFlag(floorAreaSettingId, Constant.operate.YES);
-		return null;
+		if(CollectionUtil.isNotEmpty(monitoringPlanSettingList)) 
+		{
+			List<String> videoRecorderManagerIdList = monitoringPlanSettingList.stream().map(MonitoringPlanSettings::getVideoRecorderManagerId).collect(Collectors.toList());
+			List<String> channelIdList = monitoringPlanSettingList.stream().map(MonitoringPlanSettings::getChannelId).collect(Collectors.toList());
+			List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findByIdIn(videoRecorderManagerIdList);
+			List<ChannelManager> channelManagerList = channelManagerService.findByIdIn(channelIdList);
+			for (MonitoringPlanSettings monitoringPlanSettings : monitoringPlanSettingList)
+			{
+				for (VideoRecorderManager videoRecorderManager : videoRecorderManagerList)
+				{
+					if(monitoringPlanSettings.getVideoRecorderManagerId().equals(videoRecorderManager.getId())) 
+					{
+						monitoringPlanSettings.setVideoRecorderManagerName(videoRecorderManager.getName());
+					}
+				}
+				for (ChannelManager channelManager : channelManagerList)
+				{
+					if(monitoringPlanSettings.getChannelId().equals(channelManager.getId())) 
+					{
+						monitoringPlanSettings.setChannelName(channelManager.getChannelName());
+					}
+				}
+			}
+		}
+		
+		return monitoringPlanSettingList;
 	}
 
 	
