@@ -68,6 +68,8 @@ public class MonitoringPlanSettings extends BackEntity
 	@ApiModelProperty(value = "y坐标值")
 	@Column(name = "y", columnDefinition = ("varchar(255) COMMENT 'y坐标值'"))
 	private String y;
+	
+	
     
 	
 }

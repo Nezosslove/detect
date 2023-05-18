@@ -136,5 +136,87 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 		return monitoringPlanSettingList;
 	}
 
-	
+	@Override
+	public List<ZtreeEntity> getSiteMonitoringTree(List<String> rangDeptIdOriginList)
+	{
+		List<ZtreeEntity> ztreeEntityList = new ArrayList<ZtreeEntity>();
+		List<String> zidList = new ArrayList<String>();
+		List<LaboratoryManager> laboratoryManagerList = laboratoryManagerService.findByDeptIdIn(rangDeptIdOriginList);
+		if(CollectionUtil.isNotEmpty(laboratoryManagerList)) 
+		{
+			//只显示我有权限看到的场所。如果场所类型=监测项目，则只显示项目完成状态=未完成的。
+			laboratoryManagerList = laboratoryManagerList.stream().filter(o -> DetectConstant.LABORATORYMANAGER_LAB.equals(o.getType()) 
+					|| (DetectConstant.LABORATORYMANAGER_MONITORING_PROJECT.equals(o.getType()) 
+							&& DetectConstant.PROJECT_STATUS_UNCOMPLETE.equals(o.getProjectCompleteStatus()))).collect(Collectors.toList());
+			if(CollectionUtil.isNotEmpty(laboratoryManagerList)) 
+			{
+				ZtreeEntity ztree = null;
+				for (LaboratoryManager laboratoryManager : laboratoryManagerList)
+				{
+					ztree = laboratoryManager.toTypeZtree();
+					if(!zidList.contains(ztree.getText())) 
+					{
+						ztreeEntityList.add(ztree);
+					}
+					ztree = laboratoryManager.toZtree();
+					if(!zidList.contains(ztree.getId())) 
+					{
+						ztreeEntityList.add(ztree);
+					}
+				}
+				List<String> laboratoryManagerIdList = laboratoryManagerList.stream().map(LaboratoryManager::getId).collect(Collectors.toList());
+				List<FloorAreaSetting> floorAreaSettingList = floorAreaSettingService.findByLaboratoryManagerId(laboratoryManagerIdList);
+				if(CollectionUtil.isNotEmpty(floorAreaSettingList)) 
+				{
+					List<String> floorAreaSettingIdList = floorAreaSettingList.stream().map(FloorAreaSetting::getId).collect(Collectors.toList());
+					List<MonitoringPlanSettings> monitoringPlanSettingList = repository.findByFloorAreaSettingIdInAndDelFlag(floorAreaSettingIdList, Constant.operate.YES);
+					List<MonitoringPlanSettings> monitoringPlanSettingListSub = null;
+					for (FloorAreaSetting floorAreaSetting : floorAreaSettingList)
+					{
+						ztree = floorAreaSetting.toZtree();
+						if(!zidList.contains(ztree.getId())) 
+						{
+							monitoringPlanSettingListSub = monitoringPlanSettingList.stream().filter(o -> o.getFloorAreaSettingId().equals(floorAreaSetting.getId())).collect(Collectors.toList());
+							ztree.setFlag(String.valueOf(monitoringPlanSettingListSub.size()));
+							ztreeEntityList.add(ztree);
+						}
+					}
+				}
+			}
+		}
+		return ztreeEntityList;
+	}
+
+	@Override
+	public List<MonitoringPlanSettings> siteMonitoringlist(@NotEmpty String floorAreaSettingId)
+	{
+		List<MonitoringPlanSettings> monitoringPlanSettingList = repository.findByFloorAreaSettingIdAndDelFlag(floorAreaSettingId, Constant.operate.YES);
+		if(CollectionUtil.isNotEmpty(monitoringPlanSettingList)) 
+		{
+			List<String> videoRecorderManagerIdList = monitoringPlanSettingList.stream().map(MonitoringPlanSettings::getVideoRecorderManagerId).collect(Collectors.toList());
+			List<String> channelIdList = monitoringPlanSettingList.stream().map(MonitoringPlanSettings::getChannelId).collect(Collectors.toList());
+			List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findByIdIn(videoRecorderManagerIdList);
+			List<ChannelManager> channelManagerList = channelManagerService.findByIdIn(channelIdList);
+			for (MonitoringPlanSettings monitoringPlanSettings : monitoringPlanSettingList)
+			{
+				for (VideoRecorderManager videoRecorderManager : videoRecorderManagerList)
+				{
+					if(monitoringPlanSettings.getVideoRecorderManagerId().equals(videoRecorderManager.getId())) 
+					{
+						monitoringPlanSettings.setVideoRecorderManagerName(videoRecorderManager.getName());
+					}
+				}
+				for (ChannelManager channelManager : channelManagerList)
+				{
+					if(monitoringPlanSettings.getChannelId().equals(channelManager.getId())) 
+					{
+						monitoringPlanSettings.setChannelName(channelManager.getChannelName());
+					}
+				}
+			}
+		}
+		
+		return monitoringPlanSettingList;
+	}
+
 }

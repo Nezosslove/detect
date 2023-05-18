@@ -32,5 +32,13 @@ public interface IFieldPlanService extends IBackService<FieldPlan>
 			String createBy, Pageable buildPageRequest);
 
 	
-	
+	/**
+	 * @MethodName: findByDeptIdInAndRealEndDateAndISChannel
+	 * @Description: TODO
+	 * @author durenniu
+	 * @param deptIdList
+	 * @return List<FieldPlan>
+	 * @date 2023-05-18 02:51:09
+	 */
+	List<FieldPlan> findByDeptIdInAndRealEndDateAndISChannel(List<String> deptIdList);
 }

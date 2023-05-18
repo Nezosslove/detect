@@ -66,7 +66,9 @@ public class FieldPlanController extends BackController<FieldPlan>
         //获取用户可以查看的（下属）机构Id
         List<String> rangDeptIdOriginList = getCurUserDeptAuthorityDeptId();
         Page<FieldPlan> page = fieldPlanService.listPage(rangDeptIdOriginList, name, deptName, channelName, createBy, buildPageRequest(gridPageInfo));
-        return toList(page);
+        Map<String, Object> map = new HashMap<String, Object>(1);
+    	map.put("deptTree", getDeptAuthorityTree());
+        return toListExt(page, map);
     }
 
     @PostMapping(value = "/add")
