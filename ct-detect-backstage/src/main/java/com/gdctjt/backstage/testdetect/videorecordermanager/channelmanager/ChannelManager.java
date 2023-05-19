@@ -1,7 +1,10 @@
 package com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.BackEntity;
+import com.gdctjt.core.model.ZtreeEntity;
+
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -92,4 +95,21 @@ public class ChannelManager extends BackEntity
 	@Transient
     @ApiModelProperty(value = "是否在线，1是0否")
     private String isOnline;
+	
+	@Transient
+    @ApiModelProperty(value = "是否被使用，1是0否")
+    private String isUsed = Constant.operate.No;
+	
+	public ZtreeEntity toZtree()
+	{
+		ZtreeEntity ztree = new ZtreeEntity();
+		ztree.setId(getId());
+		ztree.setParentId(getVideoRecorderManagerId());
+		ztree.setParentIds(getVideoRecorderManagerId());
+		ztree.setText(getChannelName());
+		ztree.setCode(getChannelCode());
+		ztree.setIconSkin("id card");
+		ztree.setType("ChannelManager");
+		return ztree;
+	}
 }

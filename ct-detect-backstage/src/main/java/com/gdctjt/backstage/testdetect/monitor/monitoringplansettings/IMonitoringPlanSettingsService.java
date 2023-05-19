@@ -67,5 +67,15 @@ public interface IMonitoringPlanSettingsService extends IBackService<MonitoringP
 	 * @date 2023-05-18 11:38:11
 	 */
 	List<MonitoringPlanSettings> siteMonitoringlist(@NotEmpty String floorAreaSettingId);
+	
+	/**
+	 * @MethodName: findByLaboratoryManagerId
+	 * @Description: TODO
+	 * @author durenniu
+	 * @param laboratoryManagerId
+	 * @return List<MonitoringPlanSettings>
+	 * @date 2023-05-19 05:16:35
+	 */
+	List<MonitoringPlanSettings> findByLaboratoryManagerIdIn(List<String> laboratoryManagerIdList);
 
 }
