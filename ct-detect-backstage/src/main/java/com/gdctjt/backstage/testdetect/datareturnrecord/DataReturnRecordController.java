@@ -7,6 +7,8 @@ import cn.hutool.core.date.DateUtil;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.testdetect.instrument.IInstrumentService;
 import com.gdctjt.backstage.testdetect.instrument.Instrument;
+import com.gdctjt.backstage.testdetect.videorecordermanager.IVideoRecorderManagerService;
+import com.gdctjt.backstage.testdetect.videorecordermanager.VideoRecorderManager;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.DictionaryData;
 import com.gdctjt.core.model.GridPageInfo;
@@ -40,6 +42,7 @@ public class DataReturnRecordController extends BackController<DataReturnRecord>
 {
     private final IDataReturnRecordService dataReturnRecordService;
     private final IInstrumentService instrumentService;
+    private final IVideoRecorderManagerService videoRecorderManagerService;
 
     @GetMapping(value = "/listJson")
     @ApiOperation(value = "列表")
@@ -95,8 +98,10 @@ public class DataReturnRecordController extends BackController<DataReturnRecord>
         DateTime startDate = DateUtil.offsetSecond(testDate, jetLag);
         map.put("startDate", DateUtil.formatDateTime(startDate));
         map.put("endDate", DateUtil.formatDateTime(DateUtil.endOfDay(testDate)));
-        Instrument instrument = instrumentService.findByCode(dataReturnRecord.getInstrumentCode());
-        map.put("Instrument", instrument);
+        // 查询录像机设备树
+        List<String> rangDeptIdOriginList = getCurUserDeptAuthorityDeptId();
+        List<VideoRecorderManager> channelTree = this.videoRecorderManagerService.getInstrumentChannelTree(rangDeptIdOriginList, dataReturnRecord.getInstrumentCode(), true);
+        map.put("channelTree", channelTree);
         return toOpExt(dataReturnRecord, map);
     }
 }

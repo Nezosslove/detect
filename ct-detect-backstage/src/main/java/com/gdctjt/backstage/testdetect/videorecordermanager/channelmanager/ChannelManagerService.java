@@ -279,5 +279,11 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
 			channelManager.setUserName(videoRecorderManager.getUserName());
 		}
 		return channelManagerList;
-	}	
+	}
+
+	@Override
+	public List<ChannelManager> findByVideoRecorderManagerIdInOrderByChannelCode(List<String> videoRecorderManagerIdList)
+	{
+		return channelManagerRepository.findByVideoRecorderManagerIdInAndDelFlagOrderByChannelCode(videoRecorderManagerIdList, Constant.entity.YES);
+	}
 }

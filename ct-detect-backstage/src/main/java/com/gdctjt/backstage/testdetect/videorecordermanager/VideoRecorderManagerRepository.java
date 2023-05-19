@@ -4,6 +4,7 @@ import com.gdctjt.core.repository.IBaseRepository;
 
 import java.util.List;
 
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 /**
@@ -56,4 +57,14 @@ public interface VideoRecorderManagerRepository extends IBaseRepository<VideoRec
 	 * @return List<VideoRecorderManager>
 	 */
 	List<VideoRecorderManager> findByDeptIdInAndDelFlagOrderByCreateDateDesc(List<String> deptIdList, String delFlag);
+
+	/**
+	 * 录像机列表查询
+	 * @author leiyunhong
+	 * @date 2023-05-19 16:51:02
+	 * @param deptIdList 部门ids
+	 * @param delFlag 删除标识
+	 */
+	@Query(value = "SELECT * FROM bs_video_recorder_manager WHERE dept_id in ?1 del_flag = ?2 ORDER BY CONVERT(`name` USING GBK) ", nativeQuery = true)
+	List<VideoRecorderManager> findByDeptIdInAndDelFlagOrderByNameAsc(List<String> deptIdList, String delFlag);
 }
