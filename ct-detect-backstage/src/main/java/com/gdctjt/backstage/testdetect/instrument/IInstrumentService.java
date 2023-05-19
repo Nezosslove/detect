@@ -1,5 +1,6 @@
 package com.gdctjt.backstage.testdetect.instrument;
 
+import com.gdctjt.core.model.DictionaryData;
 import com.gdctjt.core.service.IService;
 
 import org.springframework.data.domain.Page;
@@ -115,4 +116,28 @@ public interface IInstrumentService extends IService<Instrument>
 	 * @return List<Instrument>
 	 */
 	List<Instrument> findByIdIn(List<String> idList);
+
+    /**
+     * 获取全部设备编号-名称的Map
+     * @author leiyunhong
+     * @date 2023-05-18 15:42:17
+     * @param instrumentCodeList 设备编号ids
+     */
+    Map<String, Instrument> getCodeAndNameMap(List<String> instrumentCodeList);
+
+    /**
+     * 通过code查询设备信息
+     * @author leiyunhong
+     * @date 2023-05-19 08:29:13
+     * @param code 编码
+     */
+    Instrument findByCode(String code);
+
+    /**
+     * 设备编码数据字典
+     * @author leiyunhong
+     * @date 2023-05-19 14:34:24
+     * @param deptIdList 部门id
+     */
+    List<DictionaryData> codeListByDeptIdIn(List<String> deptIdList);
 }

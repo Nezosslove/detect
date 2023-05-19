@@ -8,9 +8,11 @@ import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.util.ExcelInUtils;
 import com.gdctjt.backstage.core.util.ExcelUtils;
+import com.gdctjt.backstage.sys.bs.dept.Dept;
 import com.gdctjt.backstage.sys.bs.dept.IDeptService;
 import com.gdctjt.backstage.sys.bs.deptauthority.IDeptAuthorityService;
 import com.gdctjt.core.constants.Constant;
+import com.gdctjt.core.model.DictionaryData;
 import com.gdctjt.core.service.BaseService;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
@@ -500,4 +502,38 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
 	{
 		return instrumentRepository.findByIdInAndDelFlag(idList, Constant.entity.YES);
 	}
+
+    @Override
+    public Map<String, Instrument> getCodeAndNameMap(List<String> instrumentCodeList)
+    {
+        List<Instrument> instrumentList = instrumentRepository.findByCodeInAndDelFlag(instrumentCodeList, Constant.operate.YES);
+        Map<String, Instrument> map = instrumentList.stream().collect(Collectors.toMap(Instrument::getCode, i -> i));
+        return map;
+    }
+
+    @Override
+    public Instrument findByCode(String code)
+    {
+        Instrument instrument = instrumentRepository.findByCodeAndDelFlag(code, Constant.operate.YES);
+        return instrument;
+    }
+
+    @Override
+    public List<DictionaryData> codeListByDeptIdIn(List<String> deptIdList)
+    {
+        List<DictionaryData> dictionaryDataList = new ArrayList<>();
+        List<Instrument> instrumentList = instrumentRepository.findByDeptIdInAndDelFlagOrderByCodeAsc(deptIdList, Constant.entity.YES);
+        if (Util.blank.isNotBlank(instrumentList))
+        {
+            for (Instrument instrument : instrumentList)
+            {
+                DictionaryData dictionaryData = new DictionaryData();
+                dictionaryData.setId(instrument.getId());
+                dictionaryData.setDisplayName(instrument.getCode());
+                dictionaryData.setDisplayValue(instrument.getCode());
+                dictionaryDataList.add(dictionaryData);
+            }
+        }
+        return dictionaryDataList;
+    }
 }
