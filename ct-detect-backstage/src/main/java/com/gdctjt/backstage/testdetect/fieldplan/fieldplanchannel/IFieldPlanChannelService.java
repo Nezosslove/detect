@@ -51,4 +51,14 @@ public interface IFieldPlanChannelService extends IBackService<FieldPlanChannel>
 	 * @date 2023-05-17 02:50:28
 	 */
 	void removeByFieldPlanId(List<String> fieldPlanIdList);
+	
+	/**
+	 * @MethodName: findByFieldPlanIdIn
+	 * @Description: TODO
+	 * @author durenniu
+	 * @param fieldPlanIdList
+	 * @return List<FieldPlanChannel>
+	 * @date 2023-05-18 03:08:46
+	 */
+	List<FieldPlanChannel> findByFieldPlanIdIn(List<String> fieldPlanIdList);
 }

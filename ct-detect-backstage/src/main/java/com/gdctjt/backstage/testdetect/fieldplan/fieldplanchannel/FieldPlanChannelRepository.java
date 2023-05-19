@@ -28,6 +28,9 @@ public interface FieldPlanChannelRepository extends IBaseRepository<FieldPlanCha
 	 */
 	List<FieldPlanChannel> findByFieldPlanIdAndDelFlag(String fieldPlanId, String delFlag);
 	
+	
+	List<FieldPlanChannel> findByFieldPlanIdInAndDelFlag(List<String> fieldPlanIdList, String delFlag);
+	
 	/*
 	 * 查询
 	 */

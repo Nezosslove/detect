@@ -20,6 +20,8 @@ import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.model.ZtreeEntity;
 
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 
 /**
@@ -31,8 +33,8 @@ import io.swagger.annotations.ApiOperation;
 @SuppressWarnings("rawtypes")
 @Validated
 @RestController
-@RequestMapping("/testdetect/monitoringPlanSettings")
-@Api(value = "外业计划", tags = "外业计划")
+@RequestMapping("/testdetect/monitoringplansettings")
+@Api(value = "监控平面图设置", tags = "监控平面图设置")
 public class MonitoringPlanSettingsController extends BackController<MonitoringPlanSettings>
 {
 	@Autowired
@@ -52,6 +54,7 @@ public class MonitoringPlanSettingsController extends BackController<MonitoringP
 
 	@PostMapping(value = "getVideoRecorderManager")
 	@ApiOperation(value = "获取场所录像机和通道")
+	@ApiImplicitParams({@ApiImplicitParam(name = "deptId", value = "场所对应的部门Id", required = true)})
 	public RestResult getVideoRecorderManager(@NotEmpty @RequestParam String deptId)
 	{
 		List<VideoRecorderManager> list = monitoringPlanSettingsService.getVideoRecorderManager(deptId);
@@ -63,6 +66,7 @@ public class MonitoringPlanSettingsController extends BackController<MonitoringP
 	
 	@PostMapping(value = "list")
 	@ApiOperation(value = "获取已经配置的摄像机通道")
+	@ApiImplicitParams({@ApiImplicitParam(name = "floorAreaSettingId", value = "通道Id", required = true)})
 	public RestResult list(@NotEmpty @RequestParam String floorAreaSettingId)
 	{
 		List<MonitoringPlanSettings> list = monitoringPlanSettingsService.list(floorAreaSettingId);
@@ -71,7 +75,7 @@ public class MonitoringPlanSettingsController extends BackController<MonitoringP
 	
 	
 	@PostMapping(value = "save")
-	@ApiOperation(value = "获取已经配置的摄像机通道")
+	@ApiOperation(value = "保存")
 	public RestResult save(@RequestBody MonitoringPlanSettings monitoringPlanSettings)
 	{
 		monitoringPlanSettings = monitoringPlanSettingsService.saveOrUpdate(monitoringPlanSettings);
@@ -79,7 +83,7 @@ public class MonitoringPlanSettingsController extends BackController<MonitoringP
 	}
 	
 	@PostMapping(value = "remove")
-	@ApiOperation(value = "获取已经配置的摄像机通道")
+	@ApiOperation(value = "删除")
 	public RestResult remove(@RequestBody List<String> ids)
 	{
 		boolean result = this.monitoringPlanSettingsService.removeByIds(ids);

@@ -1,9 +1,12 @@
 package com.gdctjt.backstage.testdetect.fieldplan;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -11,7 +14,13 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.backstage.testdetect.fieldplan.fieldplanchannel.FieldPlanChannel;
+import com.gdctjt.backstage.testdetect.fieldplan.fieldplanchannel.IFieldPlanChannelService;
+import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
+import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.IChannelManagerService;
 import com.gdctjt.core.utils.Util;
+
+import cn.hutool.core.collection.CollectionUtil;
 
 /**
  * @ClassName: FieldPlanService
@@ -23,9 +32,12 @@ import com.gdctjt.core.utils.Util;
 @Transactional(rollbackFor = Exception.class)
 public class FieldPlanService extends BackService<FieldPlan> implements IFieldPlanService
 {
-//	@Autowired
-//	private FieldPlanRepository repository;
-
+	@Autowired
+	private FieldPlanRepository repository;
+	@Autowired
+	private IFieldPlanChannelService fieldPlanChannelService;
+	@Autowired
+	private IChannelManagerService channelManagerService;
 	@Override
 	public Page<FieldPlan> listPage(List<String> rangDeptIdOriginList, String name, String deptName, String channelName,
 			String createBy, Pageable pageable)
@@ -54,6 +66,43 @@ public class FieldPlanService extends BackService<FieldPlan> implements IFieldPl
 			condition.append("createBy like '%").append(createBy).append("%' and ");
 		}
 		return this.fuzzySearch(null, pageable, condition.toString(), null, null);
+	}
+	
+	
+	@Override
+	public List<FieldPlan> findByDeptIdInAndRealEndDateAndISChannel(List<String> deptIdList)
+	{
+		String nowDate = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+		List<FieldPlan> fieldPlanList = repository.findByDeptIdInAndRealEndDateAndISChannel(deptIdList, nowDate);
+		if(CollectionUtil.isNotEmpty(fieldPlanList)) 
+		{
+			List<String> idList = fieldPlanList.stream().map(FieldPlan::getId).collect(Collectors.toList());
+			List<FieldPlanChannel> fieldPlanChannelList = fieldPlanChannelService.findByFieldPlanIdIn(idList);
+			if(CollectionUtil.isNotEmpty(fieldPlanChannelList)) 
+			{
+				List<String> channelIdList = fieldPlanChannelList.stream().map(FieldPlanChannel::getChannelId).collect(Collectors.toList());
+				List<ChannelManager> channelManagerList = channelManagerService.findByIdIn(channelIdList);
+				for (FieldPlan fieldPlan : fieldPlanList)
+				{
+					for (FieldPlanChannel fieldPlanChannel : fieldPlanChannelList)
+					{
+						if(fieldPlan.getId().equals(fieldPlanChannel.getFieldPlanId())) 
+						{
+							fieldPlan.getChannelIdList().add(fieldPlanChannel.getChannelId());
+						}
+					}
+					
+					for (ChannelManager channelManager : channelManagerList)
+					{
+						if(fieldPlan.getChannelIdList().contains(channelManager.getId())) 
+						{
+							fieldPlan.getChannelManagerList().add(channelManager);
+						}
+					}
+				}
+			}
+		}
+		return fieldPlanList;
 	}
 	
 	

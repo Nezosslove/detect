@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 import javax.validation.constraints.NotNull;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -32,6 +33,7 @@ import cn.hutool.core.collection.CollectionUtil;
 public class VideoRecorderManagerService extends BackService<VideoRecorderManager> implements IVideoRecorderManagerService
 {
 	@Autowired
+	@Lazy
 	private IChannelManagerService channelManagerService;
 	@Autowired
 	private VideoRecorderManagerRepository repository;

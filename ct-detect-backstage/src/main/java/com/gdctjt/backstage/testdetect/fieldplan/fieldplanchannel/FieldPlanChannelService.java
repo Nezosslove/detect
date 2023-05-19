@@ -68,6 +68,12 @@ public class FieldPlanChannelService extends BackService<FieldPlanChannel> imple
 	{
 		repository.removeByFieldPlanId(fieldPlanIdList);		
 	}
+
+	@Override
+	public List<FieldPlanChannel> findByFieldPlanIdIn(List<String> fieldPlanIdList)
+	{
+		return repository.findByFieldPlanIdInAndDelFlag(fieldPlanIdList, Constant.operate.YES);
+	}
 	
 	
 }
