@@ -70,5 +70,14 @@ public interface IVideoRecorderManagerService extends IBackService<VideoRecorder
 	 * @date 2023-05-18 09:58:16
 	 */
 	List<VideoRecorderManager> findByIdIn(List<String> idList);
+
+	/**
+	 * 获取录像机管理及所属的通道管理
+	 * @author xiaoqiang
+	 * @date 2023年5月18日
+	 * @param deptIdList
+	 * @return List<VideoRecorderManager>
+	 */
+	List<VideoRecorderManager> getChannelTree(List<String> deptIdList);
 	
 }

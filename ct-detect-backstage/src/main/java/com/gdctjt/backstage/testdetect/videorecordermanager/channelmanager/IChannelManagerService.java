@@ -104,7 +104,7 @@ public interface IChannelManagerService extends IBackService<ChannelManager>
 	 * @param id 通道id
 	 * @return String 摄像头播放地址
 	 */
-	String live(@NotBlank String id);
+//	String live(@NotBlank String id);
 
 	/**
 	 * 回放
@@ -116,7 +116,7 @@ public interface IChannelManagerService extends IBackService<ChannelManager>
 	 * @param startTime 
 	 * @return String 摄像头播放地址
 	 */
-	String playback(@NotBlank String id, String userId, LocalDateTime startTime, LocalDateTime endTime);
+//	String playback(@NotBlank String id, String userId, LocalDateTime startTime, LocalDateTime endTime);
 	
 	/**
 	 * @MethodName: findByIdInAndDelFlag
@@ -127,5 +127,13 @@ public interface IChannelManagerService extends IBackService<ChannelManager>
 	 * @date 2023-05-18 09:56:40
 	 */
 	List<ChannelManager> findByIdIn(List<String> idList);
-	
+
+	/**
+	 * 通过通道id批量获取摄像头信息
+	 * @author xiaoqiang
+	 * @date 2023年5月18日
+	 * @param idList
+	 * @return List<ChannelManager>
+	 */
+	List<ChannelManager> findByVideoInfoByIdIn(List<String> idList);
 }

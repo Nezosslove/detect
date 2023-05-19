@@ -682,7 +682,10 @@ public abstract class BackController<T> extends BaseController<T>
 		Class<?> clazz = getTargetClass(entity);
 		if (Util.blank.isNotBlank(entity))
 		{
-			clazz = entity.getClass();
+			if (clazz == null)
+			{				
+				clazz = entity.getClass();
+			}
 			if (entity instanceof Collection && Util.blank.isNotBlank(entity)
 					&& Util.blank.isNotBlank((Collection<?>) entity) && ((Collection<?>) entity).size() > 0)
 			{
@@ -763,7 +766,10 @@ public abstract class BackController<T> extends BaseController<T>
 		Class<?> clazz = null;
 		if (Util.blank.isNotBlank(entity))
 		{
-			clazz = entity.getClass();
+			if (clazz == null)
+			{				
+				clazz = entity.getClass();
+			}
 			if (entity instanceof Collection && Util.blank.isNotBlank(entity)
 					&& Util.blank.isNotBlank((Collection<?>) entity) && ((Collection<?>) entity).size() > 0)
 			{
@@ -975,7 +981,7 @@ public abstract class BackController<T> extends BaseController<T>
 		// 2、批量获取不存在的数据字典信息
 		if (ObjectUtil.isNotEmpty(values))
 		{
-			List<Dictionary> dictionarieList = this.dictionaryService.getMapByValues(values);
+			List<Dictionary> dictionarieList = this.dictionaryService.findByValues(values);
 			Map<String, List<Dictionary>> dicMap = dictionarieList.stream()
 					.collect(Collectors.groupingBy(Dictionary::getValue));
 			for (Map.Entry<String, List<Dictionary>> entry : dicMap.entrySet())

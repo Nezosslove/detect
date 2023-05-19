@@ -3,12 +3,13 @@ package com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager;
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.testdetect.instrument.IInstrumentService;
 import com.gdctjt.backstage.testdetect.instrument.Instrument;
+import com.gdctjt.backstage.testdetect.videorecordermanager.IVideoRecorderManagerService;
+import com.gdctjt.backstage.testdetect.videorecordermanager.VideoRecorderManager;
 import com.gdctjt.backstage.testdetect.videorecordermanager.monitoringobject.IMonitoringObjectService;
 import com.gdctjt.backstage.testdetect.videorecordermanager.monitoringobject.MonitoringObject;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
 
-import cn.hutool.core.date.LocalDateTimeUtil;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -21,11 +22,11 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
-import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
@@ -45,6 +46,8 @@ public class ChannelManagerController extends BackController<ChannelManager>
 	private IInstrumentService instrumentService;
 	@Autowired
 	private IMonitoringObjectService monitoringObjectService;
+	@Autowired
+	private IVideoRecorderManagerService videoRecorderManagerService;
 
     @PostMapping(value = "/list")
     @ApiOperation(value = "通道管理列表")
@@ -54,6 +57,9 @@ public class ChannelManagerController extends BackController<ChannelManager>
     	List<ChannelManager> channelManagerList = channelManagerService.findByVideoRecorderManagerId(videoRecorderManagerId);
     	if (Util.blank.isNotBlank(channelManagerList))
 		{			
+    		List<String> videoRecorderManagerIdList = channelManagerList.stream().map(ChannelManager::getVideoRecorderManagerId).collect(Collectors.toList());
+    		List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findByIdIn(videoRecorderManagerIdList);
+    		Map<String, VideoRecorderManager> videoMap = videoRecorderManagerList.stream().collect(Collectors.toMap(VideoRecorderManager::getId, Function.identity()));
     		List<String> channelManagerIdList = channelManagerList.stream().map(ChannelManager::getId).collect(Collectors.toList());
     		List<MonitoringObject> monitoringObjectList = monitoringObjectService.findByChannelManagerIdIn(channelManagerIdList);
     		if (Util.blank.isNotBlank(monitoringObjectList))
@@ -67,6 +73,14 @@ public class ChannelManagerController extends BackController<ChannelManager>
     					instrumentName = map.get(channelManager.getId()).stream().map(MonitoringObject::getInstrumentName).collect(Collectors.joining("，"));
     				}
     				channelManager.setInstrumentName(instrumentName);
+    				VideoRecorderManager videoRecorderManager = videoMap.get(channelManager.getVideoRecorderManagerId());
+    				channelManager.setCodeStream(videoRecorderManager.getCodeStream());
+    				channelManager.setDevicePort(videoRecorderManager.getDevicePort());
+    				channelManager.setIp(videoRecorderManager.getIp());
+    				channelManager.setPassword(videoRecorderManager.getPassword());
+    				channelManager.setPort(videoRecorderManager.getPort());
+    				channelManager.setRtspPort(videoRecorderManager.getRtspPort());
+    				channelManager.setUserName(videoRecorderManager.getUserName());
     			}
     		}
 		}
@@ -144,23 +158,23 @@ public class ChannelManagerController extends BackController<ChannelManager>
         return toOpSuccess();
     }
     
-    @PostMapping(value = "/live")
-    @ApiOperation(value = "直播")
-    @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "通道管理id", required = true)})
-    public RestResult live(@RequestParam @NotBlank String id)
-    {
-    	String videoUrl = channelManagerService.live(id);
-        return toOp(videoUrl);
-    }
-    
-    @PostMapping(value = "/playback")
-    @ApiOperation(value = "回放")
-    @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "通道管理id", required = true)})
-    public RestResult playback(@RequestParam @NotBlank String id)
-    {
-    	LocalDateTime endTime = LocalDateTime.now();
-    	LocalDateTime startTime = endTime.plusHours(-24);
-    	String videoUrl = channelManagerService.playback(id, getUserId(), startTime, endTime);
-        return toOp(videoUrl);
-    }    
+//    @PostMapping(value = "/live")
+//    @ApiOperation(value = "直播")
+//    @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "通道管理id", required = true)})
+//    public RestResult live(@RequestParam @NotBlank String id)
+//    {
+//    	String videoUrl = channelManagerService.live(id);
+//        return toOp(videoUrl);
+//    }
+//    
+//    @PostMapping(value = "/playback")
+//    @ApiOperation(value = "回放")
+//    @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "通道管理id", required = true)})
+//    public RestResult playback(@RequestParam @NotBlank String id)
+//    {
+//    	LocalDateTime endTime = LocalDateTime.now();
+//    	LocalDateTime startTime = endTime.plusHours(-24);
+//    	String videoUrl = channelManagerService.playback(id, getUserId(), startTime, endTime);
+//        return toOp(videoUrl);
+//    }    
 }

@@ -16,12 +16,11 @@ import java.net.HttpCookie;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.Date;
-import java.util.Enumeration;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
-import javax.servlet.http.HttpServletRequest;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
@@ -127,7 +126,7 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
         // 码流：主码流-1，子码流-2(回放地址仅支持主码流)
         String codeStream = videoRecorderManager.getCodeStream();
         // rtsp端口
-        String rtsp = videoRecorderManager.getRtsp();
+        String rtsp = videoRecorderManager.getRtspPort();
         // 通道号
         String channelCode = channelManager.getChannelCode();
     	String saveApi = wvpConfigPropertier.getSaveApi();
@@ -177,47 +176,47 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
 		return channelManagerRepository.findByVideoRecorderManagerIdInAndDelFlagOrderByChannelName(videoRecorderManagerIdList, Constant.entity.YES);
 	}
 
-	@Override
-	public String live(@NotBlank String id)
-	{
-		ChannelManager channelManager = this.getOne(id);
-		HttpServletRequest request = Util.request.getRequest();
-        Enumeration<String> headerNames = request.getHeaderNames();
-        String mediaServerAddress = wvpConfigPropertier.getMediaServerIntranetAddress();
-        boolean isHostIp = false;
-        while (headerNames.hasMoreElements())
-        {
-            String hostIp = headerNames.nextElement();
-            if ("outerip".equalsIgnoreCase(hostIp))
-            {
-                isHostIp = true;
-                break;
-            }
-        }
-        if (isHostIp)
-        {
-            String hostIp = Util.request.getRequest().getHeader("outerIp");
-            if (wvpConfigPropertier.getMediaServerPublicAddress().contains(hostIp))
-            {
-                mediaServerAddress = wvpConfigPropertier.getMediaServerPublicAddress();
-            }
-        }
-        // 媒体服务器地址 + 桥梁id + 流id + .flv
-        String videoUrl = mediaServerAddress + StrUtil.SLASH + channelManager.getVideoRecorderManagerId() + StrUtil.SLASH + channelManager.getId() + ".flv";
-        return videoUrl;
-	}
+//	@Override
+//	public String live(@NotBlank String id)
+//	{
+//		ChannelManager channelManager = this.getOne(id);
+//		HttpServletRequest request = Util.request.getRequest();
+//        Enumeration<String> headerNames = request.getHeaderNames();
+//        String mediaServerAddress = wvpConfigPropertier.getMediaServerIntranetAddress();
+//        boolean isHostIp = false;
+//        while (headerNames.hasMoreElements())
+//        {
+//            String hostIp = headerNames.nextElement();
+//            if ("outerip".equalsIgnoreCase(hostIp))
+//            {
+//                isHostIp = true;
+//                break;
+//            }
+//        }
+//        if (isHostIp)
+//        {
+//            String hostIp = Util.request.getRequest().getHeader("outerIp");
+//            if (wvpConfigPropertier.getMediaServerPublicAddress().contains(hostIp))
+//            {
+//                mediaServerAddress = wvpConfigPropertier.getMediaServerPublicAddress();
+//            }
+//        }
+//        // 媒体服务器地址 + 桥梁id + 流id + .flv
+//        String videoUrl = mediaServerAddress + StrUtil.SLASH + channelManager.getVideoRecorderManagerId() + StrUtil.SLASH + channelManager.getId() + ".flv";
+//        return videoUrl;
+//	}
 
-	@Override
-	public String playback(@NotBlank String id, String userId, LocalDateTime startTime, LocalDateTime endTime)
-	{
-		/**
-		 * rtsp://username:password@<ip>:<port>/Streaming/tracks/<id>(?starttime=...&endtime=...)
-		 */
-		// 2、保存现在的流
-		
-		// 3、获取摄像头播放地址
-		return null;
-	}
+//	@Override
+//	public String playback(@NotBlank String id, String userId, LocalDateTime startTime, LocalDateTime endTime)
+//	{
+//		/**
+//		 * rtsp://username:password@<ip>:<port>/Streaming/tracks/<id>(?starttime=...&endtime=...)
+//		 */
+//		// 2、保存现在的流
+//		
+//		// 3、获取摄像头播放地址
+//		return null;
+//	}
 
 	@Override
 	public boolean savePlaybackStreamProxy(String id, String app, String stream, String userId, LocalDateTime startTime, LocalDateTime endTime)
@@ -235,7 +234,7 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
         // 码流：主码流-1，子码流-2(回放地址仅支持主码流)
         String streamCode = "1";
         // rtsp端口
-        String rtsp = videoRecorderManager.getRtsp();
+        String rtsp = videoRecorderManager.getRtspPort();
         // 通道号
         String channelCode = channelManager.getChannelCode();
     	String saveApi = wvpConfigPropertier.getSaveApi();
@@ -256,5 +255,29 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
 	{
 		return channelManagerRepository.findByIdInAndDelFlag(idList, Constant.operate.YES);
 	}
-	
+
+	@Override
+	public List<ChannelManager> findByVideoInfoByIdIn(List<String> idList)
+	{
+		List<ChannelManager> channelManagerList = channelManagerRepository.findByIdInAndDelFlag(idList, Constant.operate.YES);
+		if (Util.blank.isBlank(channelManagerList))
+		{
+			return channelManagerList;
+		}
+		List<String> videoRecorderManagerIdList = channelManagerList.stream().map(ChannelManager::getVideoRecorderManagerId).collect(Collectors.toList());
+		List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findByIdIn(videoRecorderManagerIdList);
+		Map<String, VideoRecorderManager> videoMap = videoRecorderManagerList.stream().collect(Collectors.toMap(VideoRecorderManager::getId, Function.identity()));
+		for (ChannelManager channelManager : channelManagerList)
+		{
+			VideoRecorderManager videoRecorderManager = videoMap.get(channelManager.getVideoRecorderManagerId());
+			channelManager.setCodeStream(videoRecorderManager.getCodeStream());
+			channelManager.setDevicePort(videoRecorderManager.getDevicePort());
+			channelManager.setIp(videoRecorderManager.getIp());
+			channelManager.setPassword(videoRecorderManager.getPassword());
+			channelManager.setPort(videoRecorderManager.getPort());
+			channelManager.setRtspPort(videoRecorderManager.getRtspPort());
+			channelManager.setUserName(videoRecorderManager.getUserName());
+		}
+		return channelManagerList;
+	}	
 }

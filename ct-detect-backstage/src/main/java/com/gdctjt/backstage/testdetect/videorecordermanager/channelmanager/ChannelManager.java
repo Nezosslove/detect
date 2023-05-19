@@ -60,4 +60,36 @@ public class ChannelManager extends BackEntity
 	@Transient
     @ApiModelProperty(value = "监控对象，用于列表显示")
     private String instrumentName;
+	
+	@Transient
+    @ApiModelProperty(value = "ip地址")
+    private String ip;
+
+	@Transient
+    @ApiModelProperty(value = "RTSP端口")
+    private String rtspPort;
+	
+	@Transient
+    @ApiModelProperty(value = "端口号")
+    private String port;
+	
+	@Transient
+    @ApiModelProperty(value = "设备端口")
+    private String devicePort;
+    
+	@Transient
+    @ApiModelProperty(value = "码流")
+    private String codeStream;
+    
+	@Transient
+    @ApiModelProperty(value = "用户名")
+    private String userName;
+    
+	@Transient
+    @ApiModelProperty(value = "密码")
+    private String password;
+	
+	@Transient
+    @ApiModelProperty(value = "是否在线，1是0否")
+    private String isOnline;
 }

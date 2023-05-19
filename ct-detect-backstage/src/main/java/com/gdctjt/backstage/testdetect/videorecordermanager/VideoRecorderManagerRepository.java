@@ -46,4 +46,14 @@ public interface VideoRecorderManagerRepository extends IBaseRepository<VideoRec
 	 * @date 2023-05-18 09:55:54
 	 */
 	List<VideoRecorderManager> findByIdInAndDelFlag(List<String> idList, String delFlag);
+
+	/**
+	 *
+	 * @author xiaoqiang
+	 * @date 2023年5月18日
+	 * @param deptIdList
+	 * @param delFlag
+	 * @return List<VideoRecorderManager>
+	 */
+	List<VideoRecorderManager> findByDeptIdInAndDelFlagOrderByCreateDateDesc(List<String> deptIdList, String delFlag);
 }

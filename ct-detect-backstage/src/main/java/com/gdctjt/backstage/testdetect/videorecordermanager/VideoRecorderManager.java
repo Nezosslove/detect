@@ -70,7 +70,19 @@ public class VideoRecorderManager extends BackEntity
     @Length(max = 50)
     @ApiModelProperty(value = "RTSP端口")
     @Column(columnDefinition = ("varchar(50) COMMENT 'RTSP端口'"))
-    private String rtsp;
+    private String rtspPort;
+	
+	@NotBlank
+    @Length(max = 50)
+    @ApiModelProperty(value = "端口号")
+    @Column(columnDefinition = ("varchar(50) COMMENT '端口号'"))
+    private String port;
+	
+	@NotBlank
+    @Length(max = 50)
+    @ApiModelProperty(value = "设备端口")
+    @Column(columnDefinition = ("varchar(50) COMMENT '设备端口'"))
+    private String devicePort;
     
 	@NotBlank
     @Dict(value = "codeStream")
@@ -110,6 +122,18 @@ public class VideoRecorderManager extends BackEntity
     @ApiModelProperty(value = "用于外业监控,1开0关，默认0")
     @Column(columnDefinition = ("varchar(1) COMMENT '用于外业监控,1开0关，默认0'"))
     private String isOutMonitor = Constant.entity.NO;
+	
+	@Transient
+    @ApiModelProperty(value = "是否在线，1是0否")
+    private String isOnline;
+	
+	@Transient
+    @ApiModelProperty(value = "总的通道数")
+    private Integer channelNum;
+	
+	@Transient
+    @ApiModelProperty(value = "通道在线数")
+    private Integer channelOlineNum;
 	
 	@Transient
     @ApiModelProperty(value = "监控对象id")

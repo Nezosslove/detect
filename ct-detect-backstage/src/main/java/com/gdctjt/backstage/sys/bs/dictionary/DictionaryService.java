@@ -279,9 +279,10 @@ public class DictionaryService extends BaseService<Dictionary> implements IDicti
 	}
 
 	@Override
-	public List<Dictionary> getMapByValues(List<String> values)
+	public Map<String, List<Dictionary>> getMapByValues(List<String> values)
 	{
-		return dictionaryRepository.findByValueInAndDelFlagOrderBySortOrderAsc(values, Constant.operate.YES);
+		List<Dictionary> list = dictionaryRepository.findByValueInAndDelFlagOrderBySortOrderAsc(values, Constant.operate.YES);
+		return list.stream().collect(Collectors.groupingBy(Dictionary::getValue));
     }
 
 
@@ -296,5 +297,12 @@ public class DictionaryService extends BaseService<Dictionary> implements IDicti
 	public Map<String, String> getMapByValue(String value) {
 		List<Dictionary> dictionaryList = this.dictionaryRepository.findByValueAndDelFlagOrderBySortOrderAsc(value, Constant.operate.YES);
 		return dictionaryList.stream().collect(Collectors.toMap(Dictionary::getDisplayValue,Dictionary::getDisplayName));
+	}
+
+
+	@Override
+	public List<Dictionary> findByValues(List<String> values)
+	{
+		return this.dictionaryRepository.findByValueInAndDelFlagOrderBySortOrderAsc(values, Constant.operate.YES);
 	}
 }
