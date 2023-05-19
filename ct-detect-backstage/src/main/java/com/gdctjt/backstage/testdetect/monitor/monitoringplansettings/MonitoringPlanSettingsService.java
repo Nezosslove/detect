@@ -66,11 +66,13 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 					ztree = laboratoryManager.toTypeZtree();
 					if(!zidList.contains(ztree.getText())) 
 					{
+						zidList.add(ztree.getText());
 						ztreeEntityList.add(ztree);
 					}
 					ztree = laboratoryManager.toZtree();
 					if(!zidList.contains(ztree.getId())) 
 					{
+						zidList.add(ztree.getId());
 						ztreeEntityList.add(ztree);
 					}
 				}
@@ -86,6 +88,7 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 						ztree = floorAreaSetting.toZtree();
 						if(!zidList.contains(ztree.getId())) 
 						{
+							zidList.add(ztree.getId());
 							monitoringPlanSettingListSub = monitoringPlanSettingList.stream().filter(o -> o.getFloorAreaSettingId().equals(floorAreaSetting.getId())).collect(Collectors.toList());
 							ztree.setFlag(String.valueOf(monitoringPlanSettingListSub.size()));
 							ztreeEntityList.add(ztree);
@@ -217,6 +220,12 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 		}
 		
 		return monitoringPlanSettingList;
+	}
+
+	@Override
+	public List<MonitoringPlanSettings> findByLaboratoryManagerIdIn(List<String> laboratoryManagerId)
+	{
+		return repository.findByLaboratoryManagerIdInAndDelFlag(laboratoryManagerId, Constant.operate.YES);
 	}
 
 }

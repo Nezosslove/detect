@@ -21,6 +21,7 @@ import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.Chann
 import com.gdctjt.core.annotation.Dict;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.BackEntity;
+import com.gdctjt.core.model.ZtreeEntity;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
@@ -138,4 +139,17 @@ public class VideoRecorderManager extends BackEntity
 	@Transient
     @ApiModelProperty(value = "监控对象id")
 	private List<ChannelManager> channelManagerList;
+	
+	
+	public ZtreeEntity toZtree()
+	{
+		ZtreeEntity ztree = new ZtreeEntity();
+		ztree.setId(getId());
+		ztree.setParentId(Constant.operate.ROOT);
+		ztree.setParentIds(Constant.operate.ROOT);
+		ztree.setText(getName());
+		ztree.setIconSkin("id card");
+		ztree.setType("VideoRecorderManager");
+		return ztree;
+	}
 }

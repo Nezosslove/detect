@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.backstage.testdetect.fieldplan.deptfield.IFieldPlanDeptService;
 import com.gdctjt.backstage.testdetect.fieldplan.fieldplanchannel.FieldPlanChannel;
 import com.gdctjt.backstage.testdetect.fieldplan.fieldplanchannel.IFieldPlanChannelService;
 import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
@@ -38,6 +39,8 @@ public class FieldPlanService extends BackService<FieldPlan> implements IFieldPl
 	private IFieldPlanChannelService fieldPlanChannelService;
 	@Autowired
 	private IChannelManagerService channelManagerService;
+	@Autowired
+	private IFieldPlanDeptService fieldDeptService;
 	@Override
 	public Page<FieldPlan> listPage(List<String> rangDeptIdOriginList, String name, String deptName, String channelName,
 			String createBy, Pageable pageable)
@@ -46,9 +49,14 @@ public class FieldPlanService extends BackService<FieldPlan> implements IFieldPl
 		{
 			return new PageImpl<FieldPlan>(new ArrayList<FieldPlan>(0), pageable, 0);
 		}
+		List<String> idList = fieldDeptService.findFieldPlanIdListByDeptIdIn(rangDeptIdOriginList);
+		if (Util.blank.isBlank(idList))
+		{
+			return new PageImpl<FieldPlan>(new ArrayList<FieldPlan>(0), pageable, 0);
+		}
 		StringBuffer condition = new StringBuffer();
-		String collect = rangDeptIdOriginList.stream().map(o->"'" + o + "'").collect(Collectors.joining(","));
-		condition.append("deptId in (").append(collect).append(") and ");
+		String collect = idList.stream().map(o->"'" + o + "'").collect(Collectors.joining(","));
+		condition.append("id in (").append(collect).append(") and ");
 		if (Util.blank.isNotBlank(name))
 		{
 			condition.append("name like '%").append(name).append("%' and ");
