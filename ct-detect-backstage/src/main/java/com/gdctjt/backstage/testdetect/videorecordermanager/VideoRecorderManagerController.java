@@ -1,6 +1,9 @@
 package com.gdctjt.backstage.testdetect.videorecordermanager;
 
+import com.gdctjt.backstage.core.constant.VideoRecorderManagerConstant;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.sys.bs.dictionary.Dictionary;
+import com.gdctjt.backstage.sys.bs.dictionary.IDictionaryService;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
@@ -17,6 +20,8 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
+
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -34,6 +39,8 @@ public class VideoRecorderManagerController extends BackController<VideoRecorder
 {
 	@Autowired
 	private IVideoRecorderManagerService videoRecorderManagerService;
+	@Autowired
+	private IDictionaryService dictionaryService;
 
     @PostMapping(value = "/listJson")
     @ApiOperation(value = "列表")
@@ -60,7 +67,11 @@ public class VideoRecorderManagerController extends BackController<VideoRecorder
     {
     	Map<String, Object> map = new HashMap<String, Object>(1);
     	map.put("deptTree", getDeptAuthorityTree());
-        return toAddEditExt(new VideoRecorderManager(), map);
+    	Map<String, List<Dictionary>> mapByValues = dictionaryService.getMapByValues(Arrays.asList(VideoRecorderManagerConstant.DIC_DEFAULT_DEVICE_PORT, VideoRecorderManagerConstant.DIC_DEFAULT_PORT));
+    	VideoRecorderManager videoRecorderManager = new VideoRecorderManager();
+    	videoRecorderManager.setPort(mapByValues.get(VideoRecorderManagerConstant.DIC_DEFAULT_PORT).get(0).getDisplayValue());
+    	videoRecorderManager.setDevicePort(mapByValues.get(VideoRecorderManagerConstant.DIC_DEFAULT_DEVICE_PORT).get(0).getDisplayValue());
+        return toAddEditExt(videoRecorderManager, map);
     }
 
     @PostMapping(value = "/edit")
@@ -100,5 +111,14 @@ public class VideoRecorderManagerController extends BackController<VideoRecorder
     {
         this.videoRecorderManagerService.removeVideoRecorderManager(ids);
         return toOpSuccess();
+    }
+    
+    @PostMapping(value = "/getChannelTree")
+    @ApiOperation(value = "获取录像机及其通道树")
+    public RestResult getChannelTree()
+    {
+    	List<String> rangDeptIdOriginList = getCurUserDeptAuthorityDeptId();
+    	List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.getChannelTree(rangDeptIdOriginList);
+    	return toList(videoRecorderManagerList);
     }
 }

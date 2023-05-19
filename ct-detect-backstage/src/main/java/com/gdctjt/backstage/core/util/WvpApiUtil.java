@@ -140,7 +140,7 @@ public class WvpApiUtil
         // id：通道号+0+码流类型，如：101，表示通道号为1，码流为1则为主码流，回放地址仅支持主码流
         // starttime：开始时间，格式要符合ISO 8601，如：20221011t020202z
         // endtime：结束时间，格式要符合ISO 8601，如：20221011t060606z
-        String format = "yyyyMMdd't'HHmmss'z'";
+        String format = "yyyyMMdd'T'HHmmss'Z'";
         String startTime = DateUtil.format(startDate, format);
         String endTime = DateUtil.format(endDate, format);
         streamProxyItem.setUrl(StrUtil.format(url, startTime, endTime));
@@ -270,12 +270,13 @@ public class WvpApiUtil
                 // String delApi = "/api/proxy/del?app={}&stream={}";
                 // delStreamProxy(address, delApi, httpCookie, "jiefangdaqiao", "202");
                 // 7.创建回放拉流代理
-                 Date endDate = DateUtil.parseDateTime("2023-05-15 12:00:00");
+                 Date endDate = DateUtil.parseDateTime("2023-05-17 17:46:00");
                  Date startDate = DateUtil.offsetSecond(endDate, -300);
                  //rtsp://admin:Ct123456@192.1.40.221:554/Streaming/Channels/102
-                 String url = "rtsp://admin:Ct123456@192.1.40.221:554/Streaming/tracks/101?starttime={}&endtime={}";
+//                 String url = "rtsp://admin:Ct123456@192.1.40.221:554/Streaming/tracks/101?starttime={}&endtime={}";
+                 String url = "rtsp://admin:abc123456@192.1.80.121:554/Streaming/tracks/401?starttime={}&endtime={}";
                  String streamId = IdUtil.fastSimpleUUID();
-                 saveTracksProxy(address, saveApi, httpCookie, "q73KwhEEb5k2b9BN", "202305152018-playback", streamId, streamId, url ,startDate, endDate);
+                 saveTracksProxy(address, saveApi, httpCookie, "q73KwhEEb5k2b9BN", "202305171746-playback", streamId, streamId, url ,startDate, endDate);
                 // 8.查询拉流代理列表
                 // String listApi = "/api/proxy/list?page=1&count={}";
                 // List<StreamProxyItem> streamProxyItemList = listStreamProxy(address, listApi, httpCookie);
