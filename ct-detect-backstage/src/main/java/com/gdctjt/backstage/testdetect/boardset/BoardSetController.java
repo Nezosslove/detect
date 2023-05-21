@@ -1,12 +1,11 @@
 package com.gdctjt.backstage.testdetect.boardset;
 
 import com.gdctjt.backstage.core.controller.BackController;
-import com.gdctjt.backstage.core.util.mdbUtils;
+import com.gdctjt.backstage.core.util.MdbUtils;
 import com.gdctjt.backstage.sys.bs.user.IUserService;
 import com.gdctjt.backstage.sys.bs.user.User;
 import com.gdctjt.backstage.testdetect.instrument.IInstrumentService;
 import com.gdctjt.backstage.testdetect.instrument.Instrument;
-import com.gdctjt.backstage.testdetect.mechanicalequipment.MechanicalVO;
 import com.gdctjt.backstage.testdetect.projectregister.IProjectRegisterService;
 import com.gdctjt.backstage.testdetect.projectregister.ProjectRegister;
 import com.gdctjt.backstage.testdetect.taskregister.ITaskRegisterService;
@@ -122,7 +121,7 @@ public class BoardSetController extends BackController<BoardSet>
     @ApiImplicitParams({})
     public RestResult mechanical()  throws Exception{
         String mdbPath = "C:\\Users\\Administrator\\Downloads\\元下田力学试验设备及其数据文件20230301\\2\\YP202207819(28).mdb";
-        List<Map<String, Object>> list = mdbUtils.resolverMdb(mdbPath, "", "");
+        List<Map<String, Object>> list = MdbUtils.resolverMdb(mdbPath, "", "");
         return toShow(list);
     }
 }

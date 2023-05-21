@@ -49,5 +49,14 @@ public interface ChannelManagerRepository extends IBaseRepository<ChannelManager
 	 * @date 2023-05-18 09:56:16
 	 */
 	List<ChannelManager> findByIdInAndDelFlag(List<String> idList, String delFlag);
+
+	/**
+	 * 批量查询通道信息
+	 * @author leiyunhong
+	 * @date 2023-05-19 16:55:15
+	 * @param videoRecorderManagerIdList 录像机ids
+	 * @param delFlag 删除标识
+	 */
+	List<ChannelManager> findByVideoRecorderManagerIdInAndDelFlagOrderByChannelCode(@NotNull List<String> videoRecorderManagerIdList, String delFlag);
 	
 }

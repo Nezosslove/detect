@@ -1,8 +1,10 @@
 package com.gdctjt.backstage.testdetect.monitor.monitoringplansettings;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import javax.validation.constraints.NotEmpty;
 
@@ -15,10 +17,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.testdetect.laboratorymanager.ILaboratoryManagerService;
+import com.gdctjt.backstage.testdetect.laboratorymanager.LaboratoryManager;
 import com.gdctjt.backstage.testdetect.videorecordermanager.VideoRecorderManager;
+import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
+import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.model.ZtreeEntity;
 
+import cn.hutool.core.collection.CollectionUtil;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -39,6 +46,8 @@ public class MonitoringPlanSettingsController extends BackController<MonitoringP
 {
 	@Autowired
 	private IMonitoringPlanSettingsService monitoringPlanSettingsService;
+	@Autowired
+	private ILaboratoryManagerService laboratoryManagerService;
 
 	@PostMapping(value = "getTree")
 	@ApiOperation(value = "获取左侧场所楼层区域")
@@ -58,6 +67,31 @@ public class MonitoringPlanSettingsController extends BackController<MonitoringP
 	public RestResult getVideoRecorderManager(@NotEmpty @RequestParam String deptId)
 	{
 		List<VideoRecorderManager> list = monitoringPlanSettingsService.getVideoRecorderManager(deptId);
+		List<LaboratoryManager> laboratoryManagerList = laboratoryManagerService.findByDeptIdIn(Arrays.asList(deptId));
+		if(CollectionUtil.isNotEmpty(laboratoryManagerList)) 
+		{
+			List<String> laboratoryManagerIdList = laboratoryManagerList.stream().map(LaboratoryManager::getId).collect(Collectors.toList());
+			List<MonitoringPlanSettings> monitoringPlanSettingList = monitoringPlanSettingsService.findByLaboratoryManagerIdIn(laboratoryManagerIdList);
+			if(CollectionUtil.isNotEmpty(laboratoryManagerList)) 
+			{
+				List<String> channelIdList = monitoringPlanSettingList.stream().map(MonitoringPlanSettings::getChannelId).collect(Collectors.toList());
+				List<ChannelManager> channelManagerList = null;
+				for (VideoRecorderManager videoRecorderManager : list)
+				{
+					channelManagerList = videoRecorderManager.getChannelManagerList();
+					if(CollectionUtil.isNotEmpty(channelManagerList)) 
+					{
+						for (ChannelManager channelManager : channelManagerList)
+						{
+							if(channelIdList.contains(channelManager.getId())) 
+							{
+								channelManager.setIsUsed(Constant.operate.YES);
+							}
+						}
+					}
+				}
+			}
+		}
 		Map<String, Object> extMap = new HashMap<String, Object>(1);
 		extMap.put("list", list);
 		return toOpExt(extMap);

@@ -126,4 +126,12 @@ public interface IAttachmentService extends IUploadService<Attachment>
 	 * @return java.util.List<com.gdctjt.upload.upload.attachment.Attachment>
 	 */
 	List<Attachment> getDetectAttachmentList(List<String> sessionIdList);
+
+	/**
+	 * 批量保存
+	 * @author leiyunhong
+	 * @date 2022-07-11 14:35:06
+	 * @param attachmentList
+	 */
+	List<Attachment> saveAll(List<Attachment> attachmentList);
 }

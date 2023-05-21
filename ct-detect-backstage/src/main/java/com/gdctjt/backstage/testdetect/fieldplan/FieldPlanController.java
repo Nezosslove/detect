@@ -1,5 +1,7 @@
 package com.gdctjt.backstage.testdetect.fieldplan;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -17,15 +19,19 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.testdetect.fieldplan.deptfield.IFieldPlanDeptService;
 import com.gdctjt.backstage.testdetect.fieldplan.fieldplanchannel.IFieldPlanChannelService;
 import com.gdctjt.backstage.testdetect.videorecordermanager.IVideoRecorderManagerService;
 import com.gdctjt.backstage.testdetect.videorecordermanager.VideoRecorderManager;
+import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
+import com.gdctjt.core.model.ZtreeEntity;
 import com.gdctjt.core.utils.Util;
 
+import cn.hutool.core.collection.CollectionUtil;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -47,6 +53,8 @@ public class FieldPlanController extends BackController<FieldPlan>
 	private IFieldPlanService fieldPlanService;
 	@Autowired
 	private IFieldPlanChannelService fieldPlanChannelService;
+	@Autowired
+	private IFieldPlanDeptService fieldDeptService;
 	@Autowired
 	private IVideoRecorderManagerService videoRecorderManagerService;
 
@@ -78,7 +86,7 @@ public class FieldPlanController extends BackController<FieldPlan>
     	Map<String, Object> map = new HashMap<String, Object>(2);
     	map.put("deptTree", getDeptAuthorityTree());
     	List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findIsOutMonitorListAndChannelManagerList();
-    	map.put("videoRecorderManagerList", videoRecorderManagerList);
+    	map.put("videoRecorderManagerList", toZtreeEntityList(videoRecorderManagerList));
     	return toAddEditExt(new FieldPlan(), map);
     }
 
@@ -93,7 +101,7 @@ public class FieldPlanController extends BackController<FieldPlan>
         Map<String, Object> map = new HashMap<String, Object>(2);
     	map.put("deptTree", getDeptAuthorityTree());
     	List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findIsOutMonitorListAndChannelManagerList();
-    	map.put("videoRecorderManagerList", videoRecorderManagerList);
+    	map.put("videoRecorderManagerList", toZtreeEntityList(videoRecorderManagerList));
         return toAddEditExt(fieldPlan, map);
     }
 
@@ -108,7 +116,7 @@ public class FieldPlanController extends BackController<FieldPlan>
         Map<String, Object> map = new HashMap<String, Object>(2);
     	map.put("deptTree", getDeptAuthorityTree());
     	List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findIsOutMonitorListAndChannelManagerList();
-    	map.put("videoRecorderManagerList", videoRecorderManagerList);
+    	map.put("videoRecorderManagerList", toZtreeEntityList(videoRecorderManagerList));
         return toShowExt(fieldPlan, map);
     }
 
@@ -117,8 +125,10 @@ public class FieldPlanController extends BackController<FieldPlan>
     public RestResult save(@Validated @RequestBody FieldPlan fieldPlan)
     {
     	List<String> channelIdList = fieldPlan.getChannelIdList();
+    	String deptId = fieldPlan.getDeptId();
     	fieldPlan = this.fieldPlanService.saveOrUpdate(fieldPlan);
     	fieldPlanChannelService.save(fieldPlan.getId(), channelIdList);
+    	fieldDeptService.save(fieldPlan.getId(), Arrays.asList(deptId.split(",")));
         return toOp(fieldPlan);
     }
 
@@ -135,4 +145,32 @@ public class FieldPlanController extends BackController<FieldPlan>
         }
         return result ? toOpSuccess() : toOpFailure();
     }
+	
+	
+	private List<ZtreeEntity> toZtreeEntityList(List<VideoRecorderManager> videoRecorderManagerList)
+	{
+		List<ZtreeEntity> list = new ArrayList<ZtreeEntity>();
+		if(CollectionUtil.isNotEmpty(videoRecorderManagerList)) 
+		{
+			ZtreeEntity entity = null;
+			List<ZtreeEntity> listSub = null;
+			List<ChannelManager> channelManagerList = null;
+			for (VideoRecorderManager videoRecorderManager : videoRecorderManagerList)
+			{
+				entity = videoRecorderManager.toZtree();
+				channelManagerList = videoRecorderManager.getChannelManagerList();
+				if(CollectionUtil.isNotEmpty(channelManagerList)) 
+				{
+					listSub = new ArrayList<ZtreeEntity>();
+					for (ChannelManager channelManager : channelManagerList)
+					{
+						listSub.add(channelManager.toZtree());
+					}
+					entity.setChildren(listSub);
+				}
+				list.add(entity);
+			}
+		}
+		return list;
+	}
 }

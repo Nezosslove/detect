@@ -62,4 +62,22 @@ public interface InstrumentRepository extends IBaseRepository<Instrument, String
 	 * @return List<Instrument>
 	 */
 	List<Instrument> findByIdInAndDelFlag(List<String> idList, String delFlag);
+
+    /**
+     * 通过code查询设备信息
+     * @author leiyunhong
+     * @date 2023-05-19 08:51:20
+     * @param code 编码
+     * @param delFlag 删除标识
+     */
+    List<Instrument> findByCodeInAndDelFlag(List<String> code, String delFlag);
+
+    /**
+     * 通过code查询设备信息
+     * @author leiyunhong
+     * @date 2023-05-19 08:51:20
+     * @param code 编码
+     * @param delFlag 删除标识
+     */
+    Instrument findByCodeAndDelFlag(String code, String delFlag);
 }

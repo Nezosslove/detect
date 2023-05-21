@@ -79,5 +79,15 @@ public interface IVideoRecorderManagerService extends IBackService<VideoRecorder
 	 * @return List<VideoRecorderManager>
 	 */
 	List<VideoRecorderManager> getChannelTree(List<String> deptIdList);
+
+	/**
+	 * 获取录像机管理及所属的通道管理
+	 * @author leiyunhong
+	 * @date 2023-05-19 16:47:15
+	 * @param deptIdList 部门ids
+	 * @param instrumentCode 设备编号
+	 * @param isPlayback 是否回放
+	 */
+	List<VideoRecorderManager> getInstrumentChannelTree(List<String> deptIdList, String instrumentCode, Boolean isPlayback);
 	
 }

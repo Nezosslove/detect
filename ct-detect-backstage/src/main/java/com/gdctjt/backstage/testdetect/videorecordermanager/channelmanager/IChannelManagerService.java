@@ -136,4 +136,12 @@ public interface IChannelManagerService extends IBackService<ChannelManager>
 	 * @return List<ChannelManager>
 	 */
 	List<ChannelManager> findByVideoInfoByIdIn(List<String> idList);
+
+	/**
+	 * 根据录像机ids批量查询
+	 * @author leiyunhong
+	 * @date 2023-05-19 17:07:38
+	 * @param videoRecorderManagerIdList 录像机ids
+	 */
+	List<ChannelManager> findByVideoRecorderManagerIdInOrderByChannelCode(@NotNull List<String> videoRecorderManagerIdList);
 }

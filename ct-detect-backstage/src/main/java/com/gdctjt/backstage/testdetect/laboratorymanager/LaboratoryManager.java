@@ -86,7 +86,7 @@ public class LaboratoryManager extends BackEntity
     public ZtreeEntity toTypeZtree()
 	{
 		ZtreeEntity ztree = new ZtreeEntity();
-		ztree.setId(getId() + Constant.operate.ROOT);
+		ztree.setId(getType());
 		ztree.setParentId("");
 		ztree.setParentIds("");
 		ztree.setText(getType());
@@ -100,8 +100,8 @@ public class LaboratoryManager extends BackEntity
 		ZtreeEntity ztree = new ZtreeEntity();
 		ztree.setId(getId());
 		ztree.setSourceId(getDeptId());
-		ztree.setParentId(getId() + Constant.operate.ROOT);
-		ztree.setParentIds(getId() + Constant.operate.ROOT);
+		ztree.setParentId(getType());
+		ztree.setParentIds(getType());
 		ztree.setText(getDeptName());
 		ztree.setIconSkin("id card");
 		ztree.setType("LaboratoryManager");

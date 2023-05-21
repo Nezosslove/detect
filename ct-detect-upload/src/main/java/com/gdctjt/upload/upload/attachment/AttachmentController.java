@@ -1,15 +1,9 @@
 package com.gdctjt.upload.upload.attachment;
 
-import cn.hutool.core.util.ObjectUtil;
-import cn.hutool.core.util.StrUtil;
+import com.alibaba.fastjson.JSONObject;
 import com.gdctjt.core.controller.BaseController;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
-import com.gdctjt.feign.backstage.user.IUserFeign;
-import com.gdctjt.upload.upload.avatar.Avatar;
-import com.gdctjt.upload.upload.avatar.IAvatarService;
-import com.gdctjt.upload.upload.file.IFileService;
-import io.minio.MinioClient;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,10 +11,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.io.ByteArrayInputStream;
-import java.io.InputStream;
-import java.util.Base64;
-import java.util.Base64.Encoder;
+import java.util.List;
 
 /**
  * 用户头像 controller
@@ -45,6 +36,24 @@ public class AttachmentController extends BaseController<Attachment>
 	{
 		Attachment attachment = this.attachmentService.getOne(attachmentId);
 		return RestResult.ok(attachment.getSessionId());
+	}
+
+	/**
+	 * 批量保存附件信息，提供feign调用
+	 * @author leiyunhong
+	 * @date 2021-10-21 10:57:02
+	 * @param attachmentStringList
+	 */
+	@PostMapping(value = "saveOrUpdateAttachmentList")
+	@ApiOperation(value = "批量保存附件信息", notes = "批量保存附件信息，提供feign调用")
+	public RestResult saveOrUpdateAttachmentList(String attachmentStringList)
+	{
+		List<Attachment> attachmentList = JSONObject.parseArray(attachmentStringList, Attachment.class);
+		if (Util.blank.isNotBlank(attachmentList))
+		{
+			attachmentList = attachmentService.saveAll(attachmentList);
+		}
+		return RestResult.ok(attachmentList.get(0).getId());
 	}
 
 }
