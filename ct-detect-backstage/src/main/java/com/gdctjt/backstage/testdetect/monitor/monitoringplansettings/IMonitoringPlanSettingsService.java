@@ -31,11 +31,11 @@ public interface IMonitoringPlanSettingsService extends IBackService<MonitoringP
 	 * @MethodName: getVideoRecorderManager
 	 * @Description: 获取场所录像机和通道
 	 * @author durenniu
-	 * @param deptId
+	 * @param laboratoryManagerId
 	 * @return List<VideoRecorderManager>
 	 * @date 2023-05-17 05:00:50
 	 */
-	List<VideoRecorderManager> getVideoRecorderManager(@NotEmpty String deptId);
+	List<VideoRecorderManager> getVideoRecorderManager(@NotEmpty String laboratoryManagerId);
 
 	/**
 	 * @MethodName: list

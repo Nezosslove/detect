@@ -1,8 +1,17 @@
 package com.gdctjt.backstage.testdetect.laboratorymanager;
 
+import java.math.BigDecimal;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Table;
+
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.SQLDeleteAll;
+import org.hibernate.annotations.Where;
+
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.gdctjt.core.annotation.Dict;
-import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.BackEntity;
 import com.gdctjt.core.model.ZtreeEntity;
 
@@ -10,14 +19,6 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import org.hibernate.annotations.SQLDelete;
-import org.hibernate.annotations.SQLDeleteAll;
-import org.hibernate.annotations.Where;
-
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Table;
-import java.math.BigDecimal;
 
 /**
  * 实验室信息管理（场所信息管理）
@@ -25,6 +26,7 @@ import java.math.BigDecimal;
  * @author leiyunhong
  * @date 2023-02-20 11:26:50
  */
+@SuppressWarnings("serial")
 @Entity
 @Data
 @ApiModel("实验室信息管理（场所管理）")
@@ -99,7 +101,6 @@ public class LaboratoryManager extends BackEntity
 	{
 		ZtreeEntity ztree = new ZtreeEntity();
 		ztree.setId(getId());
-		ztree.setSourceId(getDeptId());
 		ztree.setParentId(getType());
 		ztree.setParentIds(getType());
 		ztree.setText(getDeptName());

@@ -101,9 +101,9 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 	}
 
 	@Override
-	public List<VideoRecorderManager> getVideoRecorderManager(@NotEmpty String deptId)
+	public List<VideoRecorderManager> getVideoRecorderManager(@NotEmpty String laboratoryManagerId)
 	{
-		List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findByDeptIdAndChannelManagerList(deptId);
+		List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findByLaboratoryManagerIdAndChannelManagerList(laboratoryManagerId);
 		return videoRecorderManagerList;
 	}
 
