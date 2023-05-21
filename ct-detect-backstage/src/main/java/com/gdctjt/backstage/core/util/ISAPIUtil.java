@@ -146,87 +146,87 @@ public class ISAPIUtil
     	 List<ChanStatus> chanStatus = HKChanStatusMessage.getChanStatusList().getChanStatus();
     	 return chanStatus;
     }
-    /**
-     * 获取摄像头经纬度
-     * @author xiaoqiang
-     * @date 2023年5月19日
-     * @param ip 摄像头ip
-     * @param port 摄像头端口
-     * @param userName 用户名
-     * @param password 密码
-     * @return List<GPSPoint>
-     */
-    public static List<GPSPoint> getGPS(String ip, String port, String userName, String password)
-    {
-    	List<GPSPoint> gpsPointList = new ArrayList<GPSPoint>();
-    	try
-		{
-    		String xml = getXml(ip, Integer.valueOf(port), userName, password, "/ISAPI/GIS/channels", null);
-//    		String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><GISList version=\"2.0\" xmlns=\"http://www.hikvision.com/ver20/XMLSchema\"><GIS version=\"2.0\" xmlns=\"http://www.hikvision.com/ver20/XMLSchema\"><id>1</id><AngleView><horizontalValue>0.0000</horizontalValue><verticalValue>0.0000</verticalValue><visibleRadius>0.0000</visibleRadius></AngleView><MaxViewRadius><mVisibleRadius>0.0000</mVisibleRadius></MaxViewRadius><AbsoluteHigh><elevation>0</elevation><azimuth>0</azimuth><absoluteZoom>0</absoluteZoom></AbsoluteHigh><Sensor><SensorType>CCD</SensorType><hor>0.0000</hor><ver>0.0000</ver><fold>0.0000</fold></Sensor><longitudeType>E</longitudeType><latitudeType>N</latitudeType><Longitude><degree>0</degree><minute>0</minute><sec>0.000000</sec></Longitude><Latitude><degree>0</degree><minute>0</minute><sec>0.000000</sec></Latitude><azimuth>0.0000</azimuth><HorizontalValueRange><minHorizaontalValue>0.00</minHorizaontalValue><maxHorizaontalValue>0.00</maxHorizaontalValue></HorizontalValueRange><showFunctionType>Location</showFunctionType><centralAngleValue>0.00</centralAngleValue></GIS><GIS version=\"2.0\" xmlns=\"http://www.hikvision.com/ver20/XMLSchema\"><id>1</id><AngleView><horizontalValue>0.0000</horizontalValue><verticalValue>0.0000</verticalValue><visibleRadius>0.0000</visibleRadius></AngleView><MaxViewRadius><mVisibleRadius>0.0000</mVisibleRadius></MaxViewRadius><AbsoluteHigh><elevation>0</elevation><azimuth>0</azimuth><absoluteZoom>0</absoluteZoom></AbsoluteHigh><Sensor><SensorType>CCD</SensorType><hor>0.0000</hor><ver>0.0000</ver><fold>0.0000</fold></Sensor><longitudeType>E</longitudeType><latitudeType>N</latitudeType><Longitude><degree>0</degree><minute>0</minute><sec>0.000000</sec></Longitude><Latitude><degree>0</degree><minute>0</minute><sec>0.000000</sec></Latitude><azimuth>0.0000</azimuth><HorizontalValueRange><minHorizaontalValue>0.00</minHorizaontalValue><maxHorizaontalValue>0.00</maxHorizaontalValue></HorizontalValueRange><showFunctionType>Location</showFunctionType><centralAngleValue>0.00</centralAngleValue></GIS></GISList>";
-    		Map<String, Object> xmlToMap = XmlUtil.xmlToMap(xml);
-    		for (Entry entry : xmlToMap.entrySet())
-    		{
-    			Object value = entry.getValue();
-    			if (value instanceof List)
-    			{
-    				List<Object> list= (List<Object>) value;
-    				for (Object object : list)
-    				{
-    					GPSPoint gpsPoint = getGPSPoint(object);
-    					gpsPointList.add(gpsPoint);
-    				}
-    			}
-    			else
-    			{
-    				GPSPoint gpsPoint = getGPSPoint(value);
-    				gpsPointList.add(gpsPoint);
-    			}
-    		}
-		} catch (Exception e)
-		{
-			e.printStackTrace();
-		}
-    	 return gpsPointList;
-    }
+//    /**
+//     * 获取摄像头经纬度
+//     * @author xiaoqiang
+//     * @date 2023年5月19日
+//     * @param ip 摄像头ip
+//     * @param port 摄像头端口
+//     * @param userName 用户名
+//     * @param password 密码
+//     * @return List<GPSPoint>
+//     */
+//    public static List<GPSPoint> getGPS(String ip, String port, String userName, String password)
+//    {
+//    	List<GPSPoint> gpsPointList = new ArrayList<GPSPoint>();
+//    	try
+//		{
+//    		String xml = getXml(ip, Integer.valueOf(port), userName, password, "/ISAPI/GIS/channels", null);
+////    		String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><GISList version=\"2.0\" xmlns=\"http://www.hikvision.com/ver20/XMLSchema\"><GIS version=\"2.0\" xmlns=\"http://www.hikvision.com/ver20/XMLSchema\"><id>1</id><AngleView><horizontalValue>0.0000</horizontalValue><verticalValue>0.0000</verticalValue><visibleRadius>0.0000</visibleRadius></AngleView><MaxViewRadius><mVisibleRadius>0.0000</mVisibleRadius></MaxViewRadius><AbsoluteHigh><elevation>0</elevation><azimuth>0</azimuth><absoluteZoom>0</absoluteZoom></AbsoluteHigh><Sensor><SensorType>CCD</SensorType><hor>0.0000</hor><ver>0.0000</ver><fold>0.0000</fold></Sensor><longitudeType>E</longitudeType><latitudeType>N</latitudeType><Longitude><degree>0</degree><minute>0</minute><sec>0.000000</sec></Longitude><Latitude><degree>0</degree><minute>0</minute><sec>0.000000</sec></Latitude><azimuth>0.0000</azimuth><HorizontalValueRange><minHorizaontalValue>0.00</minHorizaontalValue><maxHorizaontalValue>0.00</maxHorizaontalValue></HorizontalValueRange><showFunctionType>Location</showFunctionType><centralAngleValue>0.00</centralAngleValue></GIS><GIS version=\"2.0\" xmlns=\"http://www.hikvision.com/ver20/XMLSchema\"><id>1</id><AngleView><horizontalValue>0.0000</horizontalValue><verticalValue>0.0000</verticalValue><visibleRadius>0.0000</visibleRadius></AngleView><MaxViewRadius><mVisibleRadius>0.0000</mVisibleRadius></MaxViewRadius><AbsoluteHigh><elevation>0</elevation><azimuth>0</azimuth><absoluteZoom>0</absoluteZoom></AbsoluteHigh><Sensor><SensorType>CCD</SensorType><hor>0.0000</hor><ver>0.0000</ver><fold>0.0000</fold></Sensor><longitudeType>E</longitudeType><latitudeType>N</latitudeType><Longitude><degree>0</degree><minute>0</minute><sec>0.000000</sec></Longitude><Latitude><degree>0</degree><minute>0</minute><sec>0.000000</sec></Latitude><azimuth>0.0000</azimuth><HorizontalValueRange><minHorizaontalValue>0.00</minHorizaontalValue><maxHorizaontalValue>0.00</maxHorizaontalValue></HorizontalValueRange><showFunctionType>Location</showFunctionType><centralAngleValue>0.00</centralAngleValue></GIS></GISList>";
+//    		Map<String, Object> xmlToMap = XmlUtil.xmlToMap(xml);
+//    		for (Entry entry : xmlToMap.entrySet())
+//    		{
+//    			Object value = entry.getValue();
+//    			if (value instanceof List)
+//    			{
+//    				List<Object> list= (List<Object>) value;
+//    				for (Object object : list)
+//    				{
+//    					GPSPoint gpsPoint = getGPSPoint(object);
+//    					gpsPointList.add(gpsPoint);
+//    				}
+//    			}
+//    			else
+//    			{
+//    				GPSPoint gpsPoint = getGPSPoint(value);
+//    				gpsPointList.add(gpsPoint);
+//    			}
+//    		}
+//		} catch (Exception e)
+//		{
+//			e.printStackTrace();
+//		}
+//    	 return gpsPointList;
+//    }
     
-    /**
-	 *
-	 * @author xiaoqiang
-	 * @date 2023年5月19日
-	 * @param object
-	 * @return
-	 * @return GPSPoint
-	 */
-	private static GPSPoint getGPSPoint(Object object)
-	{
-		String Longitude = "";
-		String Latitude = "";
-		String channelCode = "";
-		Map<String, Object> map = (Map<String, Object>) object;
-		if (map.containsKey("id"))
-		{
-			channelCode = String.valueOf(map.get("id"));
-		}
-		if (map.containsKey("Longitude"))
-		{
-			Object longitudeObject = map.get("Longitude");
-			Map<String, Object> longitudeMap = (Map<String, Object>) longitudeObject;
-			String degree = String.valueOf(longitudeMap.get("degree"));
-			String minute = String.valueOf(longitudeMap.get("minute"));
-			String sec = String.valueOf(longitudeMap.get("sec"));
-			Longitude = String.valueOf(dfm2LatLng(degree + "°" + minute + "′" + sec + "'"));
-		}
-		if (map.containsKey("Latitude"))
-		{
-			Object latitudeObject = map.get("Latitude");
-			Map<String, Object> latitudeMap = (Map<String, Object>) latitudeObject;
-			String degree = String.valueOf(latitudeMap.get("degree"));
-			String minute = String.valueOf(latitudeMap.get("minute"));
-			String sec = String.valueOf(latitudeMap.get("sec"));
-			Latitude = String.valueOf(dfm2LatLng(degree + "°" + minute + "′" + sec + "'"));
-		}
-		return new GPSPoint(channelCode, Longitude, Latitude);
-	}
+//    /**
+//	 *
+//	 * @author xiaoqiang
+//	 * @date 2023年5月19日
+//	 * @param object
+//	 * @return
+//	 * @return GPSPoint
+//	 */
+//	private static GPSPoint getGPSPoint(Object object)
+//	{
+//		String Longitude = "";
+//		String Latitude = "";
+//		String channelCode = "";
+//		Map<String, Object> map = (Map<String, Object>) object;
+//		if (map.containsKey("id"))
+//		{
+//			channelCode = String.valueOf(map.get("id"));
+//		}
+//		if (map.containsKey("Longitude"))
+//		{
+//			Object longitudeObject = map.get("Longitude");
+//			Map<String, Object> longitudeMap = (Map<String, Object>) longitudeObject;
+//			String degree = String.valueOf(longitudeMap.get("degree"));
+//			String minute = String.valueOf(longitudeMap.get("minute"));
+//			String sec = String.valueOf(longitudeMap.get("sec"));
+//			Longitude = String.valueOf(dfm2LatLng(degree + "°" + minute + "′" + sec + "'"));
+//		}
+//		if (map.containsKey("Latitude"))
+//		{
+//			Object latitudeObject = map.get("Latitude");
+//			Map<String, Object> latitudeMap = (Map<String, Object>) latitudeObject;
+//			String degree = String.valueOf(latitudeMap.get("degree"));
+//			String minute = String.valueOf(latitudeMap.get("minute"));
+//			String sec = String.valueOf(latitudeMap.get("sec"));
+//			Latitude = String.valueOf(dfm2LatLng(degree + "°" + minute + "′" + sec + "'"));
+//		}
+//		return new GPSPoint(channelCode, Longitude, Latitude);
+//	}
 
     public static void main(String[] args)
     {
@@ -242,40 +242,38 @@ public class ISAPIUtil
 //        String xml = getXml(ip, port, userName, password, "/ISAPI/System/workingstatus/chanStatus?format=json", null);
 //        String xml = getXml(ip, port, userName, password, "/ISAPI/GIS/channels", null);
 //        System.err.println(xml);
-        List<GPSPoint> list = getGPS(ip, String.valueOf(port), userName, password);
 //        HKChanStatusMessage HKChanStatusMessage = JSONObject.parseObject(xml, HKChanStatusMessage.class);
 //        log.info(HKChanStatusMessage.toString());
-        System.err.println(list);
     }
     
-    /**
-     * String lng = "28°45′29.46'";
-     *
-     * @author xiaoqiang
-     * @date 2023年5月18日
-     * @param dms
-     * @return Double
-     */
-    public static double dfm2LatLng(String dms) 
-    {
-        if (dms == null) return 0;
-        try {
-            dms = dms.replace(" ", "");
-            String[] str2 = dms.split("°");
-            if (str2.length < 2) return 0;
-            int d = Integer.parseInt(str2[0]);
-            String[] str3 = str2[1].split("′");
-            if (str3.length < 2) return 0;
-            int f = Integer.parseInt(str3[0]);
-            String str4 = str3[1].substring(0, str3[1].length() - 1);
-            double m = Double.parseDouble(str4);
-            double fen = f + (m / 60);
-            double du = (fen / 60) + Math.abs(d);
-            if (d < 0) du = -du;
-            return Double.parseDouble(String.format("%.7f", du));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return 0;
-    }
+//    /**
+//     * String lng = "28°45′29.46'";
+//     * 度分秒转成经度/纬度
+//     * @author xiaoqiang
+//     * @date 2023年5月18日
+//     * @param dms
+//     * @return Double
+//     */
+//    public static double dfm2LatLng(String dms) 
+//    {
+//        if (dms == null) return 0;
+//        try {
+//            dms = dms.replace(" ", "");
+//            String[] str2 = dms.split("°");
+//            if (str2.length < 2) return 0;
+//            int d = Integer.parseInt(str2[0]);
+//            String[] str3 = str2[1].split("′");
+//            if (str3.length < 2) return 0;
+//            int f = Integer.parseInt(str3[0]);
+//            String str4 = str3[1].substring(0, str3[1].length() - 1);
+//            double m = Double.parseDouble(str4);
+//            double fen = f + (m / 60);
+//            double du = (fen / 60) + Math.abs(d);
+//            if (d < 0) du = -du;
+//            return Double.parseDouble(String.format("%.7f", du));
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        }
+//        return 0;
+//    }
 }
