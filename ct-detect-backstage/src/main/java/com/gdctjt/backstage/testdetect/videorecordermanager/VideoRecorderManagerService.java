@@ -20,6 +20,8 @@ import com.gdctjt.backstage.core.entity.HKChanStatusMessage.ChanStatus;
 import com.gdctjt.backstage.core.service.BackService;
 import com.gdctjt.backstage.core.util.ISAPIUtil;
 import com.gdctjt.backstage.core.util.SocketUtil;
+import com.gdctjt.backstage.testdetect.laboratorymanager.ILaboratoryManagerService;
+import com.gdctjt.backstage.testdetect.laboratorymanager.LaboratoryManager;
 import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
 import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.IChannelManagerService;
 import com.gdctjt.core.constants.Constant;
@@ -41,21 +43,23 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 	private IChannelManagerService channelManagerService;
 	@Autowired
 	private VideoRecorderManagerRepository repository;
+	@Autowired
+	private ILaboratoryManagerService laboratoryManagerService;
 	
 	@Override
-	public Page<VideoRecorderManager> listJson(String search, String deptName, String name, String ip, String brandModel,
-			List<String> rangDeptIdOriginList, Pageable pageable)
+	public Page<VideoRecorderManager> listJson(String search, String laboratoryManagerName, String name, String ip, String brandModel,
+			List<String> laboratoryManagerIdList, Pageable pageable)
 	{
-		if (Util.blank.isBlank(rangDeptIdOriginList))
+		if (Util.blank.isBlank(laboratoryManagerIdList))
 		{
 			return new PageImpl<VideoRecorderManager>(new ArrayList<VideoRecorderManager>(0), pageable, 0);
 		}
 		StringBuffer condition = new StringBuffer();
-		String collect = rangDeptIdOriginList.stream().map(o->"'" + o + "'").collect(Collectors.joining(","));
-		condition.append("deptId in (").append(collect).append(") and ");
-		if (Util.blank.isNotBlank(deptName))
+		String collect = laboratoryManagerIdList.stream().map(o->"'" + o + "'").collect(Collectors.joining(","));
+		condition.append("laboratoryManagerId in (").append(collect).append(") and ");
+		if (Util.blank.isNotBlank(laboratoryManagerName))
 		{
-			condition.append("deptName like '%").append(deptName).append("%' and ");
+			condition.append("laboratoryManagerName like '%").append(laboratoryManagerName).append("%' and ");
 		}
 		if (Util.blank.isNotBlank(name))
 		{
@@ -110,9 +114,9 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 	}
 
 	@Override
-	public List<VideoRecorderManager> findByDeptIdAndChannelManagerList(String deptId)
+	public List<VideoRecorderManager> findByLaboratoryManagerIdAndChannelManagerList(String laboratoryManagerId)
 	{
-		List<VideoRecorderManager> list = repository.findByDeptIdAndDelFlagOrderByCreateDateDesc(deptId, Constant.operate.YES);
+		List<VideoRecorderManager> list = repository.findByLaboratoryManagerIdAndDelFlagOrderByCreateDateDesc(laboratoryManagerId, Constant.operate.YES);
 		if(CollectionUtil.isNotEmpty(list)) 
 		{
 			List<String> IdList = list.stream().map(VideoRecorderManager::getId).collect(Collectors.toList());
@@ -141,9 +145,9 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 	}
 	
 	@Override
-	public List<VideoRecorderManager> getChannelTree(List<String> deptIdList)
+	public List<VideoRecorderManager> getChannelTree(List<String> laboratoryManagerIdList)
 	{
-		List<VideoRecorderManager> list = repository.findByDeptIdInAndDelFlagOrderByCreateDateDesc(deptIdList, Constant.operate.YES);
+		List<VideoRecorderManager> list = repository.findByLaboratoryManagerIdInAndDelFlagOrderByCreateDateDesc(laboratoryManagerIdList, Constant.operate.YES);
 		if(CollectionUtil.isNotEmpty(list)) 
 		{
 			List<String> IdList = list.stream().map(VideoRecorderManager::getId).collect(Collectors.toList());
@@ -196,8 +200,14 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 	@Override
 	public List<VideoRecorderManager> getInstrumentChannelTree(List<String> deptIdList, String instrumentCode, Boolean isPlayback)
 	{
+		List<LaboratoryManager> laboratoryManagerList = laboratoryManagerService.findByDeptIdIn(deptIdList);
+		if (Util.blank.isBlank(laboratoryManagerList))
+		{
+			return new ArrayList<VideoRecorderManager>(0);
+		}
+		List<String> laboratoryManagerIdList = laboratoryManagerList.stream().map(LaboratoryManager::getId).collect(Collectors.toList());
 		// 录像机按名称排序
-		List<VideoRecorderManager> list = repository.findByDeptIdInAndDelFlagOrderByNameAsc(deptIdList, Constant.operate.YES);
+		List<VideoRecorderManager> list = repository.findByLaboratoryManagerIdInAndDelFlagOrderByNameAsc(laboratoryManagerIdList, Constant.operate.YES);
 		if(CollectionUtil.isNotEmpty(list))
 		{
 			List<String> IdList = list.stream().map(VideoRecorderManager::getId).collect(Collectors.toList());

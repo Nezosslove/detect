@@ -2,12 +2,19 @@ package com.gdctjt.backstage.testdetect.videorecordermanager;
 
 import com.gdctjt.backstage.core.constant.VideoRecorderManagerConstant;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.sys.bs.dept.Dept;
+import com.gdctjt.backstage.sys.bs.dept.IDeptService;
+import com.gdctjt.backstage.sys.bs.deptauthority.IDeptAuthorityService;
 import com.gdctjt.backstage.sys.bs.dictionary.Dictionary;
 import com.gdctjt.backstage.sys.bs.dictionary.IDictionaryService;
+import com.gdctjt.backstage.testdetect.laboratorymanager.ILaboratoryManagerService;
+import com.gdctjt.backstage.testdetect.laboratorymanager.LaboratoryManager;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
+import com.gdctjt.core.model.ZtreeEntity;
+import com.gdctjt.core.utils.TreeUtil;
 import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
@@ -21,10 +28,14 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * 录像机管理
@@ -41,14 +52,20 @@ public class VideoRecorderManagerController extends BackController<VideoRecorder
 	private IVideoRecorderManagerService videoRecorderManagerService;
 	@Autowired
 	private IDictionaryService dictionaryService;
+	@Autowired
+	private ILaboratoryManagerService laboratoryManagerService;
+	@Autowired
+	private IDeptAuthorityService deptAuthorityService;
+	@Autowired
+	private IDeptService deptService;
 
     @PostMapping(value = "/listJson")
     @ApiOperation(value = "列表")
-    @ApiImplicitParams({@ApiImplicitParam(name = "deptName", value = "场所名称"),
+    @ApiImplicitParams({@ApiImplicitParam(name = "laboratoryManagerName", value = "场所名称"),
             @ApiImplicitParam(name = "name", value = "录像机名称"),
             @ApiImplicitParam(name = "ip", value = "ip地址"),
             @ApiImplicitParam(name = "brandModel", value = "品牌型号")})
-    public RestPageResult listJson(String search, String deptName, String name, String ip, String brandModel, GridPageInfo gridPageInfo)
+    public RestPageResult listJson(String search, String laboratoryManagerName, String name, String ip, String brandModel, GridPageInfo gridPageInfo)
     {
         if(Util.blank.isBlank(gridPageInfo.getSort()))
         {
@@ -57,7 +74,9 @@ public class VideoRecorderManagerController extends BackController<VideoRecorder
         }
         //获取用户可以查看的（下属）机构Id
         List<String> rangDeptIdOriginList = getCurUserDeptAuthorityDeptId();
-        Page<VideoRecorderManager> page = videoRecorderManagerService.listJson(search, deptName, name, ip ,brandModel, rangDeptIdOriginList, buildPageRequest(gridPageInfo));
+        List<LaboratoryManager> laboratoryManagerList = laboratoryManagerService.findByDeptIdIn(rangDeptIdOriginList);
+        List<String> laboratoryManagerIdList = laboratoryManagerList.stream().map(LaboratoryManager::getId).collect(Collectors.toList());
+        Page<VideoRecorderManager> page = videoRecorderManagerService.listJson(search, laboratoryManagerName, name, ip ,brandModel, laboratoryManagerIdList, buildPageRequest(gridPageInfo));
         return toList(page);
     }
 
@@ -66,7 +85,7 @@ public class VideoRecorderManagerController extends BackController<VideoRecorder
     public RestResult add()
     {
     	Map<String, Object> map = new HashMap<String, Object>(1);
-    	map.put("deptTree", getDeptAuthorityTree());
+    	map.put("deptTree", getLaboratoryManagerTree());
     	Map<String, List<Dictionary>> mapByValues = dictionaryService.getMapByValues(Arrays.asList(VideoRecorderManagerConstant.DIC_DEFAULT_DEVICE_PORT, VideoRecorderManagerConstant.DIC_DEFAULT_PORT));
     	VideoRecorderManager videoRecorderManager = new VideoRecorderManager();
     	videoRecorderManager.setPort(mapByValues.get(VideoRecorderManagerConstant.DIC_DEFAULT_PORT).get(0).getDisplayValue());
@@ -74,14 +93,31 @@ public class VideoRecorderManagerController extends BackController<VideoRecorder
         return toAddEditExt(videoRecorderManager, map);
     }
 
-    @PostMapping(value = "/edit")
+    /**
+	 *
+	 * @author xiaoqiang
+	 * @date 2023年5月21日
+	 * @return List<LaboratoryManager>
+	 */
+	private List<LaboratoryManager> getLaboratoryManagerTree()
+	{
+		List<String> deptIdList = getCurUserDeptAuthorityDeptId();
+		List<LaboratoryManager> laboratoryManagerList = laboratoryManagerService.findByDeptIdIn(deptIdList);
+		if (Util.blank.isNotBlank(laboratoryManagerList))
+		{
+			laboratoryManagerList = laboratoryManagerList.stream().sorted(Comparator.comparing(LaboratoryManager::getCreateDate).reversed()).collect(Collectors.toList());
+		}
+		return laboratoryManagerList;
+	}
+
+	@PostMapping(value = "/edit")
     @ApiOperation(value = "新增")
     @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
     public RestResult edit(@NotBlank @RequestParam String id)
     {
     	VideoRecorderManager videoRecorderManager = this.videoRecorderManagerService.getOne(id);
         Map<String, Object> map = new HashMap<String, Object>(1);
-    	map.put("deptTree", getDeptAuthorityTree());
+    	map.put("deptTree", getLaboratoryManagerTree());
         return toAddEditExt(videoRecorderManager, map);
     }
 
@@ -92,7 +128,7 @@ public class VideoRecorderManagerController extends BackController<VideoRecorder
     {
     	VideoRecorderManager videoRecorderManager = this.videoRecorderManagerService.getOne(id);
         Map<String, Object> map = new HashMap<String, Object>(1);
-    	map.put("deptTree", getDeptAuthorityTree());
+    	map.put("deptTree", getLaboratoryManagerTree());
         return toShowExt(videoRecorderManager, map);
     }
 
@@ -118,7 +154,9 @@ public class VideoRecorderManagerController extends BackController<VideoRecorder
     public RestResult getChannelTree()
     {
     	List<String> rangDeptIdOriginList = getCurUserDeptAuthorityDeptId();
-    	List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.getChannelTree(rangDeptIdOriginList);
+    	List<LaboratoryManager> laboratoryManagerList = laboratoryManagerService.findByDeptIdIn(rangDeptIdOriginList);
+        List<String> laboratoryManagerIdList = laboratoryManagerList.stream().map(LaboratoryManager::getId).collect(Collectors.toList());
+    	List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.getChannelTree(laboratoryManagerIdList);
     	return toList(videoRecorderManagerList);
     }
 }

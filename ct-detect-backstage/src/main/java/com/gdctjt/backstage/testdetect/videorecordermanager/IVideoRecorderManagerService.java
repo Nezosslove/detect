@@ -21,16 +21,16 @@ public interface IVideoRecorderManagerService extends IBackService<VideoRecorder
 	 *
 	 * @author xiaoqiang
 	 * @date 2023年5月12日
-	 * @param deptName
+	 * @param laboratoryManagerName
 	 * @param name
 	 * @param ip
 	 * @param brandModel
-	 * @param rangDeptIdOriginList
+	 * @param laboratoryManagerIdList
 	 * @param buildNativePageRequest
 	 * @return Page<VideoRecorderManager>
 	 */
-	Page<VideoRecorderManager> listJson(String search, String deptName, String name, String ip, String brandModel,
-			List<String> rangDeptIdOriginList, Pageable pageable);
+	Page<VideoRecorderManager> listJson(String search, String laboratoryManagerName, String name, String ip, String brandModel,
+			List<String> laboratoryManagerIdList, Pageable pageable);
 
 	/**
 	 * 删除
@@ -55,11 +55,11 @@ public interface IVideoRecorderManagerService extends IBackService<VideoRecorder
 	 * @MethodName: findByDeptId
 	 * @Description: TODO
 	 * @author durenniu
-	 * @param deptId
+	 * @param laboratoryManagerId
 	 * @return List<VideoRecorderManager>
 	 * @date 2023-05-18 09:44:57
 	 */
-	List<VideoRecorderManager> findByDeptIdAndChannelManagerList(String deptId);
+	List<VideoRecorderManager> findByLaboratoryManagerIdAndChannelManagerList(String laboratoryManagerId);
 
 	/**
 	 * @MethodName: findByIdIn
@@ -75,16 +75,16 @@ public interface IVideoRecorderManagerService extends IBackService<VideoRecorder
 	 * 获取录像机管理及所属的通道管理
 	 * @author xiaoqiang
 	 * @date 2023年5月18日
-	 * @param deptIdList
+	 * @param laboratoryManagerIdList 场所id
 	 * @return List<VideoRecorderManager>
 	 */
-	List<VideoRecorderManager> getChannelTree(List<String> deptIdList);
+	List<VideoRecorderManager> getChannelTree(List<String> laboratoryManagerIdList);
 
 	/**
 	 * 获取录像机管理及所属的通道管理
 	 * @author leiyunhong
 	 * @date 2023-05-19 16:47:15
-	 * @param deptIdList 部门ids
+	 * @param deptIdList 
 	 * @param instrumentCode 设备编号
 	 * @param isPlayback 是否回放
 	 */

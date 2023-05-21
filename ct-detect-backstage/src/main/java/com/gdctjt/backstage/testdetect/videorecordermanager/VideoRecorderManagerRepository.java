@@ -30,12 +30,12 @@ public interface VideoRecorderManagerRepository extends IBaseRepository<VideoRec
 	 * @MethodName: findByDeptIdAndDelFlag
 	 * @Description: TODO
 	 * @author durenniu
-	 * @param deptId
+	 * @param laboratoryManagerId
 	 * @param delFlag
 	 * @return List<VideoRecorderManager>
 	 * @date 2023-05-18 09:43:24
 	 */
-	List<VideoRecorderManager> findByDeptIdAndDelFlagOrderByCreateDateDesc(String deptId, String delFlag);
+	List<VideoRecorderManager> findByLaboratoryManagerIdAndDelFlagOrderByCreateDateDesc(String laboratoryManagerId, String delFlag);
 	
 	/**
 	 * @MethodName: findByIdInAndDelFlag
@@ -56,7 +56,7 @@ public interface VideoRecorderManagerRepository extends IBaseRepository<VideoRec
 	 * @param delFlag
 	 * @return List<VideoRecorderManager>
 	 */
-	List<VideoRecorderManager> findByDeptIdInAndDelFlagOrderByCreateDateDesc(List<String> deptIdList, String delFlag);
+	List<VideoRecorderManager> findByLaboratoryManagerIdInAndDelFlagOrderByCreateDateDesc(List<String> laboratoryManagerIdList, String delFlag);
 
 	/**
 	 * 录像机列表查询
@@ -65,6 +65,6 @@ public interface VideoRecorderManagerRepository extends IBaseRepository<VideoRec
 	 * @param deptIdList 部门ids
 	 * @param delFlag 删除标识
 	 */
-	@Query(value = "SELECT * FROM bs_video_recorder_manager WHERE dept_id in ?1 del_flag = ?2 ORDER BY CONVERT(`name` USING GBK) ", nativeQuery = true)
-	List<VideoRecorderManager> findByDeptIdInAndDelFlagOrderByNameAsc(List<String> deptIdList, String delFlag);
+	@Query(value = "SELECT * FROM bs_video_recorder_manager WHERE laboratory_manager_id in ?1 del_flag = ?2 ORDER BY CONVERT(`name` USING GBK) ", nativeQuery = true)
+	List<VideoRecorderManager> findByLaboratoryManagerIdInAndDelFlagOrderByNameAsc(List<String> laboratoryManagerIdList, String delFlag);
 }
