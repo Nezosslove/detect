@@ -17,6 +17,7 @@
 	    <module>ct-detect-feign</module>
 	    <module>ct-detect-report</module>
 		<module>ct-detect-rabbitmq</module>
+		<module>ct-detect-task</module>
   </modules>
 
 	<properties>
