@@ -48,12 +48,12 @@ public class VideoRecorderManager extends BackEntity
 	@NotBlank
     @ApiModelProperty(value = "场所id")
     @Column(columnDefinition = ("varchar(36) COMMENT '场所id'"))
-    private String deptId;
+    private String laboratoryManagerId;
 
 	@NotBlank
     @ApiModelProperty(value = "场所名称")
     @Column(columnDefinition = ("varchar(255) COMMENT '场所名称'"))
-    private String deptName;
+    private String laboratoryManagerName;
 
 	@NotBlank
     @Length(max = 50)
@@ -124,8 +124,8 @@ public class VideoRecorderManager extends BackEntity
     @Column(columnDefinition = ("varchar(1) COMMENT '用于外业监控,1开0关，默认0'"))
     private String isOutMonitor = Constant.entity.NO;
 	
-	@Transient
     @ApiModelProperty(value = "是否在线，1是0否")
+	@Column(columnDefinition = ("varchar(1) COMMENT '是否在线，1是0否'"))
     private String isOnline;
 	
 	@Transient

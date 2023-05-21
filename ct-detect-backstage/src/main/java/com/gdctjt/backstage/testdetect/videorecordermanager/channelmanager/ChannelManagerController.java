@@ -176,5 +176,13 @@ public class ChannelManagerController extends BackController<ChannelManager>
 //    	LocalDateTime startTime = endTime.plusHours(-24);
 //    	String videoUrl = channelManagerService.playback(id, getUserId(), startTime, endTime);
 //        return toOp(videoUrl);
-//    }    
+//    }  
+    
+//    @GetMapping(value = "/common/showVideo")
+//    @ApiOperation(value = "观看监控")
+//    @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "监控设备管理id", required = true)})
+//    public RestResult showVideo(@NotBlank @RequestParam(value = "id") String id)
+//    {
+//        return toOp(this.monitorManagerService.getVideoUrl(id));
+//    }
 }
