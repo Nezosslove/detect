@@ -157,8 +157,6 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 				List<ChannelManager> subList = null;
 				for (VideoRecorderManager videoRecorderManager : list)
 				{
-					// 判断录像机是否在线
-					videoRecorderManager.setIsOnline(SocketUtil.online(videoRecorderManager.getIp(), videoRecorderManager.getPort()) ? Constant.entity.YES : Constant.entity.NO);
 					// 离线的录像机，显示灰色，并且不显示其下级通道列表
 					if (Constant.entity.NO.equals(videoRecorderManager.getIsOnline()))
 					{
@@ -170,18 +168,10 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 					if(CollectionUtil.isNotEmpty(subList)) 
 					{
 						channelNum = subList.size();
-						// 获取该录像机的所有通道
-						Map<Integer, List<ChanStatus>> map = null;
-						List<ChanStatus> chanStatuList = ISAPIUtil.getAllChannelStatus(videoRecorderManager.getIp(), videoRecorderManager.getPort(), videoRecorderManager.getUserName(), videoRecorderManager.getPassword());
-						if (Util.blank.isNotBlank(chanStatuList))
-						{
-							map = chanStatuList.stream().collect(Collectors.groupingBy(ChanStatus::getChanNo));
-						}
 						subList = subList.stream().sorted(Comparator.comparing(ChannelManager::getChannelName)).collect(Collectors.toList());
 						// 判断通道是否在线
 						for (ChannelManager channelManager : subList)
 						{
-							channelManager.setIsOnline(Util.blank.isNotBlank(map) && map.containsKey(channelManager.getChannelCode()) && map.get(channelManager.getChannelCode()).size() > 0 && map.get(channelManager.getChannelCode()).get(0).getOnline() == 1? Constant.entity.YES : Constant.entity.NO);
 							if (Constant.entity.YES.equals(channelManager.getIsOnline()))
 							{
 								channelOlineNum++;
@@ -218,8 +208,6 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 				List<ChannelManager> subList = null;
 				for (VideoRecorderManager videoRecorderManager : list)
 				{
-					// 判断录像机是否在线
-					videoRecorderManager.setIsOnline(SocketUtil.online(videoRecorderManager.getIp(), videoRecorderManager.getPort()) ? Constant.entity.YES : Constant.entity.NO);
 					// 离线的录像机，显示灰色，并且不显示其下级通道列表
 					if (Constant.entity.NO.equals(videoRecorderManager.getIsOnline()))
 					{
@@ -234,18 +222,10 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 						// 通道离线不影响回放
 						if (!isPlayback)
 						{
-							// 获取该录像机的所有通道
-							Map<Integer, List<ChanStatus>> map = null;
-							List<ChanStatus> chanStatuList = ISAPIUtil.getAllChannelStatus(videoRecorderManager.getIp(), videoRecorderManager.getPort(), videoRecorderManager.getUserName(), videoRecorderManager.getPassword());
-							if (Util.blank.isNotBlank(chanStatuList))
-							{
-								map = chanStatuList.stream().collect(Collectors.groupingBy(ChanStatus::getChanNo));
-							}
 							subList = subList.stream().sorted(Comparator.comparing(ChannelManager::getChannelName)).collect(Collectors.toList());
 							// 判断通道是否在线
 							for (ChannelManager channelManager : subList)
 							{
-								channelManager.setIsOnline(Util.blank.isNotBlank(map) && map.containsKey(channelManager.getChannelCode()) && map.get(channelManager.getChannelCode()).size() > 0 && map.get(channelManager.getChannelCode()).get(0).getOnline() == 1? Constant.entity.YES : Constant.entity.NO);
 								if (Constant.entity.YES.equals(channelManager.getIsOnline()))
 								{
 									channelOlineNum++;
@@ -260,5 +240,35 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 			}
 		}
 		return list;
+	}
+
+	@Override
+	public void updateIsOnline()
+	{
+		List<VideoRecorderManager> videoRecorderManagerList = repository.findAll();
+		if (Util.blank.isNotBlank(videoRecorderManagerList))
+		{
+			List<String> IdList = videoRecorderManagerList.stream().map(VideoRecorderManager::getId).collect(Collectors.toList());
+			List<ChannelManager> channelManagerList = channelManagerService.findByVideoRecorderManagerIdInOrderByChannelCode(IdList);
+			for (VideoRecorderManager videoRecorderManager : videoRecorderManagerList)
+			{
+				// 判断录像机是否在线
+				videoRecorderManager.setIsOnline(SocketUtil.online(videoRecorderManager.getIp(), videoRecorderManager.getPort()) ? Constant.entity.YES : Constant.entity.NO);
+				List<ChannelManager> subList = channelManagerList.stream().filter(o -> videoRecorderManager.getId().equals(o.getVideoRecorderManagerId())).collect(Collectors.toList());
+				List<ChanStatus> chanStatuList = ISAPIUtil.getAllChannelStatus(videoRecorderManager.getIp(), videoRecorderManager.getPort(), videoRecorderManager.getUserName(), videoRecorderManager.getPassword());
+				Map<Integer, List<ChanStatus>> map = null;
+				if (Util.blank.isNotBlank(chanStatuList))
+				{
+					map = chanStatuList.stream().collect(Collectors.groupingBy(ChanStatus::getChanNo));
+				}
+				// 判断通道是否在线
+				for (ChannelManager channelManager : subList)
+				{
+					channelManager.setIsOnline(Util.blank.isNotBlank(map) && map.containsKey(channelManager.getChannelCode()) && map.get(channelManager.getChannelCode()).size() > 0 && map.get(channelManager.getChannelCode()).get(0).getOnline() == 1? Constant.entity.YES : Constant.entity.NO);
+				}
+			}
+			channelManagerService.batchUpdate(channelManagerList);
+			this.batchUpdate(videoRecorderManagerList);
+		}
 	}
 }

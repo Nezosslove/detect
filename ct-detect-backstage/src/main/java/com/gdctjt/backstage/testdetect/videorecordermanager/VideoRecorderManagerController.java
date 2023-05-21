@@ -2,9 +2,6 @@ package com.gdctjt.backstage.testdetect.videorecordermanager;
 
 import com.gdctjt.backstage.core.constant.VideoRecorderManagerConstant;
 import com.gdctjt.backstage.core.controller.BackController;
-import com.gdctjt.backstage.sys.bs.dept.Dept;
-import com.gdctjt.backstage.sys.bs.dept.IDeptService;
-import com.gdctjt.backstage.sys.bs.deptauthority.IDeptAuthorityService;
 import com.gdctjt.backstage.sys.bs.dictionary.Dictionary;
 import com.gdctjt.backstage.sys.bs.dictionary.IDictionaryService;
 import com.gdctjt.backstage.testdetect.laboratorymanager.ILaboratoryManagerService;
@@ -13,13 +10,13 @@ import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
-import com.gdctjt.core.model.ZtreeEntity;
-import com.gdctjt.core.utils.TreeUtil;
 import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
+import springfox.documentation.annotations.ApiIgnore;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.validation.annotation.Validated;
@@ -28,13 +25,11 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
@@ -54,10 +49,6 @@ public class VideoRecorderManagerController extends BackController<VideoRecorder
 	private IDictionaryService dictionaryService;
 	@Autowired
 	private ILaboratoryManagerService laboratoryManagerService;
-	@Autowired
-	private IDeptAuthorityService deptAuthorityService;
-	@Autowired
-	private IDeptService deptService;
 
     @PostMapping(value = "/listJson")
     @ApiOperation(value = "列表")
@@ -158,5 +149,14 @@ public class VideoRecorderManagerController extends BackController<VideoRecorder
         List<String> laboratoryManagerIdList = laboratoryManagerList.stream().map(LaboratoryManager::getId).collect(Collectors.toList());
     	List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.getChannelTree(laboratoryManagerIdList);
     	return toList(videoRecorderManagerList);
+    }
+    
+    @PostMapping(value = "/feign/updateIsOnline")
+    @ApiOperation(value = "定时任务：更新录像机和通道是否在线")
+    @ApiIgnore
+    public RestResult updateIsOnline()
+    {
+    	videoRecorderManagerService.updateIsOnline();
+    	return  toOpSuccess();
     }
 }
