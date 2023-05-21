@@ -113,7 +113,7 @@ public class VideoRecorderManagerController extends BackController<VideoRecorder
         return toOpSuccess();
     }
     
-    @PostMapping(value = "/getChannelTree")
+    @PostMapping(value = "/common/getChannelTree")
     @ApiOperation(value = "获取录像机及其通道树")
     public RestResult getChannelTree()
     {
