@@ -89,5 +89,13 @@ public interface IVideoRecorderManagerService extends IBackService<VideoRecorder
 	 * @param isPlayback 是否回放
 	 */
 	List<VideoRecorderManager> getInstrumentChannelTree(List<String> deptIdList, String instrumentCode, Boolean isPlayback);
+
+	/**
+	 * 更新录像机和通道是否在线
+	 * @author xiaoqiang
+	 * @date 2023年5月21日
+	 * @return void
+	 */
+	void updateIsOnline();
 	
 }
