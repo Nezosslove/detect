@@ -17,8 +17,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.gdctjt.backstage.core.controller.BackController;
-import com.gdctjt.backstage.testdetect.laboratorymanager.ILaboratoryManagerService;
-import com.gdctjt.backstage.testdetect.laboratorymanager.LaboratoryManager;
 import com.gdctjt.backstage.testdetect.videorecordermanager.VideoRecorderManager;
 import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
 import com.gdctjt.core.constants.Constant;
@@ -46,15 +44,13 @@ public class MonitoringPlanSettingsController extends BackController<MonitoringP
 {
 	@Autowired
 	private IMonitoringPlanSettingsService monitoringPlanSettingsService;
-	@Autowired
-	private ILaboratoryManagerService laboratoryManagerService;
 
 	@PostMapping(value = "getTree")
 	@ApiOperation(value = "获取左侧场所楼层区域")
 	public RestResult getTree()
 	{
-		//获取用户可以查看的（下属）机构Id
-        List<String> rangDeptIdOriginList = getCurUserDeptAuthorityDeptId();
+		// 获取用户可以查看的（下属）机构Id
+		List<String> rangDeptIdOriginList = getCurUserDeptAuthorityDeptId();
 		List<ZtreeEntity> list = monitoringPlanSettingsService.getTree(rangDeptIdOriginList);
 		Map<String, Object> extMap = new HashMap<String, Object>(1);
 		extMap.put("list", list);
@@ -63,30 +59,25 @@ public class MonitoringPlanSettingsController extends BackController<MonitoringP
 
 	@PostMapping(value = "getVideoRecorderManager")
 	@ApiOperation(value = "获取场所录像机和通道")
-	@ApiImplicitParams({@ApiImplicitParam(name = "deptId", value = "场所对应的部门Id", required = true)})
-	public RestResult getVideoRecorderManager(@NotEmpty @RequestParam String deptId)
+	@ApiImplicitParams({ @ApiImplicitParam(name = "laboratoryManagerId", value = "场所Id", required = true) })
+	public RestResult getVideoRecorderManager(@NotEmpty @RequestParam String laboratoryManagerId)
 	{
-		List<VideoRecorderManager> list = monitoringPlanSettingsService.getVideoRecorderManager(deptId);
-		List<LaboratoryManager> laboratoryManagerList = laboratoryManagerService.findByDeptIdIn(Arrays.asList(deptId));
-		if(CollectionUtil.isNotEmpty(laboratoryManagerList)) 
+		List<VideoRecorderManager> list = monitoringPlanSettingsService.getVideoRecorderManager(laboratoryManagerId);
+		List<MonitoringPlanSettings> monitoringPlanSettingList = monitoringPlanSettingsService.findByLaboratoryManagerIdIn(Arrays.asList(laboratoryManagerId));
+		if (CollectionUtil.isNotEmpty(monitoringPlanSettingList))
 		{
-			List<String> laboratoryManagerIdList = laboratoryManagerList.stream().map(LaboratoryManager::getId).collect(Collectors.toList());
-			List<MonitoringPlanSettings> monitoringPlanSettingList = monitoringPlanSettingsService.findByLaboratoryManagerIdIn(laboratoryManagerIdList);
-			if(CollectionUtil.isNotEmpty(laboratoryManagerList)) 
+			List<String> channelIdList = monitoringPlanSettingList.stream().map(MonitoringPlanSettings::getChannelId).collect(Collectors.toList());
+			List<ChannelManager> channelManagerList = null;
+			for (VideoRecorderManager videoRecorderManager : list)
 			{
-				List<String> channelIdList = monitoringPlanSettingList.stream().map(MonitoringPlanSettings::getChannelId).collect(Collectors.toList());
-				List<ChannelManager> channelManagerList = null;
-				for (VideoRecorderManager videoRecorderManager : list)
+				channelManagerList = videoRecorderManager.getChannelManagerList();
+				if (CollectionUtil.isNotEmpty(channelManagerList))
 				{
-					channelManagerList = videoRecorderManager.getChannelManagerList();
-					if(CollectionUtil.isNotEmpty(channelManagerList)) 
+					for (ChannelManager channelManager : channelManagerList)
 					{
-						for (ChannelManager channelManager : channelManagerList)
+						if (channelIdList.contains(channelManager.getId()))
 						{
-							if(channelIdList.contains(channelManager.getId())) 
-							{
-								channelManager.setIsUsed(Constant.operate.YES);
-							}
+							channelManager.setIsUsed(Constant.operate.YES);
 						}
 					}
 				}
@@ -96,18 +87,16 @@ public class MonitoringPlanSettingsController extends BackController<MonitoringP
 		extMap.put("list", list);
 		return toOpExt(extMap);
 	}
-	
-	
+
 	@PostMapping(value = "list")
 	@ApiOperation(value = "获取已经配置的摄像机通道")
-	@ApiImplicitParams({@ApiImplicitParam(name = "floorAreaSettingId", value = "通道Id", required = true)})
+	@ApiImplicitParams({ @ApiImplicitParam(name = "floorAreaSettingId", value = "通道Id", required = true) })
 	public RestResult list(@NotEmpty @RequestParam String floorAreaSettingId)
 	{
 		List<MonitoringPlanSettings> list = monitoringPlanSettingsService.list(floorAreaSettingId);
 		return toList(list);
 	}
-	
-	
+
 	@PostMapping(value = "save")
 	@ApiOperation(value = "保存")
 	public RestResult save(@RequestBody MonitoringPlanSettings monitoringPlanSettings)
@@ -115,13 +104,13 @@ public class MonitoringPlanSettingsController extends BackController<MonitoringP
 		monitoringPlanSettings = monitoringPlanSettingsService.saveOrUpdate(monitoringPlanSettings);
 		return toOp(monitoringPlanSettings);
 	}
-	
+
 	@PostMapping(value = "remove")
 	@ApiOperation(value = "删除")
 	public RestResult remove(@RequestBody List<String> ids)
 	{
 		boolean result = this.monitoringPlanSettingsService.removeByIds(ids);
-        return result ? toOpSuccess() : toOpFailure();
+		return result ? toOpSuccess() : toOpFailure();
 	}
 
 }
