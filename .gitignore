@@ -1,16 +1,19 @@
 *.class
 
 # Package Files #
+*.jar
 *.war
 *.ear
 
 # ignore Maven generated target folders
-target
-lib
+target/
 
 # ignore eclipse files
 .project
 .classpath
 .settings
+.sts4-cache
 .metadata
 .springBeans
+/.apt_generated/
+.factorypath

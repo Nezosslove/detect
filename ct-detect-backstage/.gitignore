@@ -6,8 +6,7 @@
 
 # ignore Maven generated target folders
 target
-lib
-
+EHomeSDKLog
 # ignore eclipse files
 .project
 .classpath
