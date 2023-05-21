@@ -76,6 +76,16 @@ public class DocumentController extends BackController<Document>
 		}
 		return toAddEdit(document);
 	}
+	
+	
+	@GetMapping(value = "/listJsonBackByModular")
+	@Ignore
+	@ApiOperation(value = "后台管理列表")
+	@ApiImplicitParams({@ApiImplicitParam(name = "modular", value = "模块")})
+	public RestResult listJsonBackByModular(String modular)
+	{
+		return this.listJsonByModular(modular);
+	}
 
 	@GetMapping(value = "/add")
 	@ApiOperation(value = "新增")

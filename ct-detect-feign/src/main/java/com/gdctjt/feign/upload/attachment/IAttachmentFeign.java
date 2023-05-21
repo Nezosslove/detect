@@ -1,16 +1,16 @@
 package com.gdctjt.feign.upload.attachment;
 
 import com.gdctjt.core.model.RestResult;
-import com.gdctjt.feign.backstage.user.UserFeignFallback;
 import io.swagger.annotations.Api;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @RequestMapping("/attachment")
 @Api(tags = { "attachment" })
-@FeignClient(value = "ct-detect-upload", fallbackFactory = UserFeignFallback.class)
+@FeignClient(value = "ct-detect-upload", fallbackFactory = AttachmentFeignFallback.class)
 public interface IAttachmentFeign
 {
 
@@ -26,5 +26,8 @@ public interface IAttachmentFeign
 	 */
 	@PostMapping("findSessionIdByAttachmentId")
 	public RestResult<String> findSessionIdByAttachmentId(@RequestParam("attachmentId") String attachmentId);
+
+	@RequestMapping(value = "saveOrUpdateAttachmentList", method = RequestMethod.POST)
+	RestResult saveOrUpdateAttachmentList(@RequestParam(value="attachmentStringList") String attachmentStringList);
 
 }

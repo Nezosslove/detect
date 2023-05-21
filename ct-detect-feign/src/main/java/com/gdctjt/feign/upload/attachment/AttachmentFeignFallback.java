@@ -24,6 +24,13 @@ public class AttachmentFeignFallback implements FallbackFactory<IAttachmentFeign
 				log.error("验证失败：", arg0);
 				return RestResult.failure(RestCode.FEIGN_FAILURE);
 			}
+
+			@Override
+			public RestResult saveOrUpdateAttachmentList(String attachmentStringList)
+			{
+				log.info("saveOrUpdateAttachmentList保存", arg0);
+				return RestResult.failure(RestCode.FAILURE);
+			}
 		};
 	}
 

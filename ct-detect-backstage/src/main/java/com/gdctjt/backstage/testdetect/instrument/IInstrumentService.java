@@ -1,6 +1,8 @@
 package com.gdctjt.backstage.testdetect.instrument;
 
+import com.gdctjt.core.model.DictionaryData;
 import com.gdctjt.core.service.IService;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.web.multipart.MultipartFile;
@@ -46,7 +48,7 @@ public interface IInstrumentService extends IService<Instrument>
      * @param pageable	分页信息
      * @return org.springframework.data.domain.Page<com.gdctjt.backstage.testdetect.instrument.Instrument>
      */
-    Page<Instrument> listJson(List<String> deptIds, String name, String code, String deptName, String sort, String direction, Pageable pageable);
+    Page<Instrument> listJson(List<String> deptIds, String name, String code, String brandModel, String deptName, String sort, String direction, Pageable pageable);
 
     /**
      * 导出
@@ -60,7 +62,7 @@ public interface IInstrumentService extends IService<Instrument>
      * @param direction	排序方向
      * @return java.util.List<com.gdctjt.backstage.testdetect.instrument.InstrumentExcelForm>
      */
-    List<InstrumentExcelForm> exposeExcelForm(List<String> deptIds, String name, String code, String deptName, String sort, String direction);
+    List<InstrumentExcelForm> exposeExcelForm(List<String> deptIds, String name, String code,  String brandModel, String deptName, String sort, String direction);
 
     /**
      * 模糊搜索名称
@@ -96,4 +98,46 @@ public interface IInstrumentService extends IService<Instrument>
      * @return
      */
     List<Instrument> findByDeptld(String deptId);
+
+	/**
+	 *
+	 * @author xiaoqiang
+	 * @date 2023年5月12日
+	 * @param deptIdList
+	 * @return List<Instrument>
+	 */
+	List<Instrument> findByDeptIdInOrderByCodeAsc(List<String> deptIdList);
+
+	/**
+	 *
+	 * @author xiaoqiang
+	 * @date 2023年5月12日
+	 * @param idList
+	 * @return List<Instrument>
+	 */
+	List<Instrument> findByIdIn(List<String> idList);
+
+    /**
+     * 获取全部设备编号-名称的Map
+     * @author leiyunhong
+     * @date 2023-05-18 15:42:17
+     * @param instrumentCodeList 设备编号ids
+     */
+    Map<String, Instrument> getCodeAndNameMap(List<String> instrumentCodeList);
+
+    /**
+     * 通过code查询设备信息
+     * @author leiyunhong
+     * @date 2023-05-19 08:29:13
+     * @param code 编码
+     */
+    Instrument findByCode(String code);
+
+    /**
+     * 设备编码数据字典
+     * @author leiyunhong
+     * @date 2023-05-19 14:34:24
+     * @param deptIdList 部门id
+     */
+    List<DictionaryData> codeListByDeptIdIn(List<String> deptIdList);
 }

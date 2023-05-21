@@ -94,4 +94,9 @@ public class AttachmentService extends BaseService<Attachment> implements IAttac
 		return attachmentRepository.findBySessionIdInAndDelFlag(sessionIdList,Constant.operate.YES);
 	}
 
+	@Override
+	public List<Attachment> saveAll(List<Attachment> attachmentList)
+	{
+		return this.attachmentRepository.saveAll(attachmentList);
+	}
 }

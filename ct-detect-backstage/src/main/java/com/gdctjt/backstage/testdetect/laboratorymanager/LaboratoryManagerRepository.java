@@ -29,9 +29,10 @@ public interface LaboratoryManagerRepository extends IBaseRepository<LaboratoryM
      */
     @Query(value = "select * from bs_laboratory_manager where del_flag = :delFlag and dept_id in :deptIds and " +
             "if(:deptName !=''&& :deptName is not null, dept_name like concat('%',:deptName,'%'),1=1) and " +
+            "if(:type !=''&& :type is not null, type like concat('%',:type,'%'),1=1) and " +
             "if(:location !=''&& :location is not null, location like concat('%',:location,'%'),1=1) "
             , nativeQuery = true)
-    Page<LaboratoryManager> findByDeptNameAndLocationAndDeptIdInAndDelFlag(@Param("deptName") String deptName, @Param("location") String location,
+    Page<LaboratoryManager> findByDeptNameAndLocationAndDeptIdInAndDelFlag(@Param("deptName") String deptName, @Param("type") String type, @Param("location") String location,
                                                                            @Param("deptIds") List<String> deptIds, @Param("delFlag") String delFlag, Pageable pageable);
 
     /**

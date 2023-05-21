@@ -23,15 +23,17 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 实验室信息管理 Controller
+ * 实验室信息管理（场所信息管理） Controller
+ * 2023.5.8 变更为场所信息管理
  * @author leiyunhong
  * @date 2023-02-20 11:41:45
  */
+@SuppressWarnings("rawtypes")
 @Validated
 @RestController
 @RequestMapping("/laboratorymanager")
 @AllArgsConstructor
-@Api(value = "实验室信息管理模块",tags = "实验室信息管理模块")
+@Api(value = "场所信息管理模块",tags = "场所信息管理模块")
 public class LaboratoryManagerController extends BackController<LaboratoryManager>
 {
     private final ILaboratoryManagerService laboratoryManagerService;
@@ -39,9 +41,12 @@ public class LaboratoryManagerController extends BackController<LaboratoryManage
 
     @GetMapping(value = "/listJson")
     @ApiOperation(value = "列表")
-    @ApiImplicitParams({@ApiImplicitParam(name = "deptName", value = "实验室名称"),
-            @ApiImplicitParam(name = "location", value = "所在地")})
-    public RestPageResult listJson(String deptName, String location, GridPageInfo gridPageInfo)
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "deptName", value = "场所名称"),
+            @ApiImplicitParam(name = "type", value = "场所类型"),
+            @ApiImplicitParam(name = "location", value = "所在地")
+    })
+    public RestPageResult listJson(String deptName, String type, String location, GridPageInfo gridPageInfo)
     {
         if(Util.blank.isBlank(gridPageInfo.getSort()))
         {
@@ -50,7 +55,7 @@ public class LaboratoryManagerController extends BackController<LaboratoryManage
         }
         //获取用户可以查看的（下属）机构Id
         List<String> rangDeptIdOriginList = deptAuthorityService.findByParentDeptIdIn(this.getDeptIds());
-        Page<LaboratoryManager> page = laboratoryManagerService.listJson(deptName, location, rangDeptIdOriginList, buildNativePageRequest(gridPageInfo));
+        Page<LaboratoryManager> page = laboratoryManagerService.listJson(deptName, type, location, rangDeptIdOriginList, buildNativePageRequest(gridPageInfo));
         return toList(page);
     }
 
@@ -71,7 +76,7 @@ public class LaboratoryManagerController extends BackController<LaboratoryManage
     @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "实验室信息id", required = true)})
     public RestResult edit(@NotBlank @RequestParam(value = "id") String id)
     {
-        LaboratoryManager laboratoryManager = this.laboratoryManagerService.getOne(id);
+        LaboratoryManager laboratoryManager = this.laboratoryManagerService.findById(id);
         Map<String, Object> map = new HashMap<>();
         //获取用户可以查看的（下属）机构Id
         List deptAuthorityTree = this.deptAuthorityService.getDeptAuthorityTree(this.getDeptIds(), null);
@@ -84,7 +89,7 @@ public class LaboratoryManagerController extends BackController<LaboratoryManage
     @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "实验室信息id", required = true)})
     public RestResult show(@NotBlank @RequestParam(value = "id") String id)
     {
-        LaboratoryManager laboratoryManager = this.laboratoryManagerService.getOne(id);
+        LaboratoryManager laboratoryManager = this.laboratoryManagerService.findById(id);
         Map<String, Object> map = new HashMap<>();
         //获取用户可以查看的（下属）机构Id
         List deptAuthorityTree = this.deptAuthorityService.getDeptAuthorityTree(this.getDeptIds(), null);
@@ -92,14 +97,10 @@ public class LaboratoryManagerController extends BackController<LaboratoryManage
         return toAddEditExt(laboratoryManager, map);
     }
 
-    @PostMapping(value = "/save")
+	@PostMapping(value = "/save")
     @ApiOperation(value = "保存")
     public RestResult save(@Validated @RequestBody LaboratoryManager laboratoryManager)
     {
-        if (!this.laboratoryManagerService.validateDeptId(laboratoryManager.getId(), laboratoryManager.getDeptId()))
-        {
-            return toOp(false, "在实验室信息管理列表已存在该实验室");
-        }
         this.laboratoryManagerService.saveOrUpdate(laboratoryManager);
         return toOpSuccess();
     }

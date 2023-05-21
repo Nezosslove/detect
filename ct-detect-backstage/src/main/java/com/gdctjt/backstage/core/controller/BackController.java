@@ -11,6 +11,7 @@ import com.gdctjt.backstage.reviseconfig.fieldmetadata.FieldMetadata;
 import com.gdctjt.backstage.reviseconfig.fieldmetadata.IFieldMetadataService;
 import com.gdctjt.backstage.reviseconfig.reviserecord.IReviseRecordService;
 import com.gdctjt.backstage.reviseconfig.reviserecord.ReviseRecord;
+import com.gdctjt.backstage.sys.bs.deptauthority.IDeptAuthorityService;
 import com.gdctjt.backstage.sys.bs.dictionary.Dictionary;
 import com.gdctjt.backstage.sys.bs.dictionary.IDictionaryService;
 import com.gdctjt.backstage.sys.bs.user.IUserService;
@@ -64,6 +65,8 @@ public abstract class BackController<T> extends BaseController<T>
 	private IUserDeptService userDeptService;
 	@Autowired
 	private ApplicationEventPublisher applicationEventPublisher;
+	@Autowired
+	private IDeptAuthorityService deptAuthorityService;
 
 	/**
 	 *
@@ -679,7 +682,10 @@ public abstract class BackController<T> extends BaseController<T>
 		Class<?> clazz = getTargetClass(entity);
 		if (Util.blank.isNotBlank(entity))
 		{
-			clazz = entity.getClass();
+			if (clazz == null)
+			{				
+				clazz = entity.getClass();
+			}
 			if (entity instanceof Collection && Util.blank.isNotBlank(entity)
 					&& Util.blank.isNotBlank((Collection<?>) entity) && ((Collection<?>) entity).size() > 0)
 			{
@@ -760,7 +766,10 @@ public abstract class BackController<T> extends BaseController<T>
 		Class<?> clazz = null;
 		if (Util.blank.isNotBlank(entity))
 		{
-			clazz = entity.getClass();
+			if (clazz == null)
+			{				
+				clazz = entity.getClass();
+			}
 			if (entity instanceof Collection && Util.blank.isNotBlank(entity)
 					&& Util.blank.isNotBlank((Collection<?>) entity) && ((Collection<?>) entity).size() > 0)
 			{
@@ -972,7 +981,7 @@ public abstract class BackController<T> extends BaseController<T>
 		// 2、批量获取不存在的数据字典信息
 		if (ObjectUtil.isNotEmpty(values))
 		{
-			List<Dictionary> dictionarieList = this.dictionaryService.getMapByValues(values);
+			List<Dictionary> dictionarieList = this.dictionaryService.findByValues(values);
 			Map<String, List<Dictionary>> dicMap = dictionarieList.stream()
 					.collect(Collectors.groupingBy(Dictionary::getValue));
 			for (Map.Entry<String, List<Dictionary>> entry : dicMap.entrySet())
@@ -1302,5 +1311,26 @@ public abstract class BackController<T> extends BaseController<T>
 	{
 		String userId = getUserId();
 		return userDeptService.findByUserId(userId).stream().map(UserDept::getDeptId).collect(Collectors.toList());
+	}
+	/** 
+	 * 获取当前用户可以查看的（下属）机构Id
+	 * @author xiaoqiang
+	 * @date 2023年5月12日
+	 * @return List<String>
+	 */
+	public List<String> getCurUserDeptAuthorityDeptId()
+	{		
+		return deptAuthorityService.findByParentDeptIdIn(this.getDeptIds());
+	}
+	/**
+	 * 获取当前用户有权限的组织架构树
+	 * @author xiaoqiang
+	 * @date 2023年5月12日
+	 * @return
+	 * @return List<ZtreeEntity>
+	 */
+	public List<ZtreeEntity> getDeptAuthorityTree()
+	{
+		return deptAuthorityService.getDeptAuthorityTree(this.getDeptIds(), null);
 	}
 }

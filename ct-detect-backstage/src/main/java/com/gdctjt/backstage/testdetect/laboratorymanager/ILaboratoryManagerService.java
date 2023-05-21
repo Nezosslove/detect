@@ -17,13 +17,14 @@ public interface ILaboratoryManagerService extends IBackService<LaboratoryManage
     /**
      * 实验室信息管理列表
      * @param deptName 实验室名称
+     * @param location 场所类型
      * @param location 实验室名称
      * @param deptIds 用户有权查看的组织机构ids
      * @param pageable 分页信息
      * @author leiyunhong
      * @date 2023-02-20 13:41:42
      */
-    Page<LaboratoryManager> listJson(String deptName, String location, List<String> deptIds, Pageable pageable);
+    Page<LaboratoryManager> listJson(String deptName, String type, String location, List<String> deptIds, Pageable pageable);
 
     /**
      * 实验室下拉框列表
@@ -41,4 +42,18 @@ public interface ILaboratoryManagerService extends IBackService<LaboratoryManage
      * @param deptId 部门id
      */
     boolean validateDeptId(String id, String deptId);
+
+    /**
+     * 根据id获取
+     * @author liuxuxin
+     * @date 2023-05-09 10:13:06
+     */
+    LaboratoryManager findById(String id);
+
+    /**
+     * 根据部门id查找
+     * @author liuxuxin
+     * @date 2023-05-09 10:12:52
+     */
+    List<LaboratoryManager> findByDeptIdIn(List<String> deptIds);
 }

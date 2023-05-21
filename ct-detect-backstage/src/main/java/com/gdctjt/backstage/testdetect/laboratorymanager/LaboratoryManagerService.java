@@ -25,9 +25,9 @@ public class LaboratoryManagerService extends BackService<LaboratoryManager> imp
     private final LaboratoryManagerRepository laboratoryManagerRepository;
 
     @Override
-    public Page<LaboratoryManager> listJson(String deptName, String location, List<String> deptIds, Pageable pageable)
+    public Page<LaboratoryManager> listJson(String deptName, String type, String location, List<String> deptIds, Pageable pageable)
     {
-        return laboratoryManagerRepository.findByDeptNameAndLocationAndDeptIdInAndDelFlag(deptName, location, deptIds, Constant.operate.YES, pageable);
+        return laboratoryManagerRepository.findByDeptNameAndLocationAndDeptIdInAndDelFlag(deptName, type, location, deptIds, Constant.operate.YES, pageable);
     }
 
     @Override
@@ -61,5 +61,15 @@ public class LaboratoryManagerService extends BackService<LaboratoryManager> imp
             count= laboratoryManagerRepository.countByDeptIdAndIdNotAndDelFlag(deptId,id,Constant.operate.YES);
         }
         return count == 0;
+    }
+
+    @Override
+    public LaboratoryManager findById(String id) {
+        return this.laboratoryManagerRepository.findById(id).orElse(null);
+    }
+
+    @Override
+    public List<LaboratoryManager> findByDeptIdIn(List<String> deptIds) {
+        return this.laboratoryManagerRepository.findByDeptIdInAndDelFlagOrderByCreateDateDesc(deptIds, Constant.operate.YES);
     }
 }

@@ -1,5 +1,7 @@
 package com.gdctjt.backstage.testdetect.instrument;
 
+import com.alibaba.fastjson.annotation.JSONField;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.gdctjt.core.model.BackEntity;
 import io.swagger.annotations.ApiModel;
@@ -16,6 +18,7 @@ import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.persistence.Transient;
 import javax.validation.constraints.NotBlank;
+import java.util.Date;
 
 /**
  * 仪器设备
@@ -46,9 +49,23 @@ public class Instrument extends BackEntity
     private String code;
 
     @NotBlank
-    @ApiModelProperty(value="管理部门id")
-    @Column(columnDefinition = ("varchar(64) COMMENT '管理部门id'"))
+    @ApiModelProperty(value="所属机构id")
+    @Column(columnDefinition = ("varchar(64) COMMENT '所属机构id'"))
     private String deptId;
+
+    @ApiModelProperty(value="品牌型号")
+    @Column(columnDefinition = ("varchar(255) COMMENT '品牌型号'"))
+    private String brandModel;
+
+    @ApiModelProperty(value="购买日期")
+    @JsonFormat(pattern = "yyyy-MM-dd", locale = "zh", timezone = "GMT+8")
+    @JSONField(format="yyyy-MM-dd")
+    @Column(columnDefinition = ("datetime COMMENT '购买日期'"))
+    private Date purchasingDate;
+
+    @ApiModelProperty(value="试验类型")
+    @Column(columnDefinition = ("varchar(255) COMMENT '试验类型'"))
+    private String testType;
 
     @Transient
     @ApiModelProperty(value = "所属机构名称")

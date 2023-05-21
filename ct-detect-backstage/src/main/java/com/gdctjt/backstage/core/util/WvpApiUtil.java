@@ -2,6 +2,7 @@ package com.gdctjt.backstage.core.util;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.date.DateUtil;
+import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.crypto.SecureUtil;
 import cn.hutool.http.HttpRequest;
@@ -85,9 +86,9 @@ public class WvpApiUtil
      * @param address ip+端口
      * @param saveApi 保存api
      * @param httpCookie cookie
+     * @param mediaServerId 媒体服务器id（ZLMediaKit配置文件config.ini）
      * @param app 应用名-传桥梁标识（必填，允许重复）
      * @param stream 流id-填写摄像头的子码流标识（必填，app内唯一）
-     * @param mediaServerId 媒体服务器id（ZLMediaKit配置文件config.ini）
      * @param gbId 国标编码（必填，不可重复）
      * @param url 拉流地址（必填）
      */
@@ -139,7 +140,7 @@ public class WvpApiUtil
         // id：通道号+0+码流类型，如：101，表示通道号为1，码流为1则为主码流，回放地址仅支持主码流
         // starttime：开始时间，格式要符合ISO 8601，如：20221011t020202z
         // endtime：结束时间，格式要符合ISO 8601，如：20221011t060606z
-        String format = "yyyyMMdd't'HHmmss'z'";
+        String format = "yyyyMMdd'T'HHmmss'Z'";
         String startTime = DateUtil.format(startDate, format);
         String endTime = DateUtil.format(endDate, format);
         streamProxyItem.setUrl(StrUtil.format(url, startTime, endTime));
@@ -257,8 +258,8 @@ public class WvpApiUtil
                 // String videoUrl = getVideoAddress(address, videoAddressApi, httpCookie, "q73KwhEEb5k2b9BN", "jiangwandaqiao", "202");
                 // System.out.println(videoUrl);
                 // 3.创建拉流代理
-                String jiefangUrl = "rtsp://admin:fairway123@36.141.37.130:48554/Streaming/Channels/102";
-                saveStreamProxy(address, saveApi, httpCookie, "q73KwhEEb5k2b9BN", "jiefangdaqiao", "102", "102", jiefangUrl);
+//                String jiefangUrl = "rtsp://admin:fairway123@36.141.37.130:48554/Streaming/Channels/102";
+//                saveStreamProxy(address, saveApi, httpCookie, "q73KwhEEb5k2b9BN", "jiefangdaqiao", "102", "102", jiefangUrl);
                 // 4.停用拉流代理
                 // String stopApi = "/api/proxy/stop?app={}&stream={}";
                 // stopStreamProxy(address, stopApi, httpCookie, "jiefangdaqiao", "202");
@@ -269,11 +270,13 @@ public class WvpApiUtil
                 // String delApi = "/api/proxy/del?app={}&stream={}";
                 // delStreamProxy(address, delApi, httpCookie, "jiefangdaqiao", "202");
                 // 7.创建回放拉流代理
-                // Date endDate = DateUtil.parseDateTime("2022-10-12 17:00:00");
-                // Date startDate = DateUtil.offsetSecond(endDate, -300);
-                // String url = "rtsp://admin:fairway123@36.141.34.98:48554/Streaming/tracks/201?starttime={}&endtime={}";
-                // String streamId = IdUtil.fastSimpleUUID();
-                // saveTracksProxy(address, saveApi, httpCookie, "q73KwhEEb5k2b9BN", "jiangwandaqiao-playback", streamId, streamId, url ,startDate, endDate);
+                 Date endDate = DateUtil.parseDateTime("2023-05-17 17:46:00");
+                 Date startDate = DateUtil.offsetSecond(endDate, -300);
+                 //rtsp://admin:Ct123456@192.1.40.221:554/Streaming/Channels/102
+//                 String url = "rtsp://admin:Ct123456@192.1.40.221:554/Streaming/tracks/101?starttime={}&endtime={}";
+                 String url = "rtsp://admin:abc123456@192.1.80.121:554/Streaming/tracks/401?starttime={}&endtime={}";
+                 String streamId = IdUtil.fastSimpleUUID();
+                 saveTracksProxy(address, saveApi, httpCookie, "q73KwhEEb5k2b9BN", "202305171746-playback", streamId, streamId, url ,startDate, endDate);
                 // 8.查询拉流代理列表
                 // String listApi = "/api/proxy/list?page=1&count={}";
                 // List<StreamProxyItem> streamProxyItemList = listStreamProxy(address, listApi, httpCookie);
