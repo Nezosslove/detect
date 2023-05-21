@@ -28,6 +28,7 @@ import java.util.Map;
  * @author leiyunhong
  * @date 2023-02-20 11:41:45
  */
+@SuppressWarnings("rawtypes")
 @Validated
 @RestController
 @RequestMapping("/laboratorymanager")
@@ -96,7 +97,7 @@ public class LaboratoryManagerController extends BackController<LaboratoryManage
         return toAddEditExt(laboratoryManager, map);
     }
 
-    @PostMapping(value = "/save")
+	@PostMapping(value = "/save")
     @ApiOperation(value = "保存")
     public RestResult save(@Validated @RequestBody LaboratoryManager laboratoryManager)
     {
