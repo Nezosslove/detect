@@ -1,0 +1,51 @@
+package com.gdctjt.backstage.core.hikvision.constans;
+
+/**
+ * ISUP常量.
+ * @author liyuci
+ * @date 2023-04-01 16:50:55
+ */
+public class ISUPConstant
+{
+	/**
+	 * Windows动态库地址.
+	 */
+	public final String win64Path = System.getProperty("user.dir") + "\\lib\\win64\\";
+	/**
+	 * Linux动态库地址.
+	 */
+	public final String linuxPath = System.getProperty("user.dir") + "/lib/linux/";
+	/**
+	 * 登录句柄.
+	 */
+	public int lLoginID = -1;
+	
+	/**
+	 * 警告的GPS信息.
+	 */
+	public final String alarmDataGPS = "GPS";
+	/**
+	 * 警告的设备IP.
+	 */
+	public final String alarmDataIpAddress = "ipAddress";
+	/**
+	 * 警告的时间.
+	 */
+	public final String alarmDataDateTime = "dateTime";
+	/**
+	 * 警告的设备标识.
+	 */
+	public final String alarmDataDeviceID = "deviceID";
+	/**
+	 * 警告的设备通道.
+	 */
+	public final String alarmDataChannelID = "channelID";
+	/**
+	 * 警告的经度.
+	 */
+	public final String alarmDataGPSLongitude = "GPS.longitude";
+	/**
+	 * 警告的纬度.
+	 */
+	public final String alarmDataGPSLatitude = "GPS.latitude";
+}

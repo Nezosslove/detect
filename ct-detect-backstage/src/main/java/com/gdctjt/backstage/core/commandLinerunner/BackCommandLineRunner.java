@@ -12,6 +12,7 @@ import org.springframework.context.annotation.Configuration;
 
 import com.gdctjt.backstage.core.commandLinerunner.init.DictionaryResourceInit;
 import com.gdctjt.backstage.core.commandLinerunner.init.SecurityResourceInit;
+import com.gdctjt.backstage.core.hikvision.runners.ISUPRunner;
 
 /**
  * 初始化权限资源数据
@@ -29,7 +30,8 @@ public class BackCommandLineRunner implements CommandLineRunner
 	private DictionaryResourceInit dictionaryResourceInit;
 	@Autowired
 	private MetadataRunner metadataRunner;
-
+	@Autowired
+	private ISUPRunner isupRunner;
 	@Resource
 	private ApplicationArguments arguments;
 
@@ -94,6 +96,9 @@ public class BackCommandLineRunner implements CommandLineRunner
 		LOGGER.info("生成痕迹元数据信息初始化。。。。。");
 		this.metadataRunner.run();
 		LOGGER.info("生成痕迹元数据信息完成。");
+		
+		// ISUP协议获取设备GPS数据信息
+		this.isupRunner.run();
 	}
 
 }
