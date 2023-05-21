@@ -124,8 +124,8 @@ public class VideoRecorderManager extends BackEntity
     @Column(columnDefinition = ("varchar(1) COMMENT '用于外业监控,1开0关，默认0'"))
     private String isOutMonitor = Constant.entity.NO;
 	
-	@Transient
     @ApiModelProperty(value = "是否在线，1是0否")
+	@Column(columnDefinition = ("varchar(1) COMMENT '是否在线，1是0否'"))
     private String isOnline;
 	
 	@Transient

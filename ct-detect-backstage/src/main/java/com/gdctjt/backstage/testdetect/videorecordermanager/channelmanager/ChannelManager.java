@@ -92,8 +92,8 @@ public class ChannelManager extends BackEntity
     @ApiModelProperty(value = "密码")
     private String password;
 	
-	@Transient
     @ApiModelProperty(value = "是否在线，1是0否")
+	@Column(columnDefinition = ("varchar(1) COMMENT '是否在线，1是0否'"))
     private String isOnline;
 	
 	@Transient
