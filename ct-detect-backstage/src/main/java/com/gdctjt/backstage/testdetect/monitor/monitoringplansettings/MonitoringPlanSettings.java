@@ -69,7 +69,9 @@ public class MonitoringPlanSettings extends BackEntity
 	@Column(name = "y", columnDefinition = ("varchar(255) COMMENT 'y坐标值'"))
 	private String y;
 	
-	
+	@ApiModelProperty(value = "是否在线，1是0否")
+	@Transient
+    private String isOnline;
     
 	
 }
