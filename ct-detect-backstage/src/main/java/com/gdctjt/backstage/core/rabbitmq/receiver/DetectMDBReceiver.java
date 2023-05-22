@@ -53,6 +53,7 @@ public class DetectMDBReceiver
 {
 	private final RabbitTemplate rabbitTemplate;
 	private final MinioClient minioClient;
+	private final MinioClient mdbMinioClient;
 	private final MinioConfig minioConfig;
 	private final IInstrumentService instrumentService;
 	private final IAttachmentFeign attachmentFeign;
@@ -120,11 +121,11 @@ public class DetectMDBReceiver
 			String fileName = FileUtil.getName(key);
 			DataReturnRecord dataReturnRecord = new DataReturnRecord();
 			// 根据文件名称获取编号
-			String[] split = fileName.split("/");
+			String[] split = key.split("/");
 			String instrumentCode = split[1];
 			dataReturnRecord.setInstrumentCode(instrumentCode);
 			String filePath = path + StrUtil.SLASH + fileName;
-			inputStream = minioClient.getObject(minioConfig.getBucketName(), key);
+			inputStream = mdbMinioClient.getObject(minioConfig.getMdbBucketName(), key);
 			File file = FileUtil.writeFromStream(inputStream, filePath);
 			dataReturnRecord.setFileName(fileName);
 			// 实验时间：修改时间

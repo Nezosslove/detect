@@ -20,12 +20,16 @@ public class MinioConfig
 	private String endpoint;
 	@Value("${minio.intranetEndpoint}")
 	private String intranetEndpoint;
+	@Value("${minio.mdbEndpoint}")
+	private String mdbEndpoint;
 	@Value("${minio.accessKey}")
 	private String accessKey;
 	@Value("${minio.secretKey}")
 	private String secretKey;
 	@Value("${minio.bucketName.default}")
 	private String bucketName;
+	@Value("${minio.bucketName.mdb}")
+	private String mdbBucketName;
 
 	@Bean
 	public MinioClient minioClient() throws Exception
@@ -37,5 +41,11 @@ public class MinioConfig
 	public MinioClient intranetMinioClient() throws Exception
 	{
 		return new MinioClient(intranetEndpoint,accessKey,secretKey);
+	}
+
+	@Bean
+	public MinioClient mdbMinioClient() throws Exception
+	{
+		return new MinioClient(mdbEndpoint,accessKey,secretKey);
 	}
 }
