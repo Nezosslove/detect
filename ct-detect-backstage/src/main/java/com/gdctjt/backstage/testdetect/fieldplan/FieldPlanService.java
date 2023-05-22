@@ -19,6 +19,7 @@ import com.gdctjt.backstage.testdetect.fieldplan.fieldplanchannel.FieldPlanChann
 import com.gdctjt.backstage.testdetect.fieldplan.fieldplanchannel.IFieldPlanChannelService;
 import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
 import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.IChannelManagerService;
+import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.utils.Util;
 
 import cn.hutool.core.collection.CollectionUtil;
@@ -90,6 +91,8 @@ public class FieldPlanService extends BackService<FieldPlan> implements IFieldPl
 			{
 				List<String> channelIdList = fieldPlanChannelList.stream().map(FieldPlanChannel::getChannelId).collect(Collectors.toList());
 				List<ChannelManager> channelManagerList = channelManagerService.findByIdIn(channelIdList);
+				List<ChannelManager> channelManagerSubList = null;
+				String channelSize = "";
 				for (FieldPlan fieldPlan : fieldPlanList)
 				{
 					for (FieldPlanChannel fieldPlanChannel : fieldPlanChannelList)
@@ -99,13 +102,14 @@ public class FieldPlanService extends BackService<FieldPlan> implements IFieldPl
 							fieldPlan.getChannelIdList().add(fieldPlanChannel.getChannelId());
 						}
 					}
-					
-					for (ChannelManager channelManager : channelManagerList)
+					channelManagerSubList = channelManagerList.stream().filter(o -> fieldPlan.getChannelIdList().contains(o.getId())).collect(Collectors.toList());
+					if(CollectionUtil.isNotEmpty(channelManagerSubList)) 
 					{
-						if(fieldPlan.getChannelIdList().contains(channelManager.getId())) 
-						{
-							fieldPlan.getChannelManagerList().add(channelManager);
-						}
+						fieldPlan.setChannelManagerList(channelManagerSubList);
+						channelSize = "(" + channelManagerSubList.size() + "/";
+						channelManagerSubList = channelManagerSubList.stream().filter(o -> Constant.operate.YES.equals(o.getIsOnline())).collect(Collectors.toList());
+						channelSize += channelManagerSubList.size() + ")";
+						fieldPlan.setChannelSize(channelSize);
 					}
 				}
 			}
