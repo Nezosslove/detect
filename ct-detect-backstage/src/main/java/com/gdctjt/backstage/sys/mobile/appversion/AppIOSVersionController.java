@@ -335,7 +335,6 @@ public class AppIOSVersionController extends BackController<AppVersion>
 			if (BaseUtils.blank.isNotBlank(appVersion.getVersionNum()))
 			{
 				iosCode = iosCodeService.findFirstByDelFlagAndGetFlag();
-				iosCodeService.removeIosCode(iosCode.getIosCode());
 				iosDownloadLink = appVersion.getDownloadLink() + iosCode.getIosCode();
 			}
 			return RestResult.ok(iosDownloadLink);

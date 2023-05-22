@@ -56,6 +56,27 @@ public class ChannelManager extends BackEntity
     @Column(columnDefinition = ("varchar(50) COMMENT '通道名称'"))
     private String channelName;
 	
+	
+    @ApiModelProperty(value = "摄像机前端设备号")
+    @Column(columnDefinition = ("varchar(36) COMMENT '摄像机前端设备号'"))
+    private String deviceId;
+	
+    @ApiModelProperty(value = "摄像机ip地址")
+    @Column(columnDefinition = ("varchar(36) COMMENT '摄像机ip地址'"))
+    private String ipAddress;
+	
+    @ApiModelProperty(value = "摄像机用户名")
+    @Column(columnDefinition = ("varchar(36) COMMENT '摄像机用户名'"))
+    private String channelUserName;
+    
+    @ApiModelProperty(value = "摄像机密码")
+    @Column(columnDefinition = ("varchar(36) COMMENT '摄像机密码'"))
+    private String channelPassword;
+    
+    @ApiModelProperty(value = "是否在线，1是0否")
+	@Column(columnDefinition = ("varchar(1) COMMENT '是否在线，1是0否'"))
+    private String isOnline;
+	
 	@Transient
     @ApiModelProperty(value = "监控对象id")
 	private List<String> instrumentIdList;
@@ -91,10 +112,6 @@ public class ChannelManager extends BackEntity
 	@Transient
     @ApiModelProperty(value = "密码")
     private String password;
-	
-    @ApiModelProperty(value = "是否在线，1是0否")
-	@Column(columnDefinition = ("varchar(1) COMMENT '是否在线，1是0否'"))
-    private String isOnline;
 	
 	@Transient
     @ApiModelProperty(value = "是否被使用，1是0否")

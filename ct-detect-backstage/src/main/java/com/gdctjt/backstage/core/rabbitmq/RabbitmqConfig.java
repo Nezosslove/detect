@@ -89,5 +89,18 @@ public class RabbitmqConfig
     {
         return BindingBuilder.bind(queue).to(exchange).with(DetectRabbitMQConstant.DETECT_MDB_KEY).noargs();
     }
+    
+    /**
+     * @MethodName: queueMDB
+     * @Description: 创建队列-摄像头定位数据
+     * @author durenniu
+     * @return Queue
+     * @date 2023-05-22 10:51:07
+     */
+    @Bean(DetectRabbitMQConstant.DETECT_VIDEO_CHANNEL_GPS_QUEUE)
+	public Queue queueVideoChannelGPSQueue()
+	{
+		return new Queue(DetectRabbitMQConstant.DETECT_VIDEO_CHANNEL_GPS_QUEUE);
+	}
 
 }

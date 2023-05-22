@@ -1,15 +1,24 @@
 package com.gdctjt.backstage.core.hikvision.isup.cmds;
 
 
+import java.util.UUID;
+
+import org.springframework.amqp.rabbit.connection.CorrelationData;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import com.alibaba.fastjson.JSONObject;
 import com.gdctjt.backstage.core.hikvision.configs.HikvisionISUPConfig;
 import com.gdctjt.backstage.core.hikvision.constans.BaseConstants;
 import com.gdctjt.backstage.core.hikvision.isup.librarys.HCISUPAlarm;
 import com.gdctjt.backstage.core.hikvision.isup.librarys.HCISUPCMS;
+import com.gdctjt.backstage.core.hikvision.vo.GPSDataVO;
 import com.gdctjt.backstage.core.util.BaseUtils;
+import com.gdctjt.rabbitmq.base.constant.DetectRabbitMQConstant;
 import com.sun.jna.Native;
 import com.sun.jna.Pointer;
+
 import cn.hutool.json.JSONArray;
 import lombok.extern.slf4j.Slf4j;
 
@@ -22,11 +31,15 @@ import lombok.extern.slf4j.Slf4j;
 @Component
 public class AlarmCmd
 {
+	
+	@Autowired
+	private RabbitTemplate rabbitTemplate;
+	
 	public static HCISUPAlarm hcEHomeAlarm = null;
 	public static int AlarmHandle = -1; // Alarm监听句柄
 	static EHomeMsgCallBack cbEHomeMsgCallBack;// 报警监听回调函数实现
 	static HCISUPAlarm.NET_EHOME_ALARM_LISTEN_PARAM net_ehome_alarm_listen_param = new HCISUPAlarm.NET_EHOME_ALARM_LISTEN_PARAM();
-
+	
 	/**
 	 * 根据不同操作系统选择不同的库文件和库路径
 	 *
@@ -256,9 +269,13 @@ public class AlarmCmd
 			        		dateTime = dateTime.substring(0, 19);
 			        	}
 			        }
-			        
+			        String divisionEW = BaseUtils.json.getByPath(jsonArray, BaseConstants.isup.alarmDataGPSDivisionEW, "");
+			        String divisionNS = BaseUtils.json.getByPath(jsonArray, BaseConstants.isup.alarmDataGPSDivisionNS, "");
 			        // TODO 将坐标信息发送到MQ
-			        
+			        GPSDataVO gpsDataVO = new GPSDataVO(ipAddress, dateTime, deviceID, channelID, longitude, divisionEW, latitude, divisionNS);
+			        CorrelationData correlationData = new CorrelationData(UUID.randomUUID().toString());
+					rabbitTemplate.convertAndSend("", DetectRabbitMQConstant.DETECT_VIDEO_CHANNEL_GPS_QUEUE, JSONObject.toJSONString(gpsDataVO),
+							correlationData);
 				}
 			}
 			catch(Exception e)

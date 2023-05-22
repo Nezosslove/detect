@@ -45,7 +45,15 @@ public class ISUPConstant
 	 */
 	public final String alarmDataGPSLongitude = "GPS.longitude";
 	/**
+	 * 经度方位：E：东半球，W：西半球.
+	 */
+	public final String alarmDataGPSDivisionEW = "GPS.divisionEW";
+	/**
 	 * 警告的纬度.
 	 */
 	public final String alarmDataGPSLatitude = "GPS.latitude";
+	/**
+	 * 纬度：N：北半球，S：南半球.
+	 */
+	public final String alarmDataGPSDivisionNS = "GPS.divisionNS";
 }
