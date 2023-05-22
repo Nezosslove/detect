@@ -1,7 +1,5 @@
 package com.gdctjt.rabbitmq.base.constant;
 
-import com.gdctjt.rabbitmq.base.entity.DeclareEntity;
-
 /**
  * rabbitmq配置
  * @author yekuncai
@@ -27,5 +25,10 @@ public class DetectRabbitMQConstant
 	public final static String DETECT_MDB_QUEUE = "detect_mdb_queue";
 
 	public final static String DETECT_MDB_KEY = "detect_mdb_routing_key";
+	
+	/**
+	 * 摄像机定位数据队列
+	 */
+	public final static String DETECT_VIDEO_CHANNEL_GPS_QUEUE = "detect_video_channel_gps_queue";
 
 }

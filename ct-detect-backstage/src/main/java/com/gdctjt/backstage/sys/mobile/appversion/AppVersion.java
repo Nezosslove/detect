@@ -56,7 +56,7 @@ public class AppVersion extends BaseEntity
 	private String isForce = Constant.operate.No;
 	
 	@ApiModelProperty(value = "下载链接")
-	@Column(columnDefinition = ("varchar(255) COMMENT '下载链接'"))
+	@Column(columnDefinition = ("varchar(500) COMMENT '下载链接'"))
 	private String downloadLink;
 
 	@ApiModelProperty(value = "附件id")
