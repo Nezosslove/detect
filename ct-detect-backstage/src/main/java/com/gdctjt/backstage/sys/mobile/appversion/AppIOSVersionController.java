@@ -299,7 +299,6 @@ public class AppIOSVersionController extends BackController<AppVersion>
 				if (objects.get(0) != null)
 				{
 					String valueOf = String.valueOf(objects.get(0));
-					valueOf.substring(0, valueOf.length() - 2);
 					iosCode.setIosCode(valueOf);
 				}
 				iosCode.setGetFlag(Constant.entity.YES);
