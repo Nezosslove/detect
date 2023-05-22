@@ -240,33 +240,24 @@ public class AppIOSVersionController extends BackController<AppVersion>
 	@ApiOperation(value = "获取兑换码")
 	@ApiImplicitParams({ @ApiImplicitParam(name = "versionNum", value = "版本号", required = true),
 			@ApiImplicitParam(name = "updateType", value = "是否主动更新，1是0否", required = true) })
-	public RestResult getIosCode(String versionNum, String updateType)
+	public RestResult getIosCode(String versionNum, String userId)
 	{
-		AppVersion version = appVersionService.findLatest(AppSystemTypeEnum.IOS.getValue());
-		String versionNumOld = versionNum.replace(".", "");
-		Integer versionNumOldInt = Integer.valueOf(versionNumOld);
-		String versionNumNew = version.getVersionNum();
-		String versionNumOnline = versionNumNew.replace(".", "");
-		Integer versionNumNewInt = Integer.valueOf(versionNumOnline);
-		// app版本号是否大于等于最新版本号，大于等于就不更新
-		if (versionNumOldInt >= versionNumNewInt)
+		AppUpdate appUpdate = appUpdateService.findFirstByObjectTypeAndUserIdOrderByCreateDateDesc(AppSystemTypeEnum.IOS.getValue(), userId);
+		if(ObjectUtil.isNotEmpty(appUpdate)) 
 		{
-			return RestResult.ok(version);
-		}
-		// 判断用户是否主动更新，不是主动更新要判断权限，是主动更新跳过权限判断
-		if (Constant.entity.NO.equals(updateType))
-		{
-			// 被动更新
-			AppUpdate appUpdate = appUpdateService.findFirstByObjectTypeAndUserIdOrderByCreateDateDesc(AppSystemTypeEnum.IOS.getValue(), getUserId());
-			AppVersion appVersion = appVersionService.getOne(appUpdate.getObjectId());
-			if(appVersion.getVersionNum().equals(versionNum)) 
+			AppVersion version = appVersionService.getOne(appUpdate.getObjectId());
+			String versionNumOld = versionNum.replace(".", "");
+			Integer versionNumOldInt = Integer.valueOf(versionNumOld);
+			String versionNumNew = version.getVersionNum();
+			String versionNumOnline = versionNumNew.replace(".", "");
+			Integer versionNumNewInt = Integer.valueOf(versionNumOnline);
+			// app版本号是否大于等于最新版本号，大于等于就不更新
+			if (versionNumNewInt > versionNumOldInt)
 			{
 				return RestResult.ok(version);
 			}
 		}
-		IosCode iosCode = iosCodeService.findFirstByDelFlagAndGetFlag();
-		version.setIosCode(iosCode.getIosCode());
-		return RestResult.ok(version);
+		return RestResult.ok();
 	}
 
 	@PostMapping(value = "removeCode")
@@ -281,7 +272,7 @@ public class AppIOSVersionController extends BackController<AppVersion>
 	@PostMapping(value = "batchUpload")
 	@ResponseBody
 	@ApiOperation(value = "批量上传兑换码")
-	public RestResult batchUpload(MultipartFile[] files) throws Exception
+	public RestResult batchUpload(MultipartFile[] file) throws Exception
 	{
 		int getFlag = iosCodeService.countByDelFlag();
 		if (getFlag < 30)
@@ -289,7 +280,7 @@ public class AppIOSVersionController extends BackController<AppVersion>
 			// 删除剩余的未消费的和已消费的全部兑换码
 			iosCodeService.removeByVersionNum();
 		}
-		for (MultipartFile multipartFile : files)
+		for (MultipartFile multipartFile : file)
 		{
 			List<List<Object>> item = ExcelUtils.readExcel(ExcelInUtils.getWorkbookFromExcel(multipartFile), 0);
 			List<IosCode> list = new ArrayList<IosCode>(item.size());

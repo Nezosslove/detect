@@ -32,6 +32,7 @@ import com.gdctjt.core.model.ZtreeEntity;
 import com.gdctjt.core.utils.Util;
 
 import cn.hutool.core.collection.CollectionUtil;
+import cn.hutool.core.util.StrUtil;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -125,6 +126,10 @@ public class FieldPlanController extends BackController<FieldPlan>
     public RestResult save(@Validated @RequestBody FieldPlan fieldPlan)
     {
     	List<String> channelIdList = fieldPlan.getChannelIdList();
+    	if(CollectionUtil.isEmpty(channelIdList) && StrUtil.isNotEmpty(fieldPlan.getChannelId())) 
+    	{
+    		channelIdList = Arrays.asList(fieldPlan.getChannelId().split(","));
+    	}
     	String deptId = fieldPlan.getDeptId();
     	fieldPlan = this.fieldPlanService.saveOrUpdate(fieldPlan);
     	fieldPlanChannelService.save(fieldPlan.getId(), channelIdList);
