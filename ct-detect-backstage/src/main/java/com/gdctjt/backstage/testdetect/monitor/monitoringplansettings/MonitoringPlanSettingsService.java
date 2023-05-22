@@ -175,6 +175,8 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 				// 拼装ztree
 				ZtreeEntity ztree = null;
 				List<LaboratoryManager> laboratoryManagerSub = null;
+				Integer size = 0;
+				String path = "(0/0)";
 				for (LaboratoryManager laboratoryManager : laboratoryManagerList)
 				{
 					// 拼装分类ztree
@@ -189,14 +191,27 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 							List<MonitoringPlanSettings> monitoringPlanSettingSub = monitoringPlanSettingList.stream().filter(o -> laboratoryManagerIdSubList.contains(o.getLaboratoryManagerId())).collect(Collectors.toList());
 							if(CollectionUtil.isNotEmpty(monitoringPlanSettingSub)) 
 							{
-//								monitoringPlanSettingSub.stream().filter(o -> Constant)
+								size = monitoringPlanSettingSub.size();
+								path = "(" + size + "/";
+								monitoringPlanSettingSub = monitoringPlanSettingSub.stream().filter(o -> Constant.operate.YES.equals(o.getIsOnline())).collect(Collectors.toList());
+								path += monitoringPlanSettingSub.size() + ")";
 							}
 						}
+						ztree.setText(ztree.getText() + path);
 						ztreeEntityList.add(ztree);
 					}
 					ztree = laboratoryManager.toZtree();
 					if(!zidList.contains(ztree.getId())) 
 					{
+						List<MonitoringPlanSettings> monitoringPlanSettingSub = monitoringPlanSettingList.stream().filter(o -> laboratoryManager.getId().contains(o.getLaboratoryManagerId())).collect(Collectors.toList());
+						if(CollectionUtil.isNotEmpty(monitoringPlanSettingSub)) 
+						{
+							size = monitoringPlanSettingSub.size();
+							path = "(" + size + "/";
+							monitoringPlanSettingSub = monitoringPlanSettingSub.stream().filter(o -> Constant.operate.YES.equals(o.getIsOnline())).collect(Collectors.toList());
+							path += monitoringPlanSettingSub.size() + ")";
+						}
+						ztree.setText(ztree.getText() + path);
 						ztreeEntityList.add(ztree);
 					}
 				}
@@ -210,7 +225,14 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 						if(!zidList.contains(ztree.getId())) 
 						{
 							monitoringPlanSettingListSub = monitoringPlanSettingList.stream().filter(o -> o.getFloorAreaSettingId().equals(floorAreaSetting.getId())).collect(Collectors.toList());
-							ztree.setFlag(String.valueOf(monitoringPlanSettingListSub.size()));
+							if(CollectionUtil.isNotEmpty(monitoringPlanSettingListSub)) 
+							{
+								size = monitoringPlanSettingListSub.size();
+								path = "(" + size + "/";
+								monitoringPlanSettingListSub = monitoringPlanSettingListSub.stream().filter(o -> Constant.operate.YES.equals(o.getIsOnline())).collect(Collectors.toList());
+								path += monitoringPlanSettingListSub.size() + ")";
+							}
+							ztree.setText(ztree.getText() + path);
 							ztreeEntityList.add(ztree);
 						}
 					}
@@ -249,7 +271,6 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 				}
 			}
 		}
-		
 		return monitoringPlanSettingList;
 	}
 

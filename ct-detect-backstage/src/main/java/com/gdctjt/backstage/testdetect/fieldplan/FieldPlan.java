@@ -114,6 +114,9 @@ public class FieldPlan extends BackEntity
     @Transient
     private String channelId;
     
+    @Transient
+    private String channelSize;
+    
     @ApiModelProperty(value = "通道Id集合")
     @Transient
     private List<String> channelIdList;
