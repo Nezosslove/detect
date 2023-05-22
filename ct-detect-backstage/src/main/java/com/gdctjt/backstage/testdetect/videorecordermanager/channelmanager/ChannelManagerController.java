@@ -56,32 +56,32 @@ public class ChannelManagerController extends BackController<ChannelManager>
     {
     	List<ChannelManager> channelManagerList = channelManagerService.findByVideoRecorderManagerId(videoRecorderManagerId);
     	if (Util.blank.isNotBlank(channelManagerList))
-		{			
+		{
     		List<String> videoRecorderManagerIdList = channelManagerList.stream().map(ChannelManager::getVideoRecorderManagerId).collect(Collectors.toList());
     		List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findByIdIn(videoRecorderManagerIdList);
     		Map<String, VideoRecorderManager> videoMap = videoRecorderManagerList.stream().collect(Collectors.toMap(VideoRecorderManager::getId, Function.identity()));
     		List<String> channelManagerIdList = channelManagerList.stream().map(ChannelManager::getId).collect(Collectors.toList());
     		List<MonitoringObject> monitoringObjectList = monitoringObjectService.findByChannelManagerIdIn(channelManagerIdList);
-    		if (Util.blank.isNotBlank(monitoringObjectList))
+    		for (ChannelManager channelManager : channelManagerList)
     		{
-    			Map<String, List<MonitoringObject>> map = monitoringObjectList.stream().collect(Collectors.groupingBy(MonitoringObject::getChannelManagerId));
-    			for (ChannelManager channelManager : channelManagerList)
+    			String instrumentName = "";
+    			if (Util.blank.isNotBlank(monitoringObjectList))
     			{
-    				String instrumentName = "";
+    				Map<String, List<MonitoringObject>> map = monitoringObjectList.stream().collect(Collectors.groupingBy(MonitoringObject::getChannelManagerId));
     				if (map.containsKey(channelManager.getId()))
     				{
     					instrumentName = map.get(channelManager.getId()).stream().map(MonitoringObject::getInstrumentName).collect(Collectors.joining("，"));
     				}
-    				channelManager.setInstrumentName(instrumentName);
-    				VideoRecorderManager videoRecorderManager = videoMap.get(channelManager.getVideoRecorderManagerId());
-    				channelManager.setCodeStream(videoRecorderManager.getCodeStream());
-    				channelManager.setDevicePort(videoRecorderManager.getDevicePort());
-    				channelManager.setIp(videoRecorderManager.getIp());
-    				channelManager.setPassword(videoRecorderManager.getPassword());
-    				channelManager.setPort(videoRecorderManager.getPort());
-    				channelManager.setRtspPort(videoRecorderManager.getRtspPort());
-    				channelManager.setUserName(videoRecorderManager.getUserName());
     			}
+    			channelManager.setInstrumentName(instrumentName);
+    			VideoRecorderManager videoRecorderManager = videoMap.get(channelManager.getVideoRecorderManagerId());
+    			channelManager.setCodeStream(videoRecorderManager.getCodeStream());
+    			channelManager.setDevicePort(videoRecorderManager.getDevicePort());
+    			channelManager.setIp(videoRecorderManager.getIp());
+    			channelManager.setPassword(videoRecorderManager.getPassword());
+    			channelManager.setPort(videoRecorderManager.getPort());
+    			channelManager.setRtspPort(videoRecorderManager.getRtspPort());
+    			channelManager.setUserName(videoRecorderManager.getUserName());
     		}
 		}
     	Map<String, Object> extMap = new HashMap<String, Object>(1);
