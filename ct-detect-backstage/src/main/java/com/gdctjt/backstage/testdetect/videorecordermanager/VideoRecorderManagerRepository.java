@@ -62,9 +62,9 @@ public interface VideoRecorderManagerRepository extends IBaseRepository<VideoRec
 	 * 录像机列表查询
 	 * @author leiyunhong
 	 * @date 2023-05-19 16:51:02
-	 * @param deptIdList 部门ids
+	 * @param laboratoryManagerIdList 录像机ids
 	 * @param delFlag 删除标识
 	 */
-	@Query(value = "SELECT * FROM bs_video_recorder_manager WHERE laboratory_manager_id in ?1 del_flag = ?2 ORDER BY CONVERT(`name` USING GBK) ", nativeQuery = true)
+	@Query(value = "SELECT * FROM bs_video_recorder_manager WHERE laboratory_manager_id in ?1 and del_flag = ?2 ORDER BY CONVERT(`name` USING GBK) ", nativeQuery = true)
 	List<VideoRecorderManager> findByLaboratoryManagerIdInAndDelFlagOrderByNameAsc(List<String> laboratoryManagerIdList, String delFlag);
 }

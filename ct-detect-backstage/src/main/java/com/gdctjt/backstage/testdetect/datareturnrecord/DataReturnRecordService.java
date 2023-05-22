@@ -3,6 +3,7 @@ package com.gdctjt.backstage.testdetect.datareturnrecord;
 import com.gdctjt.backstage.sys.bs.dept.IDeptService;
 import com.gdctjt.backstage.testdetect.instrument.IInstrumentService;
 import com.gdctjt.backstage.testdetect.instrument.Instrument;
+import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.service.BaseService;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
@@ -13,6 +14,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -56,11 +58,11 @@ public class DataReturnRecordService extends BaseService<DataReturnRecord> imple
         }
         if (Util.blank.isNotBlank(startDate))
         {
-            condition.append(" DateDiff(testDate,'"+startDate+"')>=0) and ");
+            condition.append(" DateDiff(testDate,'"+startDate+"')>=0 and ");
         }
         if (Util.blank.isNotBlank(endDate))
         {
-            condition.append(" DateDiff(testDate,'"+endDate+"')<=0) and ");
+            condition.append(" DateDiff(testDate,'"+endDate+"')<=0 and ");
         }
         Page<DataReturnRecord> dataReturnRecordPage = this.fuzzySearch(null, pageable, condition.toString(), null, null);
         if (Util.blank.isNotBlank(dataReturnRecordPage.getContent()))
@@ -86,5 +88,11 @@ public class DataReturnRecordService extends BaseService<DataReturnRecord> imple
             }
         }
         return dataReturnRecordPage;
+    }
+
+    @Override
+    public DataReturnRecord findByInstrumentCodeAndFileNameAndTestDate(String instrumentCode, String fileName, Date testDate)
+    {
+        return this.dataReturnRecordRepository.findByInstrumentCodeAndFileNameAndTestDateAndDelFlag(instrumentCode, fileName, testDate, Constant.entity.YES);
     }
 }

@@ -137,6 +137,12 @@ public class DetectMDBReceiver
 			dataReturnRecord.setFileName(fileName);
 			// 实验时间：创建时间
 			dataReturnRecord.setTestDate(testDate);
+			// 重复推送文件
+			DataReturnRecord returnRecord = this.dataReturnRecordService.findByInstrumentCodeAndFileNameAndTestDate(instrumentCode, fileName, testDate);
+			if (Util.blank.isNotBlank(returnRecord))
+			{
+				dataReturnRecord = returnRecord;
+			}
 			Instrument instrument = instrumentService.findByCode(instrumentCode);
 			if (Util.blank.isNotBlank(instrument))
 			{
@@ -186,6 +192,11 @@ public class DetectMDBReceiver
 				}
 			}
 			uploadFile(suffix, Collections.singletonList(filePath), sessionId, new Date());
+			// 删除旧的附件
+			if (Util.blank.isNotBlank(dataReturnRecord.getSessionId()))
+			{
+				this.attachmentFeign.deleteBySessionId(dataReturnRecord.getSessionId());
+			}
 			dataReturnRecord.setSessionId(sessionId);
 			dataReturnRecordService.saveOrUpdate(dataReturnRecord);
 		}
