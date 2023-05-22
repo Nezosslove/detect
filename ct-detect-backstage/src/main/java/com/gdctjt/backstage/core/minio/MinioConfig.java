@@ -28,8 +28,6 @@ public class MinioConfig
 	private String secretKey;
 	@Value("${minio.bucketName.default}")
 	private String bucketName;
-	@Value("${minio.bucketName.mdb}")
-	private String mdbBucketName;
 
 	@Bean
 	public MinioClient minioClient() throws Exception
