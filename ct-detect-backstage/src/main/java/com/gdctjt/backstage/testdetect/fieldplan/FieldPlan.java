@@ -20,6 +20,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
 import com.gdctjt.core.model.BackEntity;
 
+import cn.hutool.core.collection.CollectionUtil;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -110,6 +111,9 @@ public class FieldPlan extends BackEntity
     @Column(columnDefinition = ("varchar(64) COMMENT '附件'"))
     private String sessionId;
     
+    @Transient
+    private String channelId;
+    
     @ApiModelProperty(value = "通道Id集合")
     @Transient
     private List<String> channelIdList;
@@ -117,5 +121,22 @@ public class FieldPlan extends BackEntity
     @ApiModelProperty(value = "摄像机")
     @Transient
     private List<ChannelManager> channelManagerList;
-	
+
+	public String getChannelId()
+	{
+		if(CollectionUtil.isNotEmpty(getChannelIdList())) 
+		{
+			this.channelId = CollectionUtil.join(getChannelIdList(), ",");
+		}
+		return channelId;
+	}
+
+	public void setChannelId(String channelId)
+	{
+		if(CollectionUtil.isNotEmpty(getChannelIdList())) 
+		{
+			channelId = CollectionUtil.join(getChannelIdList(), ",");
+		}
+		this.channelId = channelId;
+	}
 }
