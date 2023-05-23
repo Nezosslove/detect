@@ -30,4 +30,6 @@ public interface IAttachmentFeign
 	@RequestMapping(value = "saveOrUpdateAttachmentList", method = RequestMethod.POST)
 	RestResult saveOrUpdateAttachmentList(@RequestParam(value="attachmentStringList") String attachmentStringList);
 
+	@RequestMapping(value = "deleteBySessionId", method = RequestMethod.DELETE)
+	RestResult deleteBySessionId(@RequestParam("sessionId") String sessionId);
 }

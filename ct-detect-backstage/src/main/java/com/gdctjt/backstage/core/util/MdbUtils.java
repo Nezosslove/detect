@@ -1,5 +1,7 @@
 package com.gdctjt.backstage.core.util;
 
+import com.gdctjt.core.utils.Util;
+
 import java.sql.*;
 import java.util.*;
 
@@ -100,20 +102,6 @@ public class MdbUtils
         {
             e.printStackTrace();
         }
-        finally
-        {
-            try
-            {
-                if (null != conn)
-                {
-                    conn.close();
-                }
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
-        }
         return conn;
     }
 
@@ -162,7 +150,7 @@ public class MdbUtils
      * @param tables            结果集
      * @param rs                结果集
      */
-    private static void closeA1l(Connection conn, PreparedStatement preparedStatement, ResultSet tables, ResultSet rs)
+    public static void closeA1l(Connection conn, PreparedStatement preparedStatement, ResultSet tables, ResultSet rs)
     {
         try
         {
@@ -190,11 +178,12 @@ public class MdbUtils
 
     public static void main(String[] args) throws Exception
     {
-        String mdbPath = "E:\\工作文档\\试验检测\\元下田力学试验设备及其数据文件20230301\\15\\15.mdb";
-        List<Map<String, Object>> list = resolverMdb(mdbPath, "", "88888888");
-        for (Map<String, Object> map : list)
+        String mdbPath = "E:\\工作文档\\试验检测\\元下田力学试验设备及其数据文件20230301\\1\\1.mdb";
+        Connection connection = getConnection(mdbPath, "", "");
+        ResultSet resultSet = getResultSet(connection, "ReportParam");
+        while (resultSet.next())
         {
-            System.out.println(map);
+            System.out.println(resultSet);
         }
 
     }

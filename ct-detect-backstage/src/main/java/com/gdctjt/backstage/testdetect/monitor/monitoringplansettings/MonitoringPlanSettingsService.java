@@ -144,6 +144,7 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 	{
 		List<ZtreeEntity> ztreeEntityList = new ArrayList<ZtreeEntity>();
 		List<String> zidList = new ArrayList<String>();
+		// 权限场所
 		List<LaboratoryManager> laboratoryManagerList = laboratoryManagerService.findByDeptIdIn(rangDeptIdOriginList);
 		if(CollectionUtil.isNotEmpty(laboratoryManagerList)) 
 		{
@@ -153,26 +154,70 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 							&& DetectConstant.PROJECT_STATUS_UNCOMPLETE.equals(o.getProjectCompleteStatus()))).collect(Collectors.toList());
 			if(CollectionUtil.isNotEmpty(laboratoryManagerList)) 
 			{
+				// 获取场所关联的摄像机（通道）
+				List<String> laboratoryManagerIdList = laboratoryManagerList.stream().map(LaboratoryManager::getId).collect(Collectors.toList());
+				List<MonitoringPlanSettings> monitoringPlanSettingList = repository.findByLaboratoryManagerIdInAndDelFlag(laboratoryManagerIdList, Constant.operate.YES);
+				// 通道信息
+				List<String> channelIdList = monitoringPlanSettingList.stream().map(MonitoringPlanSettings::getChannelId).collect(Collectors.toList());
+				List<ChannelManager> channelManagerList = channelManagerService.findByIdIn(channelIdList);
+				// 通道在线状态
+				for (MonitoringPlanSettings monitoringPlanSettings : monitoringPlanSettingList)
+				{
+					for (ChannelManager channelManager : channelManagerList)
+					{
+						if(monitoringPlanSettings.getChannelId().equals(channelManager.getId())) 
+						{
+							monitoringPlanSettings.setChannelName(channelManager.getChannelName());
+							monitoringPlanSettings.setIsOnline(channelManager.getIsOnline());
+						}
+					}
+				}
+				// 拼装ztree
 				ZtreeEntity ztree = null;
+				List<LaboratoryManager> laboratoryManagerSub = null;
+				Integer size = 0;
+				String path = "(0/0)";
 				for (LaboratoryManager laboratoryManager : laboratoryManagerList)
 				{
+					// 拼装分类ztree
 					ztree = laboratoryManager.toTypeZtree();
 					if(!zidList.contains(ztree.getText())) 
 					{
+						// 设置数量
+						laboratoryManagerSub = laboratoryManagerList.stream().filter(o -> o.getType().equals(laboratoryManager.getType())).collect(Collectors.toList());
+						if(CollectionUtil.isNotEmpty(laboratoryManagerSub)) 
+						{
+							List<String> laboratoryManagerIdSubList = laboratoryManagerSub.stream().map(LaboratoryManager::getId).collect(Collectors.toList());
+							List<MonitoringPlanSettings> monitoringPlanSettingSub = monitoringPlanSettingList.stream().filter(o -> laboratoryManagerIdSubList.contains(o.getLaboratoryManagerId())).collect(Collectors.toList());
+							if(CollectionUtil.isNotEmpty(monitoringPlanSettingSub)) 
+							{
+								size = monitoringPlanSettingSub.size();
+								path = "(" + size + "/";
+								monitoringPlanSettingSub = monitoringPlanSettingSub.stream().filter(o -> Constant.operate.YES.equals(o.getIsOnline())).collect(Collectors.toList());
+								path += monitoringPlanSettingSub.size() + ")";
+							}
+						}
+						ztree.setText(ztree.getText() + path);
 						ztreeEntityList.add(ztree);
 					}
 					ztree = laboratoryManager.toZtree();
 					if(!zidList.contains(ztree.getId())) 
 					{
+						List<MonitoringPlanSettings> monitoringPlanSettingSub = monitoringPlanSettingList.stream().filter(o -> laboratoryManager.getId().contains(o.getLaboratoryManagerId())).collect(Collectors.toList());
+						if(CollectionUtil.isNotEmpty(monitoringPlanSettingSub)) 
+						{
+							size = monitoringPlanSettingSub.size();
+							path = "(" + size + "/";
+							monitoringPlanSettingSub = monitoringPlanSettingSub.stream().filter(o -> Constant.operate.YES.equals(o.getIsOnline())).collect(Collectors.toList());
+							path += monitoringPlanSettingSub.size() + ")";
+						}
+						ztree.setText(ztree.getText() + path);
 						ztreeEntityList.add(ztree);
 					}
 				}
-				List<String> laboratoryManagerIdList = laboratoryManagerList.stream().map(LaboratoryManager::getId).collect(Collectors.toList());
 				List<FloorAreaSetting> floorAreaSettingList = floorAreaSettingService.findByLaboratoryManagerId(laboratoryManagerIdList);
 				if(CollectionUtil.isNotEmpty(floorAreaSettingList)) 
 				{
-					List<String> floorAreaSettingIdList = floorAreaSettingList.stream().map(FloorAreaSetting::getId).collect(Collectors.toList());
-					List<MonitoringPlanSettings> monitoringPlanSettingList = repository.findByFloorAreaSettingIdInAndDelFlag(floorAreaSettingIdList, Constant.operate.YES);
 					List<MonitoringPlanSettings> monitoringPlanSettingListSub = null;
 					for (FloorAreaSetting floorAreaSetting : floorAreaSettingList)
 					{
@@ -180,7 +225,14 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 						if(!zidList.contains(ztree.getId())) 
 						{
 							monitoringPlanSettingListSub = monitoringPlanSettingList.stream().filter(o -> o.getFloorAreaSettingId().equals(floorAreaSetting.getId())).collect(Collectors.toList());
-							ztree.setFlag(String.valueOf(monitoringPlanSettingListSub.size()));
+							if(CollectionUtil.isNotEmpty(monitoringPlanSettingListSub)) 
+							{
+								size = monitoringPlanSettingListSub.size();
+								path = "(" + size + "/";
+								monitoringPlanSettingListSub = monitoringPlanSettingListSub.stream().filter(o -> Constant.operate.YES.equals(o.getIsOnline())).collect(Collectors.toList());
+								path += monitoringPlanSettingListSub.size() + ")";
+							}
+							ztree.setText(ztree.getText() + path);
 							ztreeEntityList.add(ztree);
 						}
 					}
@@ -214,11 +266,11 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 					if(monitoringPlanSettings.getChannelId().equals(channelManager.getId())) 
 					{
 						monitoringPlanSettings.setChannelName(channelManager.getChannelName());
+						monitoringPlanSettings.setIsOnline(channelManager.getIsOnline());
 					}
 				}
 			}
 		}
-		
 		return monitoringPlanSettingList;
 	}
 

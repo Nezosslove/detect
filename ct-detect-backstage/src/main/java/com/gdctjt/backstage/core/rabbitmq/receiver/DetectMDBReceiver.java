@@ -1,5 +1,7 @@
 package com.gdctjt.backstage.core.rabbitmq.receiver;
 
+import cn.hutool.core.date.DatePattern;
+import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
@@ -53,6 +55,7 @@ public class DetectMDBReceiver
 {
 	private final RabbitTemplate rabbitTemplate;
 	private final MinioClient minioClient;
+	private final MinioClient mdbMinioClient;
 	private final MinioConfig minioConfig;
 	private final IInstrumentService instrumentService;
 	private final IAttachmentFeign attachmentFeign;
@@ -115,22 +118,31 @@ public class DetectMDBReceiver
 		try
 		{
 			String sessionId = IdUtil.fastSimpleUUID();
-			String path = Util.fileUtil.getFilePath() + "mdb_queue" + StrUtil.SLASH + sessionId;
+			String path = Util.fileUtil.getFilePath() + "/mdb_queue" + StrUtil.SLASH + sessionId;
 			FileUtil.mkdir(path);
-			String fileName = FileUtil.getName(key);
 			DataReturnRecord dataReturnRecord = new DataReturnRecord();
-			// 根据文件名称获取编号
-			String[] split = fileName.split("/");
+			// 根据文件夹名称获取编号
+			String[] split = key.split("/");
+			String mdbBucketName = split[0];
 			String instrumentCode = split[1];
 			dataReturnRecord.setInstrumentCode(instrumentCode);
+			// 根据文件名称获取实验时间
+			String fileName = FileUtil.getName(key);
+			String[] split1 = fileName.split("_");
+			Date testDate = DateUtil.parse(split1[0], DatePattern.PURE_DATETIME_PATTERN);
+			fileName = fileName.replace(split1[0] + "_", "");
 			String filePath = path + StrUtil.SLASH + fileName;
-			inputStream = minioClient.getObject(minioConfig.getBucketName(), key);
+			inputStream = mdbMinioClient.getObject(mdbBucketName, key.replace(mdbBucketName + "/", ""));
 			File file = FileUtil.writeFromStream(inputStream, filePath);
 			dataReturnRecord.setFileName(fileName);
-			// 实验时间：修改时间
-			long lastModified = file.lastModified();
-			Date testDate = new Date(lastModified);
+			// 实验时间：创建时间
 			dataReturnRecord.setTestDate(testDate);
+			// 重复推送文件
+			DataReturnRecord returnRecord = this.dataReturnRecordService.findByInstrumentCodeAndFileNameAndTestDate(instrumentCode, fileName, testDate);
+			if (Util.blank.isNotBlank(returnRecord))
+			{
+				dataReturnRecord = returnRecord;
+			}
 			Instrument instrument = instrumentService.findByCode(instrumentCode);
 			if (Util.blank.isNotBlank(instrument))
 			{
@@ -172,6 +184,7 @@ public class DetectMDBReceiver
 							}
 						}
 					}
+					MdbUtils.closeA1l(connection, null, resultSet, null);
 				}
 				if (Util.blank.isNotBlank(testType))
 				{
@@ -179,6 +192,11 @@ public class DetectMDBReceiver
 				}
 			}
 			uploadFile(suffix, Collections.singletonList(filePath), sessionId, new Date());
+			// 删除旧的附件
+			if (Util.blank.isNotBlank(dataReturnRecord.getSessionId()))
+			{
+				this.attachmentFeign.deleteBySessionId(dataReturnRecord.getSessionId());
+			}
 			dataReturnRecord.setSessionId(sessionId);
 			dataReturnRecordService.saveOrUpdate(dataReturnRecord);
 		}

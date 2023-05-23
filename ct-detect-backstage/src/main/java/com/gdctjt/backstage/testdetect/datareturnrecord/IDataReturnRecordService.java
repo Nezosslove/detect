@@ -4,6 +4,7 @@ import com.gdctjt.core.service.IService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -24,4 +25,14 @@ public interface IDataReturnRecordService extends IService<DataReturnRecord>
      * @param pageable 分页信息
      */
     Page<DataReturnRecord> listJson(List<String> rangDeptIdOriginList, String instrumentCode, String deptName, String startDate, String endDate, Pageable pageable);
+
+    /**
+     * 试验数据回传记录查询
+     * @author leiyunhong
+     * @date 2023-05-22 13:42:14
+     * @param instrumentCode 设备编号
+     * @param fileName 文件名称
+     * @param testDate 实验时间
+     */
+    DataReturnRecord findByInstrumentCodeAndFileNameAndTestDate(String instrumentCode, String fileName, Date testDate);
 }
