@@ -7,6 +7,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Map;
 
 @Slf4j
 @Component
@@ -31,6 +32,13 @@ public class FileFeignFallback implements FallbackFactory<IFileFeign>{
 
 			@Override
 			public RestResult<List<AttachmentVO>> findBySessionIds(String sessionIds)
+			{
+				log.error("获取文件信息失败：", arg0);
+				return RestResult.failure(RestCode.FAILURE);
+			}
+
+			@Override
+			public RestResult<Map<String, List<String>>> getPreviewUrlMap(List<String> sessionIdList)
 			{
 				log.error("获取文件信息失败：", arg0);
 				return RestResult.failure(RestCode.FAILURE);

@@ -1,5 +1,6 @@
 package com.gdctjt.backstage.sys.mobile.appversion;
 
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -33,6 +34,7 @@ import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.model.ZtreeEntity;
 import com.gdctjt.core.utils.Util;
+import com.gdctjt.feign.upload.file.IFileFeign;
 
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.util.ObjectUtil;
@@ -60,6 +62,7 @@ public class AppAndroidVersionController extends BackController<AppVersion>
 	private final IUserService userService;
 	private final IRoleService roleService;
 	private final TokenUtil tokenUtil;
+	private final IFileFeign fileFeign;
 
 	@PostMapping(value = "listPage")
 	@ResponseBody
@@ -201,6 +204,19 @@ public class AppAndroidVersionController extends BackController<AppVersion>
 		if (ObjectUtil.isNotNull(appUpdate))
 		{
 			appVersion = appVersionService.getOne(appUpdate.getObjectId());
+			RestResult<Map<String,List<String>>> result = fileFeign.getPreviewUrlMap(Arrays.asList(appVersion.getSessionId()));
+			if(200 == result.getCode()) 
+			{
+				Map<String, List<String>> map = result.getData();
+				if(map.containsKey(appVersion.getSessionId())) 
+				{
+					List<String> list = map.get(appVersion.getSessionId());
+					if(CollectionUtil.isNotEmpty(list)) 
+					{
+						appVersion.setDownloadLink(list.get(0));
+					}
+				}
+			}
 		}
 		return RestResult.ok(appVersion);
 	}
