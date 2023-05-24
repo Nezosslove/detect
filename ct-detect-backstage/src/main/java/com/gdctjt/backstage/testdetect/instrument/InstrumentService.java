@@ -268,7 +268,7 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
                 instrument.setCode(code);
                 instrument.setDeptId(deptNameAndDeptIdMap.get(deptName));
                 instrument.setBrandModel(brandModel);
-                instrument.setPurchasingDate(DateUtil.parseDate(purchasingDate));
+                instrument.setPurchasingDate(Util.blank.isNotBlank(purchasingDate) ? DateUtil.parseDate(purchasingDate) : null);
                 instrument.setTestType(testType);
                 instrumentList.add(instrument);
             }
