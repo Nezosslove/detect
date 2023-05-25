@@ -49,12 +49,15 @@ public class DataReturnRecordService extends BaseService<DataReturnRecord> imple
         if (Util.blank.isNotBlank(deptName))
         {
             List<String> deptIdList = deptService.findIdListByNameLike(deptName);
-            String deptIdStr = "";
             if (Util.blank.isNotBlank(deptIdList))
             {
-                deptIdStr = deptIdList.stream().map(o->"'" + o + "'").collect(Collectors.joining(","));
+                String deptIdStr = deptIdList.stream().map(o->"'" + o + "'").collect(Collectors.joining(","));
+                condition.append("deptId in (").append(deptIdStr).append(") and ");
             }
-            condition.append("deptId in (").append(deptIdStr).append(") and ");
+            else
+            {
+                return new PageImpl<>(new ArrayList<>(0), pageable, 0);
+            }
         }
         if (Util.blank.isNotBlank(startDate))
         {
