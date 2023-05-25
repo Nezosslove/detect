@@ -49,17 +49,17 @@ public class InstrumentPasswordService extends BaseService<InstrumentPassword> i
         {
             return new PageImpl<>(new ArrayList<>(0), pageable, 0);
         }
-        Map<String, Integer> map = new HashMap<>();
+        Map<String, Long> map = new HashMap<>();
         Set<String> set = new HashSet<>();
         for (Object[] objects : instrumentPasswordList)
         {
             if (objects.length > 1)
             {
-                map.put(objects[0].toString(), (Integer) objects[1]);
+                map.put(objects[0].toString(), (Long) objects[1]);
                 set.add(objects[0].toString());
             }
         }
-        StringBuffer condition = new StringBuffer();
+        StringBuilder condition = new StringBuilder();
         String codes = set.stream().map(o->"'" + o + "'").distinct().collect(Collectors.joining(","));
         condition.append("code in (").append(codes).append(") and ");
         // 有权查看部门
