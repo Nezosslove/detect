@@ -182,7 +182,7 @@ public interface IDictionaryService extends IBackService<Dictionary>
 	 * @param values
 	 * @return
 	 */
-	List<Dictionary> getMapByValues(List<String> values);
+	Map<String, List<Dictionary>> getMapByValues(List<String> values);
 
 	/**
 	 * 获取指定数据字典值的数据
@@ -201,4 +201,14 @@ public interface IDictionaryService extends IBackService<Dictionary>
 	 * @date 2023-02-15 16:22:58
 	 */
 	Map<String,String> getMapByValue(String value);
+
+	/**
+	 *
+	 * @author xiaoqiang
+	 * @date 2023年5月18日
+	 * @param values
+	 * @return
+	 * @return List<Dictionary>
+	 */
+	List<Dictionary> findByValues(List<String> values);
 }

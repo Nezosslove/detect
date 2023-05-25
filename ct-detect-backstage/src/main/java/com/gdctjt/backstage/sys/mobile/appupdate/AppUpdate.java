@@ -3,26 +3,28 @@
  */
 package com.gdctjt.backstage.sys.mobile.appupdate;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.gdctjt.core.model.BaseSortEntity;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Table;
+
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.SQLDeleteAll;
 import org.hibernate.annotations.Where;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Table;
-import javax.persistence.Transient;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.gdctjt.core.model.BaseSortEntity;
+
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 /**
  * APP强制更新提示设置影响范围
  * @author xiaoqiang
  * @date 2021年2月25日
  */
+@SuppressWarnings("serial")
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Entity
@@ -42,28 +44,12 @@ public class AppUpdate extends BaseSortEntity
 	@ApiModelProperty(value="ios或者android")
 	private String objectType;
 	
-	@Column(columnDefinition = ("varchar(255) COMMENT '版本号'"))
-	@ApiModelProperty(value="版本号")
-	private String versionNum;
-	
 	@Column(columnDefinition = ("varchar(64) COMMENT '用户id'"))
 	@ApiModelProperty(value="用户id")
 	private String userId;
 	
-	@Column(columnDefinition = ("varchar(2) COMMENT '查看人范围类型,0代表全部人，1代表部分人'"))
-	@ApiModelProperty(value="查看人范围类型,0代表全部人，1代表部分人")
-	private String scopeType;
-	
 	@Column(columnDefinition = ("varchar(64) COMMENT '授权的角色id'"))
 	@ApiModelProperty(value="授权的角色id")
 	private String roleId;
-
-	@Transient
-	@ApiModelProperty(value="授权的角色ids")
-	private String roleIds;
-
-	@Transient
-	@ApiModelProperty(value="授权的人员ids")
-	private String userIds;
 
 }

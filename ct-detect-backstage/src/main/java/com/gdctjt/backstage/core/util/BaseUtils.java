@@ -1,12 +1,13 @@
 package com.gdctjt.backstage.core.util;
 
-import com.gdctjt.core.utils.Util;
-import com.gdctjt.redis.util.RedisUtil;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
 import org.springframework.stereotype.Component;
+
+import com.gdctjt.core.utils.Util;
+import com.gdctjt.redis.util.RedisUtil;
 
 /**
  * 工具类集合.
@@ -45,5 +46,24 @@ public class BaseUtils extends Util implements ApplicationContextAware
 	 * 痕迹数据缓存工具类.
 	 */
 	public static ReviseCacheUtil reviseCache = new ReviseCacheUtil();
+	
+	/**
+	 * 操作系统工具类.
+	 */
+	public static SystemUtil system = new SystemUtil();
+	
+	/**
+	 * Json工具类.
+	 */
+	public static JsonUtil json = new JsonUtil();
+	
+	/**
+	 * GPS工具类.
+	 */
+	public static GpsUtil gps = new GpsUtil();
+	/**
+	 * 字符串工具类.
+	 */
+	public static StringUtil string = new StringUtil();
 	
 }
