@@ -255,7 +255,14 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 				// 判断录像机是否在线
 				videoRecorderManager.setIsOnline(SocketUtil.online(videoRecorderManager.getIp(), videoRecorderManager.getPort()) ? Constant.entity.YES : Constant.entity.NO);
 				List<ChannelManager> subList = channelManagerList.stream().filter(o -> videoRecorderManager.getId().equals(o.getVideoRecorderManagerId())).collect(Collectors.toList());
-				List<ChanStatus> chanStatuList = ISAPIUtil.getAllChannelStatus(videoRecorderManager.getIp(), videoRecorderManager.getPort(), videoRecorderManager.getUserName(), videoRecorderManager.getPassword());
+				List<ChanStatus> chanStatuList = null;
+				try
+				{					
+					chanStatuList = ISAPIUtil.getAllChannelStatus(videoRecorderManager.getIp(), videoRecorderManager.getPort(), videoRecorderManager.getUserName(), videoRecorderManager.getPassword());
+				} catch (Exception e)
+				{
+					e.printStackTrace();
+				}
 				Map<Integer, List<ChanStatus>> map = null;
 				if (Util.blank.isNotBlank(chanStatuList))
 				{

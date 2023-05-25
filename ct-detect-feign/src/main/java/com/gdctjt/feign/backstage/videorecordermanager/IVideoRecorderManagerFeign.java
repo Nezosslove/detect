@@ -2,6 +2,7 @@ package com.gdctjt.feign.backstage.videorecordermanager;
 
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import com.gdctjt.core.model.RestResult;
 
@@ -20,6 +21,6 @@ public interface IVideoRecorderManagerFeign
 	 * @date 2023年5月21日
 	 * @return RestResult
 	 */
-    @GetMapping(value="/feign/updateIsOnline")
+	@PostMapping(value="/feign/updateIsOnline")
 	RestResult updateIsOnline();
 }
