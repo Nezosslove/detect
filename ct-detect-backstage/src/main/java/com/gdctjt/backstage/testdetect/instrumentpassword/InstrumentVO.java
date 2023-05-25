@@ -38,7 +38,7 @@ public class InstrumentVO
     private String deptName;
 
     @ApiModelProperty(value = "密码数量")
-    private Integer passwordNumber;
+    private Long passwordNumber;
 
     @ApiModelProperty(value="创建人")
     private String createBy;

@@ -537,7 +537,7 @@ public class FileController extends BaseController<File>
 	@PostMapping(value = "/feign/getPreviewUrlMap")
 	@ApiOperation(value = "根据sessionIdList获取urlMap")
 	@ApiIgnore
-	public RestResult<Map<String, List<String>>> getPreviewUrlMap(List<String> sessionIdList)
+	public RestResult<Map<String, List<String>>> getPreviewUrlMap(@RequestBody List<String> sessionIdList)
 	{
 		// Map<sessionId, List<url>>
 		Map<String, List<String>> urlMap = new HashMap<>();

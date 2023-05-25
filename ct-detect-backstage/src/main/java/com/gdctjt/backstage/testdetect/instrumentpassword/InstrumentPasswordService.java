@@ -49,17 +49,17 @@ public class InstrumentPasswordService extends BaseService<InstrumentPassword> i
         {
             return new PageImpl<>(new ArrayList<>(0), pageable, 0);
         }
-        Map<String, Integer> map = new HashMap<>();
+        Map<String, Long> map = new HashMap<>();
         Set<String> set = new HashSet<>();
         for (Object[] objects : instrumentPasswordList)
         {
             if (objects.length > 1)
             {
-                map.put(objects[0].toString(), (Integer) objects[1]);
+                map.put(objects[0].toString(), (Long) objects[1]);
                 set.add(objects[0].toString());
             }
         }
-        StringBuffer condition = new StringBuffer();
+        StringBuilder condition = new StringBuilder();
         String codes = set.stream().map(o->"'" + o + "'").distinct().collect(Collectors.joining(","));
         condition.append("code in (").append(codes).append(") and ");
         // 有权查看部门
@@ -72,12 +72,15 @@ public class InstrumentPasswordService extends BaseService<InstrumentPassword> i
         if (Util.blank.isNotBlank(deptName))
         {
             List<String> deptIdList = deptService.findIdListByNameLike(deptName);
-            String deptIdStr = "";
             if (Util.blank.isNotBlank(deptIdList))
             {
-                deptIdStr = deptIdList.stream().map(o->"'" + o + "'").collect(Collectors.joining(","));
+                String deptIdStr = deptIdList.stream().map(o->"'" + o + "'").collect(Collectors.joining(","));
+                condition.append("deptId in (").append(deptIdStr).append(") and ");
             }
-            condition.append("deptId in (").append(deptIdStr).append(") and ");
+            else
+            {
+                return new PageImpl<>(new ArrayList<>(0), pageable, 0);
+            }
         }
         Page<Instrument> instrumentPage = this.instrumentService.fuzzySearch(null, pageable, condition.toString(), null, null);
         if (Util.blank.isNotBlank(instrumentPage.getContent()))

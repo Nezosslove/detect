@@ -175,7 +175,7 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
                 String code = String.valueOf(objects.get(1)).trim();
                 String deptName = String.valueOf(objects.get(2)).trim();
                 String brandModel = String.valueOf(objects.get(3)).trim();
-                String purchasingDate = String.valueOf(objects.get(4)).trim();
+                String purchasingDate = Util.blank.isNotBlank(objects.get(4)) ? String.valueOf(objects.get(4)).trim() : null;
                 String testType = String.valueOf(objects.get(5)).trim();
                 //长度校验
                 boolean lengthErrorFlag = false;
@@ -268,7 +268,7 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
                 instrument.setCode(code);
                 instrument.setDeptId(deptNameAndDeptIdMap.get(deptName));
                 instrument.setBrandModel(brandModel);
-                instrument.setPurchasingDate(DateUtil.parseDate(purchasingDate));
+                instrument.setPurchasingDate(Util.blank.isNotBlank(purchasingDate) ? DateUtil.parseDate(purchasingDate) : null);
                 instrument.setTestType(testType);
                 instrumentList.add(instrument);
             }
