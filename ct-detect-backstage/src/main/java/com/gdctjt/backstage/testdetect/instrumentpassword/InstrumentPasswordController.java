@@ -35,7 +35,7 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/testdetect/instrumentpassword")
 @AllArgsConstructor
-@Api(value = "仪器设备模块",tags = "仪器设备模块")
+@Api(value = "设备密码模块",tags = "设备密码模块")
 public class InstrumentPasswordController extends BackController<InstrumentPassword>
 {
     private final IInstrumentPasswordService instrumentPasswordService;
