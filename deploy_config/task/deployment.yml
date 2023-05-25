@@ -1,0 +1,68 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ct-detect-task
+  namespace: ct-detect
+spec:
+  type: ClusterIP
+  ports:
+  - protocol: TCP
+    port: 39091
+    targetPort: 39091
+  selector:
+    app: ct-detect-task
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ct-detect-task
+  namespace: ct-detect
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ct-detect-task
+  template:
+    metadata:
+      labels:
+        app: ct-detect-task
+      annotations:
+        prometheus.io/path: '/actuator/prometheus'
+        prometheus.io/port: '39091'
+        prometheus.io/scrape: 'true'
+    spec:
+      containers:
+      - name: ct-detect-task
+        image: server_ip:5000/ct-detect/ct-detect-task:IMAGE_TAG
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 39091
+        resources:
+          limits:
+            cpu: 2
+            memory: 2G
+          requests:
+            cpu: 500m
+            memory: 1G
+        env:
+        - name: JAVA_OPTS
+          value: -Xms1G -Xmx1G
+        volumeMounts:
+        - name: host-time
+          mountPath: /etc/localtime
+        - name: time-zone
+          mountPath: /etc/timezone
+        - name: fonts
+          mountPath: /usr/share/fonts
+      volumes:
+      - name: host-time
+        hostPath:
+          path: /etc/localtime
+      - name: time-zone
+        hostPath:
+          path: /etc/timezone
+      - name: fonts
+        hostPath:
+          path: /usr/share/fonts

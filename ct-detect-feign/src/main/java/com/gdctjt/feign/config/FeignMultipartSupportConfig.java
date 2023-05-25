@@ -141,6 +141,11 @@ public class FeignMultipartSupportConfig
 						template.header(Constant.authority.TOKEN_PREFIX,
 								request.getHeader(Constant.authority.TOKEN_PREFIX));
 					}
+					if (Util.blank.isNotBlank(request.getHeader("outerip")))
+					{
+						template.header("outerip",
+								request.getHeader("outerip"));
+					}
 				}
 
 				template.header(Constant.authority.FEIGN_FLAG, Constant.authority.FEIGN_FLAG);
