@@ -99,19 +99,13 @@ public class InstrumentPasswordController extends BackController<InstrumentPassw
     @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "仪器设备id", required = true)})
     public RestResult edit(@NotBlank @RequestParam(value = "id") String id)
     {
-        Map<String, Object> map = new HashMap<>();
-        //获取用户可以查看的（下属）机构Id
-        List<String> rangDeptIdOriginList = getCurUserDeptAuthorityDeptId();
-        // 设备编号下拉框
-        List<DictionaryData> dictionaryDataList = this.instrumentService.codeListByDeptIdIn(rangDeptIdOriginList);
-        map.put("codeList", dictionaryDataList);
         Instrument instrument = instrumentService.getOne(id);
         InstrumentVO instrumentVO = new InstrumentVO();
         BeanUtil.copyProperties(instrument, instrumentVO);
         // 补充设备密码信息
         List<InstrumentPassword> instrumentPasswordList = this.instrumentPasswordService.findByInstrumentCode(instrument.getCode());
         instrumentVO.setInstrumentPasswordList(instrumentPasswordList);
-        return toAddEditExt(instrumentVO, map);
+        return toAddEdit(instrumentVO);
     }
 
     @GetMapping(value = "/show")
@@ -125,7 +119,7 @@ public class InstrumentPasswordController extends BackController<InstrumentPassw
         // 补充设备密码信息
         List<InstrumentPassword> instrumentPasswordList = this.instrumentPasswordService.findByInstrumentCode(instrument.getCode());
         instrumentVO.setInstrumentPasswordList(instrumentPasswordList);
-        return toShow(instrument);
+        return toShow(instrumentVO);
     }
 
     @PostMapping(value = "/remove")
