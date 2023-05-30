@@ -531,6 +531,7 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
                 dictionaryData.setId(instrument.getId());
                 dictionaryData.setDisplayName(instrument.getCode());
                 dictionaryData.setDisplayValue(instrument.getCode());
+                dictionaryData.setType(instrument.getInstrumentType());
                 dictionaryDataList.add(dictionaryData);
             }
         }

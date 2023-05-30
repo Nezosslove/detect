@@ -67,6 +67,10 @@ public class Instrument extends BackEntity
     @Column(columnDefinition = ("varchar(255) COMMENT '试验类型'"))
     private String testType;
 
+    @ApiModelProperty(value="设备类型")
+    @Column(columnDefinition = ("varchar(255) COMMENT '设备类型'"))
+    private String instrumentType;
+
     @Transient
     @ApiModelProperty(value = "所属机构名称")
     private String deptName;

@@ -2,12 +2,12 @@ package com.gdctjt.backstage.testdetect.instrumentpassword;
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.gdctjt.core.annotation.Dict;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
-import javax.persistence.Column;
 import java.util.Date;
 import java.util.List;
 
@@ -36,6 +36,10 @@ public class InstrumentVO
 
     @ApiModelProperty(value = "所属机构名称")
     private String deptName;
+
+    @Dict("instrumentType")
+    @ApiModelProperty(value="设备类型")
+    private String instrumentType;
 
     @ApiModelProperty(value = "密码数量")
     private Long passwordNumber;

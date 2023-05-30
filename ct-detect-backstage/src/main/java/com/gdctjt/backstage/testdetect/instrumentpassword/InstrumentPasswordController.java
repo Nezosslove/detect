@@ -89,8 +89,12 @@ public class InstrumentPasswordController extends BackController<InstrumentPassw
                 instrumentPassword.setInstrumentCode(instrumentVO.getCode());
                 instrumentPassword.setSort(index++);
             }
+            instrumentPasswordService.saveAll(instrumentPasswordList);
         }
-        instrumentPasswordService.saveAll(instrumentPasswordList);
+        // 设置设备类型
+        Instrument instrument = this.instrumentService.getOne(instrumentVO.getId());
+        instrument.setInstrumentType(instrumentVO.getInstrumentType());
+        this.instrumentService.saveOrUpdate(instrument);
         return toOpSuccess();
     }
 
