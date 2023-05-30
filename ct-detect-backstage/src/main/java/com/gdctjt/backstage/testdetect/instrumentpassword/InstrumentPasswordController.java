@@ -21,10 +21,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -71,8 +68,7 @@ public class InstrumentPasswordController extends BackController<InstrumentPassw
         List<DictionaryData> dictionaryDataList = this.instrumentService.codeListByDeptIdIn(rangDeptIdOriginList);
         map.put("codeList", dictionaryDataList);
         InstrumentVO instrumentVO = new InstrumentVO();
-        InstrumentPassword instrumentPassword = new InstrumentPassword();
-        instrumentVO.setInstrumentPasswordList(Collections.singletonList(instrumentPassword));
+        instrumentVO.setInstrumentPasswordList(new ArrayList<>());
         return toAddEditExt(instrumentVO, map);
     }
 
