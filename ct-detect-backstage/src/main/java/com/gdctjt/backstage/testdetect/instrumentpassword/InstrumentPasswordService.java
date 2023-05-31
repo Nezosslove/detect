@@ -45,10 +45,6 @@ public class InstrumentPasswordService extends BaseService<InstrumentPassword> i
         }
         // 设备密码管理存在的设备：编号-数量
         List<Object[]> instrumentPasswordList = this.instrumentPasswordRepository.findCodeNumberByDelFlag(Constant.entity.YES);
-        if (Util.blank.isBlank(instrumentPasswordList))
-        {
-            return new PageImpl<>(new ArrayList<>(0), pageable, 0);
-        }
         Map<String, Long> map = new HashMap<>();
         for (Object[] objects : instrumentPasswordList)
         {
