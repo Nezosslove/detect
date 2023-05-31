@@ -84,7 +84,7 @@ public class InstrumentPasswordService extends BaseService<InstrumentPassword> i
         }
         if (Util.blank.isNotBlank(instrumentType))
         {
-            condition.append("code instrumentType '%").append(instrumentType).append("%' and ");
+            condition.append("instrumentType like '%").append(instrumentType).append("%' and ");
         }
         Page<Instrument> instrumentPage = this.instrumentService.fuzzySearch(null, pageable, condition.toString(), null, null);
         if (Util.blank.isNotBlank(instrumentPage.getContent()))
