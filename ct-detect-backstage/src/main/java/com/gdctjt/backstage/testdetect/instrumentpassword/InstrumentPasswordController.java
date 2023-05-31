@@ -55,7 +55,7 @@ public class InstrumentPasswordController extends BackController<InstrumentPassw
         //获取用户可以查看的（下属）机构Id
         List<String> rangDeptIdOriginList = getCurUserDeptAuthorityDeptId();
         Page<InstrumentVO> page = instrumentPasswordService.listJson(rangDeptIdOriginList, code, deptName, instrumentType, buildPageRequest(gridPageInfo));
-        return toList(page);
+        return toList(page, InstrumentVO.class);
     }
 
     @GetMapping(value = "/add")
