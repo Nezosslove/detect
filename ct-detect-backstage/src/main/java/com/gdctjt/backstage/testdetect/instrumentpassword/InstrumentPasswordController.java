@@ -42,9 +42,10 @@ public class InstrumentPasswordController extends BackController<InstrumentPassw
     @ApiOperation(value = "列表")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "code", value = "设备编码"),
-            @ApiImplicitParam(name = "deptName", value = "所属机构")
+            @ApiImplicitParam(name = "deptName", value = "所属机构"),
+            @ApiImplicitParam(name = "instrumentType", value = "型号字典")
     })
-    public RestPageResult listJson(String code, String deptName, GridPageInfo gridPageInfo)
+    public RestPageResult listJson(String code, String deptName, String instrumentType, GridPageInfo gridPageInfo)
     {
         if(Util.blank.isBlank(gridPageInfo.getSort()))
         {
@@ -53,7 +54,7 @@ public class InstrumentPasswordController extends BackController<InstrumentPassw
         }
         //获取用户可以查看的（下属）机构Id
         List<String> rangDeptIdOriginList = getCurUserDeptAuthorityDeptId();
-        Page<InstrumentVO> page = instrumentPasswordService.listJson(rangDeptIdOriginList, code, deptName, buildPageRequest(gridPageInfo));
+        Page<InstrumentVO> page = instrumentPasswordService.listJson(rangDeptIdOriginList, code, deptName, instrumentType, buildPageRequest(gridPageInfo));
         return toList(page);
     }
 
@@ -87,7 +88,7 @@ public class InstrumentPasswordController extends BackController<InstrumentPassw
             }
             instrumentPasswordService.saveAll(instrumentPasswordList);
         }
-        // 设置设备类型
+        // 设置型号字典
         Instrument instrument = this.instrumentService.getOne(instrumentVO.getId());
         instrument.setInstrumentType(instrumentVO.getInstrumentType());
         this.instrumentService.saveOrUpdate(instrument);

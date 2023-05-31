@@ -38,7 +38,7 @@ public class InstrumentVO
     private String deptName;
 
     @Dict("instrumentType")
-    @ApiModelProperty(value="设备类型")
+    @ApiModelProperty(value="型号字典")
     private String instrumentType;
 
     @ApiModelProperty(value = "密码数量")

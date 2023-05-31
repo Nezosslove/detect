@@ -37,7 +37,7 @@ public class InstrumentPasswordService extends BaseService<InstrumentPassword> i
     }
 
     @Override
-    public Page<InstrumentVO> listJson(List<String> rangDeptIdOriginList, String code, String deptName, Pageable pageable)
+    public Page<InstrumentVO> listJson(List<String> rangDeptIdOriginList, String code, String deptName, String instrumentType, Pageable pageable)
     {
         if (Util.blank.isBlank(rangDeptIdOriginList))
         {
@@ -81,6 +81,10 @@ public class InstrumentPasswordService extends BaseService<InstrumentPassword> i
             {
                 return new PageImpl<>(new ArrayList<>(0), pageable, 0);
             }
+        }
+        if (Util.blank.isNotBlank(instrumentType))
+        {
+            condition.append("code instrumentType '%").append(instrumentType).append("%' and ");
         }
         Page<Instrument> instrumentPage = this.instrumentService.fuzzySearch(null, pageable, condition.toString(), null, null);
         if (Util.blank.isNotBlank(instrumentPage.getContent()))
