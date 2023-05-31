@@ -140,4 +140,12 @@ public interface IInstrumentService extends IService<Instrument>
      * @param deptIdList 部门id
      */
     List<DictionaryData> codeListByDeptIdIn(List<String> deptIdList);
+
+    /**
+     * 批量保存
+     * @author leiyunhong
+     * @date 2023-05-31 11:44:53
+     * @param instrumentList
+     */
+    List<Instrument> saveAll(List<Instrument> instrumentList);
 }

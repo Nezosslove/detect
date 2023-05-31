@@ -147,6 +147,9 @@ public interface DictionaryRepository extends IBaseRepository<Dictionary, String
 	Boolean existsByDisplayValueAndValueAndIdNotAndDelFlag(String displayValue, String value, String id, String yes);
 
 	List<Dictionary> findByValueAndDelFlagOrderBySortOrderAsc(String value, String delFlag);
+
+	@Query(value = "SELECT * FROM ct_sys_dictionary WHERE `value` = ?1 and del_flag = ?2 ORDER BY CONVERT(display_name USING GBK) ", nativeQuery = true)
+	List<Dictionary> findByValueAndDelFlagOrderByDisplayNameAsc(String value, String delFlag);
 	
 	/**
 	 * 查询

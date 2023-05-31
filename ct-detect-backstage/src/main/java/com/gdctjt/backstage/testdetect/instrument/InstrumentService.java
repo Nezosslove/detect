@@ -537,4 +537,10 @@ public class InstrumentService extends BaseService<Instrument> implements IInstr
         }
         return dictionaryDataList;
     }
+
+    @Override
+    public List<Instrument> saveAll(List<Instrument> instrumentList)
+    {
+        return this.instrumentRepository.saveAll(instrumentList);
+    }
 }

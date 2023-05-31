@@ -2,6 +2,8 @@ package com.gdctjt.backstage.testdetect.instrumentpassword;
 
 import cn.hutool.core.bean.BeanUtil;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.sys.bs.dictionary.Dictionary;
+import com.gdctjt.backstage.sys.bs.dictionary.IDictionaryService;
 import com.gdctjt.backstage.testdetect.instrument.IInstrumentService;
 import com.gdctjt.backstage.testdetect.instrument.Instrument;
 import com.gdctjt.core.constants.Constant;
@@ -37,6 +39,7 @@ public class InstrumentPasswordController extends BackController<InstrumentPassw
 {
     private final IInstrumentPasswordService instrumentPasswordService;
     private final IInstrumentService instrumentService;
+    private final IDictionaryService dictionaryService;
 
     @GetMapping(value = "/listJson")
     @ApiOperation(value = "列表")
@@ -47,6 +50,7 @@ public class InstrumentPasswordController extends BackController<InstrumentPassw
     })
     public RestPageResult listJson(String code, String deptName, String instrumentType, GridPageInfo gridPageInfo)
     {
+        Map<String, Object> map = new HashMap<>();
         if(Util.blank.isBlank(gridPageInfo.getSort()))
         {
             gridPageInfo.setSort("createDate");
@@ -55,7 +59,10 @@ public class InstrumentPasswordController extends BackController<InstrumentPassw
         //获取用户可以查看的（下属）机构Id
         List<String> rangDeptIdOriginList = getCurUserDeptAuthorityDeptId();
         Page<InstrumentVO> page = instrumentPasswordService.listJson(rangDeptIdOriginList, code, deptName, instrumentType, buildPageRequest(gridPageInfo));
-        return toList(page, InstrumentVO.class);
+        // 型号字典
+        List<Dictionary> instrumentTypeList = this.dictionaryService.findAllByValueOrderByDisplayNameAsc("instrumentType");
+        map.put("instrumentTypeList", instrumentTypeList);
+        return toListExt(page, map);
     }
 
     @GetMapping(value = "/add")
@@ -68,6 +75,9 @@ public class InstrumentPasswordController extends BackController<InstrumentPassw
         // 设备编号下拉框
         List<DictionaryData> dictionaryDataList = this.instrumentService.codeListByDeptIdIn(rangDeptIdOriginList);
         map.put("codeList", dictionaryDataList);
+        // 型号字典
+        List<Dictionary> instrumentTypeList = this.dictionaryService.findAllByValueOrderByDisplayNameAsc("instrumentType");
+        map.put("instrumentTypeList", instrumentTypeList);
         InstrumentVO instrumentVO = new InstrumentVO();
         instrumentVO.setInstrumentPasswordList(new ArrayList<>());
         return toAddEditExt(instrumentVO, map);
@@ -100,13 +110,17 @@ public class InstrumentPasswordController extends BackController<InstrumentPassw
     @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "仪器设备id", required = true)})
     public RestResult edit(@NotBlank @RequestParam(value = "id") String id)
     {
+        Map<String, Object> map = new HashMap<>();
         Instrument instrument = instrumentService.getOne(id);
         InstrumentVO instrumentVO = new InstrumentVO();
         BeanUtil.copyProperties(instrument, instrumentVO);
         // 补充设备密码信息
         List<InstrumentPassword> instrumentPasswordList = this.instrumentPasswordService.findByInstrumentCode(instrument.getCode());
         instrumentVO.setInstrumentPasswordList(instrumentPasswordList);
-        return toAddEdit(instrumentVO);
+        // 型号字典
+        List<Dictionary> instrumentTypeList = this.dictionaryService.findAllByValueOrderByDisplayNameAsc("instrumentType");
+        map.put("instrumentTypeList", instrumentTypeList);
+        return toAddEditExt(instrumentVO, map);
     }
 
     @GetMapping(value = "/show")
@@ -114,13 +128,17 @@ public class InstrumentPasswordController extends BackController<InstrumentPassw
     @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "仪器设备id", required = true)})
     public RestResult show(@NotBlank @RequestParam(value = "id") String id)
     {
+        Map<String, Object> map = new HashMap<>();
         Instrument instrument = instrumentService.getOne(id);
         InstrumentVO instrumentVO = new InstrumentVO();
         BeanUtil.copyProperties(instrument, instrumentVO);
         // 补充设备密码信息
         List<InstrumentPassword> instrumentPasswordList = this.instrumentPasswordService.findByInstrumentCode(instrument.getCode());
         instrumentVO.setInstrumentPasswordList(instrumentPasswordList);
-        return toShow(instrumentVO);
+        // 型号字典
+        List<Dictionary> instrumentTypeList = this.dictionaryService.findAllByValueOrderByDisplayNameAsc("instrumentType");
+        map.put("instrumentTypeList", instrumentTypeList);
+        return toShowExt(instrumentVO, map);
     }
 
     @PostMapping(value = "/remove")
@@ -136,6 +154,12 @@ public class InstrumentPasswordController extends BackController<InstrumentPassw
             List<String> list = instrumentPasswordList.stream().map(InstrumentPassword::getId).collect(Collectors.toList());
             this.instrumentPasswordService.removeByIds(list);
         }
+        // 删除型号字典信息
+        for (Instrument instrument : instrumentList)
+        {
+            instrument.setInstrumentType(null);
+        }
+        this.instrumentService.saveAll(instrumentList);
         return toOpSuccess();
     }
 
