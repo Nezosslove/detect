@@ -111,6 +111,8 @@ public class BaseUtil extends Util implements ApplicationContextAware
 	public static Date getLastDayOfMonth(String yearMonth) {
         Calendar calendar = Calendar.getInstance();
         int month = Integer.parseInt(yearMonth.substring(4, 6));
+        int year = Integer.parseInt(yearMonth.substring(0, 4));
+        calendar.set(Calendar.YEAR, year);
         // 设置月份
         calendar.set(Calendar.MONTH, month - 1);
         // 获取某月最大天数
@@ -131,6 +133,8 @@ public class BaseUtil extends Util implements ApplicationContextAware
 	public static Date getFirstDayOfMonth(String yearMonth) {
         Calendar calendar = Calendar.getInstance();
         int month = Integer.parseInt(yearMonth.substring(4, 6));
+        int year = Integer.parseInt(yearMonth.substring(0, 4));
+        calendar.set(Calendar.YEAR, year);
         // 设置月份
         calendar.set(Calendar.MONTH, month - 1);
         // 获取某月最小天数
