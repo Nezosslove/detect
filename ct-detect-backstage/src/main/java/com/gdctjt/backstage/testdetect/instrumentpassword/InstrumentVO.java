@@ -62,4 +62,7 @@ public class InstrumentVO
 
     @ApiModelProperty(value="设备密码管理列表")
     List<InstrumentPassword> instrumentPasswordList;
+
+    @ApiModelProperty(value="待删除的设备密码ids")
+    List<String> removeIds;
 }

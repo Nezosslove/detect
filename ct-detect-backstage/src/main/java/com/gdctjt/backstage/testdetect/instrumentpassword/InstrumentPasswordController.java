@@ -87,6 +87,7 @@ public class InstrumentPasswordController extends BackController<InstrumentPassw
     @ApiOperation(value = "保存")
     public RestResult save(@Validated @RequestBody InstrumentVO instrumentVO)
     {
+        // 保存设备密码
         List<InstrumentPassword> instrumentPasswordList = instrumentVO.getInstrumentPasswordList();
         if (Util.blank.isNotBlank(instrumentPasswordList))
         {
@@ -97,6 +98,11 @@ public class InstrumentPasswordController extends BackController<InstrumentPassw
                 instrumentPassword.setSort(index++);
             }
             instrumentPasswordService.saveAll(instrumentPasswordList);
+        }
+        // 删除设备密码
+        if (Util.blank.isNotBlank(instrumentVO.getRemoveIds()))
+        {
+            this.instrumentPasswordService.removeByIds(instrumentVO.getRemoveIds());
         }
         // 设置型号字典
         Instrument instrument = this.instrumentService.findByCode(instrumentVO.getCode());
