@@ -56,6 +56,14 @@ public class DataReturnRecord extends BackEntity
     @Column(columnDefinition = ("varchar(255) COMMENT '试验类型'"))
     private String testType;
 
+    @ApiModelProperty(value="x轴数据类型")
+    @Column(columnDefinition = ("varchar(255) COMMENT 'x轴数据'"))
+    private String xDataType;
+
+    @ApiModelProperty(value="y轴数据类型")
+    @Column(columnDefinition = ("varchar(255) COMMENT 'y轴数据'"))
+    private String yDataType;
+
     @ApiModelProperty(value="实验时间")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", locale = "zh", timezone = "GMT+8")
     @JSONField(format="yyyy-MM-dd HH:mm:ss")
@@ -71,4 +79,13 @@ public class DataReturnRecord extends BackEntity
     @Transient
     @ApiModelProperty(value = "所属机构名称")
     private String deptName;
+
+    /**
+     * 试验类型获取表
+     */
+    public static final String TESTTYPE_TABLE = "ReportParam";
+    /**
+     * 试验类型获取字段
+     */
+    public static final String TESTTYPE_COLUMN = "TestPreceptName";
 }
