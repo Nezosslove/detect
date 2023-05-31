@@ -50,18 +50,16 @@ public class InstrumentPasswordService extends BaseService<InstrumentPassword> i
             return new PageImpl<>(new ArrayList<>(0), pageable, 0);
         }
         Map<String, Long> map = new HashMap<>();
-        Set<String> set = new HashSet<>();
         for (Object[] objects : instrumentPasswordList)
         {
             if (objects.length > 1)
             {
                 map.put(objects[0].toString(), (Long) objects[1]);
-                set.add(objects[0].toString());
             }
         }
         StringBuilder condition = new StringBuilder();
-        String codes = set.stream().map(o->"'" + o + "'").distinct().collect(Collectors.joining(","));
-        condition.append("code in (").append(codes).append(") and ");
+        // 型号字典不为空
+        condition.append("instrumentType is not null and ");
         // 有权查看部门
         String collect = rangDeptIdOriginList.stream().map(o->"'" + o + "'").collect(Collectors.joining(","));
         condition.append("deptId in (").append(collect).append(") and ");
@@ -100,10 +98,7 @@ public class InstrumentPasswordService extends BaseService<InstrumentPassword> i
                 {
                     instrumentVO.setDeptName(deptIdAndNameMap.get(instrument.getDeptId()));
                 }
-                if (map.containsKey(instrument.getCode()))
-                {
-                    instrumentVO.setPasswordNumber(map.get(instrument.getCode()));
-                }
+                instrumentVO.setPasswordNumber(map.getOrDefault(instrument.getCode(), 0L));
                 instrumentVOList.add(instrumentVO);
             }
             return new PageImpl<>(instrumentVOList, pageable, instrumentPage.getTotalElements());
