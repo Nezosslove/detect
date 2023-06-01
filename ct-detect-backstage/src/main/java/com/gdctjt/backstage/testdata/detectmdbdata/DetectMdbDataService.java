@@ -14,6 +14,7 @@ import com.gdctjt.backstage.testdetect.instrumentpassword.InstrumentPassword;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
@@ -23,8 +24,8 @@ import java.math.BigDecimal;
 import java.nio.charset.Charset;
 import java.sql.Connection;
 import java.sql.ResultSet;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * 实验检测图表数据 Service
@@ -37,6 +38,41 @@ public class DetectMdbDataService implements IDetectMdbDataService
 {
     private final MongoTemplate mongoTemplate;
     private final IDataReturnRecordService dataReturnRecordService;
+
+    @Override
+    public void getDetectMdbData(Map<String, Object> map, String dataReturnRecordId)
+    {
+        DataReturnRecord dataReturnRecord = this.dataReturnRecordService.getOne(dataReturnRecordId);
+        // x,y轴数据类型
+        map.put("xDataType", dataReturnRecord.getXDataType());
+        map.put("yDataType", dataReturnRecord.getYDataType());
+        // 查询mongodb数据
+        Query query = Query.query(Criteria.where("dataReturnRecordId").is(dataReturnRecordId));
+        query.with(Sort.by(Sort.Direction.ASC, "xData"));
+        List<DetectMdbData> detectMdbDataList = mongoTemplate.find(query, DetectMdbData.class);
+        Map<String, Map<String, List<BigDecimal>>> detectMdbDataMap = new LinkedHashMap<>();
+        if (Util.blank.isNotBlank(detectMdbDataList))
+        {
+            // 按照曲线编号分类多条线
+            Map<String, List<DetectMdbData>> listMap = detectMdbDataList.stream().collect(Collectors.groupingBy(DetectMdbData::getTestNo));
+            for (String testNo : listMap.keySet())
+            {
+                List<DetectMdbData> mdbDataList = listMap.get(testNo);
+                Map<String, List<BigDecimal>> detectMdbDataTestNoMap = new HashMap<>();
+                List<BigDecimal> xDataList = new ArrayList<>();
+                List<BigDecimal> yDataList = new ArrayList<>();
+                for (DetectMdbData detectMdbData : mdbDataList)
+                {
+                    xDataList.add(detectMdbData.getXData().stripTrailingZeros());
+                    yDataList.add(detectMdbData.getYData().stripTrailingZeros());
+                }
+                detectMdbDataTestNoMap.put("xData", xDataList);
+                detectMdbDataTestNoMap.put("yData", yDataList);
+                detectMdbDataMap.put(testNo, detectMdbDataTestNoMap);
+            }
+        }
+        map.put("detectMdbData", detectMdbDataMap);
+    }
 
     @Override
     public void readMdbData(Instrument instrument, DataReturnRecord dataReturnRecord, String filePath, String suffix, List<InstrumentPassword> instrumentPasswordList)

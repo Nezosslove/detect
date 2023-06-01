@@ -1,5 +1,9 @@
 package com.gdctjt.backstage.testdetect.datareturnrecord;
 
+import cn.hutool.core.convert.Convert;
+import cn.hutool.core.date.DatePattern;
+import cn.hutool.core.date.DateTime;
+import cn.hutool.core.date.DateUtil;
 import com.gdctjt.backstage.sys.bs.dept.IDeptService;
 import com.gdctjt.backstage.testdetect.instrument.IInstrumentService;
 import com.gdctjt.backstage.testdetect.instrument.Instrument;
@@ -13,10 +17,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -97,5 +98,43 @@ public class DataReturnRecordService extends BaseService<DataReturnRecord> imple
     public DataReturnRecord findByInstrumentCodeAndFileNameAndTestDate(String instrumentCode, String fileName, Date testDate)
     {
         return this.dataReturnRecordRepository.findByInstrumentCodeAndFileNameAndTestDateAndDelFlag(instrumentCode, fileName, testDate, Constant.entity.YES);
+    }
+
+    @Override
+    public void getDataReturnRecord(Map<String, Object> map, String deptId)
+    {
+        // 重点监管试验任务数量：显示最近7天有数据的日期（不要求日期连续）
+        Map<String, Integer> dataReturnRecordNum = new LinkedHashMap<>();
+        List<String> testDateList = this.dataReturnRecordRepository.findTestDateByDeptIdAndDelFlagOrderByTestDateDesc(deptId, Constant.entity.YES);
+        if (Util.blank.isNotBlank(testDateList))
+        {
+            // 查询结果：日期-实验数量
+            List<Object[]> list = this.dataReturnRecordRepository.findNumByDeptIdAndTestDateInAndDelFlagOrderByTestDateDesc(deptId, testDateList, Constant.entity.YES);
+            for (Object[] objects : list)
+            {
+                DateTime dateTime = DateUtil.parse(objects[0].toString(), DatePattern.NORM_DATE_PATTERN);
+                dataReturnRecordNum.put(DateUtil.format(dateTime, "MM-dd"), Convert.toInt(objects[1]));
+            }
+        }
+        map.put("dataReturnRecordNum", dataReturnRecordNum);
+        // 重点监管试验任务：实验室的最新的50条数据
+        List<DataReturnRecord> dataReturnRecordList = this.dataReturnRecordRepository.findByDeptIdAndDelFlagOrderByTestDateDesc(deptId, Constant.entity.YES);
+        if (Util.blank.isNotBlank(dataReturnRecordList))
+        {
+            // 根据设备编号，展示【仪器设备管理】的最新值
+            List<String> instrumentCodeList = dataReturnRecordList.stream().map(DataReturnRecord::getInstrumentCode).filter(Util.blank::isNotBlank).distinct().collect(Collectors.toList());
+            Map<String, Instrument> instrumentMap = this.instrumentService.getCodeAndNameMap(instrumentCodeList);
+            // 补充设备名称
+            for (DataReturnRecord dataReturnRecord : dataReturnRecordList)
+            {
+                Instrument instrument = instrumentMap.get(dataReturnRecord.getInstrumentCode());
+                dataReturnRecord.setInstrumentName(instrument.getName());
+            }
+        }
+        else
+        {
+            dataReturnRecordList = new ArrayList<>();
+        }
+        map.put("dataReturnRecordList", dataReturnRecordList);
     }
 }
