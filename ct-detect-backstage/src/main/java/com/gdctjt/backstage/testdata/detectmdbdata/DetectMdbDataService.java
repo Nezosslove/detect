@@ -50,27 +50,43 @@ public class DetectMdbDataService implements IDetectMdbDataService
         Query query = Query.query(Criteria.where("dataReturnRecordId").is(dataReturnRecordId));
         query.with(Sort.by(Sort.Direction.ASC, "xData"));
         List<DetectMdbData> detectMdbDataList = mongoTemplate.find(query, DetectMdbData.class);
+        List<BigDecimal> xDataList = new ArrayList<>();
         Map<String, Map<String, List<BigDecimal>>> detectMdbDataMap = new LinkedHashMap<>();
         if (Util.blank.isNotBlank(detectMdbDataList))
         {
             // 按照曲线编号分类多条线
             Map<String, List<DetectMdbData>> listMap = detectMdbDataList.stream().collect(Collectors.groupingBy(DetectMdbData::getTestNo));
+            Set<BigDecimal> xDataAllSet = new HashSet<>();
+            Map<String, Map<BigDecimal, BigDecimal>> yDataAllMap = new HashMap<>();
             for (String testNo : listMap.keySet())
             {
                 List<DetectMdbData> mdbDataList = listMap.get(testNo);
-                Map<String, List<BigDecimal>> detectMdbDataTestNoMap = new HashMap<>();
-                List<BigDecimal> xDataList = new ArrayList<>();
-                List<BigDecimal> yDataList = new ArrayList<>();
+                Map<BigDecimal, BigDecimal> yDataMap = new HashMap<>();
                 for (DetectMdbData detectMdbData : mdbDataList)
                 {
-                    xDataList.add(detectMdbData.getXData().stripTrailingZeros());
-                    yDataList.add(detectMdbData.getYData().stripTrailingZeros());
+                    BigDecimal xData = detectMdbData.getXData().stripTrailingZeros();
+                    xDataAllSet.add(xData);
+                    yDataMap.put(xData, detectMdbData.getYData().stripTrailingZeros());
                 }
-                detectMdbDataTestNoMap.put("xData", xDataList);
+                yDataAllMap.put(testNo, yDataMap);
+            }
+            // x轴坐标汇总
+            xDataList = xDataAllSet.stream().distinct().sorted(BigDecimal::compareTo).collect(Collectors.toList());
+            // y轴坐标处理
+            for (String testNo : listMap.keySet())
+            {
+                Map<BigDecimal, BigDecimal> yDataMap = yDataAllMap.get(testNo);
+                Map<String, List<BigDecimal>> detectMdbDataTestNoMap = new HashMap<>();
+                List<BigDecimal> yDataList = new ArrayList<>();
+                for (BigDecimal xData : xDataList)
+                {
+                    yDataList.add(yDataMap.getOrDefault(xData, null));
+                }
                 detectMdbDataTestNoMap.put("yData", yDataList);
                 detectMdbDataMap.put(testNo, detectMdbDataTestNoMap);
             }
         }
+        map.put("xData", xDataList);
         map.put("detectMdbData", detectMdbDataMap);
     }
 
