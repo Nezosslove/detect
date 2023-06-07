@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 实验室信息管理 Service
@@ -71,5 +72,11 @@ public class LaboratoryManagerService extends BackService<LaboratoryManager> imp
     @Override
     public List<LaboratoryManager> findByDeptIdIn(List<String> deptIds) {
         return this.laboratoryManagerRepository.findByDeptIdInAndDelFlagOrderByCreateDateDesc(deptIds, Constant.operate.YES);
+    }
+
+    @Override
+    public List<LaboratoryManager> getLaboratoryManager(String type, List<String>  deptIdList)
+    {
+        return laboratoryManagerRepository.findByTypeAndDeptIdInAndMapPointIsNotNullAndDelFlag(type, deptIdList, Constant.operate.YES);
     }
 }

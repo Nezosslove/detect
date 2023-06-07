@@ -4,6 +4,7 @@ import java.util.List;
 
 import javax.validation.constraints.NotNull;
 
+import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -97,5 +98,12 @@ public interface IVideoRecorderManagerService extends IBackService<VideoRecorder
 	 * @return void
 	 */
 	void updateIsOnline();
-	
+
+	/**
+	 * 查询场所的所有录像机通道
+	 * @author leiyunhong
+	 * @date 2023-06-07 12:03:08
+	 * @param laboratoryManagerId 场所id
+	 */
+	List<ChannelManager> getVideoRecorderManager(String laboratoryManagerId);
 }
