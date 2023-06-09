@@ -47,7 +47,7 @@ public class VideoRecorderManager extends BackEntity
 {
 	@NotBlank
     @ApiModelProperty(value = "场所id")
-    @Column(columnDefinition = ("varchar(36) COMMENT '场所id'"))
+    @Column(columnDefinition = ("varchar(64) COMMENT '场所id'"))
     private String laboratoryManagerId;
 
 	@NotBlank

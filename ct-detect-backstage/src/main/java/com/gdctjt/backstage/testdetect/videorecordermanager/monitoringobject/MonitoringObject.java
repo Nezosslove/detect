@@ -32,7 +32,7 @@ import javax.persistence.Transient;
 public class MonitoringObject extends BackEntity
 {
     @ApiModelProperty(value = "通道管理id")
-    @Column(columnDefinition = ("varchar(36) COMMENT '通道管理id'"))
+    @Column(columnDefinition = ("varchar(64) COMMENT '通道管理id'"))
     private String channelManagerId;
 
     @Transient
@@ -40,6 +40,6 @@ public class MonitoringObject extends BackEntity
     private String instrumentName;
 	
     @ApiModelProperty(value = "监控对象id")
-    @Column(columnDefinition = ("varchar(36) COMMENT '监控对象id'"))
+    @Column(columnDefinition = ("varchar(64) COMMENT '监控对象id'"))
     private String instrumentId;
 }
