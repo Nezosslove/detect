@@ -1,7 +1,5 @@
 package com.gdctjt.backstage.core.util;
 
-import com.gdctjt.core.utils.Util;
-
 import java.sql.*;
 import java.util.*;
 
@@ -118,7 +116,7 @@ public class MdbUtils
         ResultSet rs = null;
         try
         {
-            String sql = "select * from " + tableName;
+            String sql = "select * from `" + tableName + "`";
             preparedStatement = conn.prepareStatement(sql);
             rs = preparedStatement.executeQuery();
         }
@@ -141,6 +139,60 @@ public class MdbUtils
             }
         }
         return rs;
+    }
+
+    /**
+     * 判断是否存在指定表
+     * @author leiyunhong
+     * @date 2023-05-19 09:50:02
+     * @param conn 数据库连接
+     * @param tableName 表名
+     */
+    public static Boolean existTable(Connection conn, String tableName)
+    {
+        PreparedStatement preparedStatement = null;
+        ResultSet rs = null;
+        boolean isExist = false;
+        try
+        {
+            String sql = "select table_name from information_schema.TABLES where upper(table_name) = upper('" + tableName + "')";
+            preparedStatement = conn.prepareStatement(sql);
+            rs = preparedStatement.executeQuery();
+            if (rs.next())
+            {
+                isExist = true;
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        finally
+        {
+            try
+            {
+                if (null != preparedStatement)
+                {
+                    preparedStatement.close();
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+            try
+            {
+                if (null != rs)
+                {
+                    rs.close();
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+        return isExist;
     }
 
     /**

@@ -6,6 +6,7 @@ import org.springframework.data.domain.Pageable;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 试验数据回传记录 接口
@@ -35,4 +36,13 @@ public interface IDataReturnRecordService extends IService<DataReturnRecord>
      * @param testDate 实验时间
      */
     DataReturnRecord findByInstrumentCodeAndFileNameAndTestDate(String instrumentCode, String fileName, Date testDate);
+
+    /**
+     * 获取数据看板数据
+     * @author leiyunhong
+     * @date 2023-05-31 18:02:52
+     * @param map map
+     * @param deptId 实验室机构id
+     */
+    void getDataReturnRecord(Map<String, Object> map, String deptId);
 }

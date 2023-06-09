@@ -54,4 +54,17 @@ public interface LaboratoryManagerRepository extends IBaseRepository<LaboratoryM
     Integer countByDeptIdAndDelFlag(String deptId, String yes);
 
     Integer countByDeptIdAndIdNotAndDelFlag(String deptId, String id, String yes);
+
+    /**
+     * 数据看板-场所查询
+     * @author leiyunhong
+     * @date 2023-06-07 11:33:52
+     * @param type 场所类型
+     * @param deptIds 部门ids
+     * @param delFlag 删除标识
+     */
+    @Query(value = "select * from bs_laboratory_manager where del_flag = :delFlag and dept_id in :deptIds and " +
+            "type = :type and map_point is not null and map_point !='' "
+            , nativeQuery = true)
+    List<LaboratoryManager> findByTypeAndDeptIdInAndMapPointIsNotNullAndDelFlag(@Param("type") String type, @Param("deptIds") List<String> deptIds, @Param("delFlag") String delFlag);
 }

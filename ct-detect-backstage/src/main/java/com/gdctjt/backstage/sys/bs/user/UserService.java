@@ -243,7 +243,7 @@ public class UserService extends BaseService<User> implements IUserService
 				finalCondition.append(" OR ");
 			}
 			finalCondition.append(roleConditionStr);
-			finalResult = finalCondition.toString();
+			finalResult = "(" + finalCondition.toString() + ") ";
 		}
 		return finalResult;
 	}

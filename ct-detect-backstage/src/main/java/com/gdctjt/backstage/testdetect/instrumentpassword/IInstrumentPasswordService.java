@@ -27,9 +27,10 @@ public interface IInstrumentPasswordService extends IService<InstrumentPassword>
      * @param rangDeptIdOriginList 部门ids
      * @param code 编码
      * @param deptName 所属机构
+     * @param instrumentType 型号字典
      * @param pageable 分页信息
      */
-    Page<InstrumentVO> listJson(List<String> rangDeptIdOriginList, String code, String deptName, Pageable pageable);
+    Page<InstrumentVO> listJson(List<String> rangDeptIdOriginList, String code, String deptName, String instrumentType, Pageable pageable);
 
     /**
      * 批量保存

@@ -278,4 +278,40 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 			this.batchUpdate(videoRecorderManagerList);
 		}
 	}
+
+	@Override
+	public List<ChannelManager> getVideoRecorderManager(String laboratoryManagerId)
+	{
+		List<ChannelManager> channelManagers = new ArrayList<>();
+		List<VideoRecorderManager> videoRecorderManagerList = repository.findByLaboratoryManagerIdAndDelFlagOrderByCreateDateDesc(laboratoryManagerId, Constant.operate.YES);
+		if(CollectionUtil.isNotEmpty(videoRecorderManagerList))
+		{
+			List<String> IdList = videoRecorderManagerList.stream().map(VideoRecorderManager::getId).collect(Collectors.toList());
+			List<ChannelManager> channelManagerList = channelManagerService.findByVideoRecorderManagerIdIn(IdList);
+			if(CollectionUtil.isNotEmpty(channelManagerList))
+			{
+				List<ChannelManager> subList;
+				for (VideoRecorderManager videoRecorderManager : videoRecorderManagerList)
+				{
+					subList = channelManagerList.stream().filter(o -> videoRecorderManager.getId().equals(o.getVideoRecorderManagerId())).collect(Collectors.toList());
+					if(CollectionUtil.isNotEmpty(subList))
+					{
+						subList = subList.stream().sorted(Comparator.comparing(ChannelManager::getChannelName)).collect(Collectors.toList());
+					}
+					for (ChannelManager channelManager : subList)
+					{
+						channelManager.setCodeStream(videoRecorderManager.getCodeStream());
+						channelManager.setDevicePort(videoRecorderManager.getDevicePort());
+						channelManager.setIp(videoRecorderManager.getIp());
+						channelManager.setPassword(videoRecorderManager.getPassword());
+						channelManager.setPort(videoRecorderManager.getPort());
+						channelManager.setRtspPort(videoRecorderManager.getRtspPort());
+						channelManager.setUserName(videoRecorderManager.getUserName());
+					}
+					channelManagers.addAll(subList);
+				}
+			}
+		}
+		return channelManagers;
+	}
 }
