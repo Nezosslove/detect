@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -315,5 +316,11 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 			}
 		}
 		return channelManagers;
+	}
+
+	@Override
+	public VideoRecorderManager getOne(@NotBlank String id)
+	{
+		return repository.findById(id).orElse(new VideoRecorderManager());
 	}
 }

@@ -2,6 +2,7 @@ package com.gdctjt.backstage.testdetect.videorecordermanager;
 
 import java.util.List;
 
+import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
 import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
@@ -106,4 +107,14 @@ public interface IVideoRecorderManagerService extends IBackService<VideoRecorder
 	 * @param laboratoryManagerId 场所id
 	 */
 	List<ChannelManager> getVideoRecorderManager(String laboratoryManagerId);
+
+	/**
+	 *
+	 * @author xiaoqiang
+	 * @date 2023年6月12日
+	 * @param id
+	 * @return
+	 * @return VideoRecorderManager
+	 */
+	VideoRecorderManager getOne(@NotBlank String id);
 }
