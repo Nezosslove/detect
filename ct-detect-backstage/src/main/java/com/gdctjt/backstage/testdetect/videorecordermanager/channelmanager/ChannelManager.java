@@ -56,19 +56,22 @@ public class ChannelManager extends BackEntity
     @Column(columnDefinition = ("varchar(50) COMMENT '通道名称'"))
     private String channelName;
 	
-	
+	@Length(max = 50)
     @ApiModelProperty(value = "摄像机前端设备号")
     @Column(columnDefinition = ("varchar(36) COMMENT '摄像机前端设备号'"))
     private String deviceId;
 	
+	@Length(max = 50)
     @ApiModelProperty(value = "摄像机ip地址")
     @Column(columnDefinition = ("varchar(36) COMMENT '摄像机ip地址'"))
     private String ipAddress;
 	
+	@Length(max = 50)
     @ApiModelProperty(value = "摄像机用户名")
     @Column(columnDefinition = ("varchar(36) COMMENT '摄像机用户名'"))
     private String channelUserName;
     
+	@Length(max = 50)
     @ApiModelProperty(value = "摄像机密码")
     @Column(columnDefinition = ("varchar(36) COMMENT '摄像机密码'"))
     private String channelPassword;
