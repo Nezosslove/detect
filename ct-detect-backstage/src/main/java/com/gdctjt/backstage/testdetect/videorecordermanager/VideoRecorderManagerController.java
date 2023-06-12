@@ -110,7 +110,6 @@ public class VideoRecorderManagerController extends BackController<VideoRecorder
     public RestResult edit(@NotBlank @RequestParam String id)
     {
     	VideoRecorderManager videoRecorderManager = this.videoRecorderManagerService.getOne(id);
-    	System.err.println(videoRecorderManager.toString());
         Map<String, Object> map = new HashMap<String, Object>(1);
     	map.put("deptTree", getLaboratoryManagerTree());
         return toAddEditExt(videoRecorderManager, map);
@@ -131,7 +130,6 @@ public class VideoRecorderManagerController extends BackController<VideoRecorder
     @ApiOperation(value = "保存")
     public RestResult save(@Validated @RequestBody VideoRecorderManager videoRecorderManager)
     {
-    	System.err.println(videoRecorderManager.toString());
     	videoRecorderManager = this.videoRecorderManagerService.saveOrUpdate(videoRecorderManager);
         return toOp(videoRecorderManager);
     }

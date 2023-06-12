@@ -336,4 +336,10 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
 		}
 		
 	}
+	
+	@Override
+	public ChannelManager getOne(@NotBlank String id)
+	{
+		return channelManagerRepository.findById(id).orElse(new ChannelManager());
+	}
 }

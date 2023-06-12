@@ -10,6 +10,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 import com.gdctjt.backstage.core.service.IBackService;
+import com.gdctjt.backstage.testdetect.videorecordermanager.VideoRecorderManager;
 
 /**
  * 通道管理
@@ -153,4 +154,14 @@ public interface IChannelManagerService extends IBackService<ChannelManager>
 	 * @date 2023-06-12 02:36:50
 	 */
 	void updateIsOnline();
+	
+	/**
+	 *
+	 * @author xiaoqiang
+	 * @date 2023年6月12日
+	 * @param id
+	 * @return
+	 * @return ChannelManager
+	 */
+	ChannelManager getOne(@NotBlank String id);
 }
