@@ -245,6 +245,8 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 	@Override
 	public void updateIsOnline()
 	{
+		// 判断摄像头是否在线：开启经纬度
+		channelManagerService.updateIsOnline();
 		List<VideoRecorderManager> videoRecorderManagerList = repository.findAll();
 		if (Util.blank.isNotBlank(videoRecorderManagerList))
 		{

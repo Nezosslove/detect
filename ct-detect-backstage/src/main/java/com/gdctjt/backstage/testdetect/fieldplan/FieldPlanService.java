@@ -4,6 +4,8 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,6 +19,8 @@ import com.gdctjt.backstage.core.service.BackService;
 import com.gdctjt.backstage.testdetect.fieldplan.deptfield.IFieldPlanDeptService;
 import com.gdctjt.backstage.testdetect.fieldplan.fieldplanchannel.FieldPlanChannel;
 import com.gdctjt.backstage.testdetect.fieldplan.fieldplanchannel.IFieldPlanChannelService;
+import com.gdctjt.backstage.testdetect.videorecordermanager.IVideoRecorderManagerService;
+import com.gdctjt.backstage.testdetect.videorecordermanager.VideoRecorderManager;
 import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
 import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.IChannelManagerService;
 import com.gdctjt.core.constants.Constant;
@@ -42,6 +46,8 @@ public class FieldPlanService extends BackService<FieldPlan> implements IFieldPl
 	private IChannelManagerService channelManagerService;
 	@Autowired
 	private IFieldPlanDeptService fieldDeptService;
+	@Autowired
+	private IVideoRecorderManagerService videoRecorderManagerService;
 	@Override
 	public Page<FieldPlan> listPage(List<String> rangDeptIdOriginList, String name, String deptName, String channelName,
 			String createBy, Pageable pageable)
@@ -79,10 +85,11 @@ public class FieldPlanService extends BackService<FieldPlan> implements IFieldPl
 	
 	
 	@Override
-	public List<FieldPlan> findByDeptIdInAndRealEndDateAndISChannel(List<String> deptIdList)
+	public List<FieldPlan> findByDeptIdInAndRealEndDateAndISChannel(List<String> deptIdList, String name)
 	{
 		String nowDate = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
-		List<FieldPlan> fieldPlanList = repository.findByDeptIdInAndRealEndDateAndISChannel(deptIdList, nowDate);
+		List<String> fieldPlanIdList = fieldDeptService.findFieldPlanIdListByDeptIdIn(deptIdList);
+		List<FieldPlan> fieldPlanList = repository.findByIdInAndRealEndDateAndISChannel(fieldPlanIdList, nowDate, name);
 		if(CollectionUtil.isNotEmpty(fieldPlanList)) 
 		{
 			List<String> idList = fieldPlanList.stream().map(FieldPlan::getId).collect(Collectors.toList());
@@ -91,17 +98,34 @@ public class FieldPlanService extends BackService<FieldPlan> implements IFieldPl
 			{
 				List<String> channelIdList = fieldPlanChannelList.stream().map(FieldPlanChannel::getChannelId).collect(Collectors.toList());
 				List<ChannelManager> channelManagerList = channelManagerService.findByIdIn(channelIdList);
+				List<String> videoRecorderManagerIdList = channelManagerList.stream().map(ChannelManager::getVideoRecorderManagerId).collect(Collectors.toList());
+				List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findByIdIn(videoRecorderManagerIdList);
+				Map<String, VideoRecorderManager> videoMap = videoRecorderManagerList.stream().collect(Collectors.toMap(VideoRecorderManager::getId, Function.identity()));
+				for (ChannelManager channelManager : channelManagerList)
+				{
+					VideoRecorderManager videoRecorderManager = videoMap.get(channelManager.getVideoRecorderManagerId());
+					channelManager.setCodeStream(videoRecorderManager.getCodeStream());
+					channelManager.setDevicePort(videoRecorderManager.getDevicePort());
+					channelManager.setIp(videoRecorderManager.getIp());
+					channelManager.setPassword(videoRecorderManager.getPassword());
+					channelManager.setPort(videoRecorderManager.getPort());
+					channelManager.setRtspPort(videoRecorderManager.getRtspPort());
+					channelManager.setUserName(videoRecorderManager.getUserName());
+				}
 				List<ChannelManager> channelManagerSubList = null;
 				String channelSize = "";
+				List<String> channelIdListSub = null;
 				for (FieldPlan fieldPlan : fieldPlanList)
 				{
+					channelIdListSub = new ArrayList<String>();
 					for (FieldPlanChannel fieldPlanChannel : fieldPlanChannelList)
 					{
 						if(fieldPlan.getId().equals(fieldPlanChannel.getFieldPlanId())) 
 						{
-							fieldPlan.getChannelIdList().add(fieldPlanChannel.getChannelId());
+							channelIdListSub.add(fieldPlanChannel.getChannelId());
 						}
 					}
+					fieldPlan.setChannelIdList(channelIdListSub);
 					channelManagerSubList = channelManagerList.stream().filter(o -> fieldPlan.getChannelIdList().contains(o.getId())).collect(Collectors.toList());
 					if(CollectionUtil.isNotEmpty(channelManagerSubList)) 
 					{

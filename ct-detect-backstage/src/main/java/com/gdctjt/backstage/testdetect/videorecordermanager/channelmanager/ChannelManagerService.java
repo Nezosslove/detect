@@ -1,20 +1,11 @@
 package com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager;
 
-import com.gdctjt.backstage.core.service.BackService;
-import com.gdctjt.backstage.core.util.WvpApiUtil;
-import com.gdctjt.backstage.properties.WvpConfigPropertier;
-import com.gdctjt.backstage.testdetect.videorecordermanager.IVideoRecorderManagerService;
-import com.gdctjt.backstage.testdetect.videorecordermanager.VideoRecorderManager;
-import com.gdctjt.backstage.testdetect.videorecordermanager.monitoringobject.IMonitoringObjectService;
-import com.gdctjt.backstage.testdetect.videorecordermanager.monitoringobject.MonitoringObject;
-import com.gdctjt.core.constants.Constant;
-import com.gdctjt.core.utils.Util;
-
-import cn.hutool.core.util.StrUtil;
 
 import java.net.HttpCookie;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.time.temporal.ChronoUnit;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -30,6 +21,23 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import com.alibaba.fastjson.JSONObject;
+import com.gdctjt.backstage.core.constant.DetectRedisConstant;
+import com.gdctjt.backstage.core.hikvision.vo.GPSDataVO;
+import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.backstage.core.util.WvpApiUtil;
+import com.gdctjt.backstage.properties.WvpConfigPropertier;
+import com.gdctjt.backstage.testdetect.videorecordermanager.IVideoRecorderManagerService;
+import com.gdctjt.backstage.testdetect.videorecordermanager.VideoRecorderManager;
+import com.gdctjt.backstage.testdetect.videorecordermanager.monitoringobject.IMonitoringObjectService;
+import com.gdctjt.backstage.testdetect.videorecordermanager.monitoringobject.MonitoringObject;
+import com.gdctjt.core.constants.Constant;
+import com.gdctjt.core.utils.Util;
+import com.gdctjt.redis.util.RedisUtil;
+
+import cn.hutool.core.date.DateUtil;
+import cn.hutool.core.util.StrUtil;
 
 /**
  * 通道管理
@@ -48,6 +56,8 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
 	private WvpConfigPropertier wvpConfigPropertier;
 	@Autowired
 	private IVideoRecorderManagerService videoRecorderManagerService;
+	@Autowired
+	private RedisUtil redisUtil;
 	
 	@Override
 	public Page<ChannelManager> listJson(String search, Pageable pageable)
@@ -285,5 +295,45 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
 	public List<ChannelManager> findByVideoRecorderManagerIdInOrderByChannelCode(List<String> videoRecorderManagerIdList)
 	{
 		return channelManagerRepository.findByVideoRecorderManagerIdInAndDelFlagOrderByChannelCode(videoRecorderManagerIdList, Constant.entity.YES);
+	}
+
+	@Override
+	public void updateIsOnline()
+	{
+		List<ChannelManager> list = channelManagerRepository.findAll();
+		String key = "";
+		Long minute = 5L;
+		for (ChannelManager channelManager : list)
+		{
+			key = DetectRedisConstant.VIDEO_CHANNEL_GPS_KEY + channelManager.getDeviceId();
+			if(redisUtil.hasKey(key)) 
+			{
+				GPSDataVO dataVO = JSONObject.parseObject(JSONObject.toJSONString(redisUtil.get(key)), GPSDataVO.class);
+				channelManager.setLatitude(dataVO.getLatitude());
+				channelManager.setLongitude(dataVO.getLongitude());
+				channelManager.setDivisionEW(dataVO.getDivisionEW());
+				channelManager.setDivisionNS(dataVO.getDivisionNS());
+				long time1 = ChronoUnit.MINUTES.between(
+						Instant.ofEpochMilli(DateUtil.parse(dataVO.getDateTime(), "yyyy-MM-dd HH:mm:ss").getTime()),
+						Instant.ofEpochMilli(new Date().getTime()));
+				if ((time1 >= 0 && time1 <= minute))
+				{
+					channelManager.setIsOnline(Constant.operate.YES);
+				}
+				else
+				{
+					channelManager.setIsOnline(Constant.operate.No);
+				}
+			}
+			else if(channelManager.getIsOnline().equals(Constant.operate.YES))
+			{
+				channelManager.setIsOnline(Constant.operate.YES);
+			}
+			else 
+			{
+				channelManager.setIsOnline(Constant.operate.No);
+			}
+		}
+		
 	}
 }

@@ -34,12 +34,12 @@ public class FieldMonitoringController extends BackController<FieldPlan>
 
     @PostMapping(value = "/list")
     @ApiOperation(value = "外业计划和监控信息")
-    public RestResult list()
+    public RestResult list(String name)
     {
         // 获取用户可以查看的（下属）机构Id
         List<String> rangDeptIdOriginList = getCurUserDeptAuthorityDeptId();
         // 外业计划（有使用监控的外业、未结束的项目、我有权限看到的项目）
-        List<FieldPlan> list = fieldPlanService.findByDeptIdInAndRealEndDateAndISChannel(rangDeptIdOriginList);
+        List<FieldPlan> list = fieldPlanService.findByDeptIdInAndRealEndDateAndISChannel(rangDeptIdOriginList, name);
         return toList(list);
     }
 
