@@ -79,6 +79,22 @@ public class ChannelManager extends BackEntity
     @ApiModelProperty(value = "是否在线，1是0否")
 	@Column(columnDefinition = ("varchar(1) COMMENT '是否在线，1是0否'"))
     private String isOnline;
+    
+    @ApiModelProperty(value="经度")
+    @Column(columnDefinition = ("varchar(36) COMMENT '经度'"))
+    private String longitude;
+    
+    @ApiModelProperty(value="经度方位")
+    @Column(columnDefinition = ("varchar(36) COMMENT '经度方位'"))
+    private String divisionEW;
+    
+    @ApiModelProperty(value="纬度")
+    @Column(columnDefinition = ("varchar(36) COMMENT '纬度'"))
+    private String latitude;
+    
+    @ApiModelProperty(value="纬度方位")
+    @Column(columnDefinition = ("varchar(36) COMMENT '纬度方位'"))
+    private String divisionNS;
 	
 	@Transient
     @ApiModelProperty(value = "监控对象id")

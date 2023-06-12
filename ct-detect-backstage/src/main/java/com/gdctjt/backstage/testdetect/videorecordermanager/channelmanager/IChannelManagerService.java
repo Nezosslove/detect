@@ -144,4 +144,13 @@ public interface IChannelManagerService extends IBackService<ChannelManager>
 	 * @param videoRecorderManagerIdList 录像机ids
 	 */
 	List<ChannelManager> findByVideoRecorderManagerIdInOrderByChannelCode(@NotNull List<String> videoRecorderManagerIdList);
+	
+	
+	/**
+	 * @MethodName: updateIsOnline
+	 * @Description: 更新通道是否在线
+	 * @author durenniu void
+	 * @date 2023-06-12 02:36:50
+	 */
+	void updateIsOnline();
 }

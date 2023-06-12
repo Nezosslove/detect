@@ -18,9 +18,10 @@ import com.rabbitmq.client.Channel;
 import lombok.extern.slf4j.Slf4j;
 
 /**
- * detect_mdb_queue消费者
- * @author yekuncai
- * @date 2023/3/31 10:36
+ * @ClassName: DetectVideoChannelGPSReceiver
+ * @Description: TODO
+ * @author durenniu
+ * @date 2023-06-12 12:12:57
  */
 @Slf4j
 @Component
@@ -29,7 +30,7 @@ public class DetectVideoChannelGPSReceiver
 	@Autowired
 	private RedisUtil redisUtil;
 	
-	@RabbitListener(queues = DetectRabbitMQConstant.DETECT_MDB_QUEUE)
+	@RabbitListener(queues = DetectRabbitMQConstant.DETECT_VIDEO_CHANNEL_GPS_QUEUE)
 	public void process(Message message, Channel channel) throws IOException
 	{
 		boolean result = false;
@@ -68,7 +69,7 @@ public class DetectVideoChannelGPSReceiver
 	private void messgeHandler(String json)
 	{
 		GPSDataVO dataVO = JSONObject.parseObject(json, GPSDataVO.class);
-		String key = DetectRedisConstant.VIDEO_CHANNEL_GPS_KEY + dataVO.getIpAddress().replace(".", "");
+		String key = DetectRedisConstant.VIDEO_CHANNEL_GPS_KEY + dataVO.getDeviceId();
 		redisUtil.set(key, json);
 	}
 }
