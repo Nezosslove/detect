@@ -752,8 +752,8 @@ public class DetectMdbDataService implements IDetectMdbDataService
                     detectMdbData.setTestNo("0");
                     // X轴，对应PositionValue列
                     detectMdbData.setXData(NumberUtil.div(resultSet.getBigDecimal("st"), 3600));
-                    // Y轴，对应a1列。
-                    detectMdbData.setYData(resultSet.getBigDecimal("a1"));
+                    // Y轴，对应disp列。
+                    detectMdbData.setYData(resultSet.getBigDecimal("disp"));
                     detectMdbDataLit.add(detectMdbData);
                 }
             }
