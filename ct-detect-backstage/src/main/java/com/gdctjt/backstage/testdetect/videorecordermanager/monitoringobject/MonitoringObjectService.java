@@ -41,7 +41,7 @@ public class MonitoringObjectService extends BackService<MonitoringObject> imple
 			List<Instrument> instructionList = instrumentService.findByIdIn(instrumentIdList);
 			if (Util.blank.isNotBlank(instructionList))
 			{
-				Map<String, String> map = instructionList.stream().collect(Collectors.toMap(Instrument::getId, Instrument::getName));
+				Map<String, String> map = instructionList.stream().collect(Collectors.toMap(Instrument::getId, Instrument::getCode));
 				for (MonitoringObject monitoringObject : monitoringObjectList)
 				{
 					if (map.containsKey(monitoringObject.getInstrumentId()))
