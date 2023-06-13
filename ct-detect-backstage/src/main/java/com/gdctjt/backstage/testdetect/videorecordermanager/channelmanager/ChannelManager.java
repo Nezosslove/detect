@@ -56,19 +56,22 @@ public class ChannelManager extends BackEntity
     @Column(columnDefinition = ("varchar(50) COMMENT '通道名称'"))
     private String channelName;
 	
-	
+	@Length(max = 50)
     @ApiModelProperty(value = "摄像机前端设备号")
     @Column(columnDefinition = ("varchar(36) COMMENT '摄像机前端设备号'"))
     private String deviceId;
 	
+	@Length(max = 50)
     @ApiModelProperty(value = "摄像机ip地址")
     @Column(columnDefinition = ("varchar(36) COMMENT '摄像机ip地址'"))
     private String ipAddress;
 	
+	@Length(max = 50)
     @ApiModelProperty(value = "摄像机用户名")
     @Column(columnDefinition = ("varchar(36) COMMENT '摄像机用户名'"))
     private String channelUserName;
     
+	@Length(max = 50)
     @ApiModelProperty(value = "摄像机密码")
     @Column(columnDefinition = ("varchar(36) COMMENT '摄像机密码'"))
     private String channelPassword;
@@ -76,6 +79,22 @@ public class ChannelManager extends BackEntity
     @ApiModelProperty(value = "是否在线，1是0否")
 	@Column(columnDefinition = ("varchar(1) COMMENT '是否在线，1是0否'"))
     private String isOnline;
+    
+    @ApiModelProperty(value="经度")
+    @Column(columnDefinition = ("varchar(36) COMMENT '经度'"))
+    private String longitude;
+    
+    @ApiModelProperty(value="经度方位")
+    @Column(columnDefinition = ("varchar(36) COMMENT '经度方位'"))
+    private String divisionEW;
+    
+    @ApiModelProperty(value="纬度")
+    @Column(columnDefinition = ("varchar(36) COMMENT '纬度'"))
+    private String latitude;
+    
+    @ApiModelProperty(value="纬度方位")
+    @Column(columnDefinition = ("varchar(36) COMMENT '纬度方位'"))
+    private String divisionNS;
 	
 	@Transient
     @ApiModelProperty(value = "监控对象id")
