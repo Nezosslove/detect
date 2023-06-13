@@ -13,6 +13,7 @@ import com.gdctjt.backstage.core.hikvision.vo.GPSDataVO;
 import com.gdctjt.core.utils.Util;
 import com.gdctjt.rabbitmq.base.constant.DetectRabbitMQConstant;
 import com.gdctjt.redis.util.RedisUtil;
+import com.google.gson.Gson;
 import com.rabbitmq.client.Channel;
 
 import lombok.extern.slf4j.Slf4j;
@@ -70,6 +71,6 @@ public class DetectVideoChannelGPSReceiver
 	{
 		GPSDataVO dataVO = JSONObject.parseObject(json, GPSDataVO.class);
 		String key = DetectRedisConstant.VIDEO_CHANNEL_GPS_KEY + dataVO.getDeviceId();
-		redisUtil.set(key, json);
+		redisUtil.set(key, new Gson().toJson(dataVO));
 	}
 }
