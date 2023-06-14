@@ -61,7 +61,9 @@ public class AlarmCmd
 						// Linux系统加载库路径(路径不要带中文)
 						strDllPath = BaseConstants.isup.linuxPath + "libHCISUPAlarm.so";
 //					hcEHomeAlarm = (HCISUPAlarm)Native.loadLibrary(strDllPath, HCISUPAlarm.class);
+					System.out.println("==========");
 					System.out.println(System.getProperty("java.library.path"));
+					System.out.println("==========");
 					System.loadLibrary("HCISUPAlarm");
 					hcEHomeAlarm = (HCISUPAlarm)Native.loadLibrary(HCISUPAlarm.class);
 				}
