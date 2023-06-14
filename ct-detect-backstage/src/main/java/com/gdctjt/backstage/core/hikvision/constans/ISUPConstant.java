@@ -14,8 +14,8 @@ public class ISUPConstant
 	/**
 	 * Linux动态库地址.
 	 */
-//	public final String linuxPath = System.getProperty("user.dir") + "/data/lib/linux/";
-	public final String linuxPath = "//data/lib/linux/";
+//	public final String linuxPath = System.getProperty("user.dir") + "/lib/linux/";
+	public final String linuxPath = "/data/lib/linux/";
 	/**
 	 * 登录句柄.
 	 */
