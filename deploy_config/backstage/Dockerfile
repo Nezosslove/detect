@@ -4,4 +4,4 @@ COPY agent /usr/local/agent
 COPY template /data/template
 #COPY lib /data/lib
 COPY lib /usr/lib
-CMD java $JAVA_OPTS skywalking-expr -Dfile.encoding=UTF8 -Duser.timezone=GMT+8 -Djava.security.egd=file:/dev/./urandom -jar ct-detect-backstage.jar
+CMD java $JAVA_OPTS skywalking-expr -Djava.library.path=/user/lib -Dfile.encoding=UTF8 -Duser.timezone=GMT+8 -Djava.security.egd=file:/dev/./urandom -jar ct-detect-backstage.jar
