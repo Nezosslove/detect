@@ -79,4 +79,10 @@ public class LaboratoryManagerService extends BackService<LaboratoryManager> imp
     {
         return laboratoryManagerRepository.findByTypeAndDeptIdInAndMapPointIsNotNullAndDelFlag(type, deptIdList, Constant.operate.YES);
     }
+
+	@Override
+	public List<LaboratoryManager> findByDeptIdInAndDeptNameContaining(List<String> deptIds, String deptName)
+	{
+		return laboratoryManagerRepository.findByDeptIdInAndDeptNameContainingAndDelFlagOrderByCreateDateDesc(deptIds, deptName, Constant.operate.YES);
+	}
 }

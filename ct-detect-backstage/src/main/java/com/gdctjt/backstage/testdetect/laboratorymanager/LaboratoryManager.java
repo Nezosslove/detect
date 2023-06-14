@@ -1,16 +1,20 @@
 package com.gdctjt.backstage.testdetect.laboratorymanager;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
+import javax.persistence.Transient;
+import javax.transaction.TransactionScoped;
 
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.SQLDeleteAll;
 import org.hibernate.annotations.Where;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.gdctjt.backstage.testdetect.floorarea.FloorAreaSetting;
 import com.gdctjt.core.annotation.Dict;
 import com.gdctjt.core.model.BackEntity;
 import com.gdctjt.core.model.ZtreeEntity;
@@ -84,6 +88,17 @@ public class LaboratoryManager extends BackEntity
     @Column(columnDefinition = ("varchar(36) COMMENT '项目完成状态'"))
     private String projectCompleteStatus;
     
+    @ApiModelProperty(value = "摄像头离线数")
+    @Transient
+    private Integer offLineChannel;
+    
+    @ApiModelProperty(value = "摄像头在线数")
+    @Transient
+    private Integer onlineChannel;
+    
+    @ApiModelProperty(value = "楼层")
+    @Transient
+    private List<FloorAreaSetting> floorAreaSettingList;
     
     public ZtreeEntity toTypeZtree()
 	{

@@ -1,14 +1,18 @@
 package com.gdctjt.backstage.testdetect.floorarea;
 
+import java.util.List;
+
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.SQLDeleteAll;
 import org.hibernate.annotations.Where;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
 import com.gdctjt.core.model.BackEntity;
 import com.gdctjt.core.model.ZtreeEntity;
 
@@ -22,6 +26,7 @@ import lombok.EqualsAndHashCode;
  * @author liuxuxin
  * @date 2023-05-09 08:43:46
  */
+@SuppressWarnings("serial")
 @Entity
 @Data
 @ApiModel("楼层区域设置")
@@ -48,6 +53,14 @@ public class FloorAreaSetting extends BackEntity
     @ApiModelProperty(value = "平面图附件id")
     @Column(columnDefinition=("varchar(255) COMMENT '平面图附件id'"))
     private String sessionId;
+    
+    @ApiModelProperty(value = "通道Id集合")
+    @Transient
+    private List<String> channelIdList;
+    
+    @ApiModelProperty(value = "摄像机")
+    @Transient
+    private List<ChannelManager> channelManagerList;
     
     public ZtreeEntity toZtree()
   	{
