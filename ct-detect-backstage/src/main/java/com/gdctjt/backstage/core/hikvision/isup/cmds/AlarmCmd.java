@@ -62,7 +62,7 @@ public class AlarmCmd
 						strDllPath = BaseConstants.isup.linuxPath + "libHCISUPAlarm.so";
 //					hcEHomeAlarm = (HCISUPAlarm)Native.loadLibrary(strDllPath, HCISUPAlarm.class);
 					System.loadLibrary(strDllPath);
-					Native.loadLibrary(HCISUPAlarm.class);
+					hcEHomeAlarm = (HCISUPAlarm)Native.loadLibrary(HCISUPAlarm.class);
 				}
 				catch(Exception ex)
 				{
