@@ -54,18 +54,18 @@ public class AlarmCmd
 				String strDllPath = "";
 				try
 				{
+					System.out.println("==========");
+					System.out.println(System.getProperty("java.library.path"));
+					System.out.println("==========");
 					if(BaseUtils.system.isWindows())
 						// win系统加载库路径(路径不要带中文)
 						strDllPath = BaseConstants.isup.win64Path + "HCISUPAlarm.dll";
 					else if(BaseUtils.system.isLinux())
 						// Linux系统加载库路径(路径不要带中文)
 						strDllPath = BaseConstants.isup.linuxPath + "libHCISUPAlarm.so";
-//					hcEHomeAlarm = (HCISUPAlarm)Native.loadLibrary(strDllPath, HCISUPAlarm.class);
-					System.out.println("==========");
-					System.out.println(System.getProperty("java.library.path"));
-					System.out.println("==========");
-					System.loadLibrary("HCISUPAlarm");
-					hcEHomeAlarm = (HCISUPAlarm)Native.loadLibrary(HCISUPAlarm.class);
+					hcEHomeAlarm = (HCISUPAlarm)Native.loadLibrary(strDllPath, HCISUPAlarm.class);
+//					System.loadLibrary("HCISUPAlarm");
+//					hcEHomeAlarm = (HCISUPAlarm)Native.loadLibrary(HCISUPAlarm.class);
 				}
 				catch(Exception ex)
 				{
