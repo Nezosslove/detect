@@ -60,9 +60,9 @@ public class AlarmCmd
 					else if(BaseUtils.system.isLinux())
 						// Linux系统加载库路径(路径不要带中文)
 						strDllPath = BaseConstants.isup.linuxPath + "libHCISUPAlarm.so";
-//					hcEHomeAlarm = (HCISUPAlarm)Native.loadLibrary(strDllPath, HCISUPAlarm.class);
-					System.load(strDllPath);
-					hcEHomeAlarm = (HCISUPAlarm)Native.loadLibrary(HCISUPAlarm.class);
+					hcEHomeAlarm = (HCISUPAlarm)Native.loadLibrary(strDllPath, HCISUPAlarm.class);
+//					System.load(strDllPath);
+//					hcEHomeAlarm = (HCISUPAlarm)Native.loadLibrary(HCISUPAlarm.class);
 				}
 				catch(Exception ex)
 				{
