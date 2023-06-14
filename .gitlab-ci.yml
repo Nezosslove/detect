@@ -61,6 +61,7 @@ test_docker-build:
     - cat deploy.sh
     - chmod -R 777 deploy.sh
     - cp -R ct-detect-backstage/src/main/resources/template deploy_config/backstage
+    - cp -R ct-detect-backstage/lib deploy_config/backstage
     - sh deploy.sh "dockerBuild" "192.1.80.36" $REF_SHA $envVal $systemList
   
 test_k8s-deploy:
@@ -126,6 +127,7 @@ tag_docker-build:
     - cat deploy.sh
     - chmod -R 777 deploy.sh
     - cp -R ct-detect-backstage/src/main/resources/template deploy_config/backstage
+    - cp -R ct-detect-backstage/lib deploy_config/backstage
     - sh deploy.sh "dockerBuild" "192.1.80.102" $COMMIT_TAG $envVal $systemList
 
 tag_k8s-deploy:
