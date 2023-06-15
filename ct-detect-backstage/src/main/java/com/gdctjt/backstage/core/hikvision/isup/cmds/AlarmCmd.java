@@ -75,8 +75,7 @@ public class AlarmCmd
 //						file.mkdirs();
 //						JarUtils.extractFilesFromJar(targetFolderInJar, destDir);
 					}
-//					hcEHomeAlarm = (HCISUPAlarm)Native.loadLibrary(strDllPath, HCISUPAlarm.class);
-					hcEHomeAlarm = (HCISUPAlarm)Native.loadLibrary("HCISUPAlarm", HCISUPAlarm.class);
+					hcEHomeAlarm = (HCISUPAlarm)Native.loadLibrary(strDllPath, HCISUPAlarm.class);
 				}
 				catch(Exception ex)
 				{
