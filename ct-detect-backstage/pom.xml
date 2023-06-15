@@ -9,7 +9,7 @@
 	</parent>
 	<artifactId>ct-detect-backstage</artifactId>
 	<version>0.0.1.SNAPSHOT</version>
-	<packaging>war</packaging>
+	<packaging>jar</packaging>
 	<name>ct-detect-backstage</name>
 
 
