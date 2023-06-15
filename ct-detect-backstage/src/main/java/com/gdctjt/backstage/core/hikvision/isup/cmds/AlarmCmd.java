@@ -3,6 +3,7 @@ package com.gdctjt.backstage.core.hikvision.isup.cmds;
 
 import java.util.UUID;
 
+import cn.hutool.core.io.FileUtil;
 import org.springframework.amqp.rabbit.connection.CorrelationData;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -56,6 +57,7 @@ public class AlarmCmd
 				{
 					System.out.println("==========");
 					System.out.println(BaseUtils.system.isWindows());
+					System.out.println(FileUtil.isWindows());
 					System.out.println("==========");
 					if(BaseUtils.system.isWindows())
 						// win系统加载库路径(路径不要带中文)
