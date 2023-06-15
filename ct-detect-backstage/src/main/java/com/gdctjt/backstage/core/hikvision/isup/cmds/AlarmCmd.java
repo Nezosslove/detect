@@ -1,9 +1,12 @@
 package com.gdctjt.backstage.core.hikvision.isup.cmds;
 
 
+import java.util.HashMap;
 import java.util.UUID;
 
 import cn.hutool.core.io.FileUtil;
+import com.sun.jna.win32.W32APIFunctionMapper;
+import com.sun.jna.win32.W32APITypeMapper;
 import org.springframework.amqp.rabbit.connection.CorrelationData;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,6 +25,9 @@ import com.sun.jna.Pointer;
 
 import cn.hutool.json.JSONArray;
 import lombok.extern.slf4j.Slf4j;
+
+import static com.sun.jna.Library.OPTION_FUNCTION_MAPPER;
+import static com.sun.jna.Library.OPTION_TYPE_MAPPER;
 
 /**
  * 报警服务命令方法.
@@ -61,7 +67,13 @@ public class AlarmCmd
 					else if(BaseUtils.system.isLinux())
 						// Linux系统加载库路径(路径不要带中文)
 						strDllPath = BaseConstants.isup.linuxPath + "libHCISUPAlarm.so";
-					hcEHomeAlarm = (HCISUPAlarm)Native.loadLibrary(strDllPath, HCISUPAlarm.class);
+					hcEHomeAlarm = (HCISUPAlarm)Native.loadLibrary(strDllPath, HCISUPAlarm.class,
+							new HashMap<String, Object>() {
+								{
+									put(OPTION_TYPE_MAPPER, W32APITypeMapper.UNICODE);
+									put(OPTION_FUNCTION_MAPPER, W32APIFunctionMapper.UNICODE);
+								}
+							});
 				}
 				catch(Exception ex)
 				{
