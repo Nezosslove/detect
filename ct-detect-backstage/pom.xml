@@ -141,6 +141,16 @@
 					</nonFilteredFileExtensions>
 				</configuration>
 			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<encoding>UTF-8</encoding>
+					<compilerArguments>
+						<extdirs>src/main/resources/lib</extdirs>
+					</compilerArguments>
+					</configuration>
+			</plugin>
 		</plugins>
 	</build>
 </project>
