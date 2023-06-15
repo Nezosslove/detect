@@ -10,7 +10,7 @@ public class ISUPConstant
 	/**
 	 * Windows动态库地址.
 	 */
-	public final String win64Path = System.getProperty("user.dir") + "\\src\\main\\resources\\lib\\win64\\";
+	public final String win64Path = System.getProperty("user.dir") + "\\src\\main\\webapp\\WEB-INF\\lib\\win64\\";
 	/**
 	 * Linux动态库地址.
 	 */
