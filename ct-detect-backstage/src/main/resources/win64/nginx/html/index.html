@@ -3,9 +3,9 @@
 <head lang="en">
     <meta charset="UTF-8">
     <title></title>
-    <script type="text/javascript" src="./js/jquery-3.3.1.min.js"></script>
-    <script type="text/javascript" src="./js/js.cookie.js"></script>
-    <script type="text/javascript" src="./js/base64.js"></script>
+    <script type="text/javascript" src="js/jquery-3.3.1.min.js"></script>
+    <script type="text/javascript" src="js/js.cookie.js"></script>
+    <script type="text/javascript" src="js/base64.js"></script>
     <script type="text/javascript">
 		function getUrlParam(name) {
             var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)");
@@ -14,8 +14,8 @@
         }
 		var deviceID = getUrlParam('deviceId');
 		var userName = "admin";
-        //EHOME协议加入NVR类型的encoder设备，
-        //EHOME协议加入的报警主机设备
+        //EHOME协锟斤拷锟斤拷锟絅VR锟斤拷锟酵碉拷encoder锟借备锟斤拷
+        //EHOME协锟斤拷锟斤拷锟侥憋拷锟斤拷锟斤拷锟斤拷锟借备
         function goEhomeDispatch(userName, deviceID) {
             Cookies.set('is_ehome_device', '1');
             Cookies.set('deviceId', deviceID);
