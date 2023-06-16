@@ -66,16 +66,8 @@ public class AlarmCmd
 					{
 						// Linux系统加载库路径(路径不要带中文)
 						strDllPath = BaseConstants.isup.linuxPath + "libHCISUPAlarm.so";
-
-//						// 解压jar中BOOT-INF/classes/linux-x86-64中的库文件到 配置路径 ${hk_car_speed_check.jna_lib_path} 中
-//						String targetFolderInJar = "BOOT-INF/classes/linux-x86-64";
-//						// String destDir = "E:/git/gw_iPark/dll/windows_test1";
-//						String destDir = strDllPath;
-//						File file = new File(destDir);
-//						file.mkdirs();
-//						JarUtils.extractFilesFromJar(targetFolderInJar, destDir);
 					}
-					hcEHomeAlarm = (HCISUPAlarm)Native.loadLibrary(strDllPath, HCISUPAlarm.class);
+					hcEHomeAlarm = (HCISUPAlarm)Native.load(strDllPath, HCISUPAlarm.class);
 				}
 				catch(Exception ex)
 				{
