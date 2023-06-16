@@ -4,4 +4,5 @@ COPY agent /usr/local/agent
 COPY template /data/template
 COPY linux-x86-64 /tmp/jna-3506402
 COPY linux-x86-64 /
-CMD java $JAVA_OPTS -Dfile.encoding=UTF8 -Duser.timezone=GMT+8 -Djava.security.egd=file:/dev/./urandom -jar ct-detect-backstage.jar
+RUN chmod 777 -R /linux-x86-64
+CMD java $JAVA_OPTS -Djava.library.path=/linux-x86-64 -Dfile.encoding=UTF8 -Duser.timezone=GMT+8 -Djava.security.egd=file:/dev/./urandom -jar ct-detect-backstage.jar
