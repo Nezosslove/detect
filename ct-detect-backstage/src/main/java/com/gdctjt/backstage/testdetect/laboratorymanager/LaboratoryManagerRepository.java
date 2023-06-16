@@ -50,7 +50,10 @@ public interface LaboratoryManagerRepository extends IBaseRepository<LaboratoryM
      * @param deptIds 有权限查看的机构ids
      * @param delFlag 删除标识
      */
-    List<LaboratoryManager> findByDeptIdInAndDeptNameContainingAndDelFlagOrderByCreateDateDesc(List<String> deptIds, String deptName, String delFlag);
+    @Query(value = "select * from bs_laboratory_manager where dept_id in :deptIds and del_flag = :delFlag and " + 
+            "if(:deptName !=''&& :deptName is not null, dept_name like concat('%',:deptName,'%'),1=1) "
+            , nativeQuery = true)
+    List<LaboratoryManager> findByDeptIdInAndDeptNameContainingAndDelFlag(@Param("deptIds")List<String> deptIds, @Param("deptName")String deptName, @Param("delFlag")String delFlag);
 
     /**
      * 查询机构实验室数量

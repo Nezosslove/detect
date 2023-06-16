@@ -83,6 +83,6 @@ public class LaboratoryManagerService extends BackService<LaboratoryManager> imp
 	@Override
 	public List<LaboratoryManager> findByDeptIdInAndDeptNameContaining(List<String> deptIds, String deptName)
 	{
-		return laboratoryManagerRepository.findByDeptIdInAndDeptNameContainingAndDelFlagOrderByCreateDateDesc(deptIds, deptName, Constant.operate.YES);
+		return laboratoryManagerRepository.findByDeptIdInAndDeptNameContainingAndDelFlag(deptIds, deptName, Constant.operate.YES);
 	}
 }
