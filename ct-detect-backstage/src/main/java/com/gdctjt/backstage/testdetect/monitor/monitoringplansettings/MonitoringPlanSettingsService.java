@@ -396,10 +396,10 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 					monitoringPlanSettingSub = monitoringPlanSettingList.stream().filter(o -> laboratoryManager.getId().contains(o.getLaboratoryManagerId())).collect(Collectors.toList());
 					if(CollectionUtil.isNotEmpty(monitoringPlanSettingSub)) 
 					{
+						int size = monitoringPlanSettingSub.size();
 						monitoringPlanSettingSub = monitoringPlanSettingSub.stream().filter(o -> Constant.operate.YES.equals(o.getIsOnline())).collect(Collectors.toList());
 						laboratoryManager.setOnlineChannel(monitoringPlanSettingSub.size());
-						monitoringPlanSettingSub = monitoringPlanSettingSub.stream().filter(o -> Constant.operate.No.equals(o.getIsOnline())).collect(Collectors.toList());
-						laboratoryManager.setOffLineChannel(monitoringPlanSettingSub.size());
+						laboratoryManager.setOffLineChannel(size - monitoringPlanSettingSub.size());
 					}
 					
 				}
