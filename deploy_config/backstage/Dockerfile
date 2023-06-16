@@ -1,10 +1,5 @@
-FROM server_ip:5000/common/openjdk8-tini:v1
+FROM server_ip:5000/common/ubuntu20-tini:v5
 ADD ct-detect-backstage.jar ct-detect-backstage.jar
-ENV TZ 'Asia/Shanghai'
-ENV LANG en_US.UTF-8
-ENV LANGUAGE en_US:en
-ENV LC_ALL en_US.UTF-8
-
 COPY agent /usr/local/agent
 COPY template /data/template
 COPY linux-x86-64 /linux-x86-64
