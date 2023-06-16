@@ -1,4 +1,4 @@
-FROM 192.1.80.36:5000/common/chenyfxy/cyf_web:latest
+FROM 192.1.80.36:5000/common/openoffice4:V1.0.0
 #FROM server_ip:5000/common/openjdk8-tini:v1
 ADD ct-detect-backstage.jar ct-detect-backstage.jar
 COPY agent /usr/local/agent
