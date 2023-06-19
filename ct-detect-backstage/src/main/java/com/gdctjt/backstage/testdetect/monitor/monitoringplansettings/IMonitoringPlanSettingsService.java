@@ -5,6 +5,7 @@ import java.util.List;
 import javax.validation.constraints.NotEmpty;
 
 import com.gdctjt.backstage.core.service.IBackService;
+import com.gdctjt.backstage.testdetect.laboratorymanager.LaboratoryManager;
 import com.gdctjt.backstage.testdetect.videorecordermanager.VideoRecorderManager;
 import com.gdctjt.core.model.ZtreeEntity;
 
@@ -77,5 +78,16 @@ public interface IMonitoringPlanSettingsService extends IBackService<MonitoringP
 	 * @date 2023-05-19 05:16:35
 	 */
 	List<MonitoringPlanSettings> findByLaboratoryManagerIdIn(List<String> laboratoryManagerIdList);
+
+	/**
+	 * @MethodName: getAppList
+	 * @Description: TODO
+	 * @author durenniu
+	 * @param rangDeptIdOriginList
+	 * @param search
+	 * @return List<LaboratoryManager>
+	 * @date 2023-06-14 10:39:14
+	 */
+	List<LaboratoryManager> getAppList(List<String> rangDeptIdOriginList, String search);
 
 }

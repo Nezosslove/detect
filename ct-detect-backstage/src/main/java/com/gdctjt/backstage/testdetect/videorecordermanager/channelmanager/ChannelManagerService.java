@@ -302,13 +302,14 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
 	{
 		List<ChannelManager> list = channelManagerRepository.findAll();
 		String key = "";
-		Long minute = 5L;
+		Long minute = 10L;
 		for (ChannelManager channelManager : list)
 		{
 			key = DetectRedisConstant.VIDEO_CHANNEL_GPS_KEY + channelManager.getDeviceId();
 			if(redisUtil.hasKey(key)) 
 			{
-				GPSDataVO dataVO = JSONObject.parseObject(JSONObject.toJSONString(redisUtil.get(key)), GPSDataVO.class);
+				String jsonString = String.valueOf(redisUtil.get(key));
+				GPSDataVO dataVO = JSONObject.parseObject(jsonString, GPSDataVO.class);
 				channelManager.setLatitude(dataVO.getLatitude());
 				channelManager.setLongitude(dataVO.getLongitude());
 				channelManager.setDivisionEW(dataVO.getDivisionEW());
@@ -325,7 +326,7 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
 					channelManager.setIsOnline(Constant.operate.No);
 				}
 			}
-			else if(channelManager.getIsOnline().equals(Constant.operate.YES))
+			else if(Constant.operate.YES.equals(channelManager.getIsOnline()))
 			{
 				channelManager.setIsOnline(Constant.operate.YES);
 			}
@@ -334,7 +335,7 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
 				channelManager.setIsOnline(Constant.operate.No);
 			}
 		}
-		
+		this.batchUpdate(list);
 	}
 	
 	@Override

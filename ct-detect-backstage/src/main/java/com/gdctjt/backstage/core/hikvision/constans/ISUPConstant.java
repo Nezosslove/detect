@@ -10,11 +10,12 @@ public class ISUPConstant
 	/**
 	 * Windows动态库地址.
 	 */
-	public final String win64Path = System.getProperty("user.dir") + "\\lib\\win64\\";
+	public final String win64Path = System.getProperty("user.dir") + "\\ct-detect-backstage\\src\\main\\resources\\lib\\win64\\";
 	/**
 	 * Linux动态库地址.
 	 */
-	public final String linuxPath = System.getProperty("user.dir") + "/lib/linux/";
+//	public final String linuxPath = System.getProperty("user.dir") + "/data/lib/linux/";
+	public final String linuxPath = "/linux-x86-64/";
 	/**
 	 * 登录句柄.
 	 */

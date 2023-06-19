@@ -13,7 +13,39 @@ spec:
     #nodePort: 30815
   selector:
     app: ct-detect-backstage
-
+    
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ct-detect-backstage30766
+  namespace: ct-detect
+spec:
+  type: NodePort
+  ports:
+  - protocol: TCP
+    port: 30766
+    targetPort: 30766
+    nodePort: 30766
+  selector:
+    app: ct-detect-backstage
+    
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ct-detect-backstage30788
+  namespace: ct-detect
+spec:
+  type: NodePort
+  ports:
+  - protocol: TCP
+    port: 30788
+    targetPort: 30788
+    nodePort: 30788
+  selector:
+    app: ct-detect-backstage
+    
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -40,6 +72,10 @@ spec:
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 39070
+        - name: port30766
+          containerPort: 30766
+        - name: port30788
+          containerPort: 30788
         resources:
           limits:
             cpu: 2
