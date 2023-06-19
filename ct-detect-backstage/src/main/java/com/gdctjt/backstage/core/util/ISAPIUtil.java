@@ -134,10 +134,10 @@ public class ISAPIUtil
      * @param password 密码
      * @return List<ChanStatus>
      */
-    public static List<ChanStatus> getAllChannelStatus(String ip, String port, String userName, String password)
+    public static List<ChanStatus> getAllChannelStatus(String ip, Integer port, String userName, String password)
 	{
     	List<ChanStatus> result = new ArrayList<ChanStatus>();
-		String xml = getXml(ip, Integer.valueOf(port), userName, password,
+		String xml = getXml(ip, port, userName, password,
 				"/ISAPI/System/workingstatus/chanStatus?format=json", null);
 		HKChanStatusMessage HKChanStatusMessage = JSONObject.parseObject(xml, HKChanStatusMessage.class);
 		if (BaseUtils.blank.isNotBlank(HKChanStatusMessage)

@@ -29,6 +29,7 @@ import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.utils.Util;
 
 import cn.hutool.core.collection.CollectionUtil;
+import cn.hutool.core.util.StrUtil;
 
 /**
  * 录像机管理
@@ -259,7 +260,11 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 				List<ChanStatus> chanStatuList = null;
 				try
 				{					
-					chanStatuList = ISAPIUtil.getAllChannelStatus(videoRecorderManager.getIp(), videoRecorderManager.getPort(), videoRecorderManager.getUserName(), videoRecorderManager.getPassword());
+					if (!StrUtil.isNumeric(videoRecorderManager.getPort()))
+					{
+						continue;
+					}
+					chanStatuList = ISAPIUtil.getAllChannelStatus(videoRecorderManager.getIp(), Integer.valueOf(videoRecorderManager.getPort()), videoRecorderManager.getUserName(), videoRecorderManager.getPassword());
 				} catch (Exception e)
 				{
 					e.printStackTrace();
@@ -272,7 +277,7 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 				// 判断通道是否在线
 				for (ChannelManager channelManager : subList)
 				{
-					channelManager.setIsOnline(Util.blank.isNotBlank(map) && map.containsKey(channelManager.getChannelCode()) && map.get(channelManager.getChannelCode()).size() > 0 && map.get(channelManager.getChannelCode()).get(0).getOnline() == 1? Constant.entity.YES : Constant.entity.NO);
+					channelManager.setIsOnline(Util.blank.isNotBlank(map) && map.containsKey(Integer.valueOf(channelManager.getChannelCode())) && map.get(Integer.valueOf(channelManager.getChannelCode())).size() > 0 && map.get(Integer.valueOf(channelManager.getChannelCode())).get(0).getOnline() == 1? Constant.entity.YES : Constant.entity.NO);
 				}
 			}
 			channelManagerService.batchUpdate(channelManagerList);
@@ -281,7 +286,7 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 		// 判断摄像头是否在线：开启经纬度
 		channelManagerService.updateIsOnline();
 	}
-
+	
 	@Override
 	public List<ChannelManager> getVideoRecorderManager(String laboratoryManagerId)
 	{
