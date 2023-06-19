@@ -23,6 +23,7 @@ import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -57,6 +58,7 @@ public class ChannelManagerController extends BackController<ChannelManager>
     	List<ChannelManager> channelManagerList = channelManagerService.findByVideoRecorderManagerId(videoRecorderManagerId);
     	if (Util.blank.isNotBlank(channelManagerList))
 		{
+    		channelManagerList = channelManagerList.stream().sorted(Comparator.comparing(ChannelManager::getChannelCode)).collect(Collectors.toList());
     		List<String> videoRecorderManagerIdList = channelManagerList.stream().map(ChannelManager::getVideoRecorderManagerId).collect(Collectors.toList());
     		List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findByIdIn(videoRecorderManagerIdList);
     		Map<String, VideoRecorderManager> videoMap = videoRecorderManagerList.stream().collect(Collectors.toMap(VideoRecorderManager::getId, Function.identity()));
