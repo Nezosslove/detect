@@ -11,6 +11,7 @@ import org.hibernate.annotations.SQLDeleteAll;
 import org.hibernate.annotations.Where;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
 import com.gdctjt.core.model.BackEntity;
 
 import io.swagger.annotations.ApiModel;
@@ -73,5 +74,8 @@ public class MonitoringPlanSettings extends BackEntity
 	@Transient
     private String isOnline;
     
+	@ApiModelProperty(value = "通道管理")
+	@Transient
+	private ChannelManager channelManager;
 	
 }

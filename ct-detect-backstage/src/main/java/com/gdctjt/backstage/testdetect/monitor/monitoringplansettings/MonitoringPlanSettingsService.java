@@ -132,7 +132,8 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 					.collect(Collectors.toList());
 			List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService
 					.findByIdIn(videoRecorderManagerIdList);
-			List<ChannelManager> channelManagerList = channelManagerService.findByIdIn(channelIdList);
+//			List<ChannelManager> channelManagerList = channelManagerService.findByIdIn(channelIdList);
+			List<ChannelManager> channelManagerList = channelManagerService.findByVideoInfoByIdIn(channelIdList);
 			for (MonitoringPlanSettings monitoringPlanSettings : monitoringPlanSettingList)
 			{
 				for (VideoRecorderManager videoRecorderManager : videoRecorderManagerList)
@@ -147,6 +148,7 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 					if (monitoringPlanSettings.getChannelId().equals(channelManager.getId()))
 					{
 						monitoringPlanSettings.setChannelName(channelManager.getChannelName());
+						monitoringPlanSettings.setChannelManager(channelManager);
 					}
 				}
 			}
@@ -292,7 +294,8 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 					.collect(Collectors.toList());
 			List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService
 					.findByIdIn(videoRecorderManagerIdList);
-			List<ChannelManager> channelManagerList = channelManagerService.findByIdIn(channelIdList);
+//			List<ChannelManager> channelManagerList = channelManagerService.findByIdIn(channelIdList);
+			List<ChannelManager> channelManagerList = channelManagerService.findByVideoInfoByIdIn(channelIdList);
 			for (MonitoringPlanSettings monitoringPlanSettings : monitoringPlanSettingList)
 			{
 				for (VideoRecorderManager videoRecorderManager : videoRecorderManagerList)
@@ -308,6 +311,7 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 					{
 						monitoringPlanSettings.setChannelName(channelManager.getChannelName());
 						monitoringPlanSettings.setIsOnline(channelManager.getIsOnline());
+						monitoringPlanSettings.setChannelManager(channelManager);
 					}
 				}
 			}
@@ -343,7 +347,8 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 				List<MonitoringPlanSettings> monitoringPlanSettingList = repository.findByFloorAreaSettingIdInAndDelFlag(floorAreaSettingIdList, Constant.operate.YES);
 				// 通道信息
 				List<String> channelIdList = monitoringPlanSettingList.stream().map(MonitoringPlanSettings::getChannelId).collect(Collectors.toList());
-				List<ChannelManager> channelManagerList = channelManagerService.findByIdIn(channelIdList);
+//				List<ChannelManager> channelManagerList = channelManagerService.findByIdIn(channelIdList);
+				List<ChannelManager> channelManagerList = channelManagerService.findByVideoInfoByIdIn(channelIdList);
 				// 通道在线状态
 				for (MonitoringPlanSettings monitoringPlanSettings : monitoringPlanSettingList)
 				{
@@ -353,6 +358,7 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 						{
 							monitoringPlanSettings.setChannelName(channelManager.getChannelName());
 							monitoringPlanSettings.setIsOnline(channelManager.getIsOnline());
+							monitoringPlanSettings.setChannelManager(channelManager);
 						}
 					}
 				}

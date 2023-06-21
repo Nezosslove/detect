@@ -287,6 +287,7 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
 			channelManager.setPort(videoRecorderManager.getPort());
 			channelManager.setRtspPort(videoRecorderManager.getRtspPort());
 			channelManager.setUserName(videoRecorderManager.getUserName());
+			channelManager.setVideoName(videoRecorderManager.getName());
 		}
 		return channelManagerList;
 	}

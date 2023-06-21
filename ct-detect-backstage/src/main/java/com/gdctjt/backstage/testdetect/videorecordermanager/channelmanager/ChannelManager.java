@@ -105,6 +105,10 @@ public class ChannelManager extends BackEntity
     private String instrumentName;
 	
 	@Transient
+    @ApiModelProperty(value = "通道名称")
+    private String videoName;
+	
+	@Transient
     @ApiModelProperty(value = "ip地址")
     private String ip;
 
