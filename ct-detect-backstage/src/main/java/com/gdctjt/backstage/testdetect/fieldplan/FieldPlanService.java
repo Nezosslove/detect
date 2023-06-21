@@ -97,21 +97,7 @@ public class FieldPlanService extends BackService<FieldPlan> implements IFieldPl
 			if(CollectionUtil.isNotEmpty(fieldPlanChannelList)) 
 			{
 				List<String> channelIdList = fieldPlanChannelList.stream().map(FieldPlanChannel::getChannelId).collect(Collectors.toList());
-				List<ChannelManager> channelManagerList = channelManagerService.findByIdIn(channelIdList);
-				List<String> videoRecorderManagerIdList = channelManagerList.stream().map(ChannelManager::getVideoRecorderManagerId).collect(Collectors.toList());
-				List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findByIdIn(videoRecorderManagerIdList);
-				Map<String, VideoRecorderManager> videoMap = videoRecorderManagerList.stream().collect(Collectors.toMap(VideoRecorderManager::getId, Function.identity()));
-				for (ChannelManager channelManager : channelManagerList)
-				{
-					VideoRecorderManager videoRecorderManager = videoMap.get(channelManager.getVideoRecorderManagerId());
-					channelManager.setCodeStream(videoRecorderManager.getCodeStream());
-					channelManager.setDevicePort(videoRecorderManager.getDevicePort());
-					channelManager.setIp(videoRecorderManager.getIp());
-					channelManager.setPassword(videoRecorderManager.getPassword());
-					channelManager.setPort(videoRecorderManager.getPort());
-					channelManager.setRtspPort(videoRecorderManager.getRtspPort());
-					channelManager.setUserName(videoRecorderManager.getUserName());
-				}
+				List<ChannelManager> channelManagerList =channelManagerService.findByVideoInfoByIdIn(channelIdList);
 				List<ChannelManager> channelManagerSubList = null;
 				String channelSize = "";
 				List<String> channelIdListSub = null;
