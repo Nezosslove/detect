@@ -69,9 +69,9 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 				for (LaboratoryManager laboratoryManager : laboratoryManagerList)
 				{
 					ztree = laboratoryManager.toTypeZtree();
-					if (!zidList.contains(ztree.getText()))
+					if (!zidList.contains(ztree.getId()))
 					{
-						zidList.add(ztree.getText());
+						zidList.add(ztree.getId());
 						ztreeEntityList.add(ztree);
 					}
 					ztree = laboratoryManager.toZtree();
@@ -204,8 +204,9 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 				{
 					// 拼装分类ztree
 					ztree = laboratoryManager.toTypeZtree();
-					if (!zidList.contains(ztree.getText()))
+					if (!zidList.contains(ztree.getId()))
 					{
+						zidList.add(ztree.getId());
 						// 设置数量
 						laboratoryManagerSub = laboratoryManagerList.stream()
 								.filter(o -> o.getType().equals(laboratoryManager.getType()))
@@ -233,6 +234,7 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 					ztree = laboratoryManager.toZtree();
 					if (!zidList.contains(ztree.getId()))
 					{
+						zidList.add(ztree.getId());
 						List<MonitoringPlanSettings> monitoringPlanSettingSub = monitoringPlanSettingList.stream()
 								.filter(o -> laboratoryManager.getId().contains(o.getLaboratoryManagerId()))
 								.collect(Collectors.toList());
@@ -259,6 +261,7 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 						ztree = floorAreaSetting.toZtree();
 						if (!zidList.contains(ztree.getId()))
 						{
+							zidList.add(ztree.getId());
 							monitoringPlanSettingListSub = monitoringPlanSettingList.stream()
 									.filter(o -> o.getFloorAreaSettingId().equals(floorAreaSetting.getId()))
 									.collect(Collectors.toList());
