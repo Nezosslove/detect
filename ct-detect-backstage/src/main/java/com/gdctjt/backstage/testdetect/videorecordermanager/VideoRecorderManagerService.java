@@ -21,6 +21,8 @@ import com.gdctjt.backstage.core.entity.HKChanStatusMessage.ChanStatus;
 import com.gdctjt.backstage.core.service.BackService;
 import com.gdctjt.backstage.core.util.ISAPIUtil;
 import com.gdctjt.backstage.core.util.SocketUtil;
+import com.gdctjt.backstage.sys.bs.dictionary.Dictionary;
+import com.gdctjt.backstage.sys.bs.dictionary.IDictionaryService;
 import com.gdctjt.backstage.testdetect.laboratorymanager.ILaboratoryManagerService;
 import com.gdctjt.backstage.testdetect.laboratorymanager.LaboratoryManager;
 import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
@@ -47,9 +49,11 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 	private VideoRecorderManagerRepository repository;
 	@Autowired
 	private ILaboratoryManagerService laboratoryManagerService;
+	@Autowired
+	private IDictionaryService dictionaryService;
 	
 	@Override
-	public Page<VideoRecorderManager> listJson(String search, String laboratoryManagerName, String name, String ip, String brandModel,
+	public Page<VideoRecorderManager> listJson(String search, String laboratoryManagerName, String name, String ip, String brandModel, String modelNumber,
 			List<String> laboratoryManagerIdList, Pageable pageable)
 	{
 		if (Util.blank.isBlank(laboratoryManagerIdList))
@@ -73,7 +77,17 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 		}
 		if (Util.blank.isNotBlank(brandModel))
 		{
+			List<Dictionary> list = dictionaryService.listByValue("brandModel");
+			if (Util.blank.isNotBlank(list))
+			{
+				Map<String, String> map = list.stream().collect(Collectors.toMap(Dictionary::getDisplayName, Dictionary::getDisplayValue));
+				brandModel = map.getOrDefault(brandModel, brandModel);
+			}
 			condition.append("brandModel like '%").append(brandModel).append("%' and ");
+		}
+		if (Util.blank.isNotBlank(modelNumber))
+		{
+			condition.append("modelNumber like '%").append(modelNumber).append("%' and ");
 		}
 		return this.fuzzySearch(search, pageable, condition.toString(), null, null);
 	}
