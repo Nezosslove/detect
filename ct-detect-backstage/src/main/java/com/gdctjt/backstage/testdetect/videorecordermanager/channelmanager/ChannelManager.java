@@ -117,11 +117,11 @@ public class ChannelManager extends BackEntity
     private String rtspPort;
 	
 	@Transient
-    @ApiModelProperty(value = "端口号")
+    @ApiModelProperty(value = "http端口")
     private String port;
 	
 	@Transient
-    @ApiModelProperty(value = "设备端口")
+    @ApiModelProperty(value = "tcp端口")
     private String devicePort;
     
 	@Transient

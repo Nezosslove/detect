@@ -31,7 +31,7 @@ public interface IVideoRecorderManagerService extends IBackService<VideoRecorder
 	 * @param buildNativePageRequest
 	 * @return Page<VideoRecorderManager>
 	 */
-	Page<VideoRecorderManager> listJson(String search, String laboratoryManagerName, String name, String ip, String brandModel,
+	Page<VideoRecorderManager> listJson(String search, String laboratoryManagerName, String name, String ip, String brandModel, String modelNumber,
 			List<String> laboratoryManagerIdList, Pageable pageable);
 
 	/**

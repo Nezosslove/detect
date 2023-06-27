@@ -57,8 +57,9 @@ public class VideoRecorderManagerController extends BackController<VideoRecorder
     @ApiImplicitParams({@ApiImplicitParam(name = "laboratoryManagerName", value = "场所名称"),
             @ApiImplicitParam(name = "name", value = "录像机名称"),
             @ApiImplicitParam(name = "ip", value = "ip地址"),
-            @ApiImplicitParam(name = "brandModel", value = "品牌型号")})
-    public RestPageResult listJson(String search, String laboratoryManagerName, String name, String ip, String brandModel, GridPageInfo gridPageInfo)
+            @ApiImplicitParam(name = "brandModel", value = "品牌"),
+            @ApiImplicitParam(name = "modelNumber", value = "型号")})
+    public RestPageResult listJson(String search, String laboratoryManagerName, String name, String ip, String brandModel, String modelNumber, GridPageInfo gridPageInfo)
     {
         if(Util.blank.isBlank(gridPageInfo.getSort()))
         {
@@ -69,7 +70,7 @@ public class VideoRecorderManagerController extends BackController<VideoRecorder
         List<String> rangDeptIdOriginList = getCurUserDeptAuthorityDeptId();
         List<LaboratoryManager> laboratoryManagerList = laboratoryManagerService.findByDeptIdIn(rangDeptIdOriginList);
         List<String> laboratoryManagerIdList = laboratoryManagerList.stream().map(LaboratoryManager::getId).collect(Collectors.toList());
-        Page<VideoRecorderManager> page = videoRecorderManagerService.listJson(search, laboratoryManagerName, name, ip ,brandModel, laboratoryManagerIdList, buildPageRequest(gridPageInfo));
+        Page<VideoRecorderManager> page = videoRecorderManagerService.listJson(search, laboratoryManagerName, name, ip ,brandModel, modelNumber, laboratoryManagerIdList, buildPageRequest(gridPageInfo));
         return toList(page);
     }
 
