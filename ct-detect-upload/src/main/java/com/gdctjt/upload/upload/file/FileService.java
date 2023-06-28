@@ -47,8 +47,8 @@ public class FileService extends BaseService<File> implements IFileService
 	private FileRepository fileRepository;
 	@Autowired
 	private MinioClient minioClient;
-	@Autowired
-	private MinioClient intranetMinioClient;
+//	@Autowired
+//	private MinioClient intranetMinioClient;
 	@Autowired
 	private MinioConfig minioConfig;
 	@Autowired
@@ -203,14 +203,14 @@ public class FileService extends BaseService<File> implements IFileService
 		String url = null;
 		try
 		{
-			if (hostFlag)
-			{
-				url = intranetMinioClient.presignedGetObject(attachment.getBucketName(), attachment.getFileName(), expires);
-			}
-			else
-			{
+//			if (hostFlag)
+//			{
+//				url = intranetMinioClient.presignedGetObject(attachment.getBucketName(), attachment.getFileName(), expires);
+//			}
+//			else
+//			{
 				url = minioClient.presignedGetObject(attachment.getBucketName(), attachment.getFileName(), expires);
-			}
+//			}
 		}
 		catch (Exception e)
 		{
