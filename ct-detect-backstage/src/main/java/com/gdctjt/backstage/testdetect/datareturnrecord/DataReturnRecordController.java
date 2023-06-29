@@ -101,7 +101,7 @@ public class DataReturnRecordController extends BackController<DataReturnRecord>
         // 查询录像机设备树
         List<String> rangDeptIdOriginList = getCurUserDeptAuthorityDeptId();
         List<VideoRecorderManager> channelTree = this.videoRecorderManagerService.getInstrumentChannelTree(rangDeptIdOriginList, dataReturnRecord.getInstrumentCode(), true);
-        map.put("channelTree", channelTree);
+        map.put("videoRecorderManagerList", channelTree);
         return toOpExt(dataReturnRecord, map);
     }
 }
