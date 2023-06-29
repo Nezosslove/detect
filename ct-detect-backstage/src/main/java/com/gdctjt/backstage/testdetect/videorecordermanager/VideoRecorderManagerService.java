@@ -1,14 +1,13 @@
 package com.gdctjt.backstage.testdetect.videorecordermanager;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
+import com.gdctjt.backstage.testdetect.videorecordermanager.monitoringobject.IMonitoringObjectService;
+import com.gdctjt.backstage.testdetect.videorecordermanager.monitoringobject.MonitoringObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.data.domain.Page;
@@ -51,6 +50,8 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 	private ILaboratoryManagerService laboratoryManagerService;
 	@Autowired
 	private IDictionaryService dictionaryService;
+	@Autowired
+	private IMonitoringObjectService monitoringObjectService;
 	
 	@Override
 	public Page<VideoRecorderManager> listJson(String search, String laboratoryManagerName, String name, String ip, String brandModel, String modelNumber,
@@ -204,13 +205,23 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 	}
 
 	@Override
-	public List<VideoRecorderManager> getInstrumentChannelTree(List<String> deptIdList, String instrumentCode, Boolean isPlayback)
+	public List<VideoRecorderManager> getInstrumentChannelTree(List<String> deptIdList, String instrumentId, Boolean isPlayback)
 	{
+		List<VideoRecorderManager> videoRecorderManagerList = new ArrayList<>();
 		List<LaboratoryManager> laboratoryManagerList = laboratoryManagerService.findByDeptIdIn(deptIdList);
 		if (Util.blank.isBlank(laboratoryManagerList))
 		{
-			return new ArrayList<VideoRecorderManager>(0);
+			return new ArrayList<>(0);
 		}
+		// 设备关联通道
+		List<MonitoringObject> monitoringObjectList = this.monitoringObjectService.findByInstrumentIdIn(Collections.singletonList(instrumentId));
+		// 没有关联通道返回空
+		if (Util.blank.isBlank(monitoringObjectList))
+		{
+			return videoRecorderManagerList;
+		}
+		List<String> channelManagerIds = monitoringObjectList.stream().map(MonitoringObject::getChannelManagerId).collect(Collectors.toList());
+
 		List<String> laboratoryManagerIdList = laboratoryManagerList.stream().map(LaboratoryManager::getId).collect(Collectors.toList());
 		// 录像机按名称排序
 		List<VideoRecorderManager> list = repository.findByLaboratoryManagerIdInAndDelFlagOrderByNameAsc(laboratoryManagerIdList, Constant.operate.YES);
@@ -224,6 +235,12 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 				List<ChannelManager> subList = null;
 				for (VideoRecorderManager videoRecorderManager : list)
 				{
+					subList = channelManagerList.stream().filter(o -> videoRecorderManager.getId().equals(o.getVideoRecorderManagerId()) && channelManagerIds.contains(o.getId())).collect(Collectors.toList());
+					// 不包含设备关联通道跳过
+					if (CollectionUtil.isEmpty(subList))
+					{
+						continue;
+					}
 					// 离线的录像机，显示灰色，并且不显示其下级通道列表
 					if (Constant.entity.NO.equals(videoRecorderManager.getIsOnline()))
 					{
@@ -231,7 +248,6 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 					}
 					Integer channelNum = 0;
 					Integer channelOlineNum = 0;
-					subList = channelManagerList.stream().filter(o -> videoRecorderManager.getId().equals(o.getVideoRecorderManagerId())).collect(Collectors.toList());
 					if(CollectionUtil.isNotEmpty(subList))
 					{
 						channelNum = subList.size();
@@ -252,10 +268,11 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 					videoRecorderManager.setChannelManagerList(subList);
 					videoRecorderManager.setChannelNum(channelNum);
 					videoRecorderManager.setChannelOlineNum(channelOlineNum);
+					videoRecorderManagerList.add(videoRecorderManager);
 				}
 			}
 		}
-		return list;
+		return videoRecorderManagerList;
 	}
 
 	@Override

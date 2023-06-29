@@ -100,7 +100,8 @@ public class DataReturnRecordController extends BackController<DataReturnRecord>
         map.put("endDate", DateUtil.formatDateTime(DateUtil.endOfDay(testDate)));
         // 查询录像机设备树
         List<String> rangDeptIdOriginList = getCurUserDeptAuthorityDeptId();
-        List<VideoRecorderManager> channelTree = this.videoRecorderManagerService.getInstrumentChannelTree(rangDeptIdOriginList, dataReturnRecord.getInstrumentCode(), true);
+        Instrument instrument = this.instrumentService.findByCode(dataReturnRecord.getInstrumentCode());
+        List<VideoRecorderManager> channelTree = this.videoRecorderManagerService.getInstrumentChannelTree(rangDeptIdOriginList, instrument.getId(), true);
         map.put("videoRecorderManagerList", channelTree);
         return toOpExt(dataReturnRecord, map);
     }
