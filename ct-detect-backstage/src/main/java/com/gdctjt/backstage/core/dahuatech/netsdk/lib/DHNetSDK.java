@@ -4,7 +4,6 @@ import com.gdctjt.backstage.core.dahuatech.netsdk.lib.enumeration.*;
 import com.gdctjt.backstage.core.dahuatech.netsdk.lib.structure.*;
 import com.sun.jna.*;
 import com.sun.jna.ptr.IntByReference;
-import com.sun.jna.win32.StdCallLibrary.StdCallCallback;
 
 import java.io.UnsupportedEncodingException;
 import java.lang.reflect.Field;
@@ -25020,19 +25019,19 @@ public interface DHNetSDK extends Library
      ** 回调
      ***********************************************************************/
     // JNA Callback方法定义,断线回调
-    public interface fDisConnect extends StdCallCallback
+    public interface fDisConnect extends Callback
     {
         public void invoke(LLong lLoginID, String pchDVRIP, int nDVRPort, Pointer dwUser);
     }
 
     // 网络连接恢复回调函数原形
-    public interface fHaveReConnect extends StdCallCallback
+    public interface fHaveReConnect extends Callback
     {
         public void invoke(LLong lLoginID, String pchDVRIP, int nDVRPort, Pointer dwUser);
     }
 
     // 消息回调函数原形(pBuf内存由SDK内部申请释放)
-    public interface fMessCallBack extends StdCallCallback
+    public interface fMessCallBack extends Callback
     {
         public boolean invoke(int lCommand, LLong lLoginID, Pointer pStuEvent, int dwBufLen, String strDeviceIP, NativeLong nDevicePort, Pointer dwUser);
     }
@@ -25042,13 +25041,13 @@ public interface DHNetSDK extends Library
     // bAlarmAckFlag : TRUE,该事件为可以进行确认的事件；FALSE,该事件无法进行确认
     // nEventID 用于对 CLIENT_AlarmAck 接口的入参进行赋值,当 bAlarmAckFlag 为 TRUE 时,该数据有效
     // pBuf内存由SDK内部申请释放
-    public interface fMessCallBackEx1 extends StdCallCallback
+    public interface fMessCallBackEx1 extends Callback
     {
         public boolean invoke(int lCommand, LLong lLoginID, Pointer pStuEvent, int dwBufLen, String strDeviceIP, NativeLong nDevicePort, int bAlarmAckFlag, NativeLong nEventID, Pointer dwUser);
     }
 
     // 订阅人脸回调函数
-    public interface fFaceFindState extends StdCallCallback
+    public interface fFaceFindState extends Callback
     {
         // pstStates 指向NET_CB_FACE_FIND_STATE的指针
         public void invoke(LLong lLoginID, LLong lAttachHandle, Pointer pstStates, int nStateNum, Pointer dwUser);
@@ -25057,75 +25056,75 @@ public interface DHNetSDK extends Library
     // 智能分析数据回调;nSequence表示上传的相同图片情况，为0时表示是第一次出现，为2表示最后一次出现或仅出现一次，为1表示此次之后还有
     // int nState = *(int*) reserved 表示当前回调数据的状态, 为0表示当前数据为实时数据，为1表示当前回调数据是离线数据，为2时表示离线数据传送结束
     // pAlarmInfo 对应智能事件信息, pBuffer 对应智能图片信息, dwBufSize 智能图片信息大小
-    public interface fAnalyzerDataCallBack extends StdCallCallback
+    public interface fAnalyzerDataCallBack extends Callback
     {
         public int invoke(LLong lAnalyzerHandle, int dwAlarmType, Pointer pAlarmInfo, Pointer pBuffer, int dwBufSize, Pointer dwUser, int nSequence, Pointer reserved) throws UnsupportedEncodingException;
     }
 
     // 抓图回调函数原形(pBuf内存由SDK内部申请释放)
     // EncodeType 编码类型，10：表示jpeg图片      0：mpeg4    CmdSerial : 操作流水号，同步抓图的情况下用不上
-    public interface fSnapRev extends StdCallCallback
+    public interface fSnapRev extends Callback
     {
         public void invoke(LLong lLoginID, Pointer pBuf, int RevLen, int EncodeType, int CmdSerial, Pointer dwUser);
     }
 
     // 异步搜索设备回调(pDevNetInfo内存由SDK内部申请释放)
-    public interface fSearchDevicesCB extends StdCallCallback
+    public interface fSearchDevicesCB extends Callback
     {
         public void invoke(Pointer pDevNetInfo, Pointer pUserData);
     }
 
     // 按时间回放进度回调函数原形
-    public interface fTimeDownLoadPosCallBack extends StdCallCallback
+    public interface fTimeDownLoadPosCallBack extends Callback
     {
         public void invoke(LLong lPlayHandle, int dwTotalSize, int dwDownLoadSize, int index, NET_RECORDFILE_INFO.ByValue recordfileinfo, Pointer dwUser);
     }
 
     // 回放数据回调函数原形
-    public interface fDataCallBack extends StdCallCallback
+    public interface fDataCallBack extends Callback
     {
         public int invoke(LLong lRealHandle, int dwDataType, Pointer pBuffer, int dwBufSize, Pointer dwUser);
     }
 
     // 回放进度回调函数原形
-    public interface fDownLoadPosCallBack extends StdCallCallback
+    public interface fDownLoadPosCallBack extends Callback
     {
         public void invoke(LLong lPlayHandle, int dwTotalSize, int dwDownLoadSize, Pointer dwUser);
     }
 
     // 视频统计摘要信息回调函数原形，lAttachHandle 是 CLIENT_AttachVideoStatSummary 返回值
-    public interface fVideoStatSumCallBack extends StdCallCallback
+    public interface fVideoStatSumCallBack extends Callback
     {
         public void invoke(LLong lAttachHandle, NET_VIDEOSTAT_SUMMARY pBuf, int dwBufLen, Pointer dwUser);
     }
 
     // 回放数据回调函数原形（扩展）
-    public interface fDataCallBackEx extends StdCallCallback
+    public interface fDataCallBackEx extends Callback
     {
         public int invoke(LLong lRealHandle, NET_DATA_CALL_BACK_INFO pDataCallBack, Pointer dwUser);
     }
 
     // 用户自定义的数据回调   lTalkHandle是CLIENT_StartTalkEx的返回值
     // byAudioFlag：   0表示是本地录音库采集的音频数据 ，  1表示收到的设备发过来的音频数据
-    public interface pfAudioDataCallBack extends StdCallCallback
+    public interface pfAudioDataCallBack extends Callback
     {
         public void invoke(LLong lTalkHandle, Pointer pDataBuf, int dwBufSize, byte byAudioFlag, Pointer dwUser);
     }
 
     // lHandle是文件传输句柄 ，nTransType是文件传输类型，nState是文件传输状态，
-    public interface fTransFileCallBack extends StdCallCallback
+    public interface fTransFileCallBack extends Callback
     {
         public void invoke(LLong lHandle, int nTransType, int nState, int nSendSize, int nTotalSize, Pointer dwUser);
     }
 
     // GPS信息订阅回调--扩展
-    public interface fGPSRevEx extends StdCallCallback
+    public interface fGPSRevEx extends Callback
     {
         public void invoke(LLong lLoginID, GPS_Info.ByValue GpsInfo, ALARM_STATE_INFO.ByValue stAlarmInfo, Pointer dwUserData, Pointer reserved);
     }
 
     // GPS信息订阅回调--扩展2
-    public interface fGPSRevEx2 extends StdCallCallback
+    public interface fGPSRevEx2 extends Callback
     {
         public void invoke(LLong lLoginID, NET_GPS_LOCATION_INFO lpData, Pointer dwUserData, Pointer reserved);
     }
@@ -25135,7 +25134,7 @@ public interface DHNetSDK extends Library
     // pBuffer对应BYTE*
     // param:当类型为0(原始数据)和2(YUV数据) 时为0。当回调的数据类型为1时param为一个tagVideoFrameParam结构体指针。
     // param:当数据类型是3时,param也是一个tagCBPCMDataParam结构体指针
-    public interface fRealDataCallBackEx extends StdCallCallback
+    public interface fRealDataCallBackEx extends Callback
     {
         public void invoke(LLong lRealHandle, int dwDataType, Pointer pBuffer, int dwBufSize, int param, Pointer dwUser);
     }
@@ -25143,56 +25142,56 @@ public interface DHNetSDK extends Library
     // 实时预览数据回调函数原形--扩展(pBuffer内存由SDK内部申请释放)
     // 通过 dwDataType 过滤得到对应码流，具体码流类型请参考 EM_REALDATA_FLAG; 转码流时 dwDataType 值请参考 NET_DATA_CALL_BACK_VALUE 说明
     // 当转码流时，param 为具体的转码信息（视频帧、音频帧等信息），对应结构体 NET_STREAMCONVERT_INFO
-    public interface fRealDataCallBackEx2 extends StdCallCallback
+    public interface fRealDataCallBackEx2 extends Callback
     {
         void invoke(LLong lRealHandle, int dwDataType, Pointer pBuffer, int dwBufSize, LLong param, Pointer dwUser);
     }
 
     // 视频预览断开回调函数, (param内存由SDK内部申请释放 )
     // lOperateHandle监控句柄   dwEventType对应EM_REALPLAY_DISCONNECT_EVENT_TYPE   param对应void*,事件参数
-    public interface fRealPlayDisConnect extends StdCallCallback
+    public interface fRealPlayDisConnect extends Callback
     {
         public void invoke(LLong lOperateHandle, int dwEventType, Pointer param, Pointer dwUser);
     }
 
     // 订阅过车记录数据回调函数原型     lAttachHandle为CLIENT_ParkingControlAttachRecord返回值
-    public interface fParkingControlRecordCallBack extends StdCallCallback
+    public interface fParkingControlRecordCallBack extends Callback
     {
         public void invoke(LLong lLoginID, LLong lAttachHandle, NET_CAR_PASS_ITEM pInfo, int nBufLen, Pointer dwUser);
     }
 
     // 订阅车位信息回调函数原型
-    public interface fParkInfoCallBack extends StdCallCallback
+    public interface fParkInfoCallBack extends Callback
     {
         public void invoke(LLong lLoginID, LLong lAttachHandle, NET_PARK_INFO_ITEM pInfo, int nBufLen, Pointer dwUser);
     }
 
     // 订阅监测点位信息回调函数原型
-    public interface fSCADAAttachInfoCallBack extends StdCallCallback
+    public interface fSCADAAttachInfoCallBack extends Callback
     {
         public void invoke(LLong lLoginID, LLong lAttachHandle, NET_SCADA_NOTIFY_POINT_INFO_LIST pInfo, int nBufLen, Pointer dwUser);
     }
 
     // 透明串口回调函数原形(pBuffer内存由SDK内部申请释放))
-    public interface fTransComCallBack extends StdCallCallback
+    public interface fTransComCallBack extends Callback
     {
         public void invoke(LLong lLoginID, LLong lTransComChannel, Pointer pBuffer, int dwBufSize, Pointer dwUser);
     }
 
     // 视频分析进度状态实时回调函数
-    public interface fVideoAnalyseState extends StdCallCallback
+    public interface fVideoAnalyseState extends Callback
     {
         public int invoke(LLong lAttachHandle, NET_VIDEOANALYSE_STATE pAnalyseStateInfos, Pointer dwUser, Pointer pReserved);
     }
 
     // 侦听服务器回调函数原形
-    public interface fServiceCallBack extends StdCallCallback
+    public interface fServiceCallBack extends Callback
     {
         public int invoke(LLong lHandle, String pIp, int wPort, int lCommand, Pointer pParam, int dwParamLen, Pointer dwUserData);
     }
 
     // 雷达RFID信息回调函数原形
-    public interface fRadarRFIDCardInfoCallBack extends StdCallCallback
+    public interface fRadarRFIDCardInfoCallBack extends Callback
     {
         public int invoke(LLong lLoginID, LLong lAttachHandle, NET_RADAR_NOTIFY_RFIDCARD_INFO pBuf, int dwBufLen, Pointer pReserved, Pointer dwUser);
     }
@@ -25207,37 +25206,37 @@ public interface DHNetSDK extends Library
     }
 
     // 订阅Bus状态回调函数原型
-    public interface fBusStateCallBack extends StdCallCallback
+    public interface fBusStateCallBack extends Callback
     {
         public void invoke(LLong lAttachHandle, int lCommand, Pointer pBuf, int dwBufLen, Pointer dwUser);
     }
 
     // GPS温湿度信息订阅回调
-    public interface fGPSTempHumidityRev extends StdCallCallback
+    public interface fGPSTempHumidityRev extends Callback
     {
         public void invoke(LLong lLoginID, GPS_TEMP_HUMIDITY_INFO.ByValue GpsTHInfo, Pointer dwUserData);
     }
 
     // 向设备注册的回调函数原型
-    public interface fDeviceStateCallBack extends StdCallCallback
+    public interface fDeviceStateCallBack extends Callback
     {
         public void invoke(LLong lAttachHandle, NET_CB_ATTACH_DEVICE_STATE pstDeviceState, Pointer dwUser);
     }
 
     // 注册添加设备的回调函数原型
-    public interface fAddDeviceCallBack extends StdCallCallback
+    public interface fAddDeviceCallBack extends Callback
     {
         public void invoke(LLong lAttachHandle, NET_CB_ATTACH_ADD_DEVICE pstAddDevice, Pointer dwUser);
     }
 
     // 定义监测点报警信息回调函数原型
-    public interface fSCADAAlarmAttachInfoCallBack extends StdCallCallback
+    public interface fSCADAAlarmAttachInfoCallBack extends Callback
     {
         public void invoke(LLong lAttachHandle, NET_SCADA_NOTIFY_POINT_ALARM_INFO_LIST pInfo, int nBufLen, Pointer dwUser);
     }
 
     // 视频诊断结果上报回调函数
-    public interface fRealVideoDiagnosis extends StdCallCallback
+    public interface fRealVideoDiagnosis extends Callback
     {
         public int invoke(LLong lDiagnosisHandle, NET_REAL_DIAGNOSIS_RESULT pDiagnosisInfo, Pointer pBuf, int nBufLen, Pointer dwUser);
     }
@@ -25249,33 +25248,33 @@ public interface DHNetSDK extends Library
     /// \param  int nBufLen [OUT] 状态信息长度
     /// \param  LDWORD dwUser 用户数据
     /// \return 无
-    public interface fRadiometryAttachCB extends StdCallCallback
+    public interface fRadiometryAttachCB extends Callback
     {
         public void invoke(LLong lAttachHandle, NET_RADIOMETRY_DATA pBuf, int nBufLen, Pointer dwUser);
     }
 
     // 刻录设备回调函数原形,lAttachHandle是CLIENT_AttachBurnState返回值, 每次1条,pBuf->dwSize == nBufLen
-    public interface fAttachBurnStateCB extends StdCallCallback
+    public interface fAttachBurnStateCB extends Callback
     {
         public void invoke(LLong lLoginID, LLong lAttachHandle, NET_CB_BURNSTATE pBuf, int nBufLen, Pointer dwUser);
     }
 
     // 刻录设备回调扩展函数原形
-    public interface fAttachBurnStateCBEx extends StdCallCallback
+    public interface fAttachBurnStateCBEx extends Callback
     {
         public void invoke(LLong lLoginID, LLong lAttachHandle, NET_OUT_BURN_GET_STATE pBuf, int nBufLen, Pointer dwUser);
     }
 
     // 刻录设备回调函数,lUploadHandle是CLIENT_StartUploadFileBurned返回值
     // typedef void (CALLBACK *fBurnFileCallBack) (LLONG lLoginID, LLONG lUploadHandle, int nTotalSize, int nSendSize, LDWORD dwUser);
-    public interface fBurnFileCallBack extends StdCallCallback
+    public interface fBurnFileCallBack extends Callback
     {
         public void invoke(LLong lLoginID, LLong lUploadHandle, int nTotalSize, int nSendSize, Pointer dwUser);
     }
 
 
     // 升级回调
-    public interface fUpgradeCallBackEx extends StdCallCallback
+    public interface fUpgradeCallBackEx extends Callback
     {
         public void invoke(LLong lLoginID, LLong lUpgradechannel, int nTotalSize, int nSendSize, Pointer dwUserData);
     }
@@ -25842,7 +25841,7 @@ public interface DHNetSDK extends Library
      * @param byAudioFlag -> 音频数据来源，参考枚举 EM_AUDIO_SOURCE_FLAG
      * @param dwUser -> 用户自定义数据
      */
-    public interface fAudioDataCallBackEx extends StdCallCallback
+    public interface fAudioDataCallBackEx extends Callback
     {
         public void invoke(LLong lTalkHandle, NET_AUDIO_DATA_CB_INFO stAudioInfo, int emAudioFlag, Pointer dwUser);
     }
@@ -25853,7 +25852,7 @@ public interface DHNetSDK extends Library
      * @param dwTotalSize
      * @param dwSendSize
      */
-    public interface fTalkSendPosCallBack extends StdCallCallback
+    public interface fTalkSendPosCallBack extends Callback
     {
         public void invoke(LLong lTalkHandle, int dwTotalSize, int dwSendSize, Pointer dwUser);
     }
@@ -26955,7 +26954,7 @@ public interface DHNetSDK extends Library
     }
 
     // 云下载回调函数
-    public interface fCloudDownload_Process_callback extends StdCallCallback
+    public interface fCloudDownload_Process_callback extends Callback
     {
         public void invoke(LLong lDownHandle, int emState, double dwDownloadSpeed, int dwProgressPercentage, Pointer dwUser);
     }
@@ -27067,7 +27066,7 @@ public interface DHNetSDK extends Library
     }
 
     // 升级状态回调函数
-    public interface fUpgraderStateCallback extends StdCallCallback
+    public interface fUpgraderStateCallback extends Callback
     {
         public void invoke(LLong lLoginId, LLong lAttachHandle, NET_CLOUD_UPGRADER_STATE pBuf, int dwBufLen, Pointer pReserved, Pointer dwUser);
     }
@@ -29966,7 +29965,7 @@ public interface DHNetSDK extends Library
     }
 
     // 无人机实时数据回调
-    public interface fUAVInfoCallBack extends StdCallCallback
+    public interface fUAVInfoCallBack extends Callback
     {
         public void invoke(LLong lAttachHandle, NET_UAVINFO pstuUAVInfo, int dwUAVInfoSize, Pointer dwUser);
     }
@@ -32083,7 +32082,7 @@ public interface DHNetSDK extends Library
     ;
 
     // 升级远程设备程序回调函数
-    public interface fRemoteUpgradeCallBack extends StdCallCallback
+    public interface fRemoteUpgradeCallBack extends Callback
     {
         public void invoke(LLong lLoginID, LLong lUpgradeID, int emState, int nParam1, int nParam2, Pointer dwUser);
     }
@@ -32100,7 +32099,7 @@ public interface DHNetSDK extends Library
     ;
 
     // 升级状态回调函数
-    public interface fRemoteUpgraderStateCallback extends StdCallCallback
+    public interface fRemoteUpgraderStateCallback extends Callback
     {
         public void invoke(LLong lLoginId, LLong lAttachHandle, NET_REMOTE_UPGRADER_NOTIFY_INFO pBuf, int dwBufLen, Pointer pReserved, Pointer dwUser);
     }
@@ -32708,7 +32707,7 @@ public interface DHNetSDK extends Library
     ;
 
     // 智能分析状态订阅函数原型, lAttachHandle 为 CLIENT_AttachAnalyseTaskState 函数的返回值
-    public interface fAnalyseTaskStateCallBack extends StdCallCallback
+    public interface fAnalyseTaskStateCallBack extends Callback
     {
         public int invoke(LLong lAttachHandle, Pointer pstAnalyseTaskStateInfo, Pointer dwUser);
     }
@@ -32935,7 +32934,7 @@ public interface DHNetSDK extends Library
     ;
 
     // 智能分析状态订阅函数原型, lAttachHandle 是 CLIENT_AttachAnalyseTaskResult接口的返回值,pstAnalyseTaskResult对应结构体NET_CB_ANALYSE_TASK_RESULT_INFO
-    public interface fAnalyseTaskResultCallBack extends StdCallCallback
+    public interface fAnalyseTaskResultCallBack extends Callback
     {
         public int invoke(LLong lAttachHandle, Pointer pstAnalyseTaskResult, Pointer pBuf, int dwBufSize, Pointer dwUser);
     }
@@ -33377,7 +33376,7 @@ public interface DHNetSDK extends Library
         }
     }
 
-    public interface fVirtualChannelStatusCallBack extends StdCallCallback
+    public interface fVirtualChannelStatusCallBack extends Callback
     {
         public void invoke(LLong lAttachHandle, NET_CB_VIRTUALCHANNEL_STATUS_INFO pstVirChnStatusInfo, Pointer dwUser);
     }
@@ -33415,7 +33414,7 @@ public interface DHNetSDK extends Library
     public void CLIENT_SetSubconnCallBack(Callback cbSubDisConnect, Pointer dwUser);
 
     // 动态子连接断开回调函数原形
-    public interface fSubDisConnect extends StdCallCallback
+    public interface fSubDisConnect extends Callback
     {
         public void invoke(int emInterfaceType, Boolean bOnline, LLong lOperateHandle, LLong lLoginID, Pointer dwUser);
     }
@@ -34078,7 +34077,7 @@ public interface DHNetSDK extends Library
     ;
 
     // 无人机任务状态回调
-    public interface fUAVMissionStateCallBack extends StdCallCallback
+    public interface fUAVMissionStateCallBack extends Callback
     {
         public void invoke(LLong lAttachHandle, NET_UAVMISSION_STATE pstuState, int dwStateInfoSize, Pointer dwUser);
     }
@@ -34227,7 +34226,7 @@ public interface DHNetSDK extends Library
     ;
 
     // 订阅抓图回调函数原形
-    public interface fAttachSnapRev extends StdCallCallback
+    public interface fAttachSnapRev extends Callback
     {
         public void invoke(LLong lAttachHandle, NET_CB_ATTACH_SNAP_INFO pstAttachCbInfo, Pointer dwUser);
     }
@@ -35699,7 +35698,7 @@ public interface DHNetSDK extends Library
 
 
     // 热度图灰度数据回调函数, lAttachHandle 为 CLIENT_AttachHeatMapGrayInfo 返回的结果(pstGrayInfo参考NET_CB_HEATMAP_GRAY_INFO)
-    public interface fHeatMapGrayCallBack extends StdCallCallback
+    public interface fHeatMapGrayCallBack extends Callback
     {
         public void invoke(LLong lAttachHandle, Pointer pstGrayInfo, Pointer dwUser);
     }
@@ -36182,7 +36181,7 @@ public interface DHNetSDK extends Library
     ;
 
     // 异步搜索设备回调(pDevNetInfo内存由SDK内部申请释放, 参考DEVICE_NET_INFO_EX2)
-    public interface fSearchDevicesCBEx extends StdCallCallback
+    public interface fSearchDevicesCBEx extends Callback
     {
         public void invoke(LLong lSearchHandle, Pointer pDevNetInfo, Pointer pUserData);
     }
@@ -36472,7 +36471,7 @@ public interface DHNetSDK extends Library
     public boolean CLIENT_DownLoadMultiFile(LLong lLoginID, Pointer pstInParam, Pointer pstOutParam, int waittime);
 
     // JNA Callback方法定义,断线回调
-    public interface fMultiFileDownLoadPosCB extends StdCallCallback
+    public interface fMultiFileDownLoadPosCB extends Callback
     {
         public void invoke(LLong lDownLoadHandle, int dwID, int dwFileTotalSize, int dwDownLoadSize, int nError, Pointer dwUser, Pointer pReserved);
     }
@@ -36489,7 +36488,7 @@ public interface DHNetSDK extends Library
     public boolean CLIENT_DetachCameraState(LLong lAttachHandle);
 
     // CLIENT_AttachCameraState()回调函数原形, 每次1条,pBuf->NET_CB_CAMERASTATE dwSize == nBufLen
-    public interface fCameraStateCallBack extends StdCallCallback
+    public interface fCameraStateCallBack extends Callback
     {
         public void invoke(LLong lLoginID, LLong lAttachHandle, Pointer pBuf, int nBufLen, Pointer dwUser);
     }
@@ -36505,7 +36504,7 @@ public interface DHNetSDK extends Library
     public boolean CLIENT_GetDeviceAllInfo(LLong lLoginID, Pointer pstInParam, Pointer pstOutParam, int nWaitTime);
 
     // 交通信号灯回调函数 lLoginID - 登录句柄 lAttchHandle - 订阅句柄
-    public interface fTrafficLightState extends StdCallCallback
+    public interface fTrafficLightState extends Callback
     {
         public void invoke(LLong lLoginID, LLong lAttachHandle, Pointer pBuf, long dwUser);
     }
@@ -36547,7 +36546,7 @@ public interface DHNetSDK extends Library
     /**
      * 雷达报警点信息回调函数
      */
-    public interface fRadarAlarmPointInfoCallBack extends StdCallCallback
+    public interface fRadarAlarmPointInfoCallBack extends Callback
     {
         /**
          *
@@ -36592,7 +36591,7 @@ public interface DHNetSDK extends Library
      * 订阅云台元数据接口回调函数原型
      * pBuf 现阶段主要为 NET_PTZ_LOCATION_INFO 类型 {@link NET_PTZ_LOCATION_INFO}
      */
-    public interface fPTZStatusProcCallBack extends StdCallCallback
+    public interface fPTZStatusProcCallBack extends Callback
     {
         public void invoke(LLong lLoginId, LLong lAttachHandle, Pointer pBuf, int dwBufLen, long dwUser);
     }
@@ -36699,7 +36698,7 @@ public interface DHNetSDK extends Library
     }
 
     // 刻录设备回调函数原形,lAttachHandle是CLIENT_AttachBurnState返回值, 每次1条,pBuf->dwSize == nBufLen (pBuf->NET_CB_BACKUPTASK_STATE)
-    public interface fAttachBackupTaskStateCB extends StdCallCallback
+    public interface fAttachBackupTaskStateCB extends Callback
     {
         public void invoke(LLong lAttachHandle, Pointer pBuf, Pointer dwUser);
     }
@@ -36899,7 +36898,7 @@ public interface DHNetSDK extends Library
      * lAttachHandle为CLIENT_AttachCrowdDistriMap接口的返回值,
      * pstResult 解析结构体为 NET_CB_CROWD_DISTRI_STREAM_INFO
      */
-    public interface fCrowdDistriStream extends StdCallCallback
+    public interface fCrowdDistriStream extends Callback
     {
         public void invoke(LLong lAttachHandle, Pointer pstResult, Pointer dwUser);
     }
@@ -36957,7 +36956,7 @@ public interface DHNetSDK extends Library
     /**
      * CLIENT_AttachTransmitInfo()回调函数原型，第一个参数lAttachHandle是CLIENT_AttachTransmitInfo返回值,
      */
-    public interface AsyncTransmitInfoCallBack extends StdCallCallback
+    public interface AsyncTransmitInfoCallBack extends Callback
     {
         public void invoke(LLong lAttachHandle, NET_CB_TRANSMIT_INFO pTransmitInfo, Pointer dwUser);
     }
@@ -37060,7 +37059,7 @@ public interface DHNetSDK extends Library
      * @param lAttachHandle  为 CLIENT_AttachCustomSnapInfo 接口的返回值
      * @param pstResult      参考结构体 NET_CB_CUSTOM_SNAP_INFO
      */
-    public interface fAttachCustomSnapInfo extends StdCallCallback
+    public interface fAttachCustomSnapInfo extends Callback
     {
         public void invoke(LLong lAttachHandle, Pointer pstResult, Pointer pBuf, int dwBufSize, Pointer dwUser);
     }
@@ -37078,7 +37077,7 @@ public interface DHNetSDK extends Library
      * @param pstResult 物模型属性订阅回调信息, 参考{@link NET_CB_THINGS_INFO}
      * @return void
      */
-    public interface fThingsCallBack extends StdCallCallback
+    public interface fThingsCallBack extends Callback
     {
         public void invoke(LLong lAttachHandle, Pointer pstResult, Pointer dwUserData);
     }
@@ -37354,7 +37353,7 @@ public interface DHNetSDK extends Library
      *@param[out] pstSubLinkCallBack 子链接监听服务回调信息 NET_SUBLINK_SERVER_CALLBACK
      *@retval void
      */
-    public interface fSubLinkServiceCallBack extends StdCallCallback
+    public interface fSubLinkServiceCallBack extends Callback
     {
         public void invoke(LLong lListenServer, LLong lSubBizHandle, Pointer pstSubLinkCallBack);
     }
@@ -37368,7 +37367,7 @@ public interface DHNetSDK extends Library
      *@param[out] pstDisConnectInfo 断线回调数据 NET_TRANSMIT_DISCONNECT_CALLBACK
      *@retval void
      */
-    public interface fTransmitDisConnectCallBack extends StdCallCallback
+    public interface fTransmitDisConnectCallBack extends Callback
     {
         public void invoke(LLong lSubBizHandle, LLong lOperateHandle, Pointer pstDisConnectInfo);
     }
@@ -37617,7 +37616,7 @@ public interface DHNetSDK extends Library
      * 上报的mini雷达报警点信息
      * mini雷达报警点信息回调函数指针
      */
-    public interface fMiniRadarAlarmPointInfoCallBack extends StdCallCallback
+    public interface fMiniRadarAlarmPointInfoCallBack extends Callback
     {
         /**
          *
@@ -37768,7 +37767,7 @@ public interface DHNetSDK extends Library
      * 按时间回放进度回调函数原形的扩展
      * 参数recordfileinfoEx 指针对应结构体NET_RECORDFILE_INFOEX
      */
-    public interface fTimeDownLoadPosCallBackEx extends StdCallCallback
+    public interface fTimeDownLoadPosCallBackEx extends Callback
     {
         public void invoke(LLong lPlayHandle, int dwTotalSize, int dwDownLoadSize, int index, Pointer recordfileinfoEx, Pointer dwUser);
     }
@@ -37777,7 +37776,7 @@ public interface DHNetSDK extends Library
      * VK信息回调(pBuffer内存由SDK内部申请释放),dwError值可以dhnetsdk.h中找到相应的解释,比如NET_NOERROR,NET_ERROR_VK_INFO_DECRYPT_FAILED等
      * 参数pBuffer指针对应结构体NET_VKINFO
      */
-    public interface fVKInfoCallBack extends StdCallCallback
+    public interface fVKInfoCallBack extends Callback
     {
         public void invoke(LLong lRealHandle, Pointer pBuffer, int dwError, Pointer dwUser, Pointer pReserved);
     }
@@ -37789,7 +37788,7 @@ public interface DHNetSDK extends Library
      *param[out]    pstDisConnectInfo 断线回调数据  对应结构体NET_SUBBIZ_DISCONNECT_CALLBACK
      *return void
      */
-    public interface fSubBizDisConnectCallBack extends StdCallCallback
+    public interface fSubBizDisConnectCallBack extends Callback
     {
         public void invoke(LLong lSubBizHandle, LLong lOperateHandle, Pointer pstDisConnectInfo);
     }
