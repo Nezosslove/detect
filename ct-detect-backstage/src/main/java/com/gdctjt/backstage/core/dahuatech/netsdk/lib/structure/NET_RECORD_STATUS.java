@@ -1,0 +1,21 @@
+package com.gdctjt.backstage.core.dahuatech.netsdk.lib.structure;
+
+import com.gdctjt.backstage.core.dahuatech.netsdk.lib.DHNetSDK;
+
+/**
+ * 某月的各天是否存在录像的状态信息
+ * {@link DHNetSDK#CLIENT_QueryRecordStatus}
+ *
+ * @author ： 47040
+ * @since ： Created in 2021/2/27 19:57
+ */
+public class NET_RECORD_STATUS extends DHNetSDK.SdkStructure {
+    /**
+     * 某月内的各天是否存在录像的状态掩码,0表示没有,1表示有。
+     */
+    public byte[] flag = new byte[32];
+    /**
+     * 保留
+     */
+    public byte[] Reserved = new byte[64];
+}

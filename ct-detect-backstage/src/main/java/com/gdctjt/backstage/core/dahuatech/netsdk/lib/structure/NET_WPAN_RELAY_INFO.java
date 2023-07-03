@@ -1,0 +1,27 @@
+package com.gdctjt.backstage.core.dahuatech.netsdk.lib.structure;
+
+
+import com.gdctjt.backstage.core.dahuatech.netsdk.lib.DHNetSDK;
+
+/** 
+* @author 291189
+* @description  中继状态 
+* @date 2022/08/31 14:44:16
+*/
+public class NET_WPAN_RELAY_INFO extends DHNetSDK.SdkStructure {
+/** 
+是否启用中继转发 {@link com.gdctjt.backstage.core.dahuatech.netsdk.lib.enumeration.EM_RELAY_TYPE}
+*/
+public			int					emEnable;
+/** 
+使用中继地址
+*/
+public			int					nRelayIndex;
+/** 
+预留字段
+*/
+public			byte[]					byReserved=new byte[32];
+
+public			NET_WPAN_RELAY_INFO(){
+}
+}

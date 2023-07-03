@@ -1,0 +1,32 @@
+package com.gdctjt.backstage.core.dahuatech.netsdk.lib.structure;
+
+import com.gdctjt.backstage.core.dahuatech.netsdk.lib.DHNetSDK;
+
+/**
+ * 日志信息,对应接口CLIENT_QueryLog接口
+ * @author 47081
+ */
+public class DH_LOG_ITEM extends DHNetSDK.SdkStructure {
+
+    /**
+     * 日期
+     */
+    public DHDEVTIME           time;
+    /**
+     * 日志类型，对应结构体 DH_LOG_TYPE
+     */
+    public short               type;
+    /**
+     * 保留
+     */
+    public byte                reserved;
+    /**
+     * 数据
+     */
+    public byte                data;
+    /**
+     * 内容
+     */
+    public byte[]              context=new byte[8];
+
+}
