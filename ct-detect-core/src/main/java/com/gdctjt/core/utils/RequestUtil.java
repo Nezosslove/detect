@@ -1,6 +1,8 @@
 package com.gdctjt.core.utils;
 
+import java.net.HttpURLConnection;
 import java.net.InetAddress;
+import java.net.URL;
 import java.net.UnknownHostException;
 
 import javax.servlet.http.HttpServletRequest;
@@ -79,4 +81,34 @@ public class RequestUtil {
 		return ipAddress;
 	}
 
+	public Boolean streamCheck(String streamUrl)
+	{
+		HttpURLConnection connection = null;
+		try
+		{
+			URL url = new URL(streamUrl);
+			connection = (HttpURLConnection) url.openConnection();
+			connection.setRequestMethod("GET");
+			connection.setConnectTimeout(100);
+			connection.setReadTimeout(100);
+			int responseCode = connection.getResponseCode();
+			if (responseCode == 200)
+			{
+				return true;
+			}
+			else
+			{
+				return false;
+			}
+		}
+		catch (Exception e)
+		{
+			return false;
+		}
+		finally
+		{
+			if (connection != null)
+				connection.disconnect();
+		}
+	}
 }

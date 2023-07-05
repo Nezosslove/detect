@@ -41,5 +41,13 @@ public interface IMonitoringObjectService extends IBackService<MonitoringObject>
 	 * @return void
 	 */
 	void removeByChannelManagerIdIn(List<String> channelManagerIdList);
+
+	/**
+	 * 设备id关联通道
+	 * @author leiyunhong
+	 * @date 2023-06-29 16:30:14
+	 * @param instrumentIdList 设备ids
+	 */
+	List<MonitoringObject> findByInstrumentIdIn(List<String> instrumentIdList);
 	
 }

@@ -27,6 +27,6 @@ public interface FloorAreaSettingRepository extends IBaseRepository<FloorAreaSet
      * @return List<FloorAreaSetting>
      * @date 2023-05-17 05:14:51
      */
-    List<FloorAreaSetting> findByLaboratoryManagerIdInAndDelFlagOrderByCreateDateDesc(List<String> laboratoryManagerIdList, String delFlag);
+    List<FloorAreaSetting> findByLaboratoryManagerIdInAndDelFlagOrderByCreateDate(List<String> laboratoryManagerIdList, String delFlag);
     
 }

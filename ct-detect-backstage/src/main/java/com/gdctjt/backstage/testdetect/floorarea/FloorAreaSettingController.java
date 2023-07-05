@@ -34,6 +34,7 @@ import java.util.Map;
 @RequestMapping("/floorareasetting")
 @AllArgsConstructor
 @Api(value = "楼层区域设置模块",tags = "楼层区域设置模块")
+@SuppressWarnings("rawtypes")
 public class FloorAreaSettingController extends BackController<FloorAreaSetting>
 {
     private final IFloorAreaSettingService floorAreaSettingService;
@@ -58,7 +59,8 @@ public class FloorAreaSettingController extends BackController<FloorAreaSetting>
         return toList(page);
     }
 
-    @GetMapping(value = "/add")
+    
+	@GetMapping(value = "/add")
     @ApiOperation(value = "新增")
     public RestResult add()
     {

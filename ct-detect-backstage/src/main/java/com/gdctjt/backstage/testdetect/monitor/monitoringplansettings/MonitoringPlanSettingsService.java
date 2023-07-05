@@ -227,6 +227,10 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 										.collect(Collectors.toList());
 								path += monitoringPlanSettingSub.size() + ")";
 							}
+							else 
+							{
+								path = "(0/0)";
+							}
 						}
 						ztree.setText(ztree.getText() + path);
 						ztreeEntityList.add(ztree);
@@ -246,6 +250,10 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 									.filter(o -> Constant.operate.YES.equals(o.getIsOnline()))
 									.collect(Collectors.toList());
 							path += monitoringPlanSettingSub.size() + ")";
+						}
+						else 
+						{
+							path = "(0/0)";
 						}
 						ztree.setText(ztree.getText() + path);
 						ztreeEntityList.add(ztree);
@@ -273,6 +281,10 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 										.filter(o -> Constant.operate.YES.equals(o.getIsOnline()))
 										.collect(Collectors.toList());
 								path += monitoringPlanSettingListSub.size() + ")";
+							}
+							else 
+							{
+								path = "(0/0)";
 							}
 							ztree.setText(ztree.getText() + path);
 							ztreeEntityList.add(ztree);
@@ -382,6 +394,10 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 								}
 							}
 						}
+					}
+					if(CollectionUtil.isNotEmpty(channelManagerListSub)) 
+					{
+						channelManagerListSub = channelManagerListSub.stream().sorted(Comparator.comparing(ChannelManager::getChannelName)).collect(Collectors.toList());
 					}
 					floorAreaSetting.setChannelManagerList(channelManagerListSub);
 				}

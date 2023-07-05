@@ -7,9 +7,11 @@ import cn.hutool.core.util.StrUtil;
 import cn.hutool.crypto.SecureUtil;
 import cn.hutool.http.HttpRequest;
 import cn.hutool.http.HttpResponse;
+import cn.hutool.http.HttpUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.gdctjt.backstage.core.constant.VideoRecorderManagerConstant;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
 import lombok.Data;
@@ -124,11 +126,12 @@ public class WvpApiUtil
      * @param stream 流id-填写摄像头的子码流标识（必填，app内唯一）
      * @param mediaServerId 媒体服务器id（ZLMediaKit配置文件config.ini）
      * @param gbId 国标编码（必填，不可重复）
+     * @param type 设备类型（必填，海康/大华）
      * @param url 拉流地址（必填）
      * @param startDate 开始时间
      * @param endDate 结束时间
      */
-    public static boolean saveTracksProxy(String address, String saveApi, HttpCookie httpCookie, String mediaServerId, String app, String stream, String gbId, String url, Date startDate, Date endDate)
+    public static boolean saveTracksProxy(String address, String saveApi, HttpCookie httpCookie, String mediaServerId, String app, String stream, String gbId, String url, String type, Date startDate, Date endDate)
     {
         boolean result = false;
         StreamProxyItem streamProxyItem = new StreamProxyItem();
@@ -136,11 +139,20 @@ public class WvpApiUtil
         streamProxyItem.setStream(stream);
         streamProxyItem.setMediaServerId(mediaServerId);
         streamProxyItem.setGbId(gbId);
-        // rtsp://username:password@<ip>:<port>/Streaming/tracks/<id>(?starttime=...&endtime=...)
-        // id：通道号+0+码流类型，如：101，表示通道号为1，码流为1则为主码流，回放地址仅支持主码流
-        // starttime：开始时间，格式要符合ISO 8601，如：20221011t020202z
-        // endtime：结束时间，格式要符合ISO 8601，如：20221011t060606z
-        String format = "yyyyMMdd'T'HHmmss'Z'";
+        String format;
+        if (VideoRecorderManagerConstant.DIC_BRAND_MODEL_DH.equals(type))
+        {
+            // rtsp://username:password@<ip>:<port>/cam/playback?channel=1&subtype=0&starttime=2016_04_18_11_50_00&endtime=YYYY_MM_DD_HH_mm_SS
+            format = "yyyy_MM_dd_HH_mm_ss";
+        }
+        else
+        {
+            // rtsp://username:password@<ip>:<port>/Streaming/tracks/<id>(?starttime=...&endtime=...)
+            // id：通道号+0+码流类型，如：101，表示通道号为1，码流为1则为主码流，回放地址仅支持主码流
+            // starttime：开始时间，格式要符合ISO 8601，如：20221011t020202z
+            // endtime：结束时间，格式要符合ISO 8601，如：20221011t060606z
+            format = "yyyyMMdd'T'HHmmss'Z'";
+        }
         String startTime = DateUtil.format(startDate, format);
         String endTime = DateUtil.format(endDate, format);
         streamProxyItem.setUrl(StrUtil.format(url, startTime, endTime));
@@ -270,17 +282,21 @@ public class WvpApiUtil
                 // String delApi = "/api/proxy/del?app={}&stream={}";
                 // delStreamProxy(address, delApi, httpCookie, "jiefangdaqiao", "202");
                 // 7.创建回放拉流代理
-                 Date endDate = DateUtil.parseDateTime("2023-05-17 17:46:00");
+                 Date endDate = DateUtil.parseDateTime("2023-07-03 08:00:00");
                  Date startDate = DateUtil.offsetSecond(endDate, -300);
                  //rtsp://admin:Ct123456@192.1.40.221:554/Streaming/Channels/102
 //                 String url = "rtsp://admin:Ct123456@192.1.40.221:554/Streaming/tracks/101?starttime={}&endtime={}";
-                 String url = "rtsp://admin:abc123456@192.1.80.121:554/Streaming/tracks/401?starttime={}&endtime={}";
+                 String url = "rtsp://admin:calqgs168@121.8.234.94:30555/cam/playback?channel=1&subtype=0&starttime={}&endtime={}";
                  String streamId = IdUtil.fastSimpleUUID();
-                 saveTracksProxy(address, saveApi, httpCookie, "q73KwhEEb5k2b9BN", "202305171746-playback", streamId, streamId, url ,startDate, endDate);
+                 // saveTracksProxy(address, saveApi, httpCookie, "q73KwhEEb5k2b9BN", "202305171746-playback", streamId, streamId, url, VideoRecorderManagerConstant.DIC_BRAND_MODEL_DH, startDate, endDate);
                 // 8.查询拉流代理列表
                 // String listApi = "/api/proxy/list?page=1&count={}";
                 // List<StreamProxyItem> streamProxyItemList = listStreamProxy(address, listApi, httpCookie);
                 // System.out.println(streamProxyItemList);
+                // 9.判断播放地址是否正常
+                String videoUrl = "http://192.1.80.102:13800/202305171746-playback/8662de66b29349c6aa3d9d5640db8882.flv";
+                System.out.println(Util.request.streamCheck(videoUrl));
+
             }
         }
         catch (Exception e)

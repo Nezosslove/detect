@@ -15,4 +15,12 @@ public interface VideoRecorderManagerConstant
 	 * 数据字典：默认端口号
 	 */
 	String DIC_DEFAULT_PORT = "defaultPort";
+	/**
+	 * 数据字典：品牌类型海康
+	 */
+	String DIC_BRAND_MODEL_HK = "海康";
+	/**
+	 * 数据字典：品牌类型大华
+	 */
+	String DIC_BRAND_MODEL_DH = "大华";
 }
