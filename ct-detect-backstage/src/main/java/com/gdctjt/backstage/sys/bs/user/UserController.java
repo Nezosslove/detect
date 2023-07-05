@@ -205,7 +205,7 @@ public class UserController extends BackController<User>
 		//角色信息
 		extMap.put("roleList", roleService.getAllRoleByNameAsc());
 		User user = new User();
-		user.setPassword("ca123456");
+//		user.setPassword("ca123456");
 		return toAddEditExt(user, fieldNameAndDictValueMap, extMap);
 	}
 
