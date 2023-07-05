@@ -29,6 +29,8 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * 用户 controller
@@ -321,8 +323,13 @@ public class UserController extends BackController<User>
 			return toOpFailure("输入原密码不正确");
 		}
 		String inputNewPassword = PasswordEncoderFactories.createDelegatingPasswordEncoder().encode(Util.rsa.decrypt(changePasswordDTO.getNewPassword()));
-		userService.changePassword(userId, inputNewPassword);
-		return toOpSuccess();
+		Pattern p = Pattern.compile("^(?!.*\\s)(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[\\W_]).{8,20}$");
+		Matcher m = p.matcher(inputNewPassword);
+		if (m.find()) {
+			userService.changePassword(userId, inputNewPassword);
+			return toOpSuccess("修改密码成功");
+		}
+		return toOpFailure("密码不符合要求");
 	}
 
 	@Ignore
