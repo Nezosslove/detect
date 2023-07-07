@@ -77,5 +77,10 @@ public class MonitoringObjectService extends BackService<MonitoringObject> imple
 	{
 		monitoringObjectRepository.removeByChannelManagerIdIn(channelManagerIdList);
 	}
-	
+
+	@Override
+	public List<MonitoringObject> findByInstrumentIdIn(List<String> instrumentIdList)
+	{
+		return monitoringObjectRepository.findByInstrumentIdInAndDelFlag(instrumentIdList, Constant.entity.YES);
+	}
 }

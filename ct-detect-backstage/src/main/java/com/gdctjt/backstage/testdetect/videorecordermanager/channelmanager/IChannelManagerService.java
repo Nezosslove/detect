@@ -1,16 +1,16 @@
 package com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager;
 
-import java.time.LocalDateTime;
-import java.util.List;
-
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
-
+import com.gdctjt.backstage.core.netsdkcommon.INetSDKService;
+import com.gdctjt.backstage.core.service.IBackService;
+import com.gdctjt.backstage.testdetect.videorecordermanager.VideoRecorderManager;
+import com.gdctjt.core.model.RestResult;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
-import com.gdctjt.backstage.core.service.IBackService;
-import com.gdctjt.backstage.testdetect.videorecordermanager.VideoRecorderManager;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
+import java.time.LocalDateTime;
+import java.util.List;
 
 /**
  * 通道管理
@@ -75,10 +75,10 @@ public interface IChannelManagerService extends IBackService<ChannelManager>
 	 * 删除拉流代理
 	 * @author xiaoqiang
 	 * @date 2023年5月15日
-	 * @param id 通道id
+	 * @param ids 通道ids
 	 * @return void
 	 */
-	boolean delStreamProxy(String id);
+	boolean delStreamProxy(List<String> ids);
 
 	/**
 	 * 删除
@@ -105,7 +105,7 @@ public interface IChannelManagerService extends IBackService<ChannelManager>
 	 * @param id 通道id
 	 * @return String 摄像头播放地址
 	 */
-//	String live(@NotBlank String id);
+	String live(@NotBlank String id);
 
 	/**
 	 * 回放
@@ -117,7 +117,7 @@ public interface IChannelManagerService extends IBackService<ChannelManager>
 	 * @param startTime 
 	 * @return String 摄像头播放地址
 	 */
-//	String playback(@NotBlank String id, String userId, LocalDateTime startTime, LocalDateTime endTime);
+	String playback(@NotBlank String id, String userId, LocalDateTime startTime, LocalDateTime endTime);
 	
 	/**
 	 * @MethodName: findByIdInAndDelFlag
@@ -174,4 +174,31 @@ public interface IChannelManagerService extends IBackService<ChannelManager>
 	 * @return List<String>
 	 */
 	List<String> getCurUserDeptAuthorityChannelManagerId(List<String> deptIdList);
+	
+    /**
+	 * 云台控制
+	 * @author leiyunhong
+	 * @date 2023-07-03 11:45:35
+	 * @param id 通道id
+	 * @param command 控制指令
+	 * @param stop 云台停止动作或开始动作：0-开始；1-停止
+	 */
+	RestResult<?> ptzControl(String id, String command, String stop);
+
+	/**
+	 * 获取sdk服务接口
+	 * @author leiyunhong
+	 * @date 2023-07-03 11:57:05
+	 * @param videoRecorderManager 录像机管理
+	 * @param channelManager 通道管理
+	 */
+	INetSDKService getSDKService(VideoRecorderManager videoRecorderManager, ChannelManager channelManager);
+
+	/**
+	 * 抓拍图片
+	 * @author leiyunhong
+	 * @date 2023-07-03 13:57:12
+	 * @param id
+	 */
+	Object getPic(String id);
 }

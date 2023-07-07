@@ -1,0 +1,26 @@
+package com.gdctjt.backstage.core.dahuatech.netsdk.lib.structure;
+
+import com.gdctjt.backstage.core.dahuatech.netsdk.lib.DHNetSDK;
+/**
+ * @author 251823
+ * @description 视频分析能力集 简化结构体,用于查询IPC是否有目标识别能力 
+ * @date 2021/01/12
+ */
+public class CFG_CAP_ANALYSE_INFO_OPT extends DHNetSDK.SdkStructure{
+	
+	/**
+	 * 支持的场景个数
+	 */
+	public int nSupportedSceneNum;	
+	
+	/**
+	 * 支持的场景列表
+	 */
+	public MaxNameByteArrInfo[] szSceneName = (MaxNameByteArrInfo[])new MaxNameByteArrInfo().toArray(DHNetSDK.MAX_SCENE_LIST_SIZE);
+	
+	public CFG_CAP_ANALYSE_INFO_OPT() {
+		for (int i = 0; i < szSceneName.length; i++) {
+			szSceneName[i] = new MaxNameByteArrInfo();
+		}
+	}
+}

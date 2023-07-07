@@ -140,6 +140,16 @@
 			<artifactId>jna-platform</artifactId>
 			<version>5.12.1</version>
 		</dependency>
+		<dependency>
+			<groupId>com.hikvision</groupId>
+			<artifactId>dom4j</artifactId>
+			<version>20221108</version>
+		</dependency>
+		<dependency>
+			<groupId>com.hikvision</groupId>
+			<artifactId>examples</artifactId>
+			<version>20221108</version>
+		</dependency>
 	</dependencies>
 	<build>
 		<plugins>

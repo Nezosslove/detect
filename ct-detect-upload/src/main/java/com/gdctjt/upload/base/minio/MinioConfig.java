@@ -33,10 +33,4 @@ public class MinioConfig
 	{
 		return new MinioClient(endpoint, accessKey, secretKey);
 	}
-
-	@Bean
-	public MinioClient intranetMinioClient() throws Exception
-	{
-		return new MinioClient(intranetEndpoint,accessKey,secretKey);
-	}
 }
