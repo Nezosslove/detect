@@ -105,9 +105,11 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 	}
 
 	@Override
-	public List<VideoRecorderManager> findIsOutMonitorListAndChannelManagerList()
+	public List<VideoRecorderManager> findIsOutMonitorListAndChannelManagerList(List<String> rangDeptIdOriginList)
 	{
-		List<VideoRecorderManager> list = repository.findByIsOutMonitorAndDelFlag(Constant.operate.YES, Constant.operate.YES);
+		List<LaboratoryManager> laboratoryManagerList = laboratoryManagerService.findByDeptIdIn(rangDeptIdOriginList);
+        List<String> laboratoryManagerIdList = laboratoryManagerList.stream().map(LaboratoryManager::getId).collect(Collectors.toList());
+		List<VideoRecorderManager> list = repository.findByLaboratoryManagerIdInAndIsOutMonitorAndDelFlag(laboratoryManagerIdList, Constant.operate.YES, Constant.operate.YES);
 		if(CollectionUtil.isNotEmpty(list)) 
 		{
 			List<String> IdList = list.stream().map(VideoRecorderManager::getId).collect(Collectors.toList());
@@ -341,5 +343,11 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 	public VideoRecorderManager getOne(@NotBlank String id)
 	{
 		return repository.findById(id).orElse(new VideoRecorderManager());
+	}
+
+	@Override
+	public List<String> findIdByLaboratoryManagerIdIn(List<String> laboratoryManagerIdList)
+	{
+		return repository.findIdByLaboratoryManagerIdInAndDelFlag(laboratoryManagerIdList, Constant.operate.YES);
 	}
 }

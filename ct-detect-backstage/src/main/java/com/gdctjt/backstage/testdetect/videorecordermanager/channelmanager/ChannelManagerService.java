@@ -28,6 +28,8 @@ import com.gdctjt.backstage.core.hikvision.vo.GPSDataVO;
 import com.gdctjt.backstage.core.service.BackService;
 import com.gdctjt.backstage.core.util.WvpApiUtil;
 import com.gdctjt.backstage.properties.WvpConfigPropertier;
+import com.gdctjt.backstage.testdetect.laboratorymanager.ILaboratoryManagerService;
+import com.gdctjt.backstage.testdetect.laboratorymanager.LaboratoryManager;
 import com.gdctjt.backstage.testdetect.videorecordermanager.IVideoRecorderManagerService;
 import com.gdctjt.backstage.testdetect.videorecordermanager.VideoRecorderManager;
 import com.gdctjt.backstage.testdetect.videorecordermanager.monitoringobject.IMonitoringObjectService;
@@ -58,6 +60,8 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
 	private IVideoRecorderManagerService videoRecorderManagerService;
 	@Autowired
 	private RedisUtil redisUtil;
+	@Autowired
+	private ILaboratoryManagerService laboratoryManagerService;
 	
 	@Override
 	public Page<ChannelManager> listJson(String search, Pageable pageable)
@@ -343,5 +347,15 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
 	public ChannelManager getOne(@NotBlank String id)
 	{
 		return channelManagerRepository.findById(id).orElse(new ChannelManager());
+	}
+
+	@Override
+	public List<String> getCurUserDeptAuthorityChannelManagerId(List<String> deptIdList)
+	{
+		List<LaboratoryManager> laboratoryManagerList = laboratoryManagerService.findByDeptIdIn(deptIdList);
+        List<String> laboratoryManagerIdList = laboratoryManagerList.stream().map(LaboratoryManager::getId).collect(Collectors.toList());
+        List<String> videoRecorderManagerIdList = videoRecorderManagerService.findIdByLaboratoryManagerIdIn(laboratoryManagerIdList);
+		List<ChannelManager> channelManagerList = this.findByVideoRecorderManagerIdIn(videoRecorderManagerIdList);
+        return channelManagerList.stream().map(ChannelManager::getId).collect(Collectors.toList());
 	}
 }

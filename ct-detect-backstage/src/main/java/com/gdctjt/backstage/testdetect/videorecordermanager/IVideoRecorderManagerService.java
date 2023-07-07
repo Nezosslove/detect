@@ -47,10 +47,11 @@ public interface IVideoRecorderManagerService extends IBackService<VideoRecorder
 	 * @MethodName: findListAndChannelManagerList
 	 * @Description: TODO
 	 * @author durenniu
+	 * @param deptIdList 
 	 * @return List<VideoRecorderManager>
 	 * @date 2023-05-17 03:24:08
 	 */
-	List<VideoRecorderManager> findIsOutMonitorListAndChannelManagerList();
+	List<VideoRecorderManager> findIsOutMonitorListAndChannelManagerList(List<String> deptIdList);
 	
 	
 	/**
@@ -117,4 +118,15 @@ public interface IVideoRecorderManagerService extends IBackService<VideoRecorder
 	 * @return VideoRecorderManager
 	 */
 	VideoRecorderManager getOne(@NotBlank String id);
+
+	/**
+	 *
+	 * @author xiaoqiang
+	 * @date 2023年7月7日
+	 * @param laboratoryManagerIdList
+	 * @return
+	 * @return List<String>
+	 */
+	
+	List<String> findIdByLaboratoryManagerIdIn(List<String> laboratoryManagerIdList);
 }
