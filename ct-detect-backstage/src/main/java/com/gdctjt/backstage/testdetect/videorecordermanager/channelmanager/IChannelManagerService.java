@@ -166,6 +166,16 @@ public interface IChannelManagerService extends IBackService<ChannelManager>
 	ChannelManager getOne(@NotBlank String id);
 
 	/**
+	 * 
+	 * @author xiaoqiang
+	 * @date 2023年7月7日
+	 * @param deptIdList
+	 * @return
+	 * @return List<String>
+	 */
+	List<String> getCurUserDeptAuthorityChannelManagerId(List<String> deptIdList);
+	
+    /**
 	 * 云台控制
 	 * @author leiyunhong
 	 * @date 2023-07-03 11:45:35

@@ -19,6 +19,7 @@ import com.gdctjt.backstage.core.service.BackService;
 import com.gdctjt.backstage.testdetect.fieldplan.deptfield.IFieldPlanDeptService;
 import com.gdctjt.backstage.testdetect.fieldplan.fieldplanchannel.FieldPlanChannel;
 import com.gdctjt.backstage.testdetect.fieldplan.fieldplanchannel.IFieldPlanChannelService;
+import com.gdctjt.backstage.testdetect.laboratorymanager.LaboratoryManager;
 import com.gdctjt.backstage.testdetect.videorecordermanager.IVideoRecorderManagerService;
 import com.gdctjt.backstage.testdetect.videorecordermanager.VideoRecorderManager;
 import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
@@ -96,7 +97,9 @@ public class FieldPlanService extends BackService<FieldPlan> implements IFieldPl
 			List<FieldPlanChannel> fieldPlanChannelList = fieldPlanChannelService.findByFieldPlanIdIn(idList);
 			if(CollectionUtil.isNotEmpty(fieldPlanChannelList)) 
 			{
-				List<String> channelIdList = fieldPlanChannelList.stream().map(FieldPlanChannel::getChannelId).collect(Collectors.toList());
+				// 获取用户能够看到的通道
+		        List<String> authorityChannelIdList = channelManagerService.getCurUserDeptAuthorityChannelManagerId(deptIdList);
+				List<String> channelIdList = fieldPlanChannelList.stream().map(FieldPlanChannel::getChannelId).filter(o->authorityChannelIdList.contains(o)).collect(Collectors.toList());
 				List<ChannelManager> channelManagerList =channelManagerService.findByVideoInfoByIdIn(channelIdList);
 				List<ChannelManager> channelManagerSubList = null;
 				String channelSize = "";
