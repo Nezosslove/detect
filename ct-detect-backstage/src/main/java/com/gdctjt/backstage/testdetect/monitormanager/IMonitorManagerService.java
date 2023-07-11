@@ -57,4 +57,12 @@ public interface IMonitorManagerService extends IBackService<MonitorManager>
      * @param
      */
     String rebuildWvpStreamProxy();
+
+    /**
+     * 批量删除录像回放代理
+     * @author leiyunhong
+     * @date 2023-07-11 14:18:14
+     * @param  
+     */
+    void removeWvpTracksProxy();
 }

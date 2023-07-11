@@ -1,5 +1,6 @@
 package com.gdctjt.backstage.core.hikvision.netsdk;
 
+import cn.hutool.core.date.DateUtil;
 import com.gdctjt.backstage.core.netsdkcommon.SdkStructure;
 import com.sun.jna.*;
 import com.sun.jna.examples.win32.W32API;
@@ -9,6 +10,7 @@ import com.sun.jna.ptr.IntByReference;
 import com.sun.jna.ptr.ShortByReference;
 
 import java.util.Arrays;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -4187,6 +4189,16 @@ DVR实现巡航数据结构
         public byte cTimeDifferenceM;        //与国际标准时间的时差（分钟），-30, 0, 30, 45
         public byte byLocalOrUTC;      //0-时差无效，设备本地时间，即设备OSD时间  1-时差有效
         public short wMillisecond;      //毫秒，精度不够，默认为0
+
+        public String toStringTimeEx()
+        {
+            return String.format("%02d-%02d-%02d %02d:%02d:%02d", wYear, byMonth, byDay, byHour, byMinute, bySecond);
+        }
+
+        public Date toDate()
+        {
+            return DateUtil.parseDateTime(this.toStringTimeEx());
+        }
     }
 
     public static class NET_DVR_ADDRESS extends SdkStructure {

@@ -1,10 +1,10 @@
 package com.gdctjt.backstage.core.hikvision.netsdk;
 
 import cn.hutool.core.date.DateUtil;
-import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.gdctjt.backstage.core.hikvision.constans.BaseConstants;
+import com.gdctjt.backstage.core.netsdkcommon.FileData;
 import com.gdctjt.backstage.core.netsdkcommon.INetSDKService;
 import com.gdctjt.backstage.core.util.BaseUtils;
 import com.gdctjt.core.model.RestResult;
@@ -489,6 +489,7 @@ public class HCNetSDKClient implements INetSDKService
         {
             return RestResult.failure(lastError());
         }
+        List<FileData> fileDataList = new ArrayList<>();
         while (true)
         {
             HCNetSDK.NET_DVR_FINDDATA_V50 struFindData = new HCNetSDK.NET_DVR_FINDDATA_V50();
@@ -501,11 +502,16 @@ public class HCNetSDKClient implements INetSDKService
             else if (findNextFileV50 == 1000)  // 获取文件信息成功
             {
                 struFindData.read();
-                String strFileName = new String(struFindData.sFileName, StandardCharsets.UTF_8).trim();
-                log.info("文件名称：" + strFileName);
-                log.info("文件大小:" + struFindData.dwFileSize);
-                log.info("获取文件成功");
-                break;
+                String fileName = new String(struFindData.sFileName, StandardCharsets.UTF_8).trim();
+                // log.info("文件名称：" + fileName);
+                // log.info("文件大小:" + struFindData.dwFileSize);
+                // log.info("文件开始时间:" + struFindData.struStartTime.toDate());
+                // log.info("文件结束时间:" + struFindData.struStopTime.toDate());
+                FileData fileData = new FileData();
+                fileData.setFilename(fileName);
+                fileData.setStartDate(struFindData.struStartTime.toDate());
+                fileData.setStopDate(struFindData.struStopTime.toDate());
+                fileDataList.add(fileData);
             }
             else if (findNextFileV50 == 1001) // 未查找到文件
             {
@@ -515,7 +521,6 @@ public class HCNetSDKClient implements INetSDKService
             else if (findNextFileV50 == 1002) // 正在查找请等待
             {
                 log.info("正在查找，请等待");
-                continue;
             }
             else if (findNextFileV50 == 1003) // 没有更多的文件，查找结束
             {
@@ -541,7 +546,7 @@ public class HCNetSDKClient implements INetSDKService
         {
             return RestResult.failure(lastError());
         }
-        return RestResult.ok();
+        return RestResult.ok(fileDataList);
     }
 
     @Override
@@ -761,8 +766,8 @@ public class HCNetSDKClient implements INetSDKService
         SimpleDateFormat sf = new SimpleDateFormat("yyyyMMddHHmmss");
         String newName = sf.format(new Date());
         String parentPath = Util.fileUtil.getFilePath() + File.separator + "pic" + File.separator;
-        FileUtil.mkdir(parentPath);
-        log.info(JSONObject.toJSONString(hcNetSDKClient.getPic(parentPath + newName + ".jpeg")));
+        // FileUtil.mkdir(parentPath);
+        // log.info(JSONObject.toJSONString(hcNetSDKClient.getPic(parentPath + newName + ".jpeg")));
         // 通道状态查询
         // RestResult<List<Integer>> channelStatus = hcNetSDKClient.getChannelStatus();
         // log.info(JSONObject.toJSONString(channelStatus.getData()));
@@ -771,8 +776,8 @@ public class HCNetSDKClient implements INetSDKService
         // 录像起止时间查询
         // hcNetSDKClient.getVideoRecordTime();
         // 根据文件类型、时间查找设备录像文件
-        // RestResult<?> videoRecordFile = hcNetSDKClient.getVideoRecordFileList(DateUtil.parseDateTime("2023-06-29 07:00:00"), DateUtil.parseDateTime("2023-06-29 09:00:00"));
-        // log.info(JSONObject.toJSONString(videoRecordFile.getData()));
+        RestResult<?> videoRecordFile = hcNetSDKClient.getVideoRecordFileList(DateUtil.parseDateTime("2023-06-29 07:00:00"), DateUtil.parseDateTime("2023-06-29 09:00:00"));
+        log.info(JSONObject.toJSONString(videoRecordFile.getData()));
         hcNetSDKClient.destroy();
     }
 

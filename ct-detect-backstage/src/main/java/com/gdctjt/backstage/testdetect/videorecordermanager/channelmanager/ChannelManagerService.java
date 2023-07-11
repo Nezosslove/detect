@@ -7,6 +7,7 @@ import cn.hutool.core.util.StrUtil;
 import cn.hutool.core.util.URLUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.gdctjt.backstage.core.constant.DetectRedisConstant;
+import com.gdctjt.backstage.core.constant.PtzControlEnum;
 import com.gdctjt.backstage.core.constant.VideoRecorderManagerConstant;
 import com.gdctjt.backstage.core.dahuatech.netsdk.DHNetSDKClient;
 import com.gdctjt.backstage.core.hikvision.netsdk.HCNetSDKClient;
@@ -167,6 +168,9 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
         app = Util.blank.isBlank(app) ? channelManager.getVideoRecorderManagerId() : app;
         // 通道id
         stream = Util.blank.isBlank(stream) ? channelManager.getId() : stream;
+		// 先删除错误的拉流代理
+		WvpApiUtil.delStreamProxy(address, wvpConfigPropertier.getDelApi(), httpCookie, app, stream);
+		// 重新生成新的代理
         return WvpApiUtil.saveStreamProxy(address, saveApi, httpCookie, wvpConfigPropertier.getMediaServerId(), app, stream, stream, url);
 	}
 
@@ -279,6 +283,19 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
 		boolean b = this.savePlaybackStreamProxy(id, null, null, userId, startTime, endTime);
 		// 3、获取摄像头播放地址
 		return mediaServerAddress + StrUtil.SLASH + channelManager.getVideoRecorderManagerId() + "-playback" + StrUtil.SLASH + channelManager.getId() + "-" + userId + ".flv";
+	}
+
+	@Override
+	public RestResult backList(String id, String startDate, String stopDate)
+	{
+		ChannelManager channelManager = this.getOne(id);
+		Date startDateTime = DateUtil.parseDateTime(startDate);
+		Date stopDateTime = DateUtil.parseDateTime(stopDate);
+		VideoRecorderManager videoRecorderManager = this.videoRecorderManagerService.getOne(channelManager.getVideoRecorderManagerId());
+		INetSDKService netSDKService = getSDKService(videoRecorderManager, channelManager);
+		RestResult<?> restResult = netSDKService.getVideoRecordFileList(startDateTime, stopDateTime);
+		netSDKService.destroy();
+		return restResult;
 	}
 
 	@Override
@@ -422,13 +439,18 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
 		VideoRecorderManager videoRecorderManager = this.videoRecorderManagerService.getOne(channelManager.getVideoRecorderManagerId());
 		INetSDKService netSDKService = getSDKService(videoRecorderManager, channelManager);
 		RestResult<?> restResult = null;
+		Integer value = PtzControlEnum.getCommand(videoRecorderManager.getBrandModel(), command);
+		if (Util.blank.isBlank(value))
+		{
+			return RestResult.failure("云台控制命令错误");
+		}
 		if (Constant.operate.No.equals(stop))
 		{
-			restResult = netSDKService.controlStart(Integer.parseInt(command), 3);
+			restResult = netSDKService.controlStart(value, 3);
 		}
 		else
 		{
-			restResult = netSDKService.controlStop(Integer.parseInt(command), 3);
+			restResult = netSDKService.controlStop(value, 3);
 		}
 		netSDKService.destroy();
 		return restResult;
