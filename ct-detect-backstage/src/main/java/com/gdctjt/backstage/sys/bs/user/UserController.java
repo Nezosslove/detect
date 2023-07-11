@@ -322,7 +322,7 @@ public class UserController extends BackController<User>
 		{
 			return toOpFailure("输入原密码不正确");
 		}
-		String inputNewPassword = PasswordEncoderFactories.createDelegatingPasswordEncoder().encode(Util.rsa.decrypt(changePasswordDTO.getNewPassword()));
+		String inputNewPassword = Util.rsa.decrypt(changePasswordDTO.getNewPassword());
 		Pattern p = Pattern.compile("^(?!.*\\s)(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[\\W_]).{8,20}$");
 		Matcher m = p.matcher(inputNewPassword);
 		if (m.find()) {
