@@ -515,28 +515,28 @@ public class HCNetSDKClient implements INetSDKService
             }
             else if (findNextFileV50 == 1001) // 未查找到文件
             {
-                log.info("未查找到文件");
+                // log.info("未查找到文件");
                 break;
             }
             else if (findNextFileV50 == 1002) // 正在查找请等待
             {
-                log.info("正在查找，请等待");
+                // log.info("正在查找，请等待");
             }
             else if (findNextFileV50 == 1003) // 没有更多的文件，查找结束
             {
-                log.info("没有更多的文件，查找结束");
+                // log.info("没有更多的文件，查找结束");
                 break;
             }
             else if (findNextFileV50 == 1004) // 查找文件时异常
             {
 
-                log.info("没有更多的文件，查找结束");
+                // log.info("没有更多的文件，查找结束");
                 break;
             }
             else if (findNextFileV50 == 1005) // 查找文件超时
             {
 
-                log.info("没有更多的文件，查找结束");
+                // log.info("没有更多的文件，查找结束");
                 break;
             }
         }
