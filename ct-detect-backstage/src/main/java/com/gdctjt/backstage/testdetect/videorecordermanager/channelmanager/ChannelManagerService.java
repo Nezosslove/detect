@@ -3,6 +3,7 @@ package com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager;
 
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.io.FileUtil;
+import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.core.util.URLUtil;
 import com.alibaba.fastjson.JSONObject;
@@ -333,9 +334,10 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
         ZoneId zoneId = ZoneId.systemDefault();
         Date startDate = Date.from(startTime.atZone(zoneId).toInstant());
         Date endDate = Date.from(endTime.atZone(zoneId).toInstant());
+		String streamId = stream + "-" + userId;
 		// 删除旧的回放代理
-		WvpApiUtil.delStreamProxy(address, delApi, httpCookie, app + "-playback", stream + "-" + userId);
-        return WvpApiUtil.saveTracksProxy(address, saveApi, httpCookie, wvpConfigPropertier.getMediaServerId(), app + "-playback", stream + "-" + userId, stream + "-" + userId, url, videoRecorderManager.getBrandModel(), startDate, endDate);
+		WvpApiUtil.delStreamProxy(address, delApi, httpCookie, app + "-playback", streamId);
+        return WvpApiUtil.saveTracksProxy(address, saveApi, httpCookie, wvpConfigPropertier.getMediaServerId(), app + "-playback", streamId, IdUtil.fastSimpleUUID(), url, videoRecorderManager.getBrandModel(), startDate, endDate);
 	}
 
 	@Override
