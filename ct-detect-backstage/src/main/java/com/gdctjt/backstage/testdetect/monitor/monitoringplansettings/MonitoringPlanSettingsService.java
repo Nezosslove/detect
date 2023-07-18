@@ -65,6 +65,7 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 					.collect(Collectors.toList());
 			if (CollectionUtil.isNotEmpty(laboratoryManagerList))
 			{
+				laboratoryManagerList = laboratoryManagerList.stream().sorted(Comparator.comparing(LaboratoryManager::getCreateDate)).collect(Collectors.toList());
 				ZtreeEntity ztree = null;
 				for (LaboratoryManager laboratoryManager : laboratoryManagerList)
 				{
