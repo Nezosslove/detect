@@ -17,6 +17,15 @@ public interface IUserService extends IBackService<User>
 {
 
 	/**
+	 * 更新用户密码
+	 * @author leiyunhong
+	 * @date 2023-04-11 09:21:41
+	 * @param userId 用户id
+	 * @param originalPasswd 原始密码
+	 * @param newPasswd 新密码
+	 */
+	Boolean updatePasswd(String userId, String originalPasswd, String newPasswd);
+	/**
 	 * 通过用户名查询用户
 	 * @author chenguang </p>
 	 * @date 2019-07-10 17:16:53 </p>
