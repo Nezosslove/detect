@@ -3,10 +3,12 @@ package com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager;
 
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.io.FileUtil;
+import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.core.util.URLUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.gdctjt.backstage.core.constant.DetectRedisConstant;
+import com.gdctjt.backstage.core.constant.PtzControlEnum;
 import com.gdctjt.backstage.core.constant.VideoRecorderManagerConstant;
 import com.gdctjt.backstage.core.dahuatech.netsdk.DHNetSDKClient;
 import com.gdctjt.backstage.core.hikvision.netsdk.HCNetSDKClient;
@@ -167,6 +169,9 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
         app = Util.blank.isBlank(app) ? channelManager.getVideoRecorderManagerId() : app;
         // 通道id
         stream = Util.blank.isBlank(stream) ? channelManager.getId() : stream;
+		// 先删除错误的拉流代理
+		WvpApiUtil.delStreamProxy(address, wvpConfigPropertier.getDelApi(), httpCookie, app, stream);
+		// 重新生成新的代理
         return WvpApiUtil.saveStreamProxy(address, saveApi, httpCookie, wvpConfigPropertier.getMediaServerId(), app, stream, stream, url);
 	}
 
@@ -282,6 +287,19 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
 	}
 
 	@Override
+	public RestResult backList(String id, String startDate, String stopDate)
+	{
+		ChannelManager channelManager = this.getOne(id);
+		Date startDateTime = DateUtil.parseDateTime(startDate);
+		Date stopDateTime = DateUtil.parseDateTime(stopDate);
+		VideoRecorderManager videoRecorderManager = this.videoRecorderManagerService.getOne(channelManager.getVideoRecorderManagerId());
+		INetSDKService netSDKService = getSDKService(videoRecorderManager, channelManager);
+		RestResult<?> restResult = netSDKService.getVideoRecordFileList(startDateTime, stopDateTime);
+		netSDKService.destroy();
+		return restResult;
+	}
+
+	@Override
 	public boolean savePlaybackStreamProxy(String id, String app, String stream, String userId, LocalDateTime startTime, LocalDateTime endTime)
 	{
 		ChannelManager channelManager = this.getOne(id);
@@ -316,9 +334,10 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
         ZoneId zoneId = ZoneId.systemDefault();
         Date startDate = Date.from(startTime.atZone(zoneId).toInstant());
         Date endDate = Date.from(endTime.atZone(zoneId).toInstant());
+		String streamId = stream + "-" + userId;
 		// 删除旧的回放代理
-		WvpApiUtil.delStreamProxy(address, delApi, httpCookie, app + "-playback", stream + "-" + userId);
-        return WvpApiUtil.saveTracksProxy(address, saveApi, httpCookie, wvpConfigPropertier.getMediaServerId(), app + "-playback", stream + "-" + userId, stream + "-" + userId, url, videoRecorderManager.getBrandModel(), startDate, endDate);
+		WvpApiUtil.delStreamProxy(address, delApi, httpCookie, app + "-playback", streamId);
+        return WvpApiUtil.saveTracksProxy(address, saveApi, httpCookie, wvpConfigPropertier.getMediaServerId(), app + "-playback", streamId, IdUtil.fastSimpleUUID(), url, videoRecorderManager.getBrandModel(), startDate, endDate);
 	}
 
 	@Override
@@ -422,13 +441,18 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
 		VideoRecorderManager videoRecorderManager = this.videoRecorderManagerService.getOne(channelManager.getVideoRecorderManagerId());
 		INetSDKService netSDKService = getSDKService(videoRecorderManager, channelManager);
 		RestResult<?> restResult = null;
+		Integer value = PtzControlEnum.getCommand(videoRecorderManager.getBrandModel(), command);
+		if (Util.blank.isBlank(value))
+		{
+			return RestResult.failure("云台控制命令错误");
+		}
 		if (Constant.operate.No.equals(stop))
 		{
-			restResult = netSDKService.controlStart(Integer.parseInt(command), 3);
+			restResult = netSDKService.controlStart(value, 3);
 		}
 		else
 		{
-			restResult = netSDKService.controlStop(Integer.parseInt(command), 3);
+			restResult = netSDKService.controlStop(value, 3);
 		}
 		netSDKService.destroy();
 		return restResult;

@@ -1,5 +1,6 @@
 package com.gdctjt.backstage.core.dahuatech.netsdk.lib;
 
+import cn.hutool.core.date.DateUtil;
 import com.gdctjt.backstage.core.dahuatech.netsdk.lib.enumeration.*;
 import com.gdctjt.backstage.core.dahuatech.netsdk.lib.structure.*;
 import com.sun.jna.*;
@@ -11,6 +12,7 @@ import java.lang.reflect.Modifier;
 import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -1486,6 +1488,11 @@ public interface DHNetSDK extends Library
         public String toString()
         {
             return String.format("%02d%02d%02d%02d%02d%02d", dwYear, dwMonth, dwDay, dwHour, dwMinute, dwSecond);
+        }
+
+        public Date toDate()
+        {
+            return DateUtil.parseDateTime(this.toStringTimeEx());
         }
     }
 

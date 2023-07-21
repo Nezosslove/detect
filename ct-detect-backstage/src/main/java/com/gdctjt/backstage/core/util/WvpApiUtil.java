@@ -326,7 +326,7 @@ public class WvpApiUtil
          */
         private String stream;
         /**
-         * 国标编码（必填，不可重复）
+         * 国标编码（必填，不可重复，长度50）
          */
         private String gbId;
         /**

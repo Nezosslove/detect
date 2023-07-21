@@ -65,6 +65,7 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 					.collect(Collectors.toList());
 			if (CollectionUtil.isNotEmpty(laboratoryManagerList))
 			{
+				laboratoryManagerList = laboratoryManagerList.stream().sorted(Comparator.comparing(LaboratoryManager::getCreateDate)).collect(Collectors.toList());
 				ZtreeEntity ztree = null;
 				for (LaboratoryManager laboratoryManager : laboratoryManagerList)
 				{
@@ -174,14 +175,13 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 					.collect(Collectors.toList());
 			if (CollectionUtil.isNotEmpty(laboratoryManagerList))
 			{
+				laboratoryManagerList = laboratoryManagerList.stream().sorted(Comparator.comparing(LaboratoryManager::getCreateDate)).collect(Collectors.toList());
 				// 获取场所关联的摄像机（通道）
 				List<String> laboratoryManagerIdList = laboratoryManagerList.stream().map(LaboratoryManager::getId)
 						.collect(Collectors.toList());
-				List<MonitoringPlanSettings> monitoringPlanSettingList = repository
-						.findByLaboratoryManagerIdInAndDelFlag(laboratoryManagerIdList, Constant.operate.YES);
+				List<MonitoringPlanSettings> monitoringPlanSettingList = repository.findByLaboratoryManagerIdInAndDelFlag(laboratoryManagerIdList, Constant.operate.YES);
 				// 通道信息
-				List<String> channelIdList = monitoringPlanSettingList.stream()
-						.map(MonitoringPlanSettings::getChannelId).collect(Collectors.toList());
+				List<String> channelIdList = monitoringPlanSettingList.stream().map(MonitoringPlanSettings::getChannelId).collect(Collectors.toList());
 				List<ChannelManager> channelManagerList = channelManagerService.findByIdIn(channelIdList);
 				// 通道在线状态
 				for (MonitoringPlanSettings monitoringPlanSettings : monitoringPlanSettingList)
@@ -235,6 +235,7 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 						ztree.setText(ztree.getText() + path);
 						ztreeEntityList.add(ztree);
 					}
+					// 封装场所
 					ztree = laboratoryManager.toZtree();
 					if (!zidList.contains(ztree.getId()))
 					{
@@ -259,6 +260,7 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 						ztreeEntityList.add(ztree);
 					}
 				}
+				// 楼层区域
 				List<FloorAreaSetting> floorAreaSettingList = floorAreaSettingService
 						.findByLaboratoryManagerId(laboratoryManagerIdList);
 				if (CollectionUtil.isNotEmpty(floorAreaSettingList))

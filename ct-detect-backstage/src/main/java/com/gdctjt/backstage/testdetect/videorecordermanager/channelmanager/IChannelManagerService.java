@@ -118,6 +118,16 @@ public interface IChannelManagerService extends IBackService<ChannelManager>
 	 * @return String 摄像头播放地址
 	 */
 	String playback(@NotBlank String id, String userId, LocalDateTime startTime, LocalDateTime endTime);
+
+	/**
+	 * 视频回放文件列表
+	 * @author leiyunhong
+	 * @date 2023-07-11 11:05:28
+	 * @param id 通道id
+	 * @param startDate 开始时间
+	 * @param stopDate 结束时间
+	 */
+	RestResult backList(String id, String startDate, String stopDate);
 	
 	/**
 	 * @MethodName: findByIdInAndDelFlag

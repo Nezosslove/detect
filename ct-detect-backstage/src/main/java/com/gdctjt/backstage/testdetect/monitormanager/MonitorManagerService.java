@@ -1,5 +1,6 @@
 package com.gdctjt.backstage.testdetect.monitormanager;
 
+import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.service.BackService;
 import com.gdctjt.backstage.core.util.WvpApiUtil;
@@ -177,5 +178,29 @@ public class MonitorManagerService extends BackService<MonitorManager> implement
             }
         }
         return null;
+    }
+
+    @Override
+    public void removeWvpTracksProxy()
+    {
+        String address = wvpConfigPropertier.getAddress();
+        // 1.登录Wvp视频平台
+        HttpCookie httpCookie = WvpApiUtil.login(address, wvpConfigPropertier.getLoginApi(), wvpConfigPropertier.getUsername(), wvpConfigPropertier.getPassword());
+        if (Util.blank.isBlank(httpCookie))
+        {
+            return;
+        }
+        List<WvpApiUtil.StreamProxyItem> streamProxyItemList = WvpApiUtil.listStreamProxy(address, wvpConfigPropertier.getListApi(), httpCookie);
+        // 筛选回放录像代理
+        List<WvpApiUtil.StreamProxyItem> streamProxyItems = streamProxyItemList.stream()
+                .filter(s -> s.getApp().endsWith("-playback"))
+                .collect(Collectors.toList());
+        if (Util.blank.isNotBlank(streamProxyItems))
+        {
+            for (WvpApiUtil.StreamProxyItem streamProxyItem : streamProxyItems)
+            {
+                WvpApiUtil.delStreamProxy(address, wvpConfigPropertier.getDelApi(), httpCookie, streamProxyItem.getApp(), streamProxyItem.getStream());
+            }
+        }
     }
 }
