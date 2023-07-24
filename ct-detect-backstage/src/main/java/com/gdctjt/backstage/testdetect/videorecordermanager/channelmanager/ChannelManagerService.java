@@ -117,7 +117,7 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
             // 通道号改变，删除旧的，重新生成新的拉流代理
             if (!StrUtil.equals(oldChannelManager.getChannelCode(), channelManager.getChannelCode()))
             {
-            	this.delStreamProxy(Collections.singletonList(channelManager.getId()));
+//            	this.delStreamProxy(Collections.singletonList(channelManager.getId()));
                 isUpdate = true;
             }
         }
@@ -128,11 +128,11 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
         List<String> instrumentIdList = channelManager.getInstrumentIdList();
         ChannelManager channelManager2 = this.saveOrUpdate(channelManager);
         monitoringObjectService.saveMonitoringObject(channelManager2, instrumentIdList);
-        if (isUpdate)
-        {
-        	// 保存拉流代理
-        	saveStreamProxy(channelManager2.getId(), null, null);
-        }
+//        if (isUpdate)
+//        {
+//        	// 保存拉流代理
+//        	saveStreamProxy(channelManager2.getId(), null, null);
+//        }
 	}
 
 	// @Async
@@ -210,8 +210,9 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
 	public void removeChannelManagerByIdList(@NotNull List<String> idList)
 	{
 		monitoringObjectService.removeByChannelManagerIdIn(idList);
+		this.removeByIds(idList);
 		// 删除拉流代理
-		this.delStreamProxy(idList);
+//		this.delStreamProxy(idList);
 	}
 
 	@Override
