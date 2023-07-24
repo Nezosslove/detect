@@ -205,7 +205,6 @@ public class ChannelManagerService extends BackService<ChannelManager> implement
 	public void removeChannelManagerByIdList(@NotNull List<String> idList)
 	{
 		monitoringObjectService.removeByChannelManagerIdIn(idList);
-		this.removeByIds(idList);
 		// 删除拉流代理
 		this.delStreamProxy(idList);
 	}
