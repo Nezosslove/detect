@@ -58,6 +58,19 @@ public class UserService extends BaseService<User> implements IUserService
 	}
 
 	@Override
+	public Boolean updatePasswd(String userId, String originalPasswd, String newPasswd)
+	{
+		User user = this.getOne(userId);
+		if (PasswordEncoderFactories.createDelegatingPasswordEncoder().matches(originalPasswd, user.getPassword()))
+		{
+			user.setPassword(PasswordEncoderFactories.createDelegatingPasswordEncoder().encode(newPasswd));
+			this.saveOrUpdate(user);
+			return true;
+		}
+		return false;
+	}
+
+	@Override
 	public User findByPhone(String phone)
 	{
 		return userRepository.findByPhone(phone);

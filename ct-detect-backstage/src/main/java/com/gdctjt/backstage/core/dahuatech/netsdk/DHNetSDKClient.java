@@ -9,6 +9,7 @@ import com.gdctjt.backstage.core.dahuatech.netsdk.common.ErrorCode;
 import com.gdctjt.backstage.core.dahuatech.netsdk.lib.DHNetSDK;
 import com.gdctjt.backstage.core.hikvision.constans.BaseConstants;
 import com.gdctjt.backstage.core.hikvision.netsdk.HCNetSDK;
+import com.gdctjt.backstage.core.netsdkcommon.FileData;
 import com.gdctjt.backstage.core.netsdkcommon.INetSDKService;
 import com.gdctjt.backstage.core.util.BaseUtils;
 import com.gdctjt.core.model.RestResult;
@@ -496,21 +497,28 @@ public class DHNetSDKClient implements INetSDKService
         int nRecordFileType = 0;
         boolean bRet = client.CLIENT_QueryRecordFile(lLoginID, getChannel(), nRecordFileType, stTimeStart, stTimeEnd, null,
                 stFileInfo, stFileInfo.length * stFileInfo[0].size(), intByReference, 5000, false);
+        List<FileData> fileDataList = new ArrayList<>();
         if (bRet)
         {
             System.out.println("QueryRecordFile Succeed! \n" + "查询到的视频个数：" + intByReference.getValue());
             for (int i = 0; i < intByReference.getValue(); i++)
             {
-                log.info("视频录像文件" + i + "：通道号" + (stFileInfo[i].ch) + StrUtil.str(stFileInfo[i].filename, "GBK"));
-                log.info("开始时间：" + stFileInfo[i].starttime.toStringTime());
-                log.info("结束时间：" + stFileInfo[i].endtime.toStringTime());
+                String fileName = StrUtil.str(stFileInfo[i].filename, "GBK");
+                // log.info("视频录像文件" + i + "：通道号" + (stFileInfo[i].ch) + fileName);
+                // log.info("开始时间：" + stFileInfo[i].starttime.toDate());
+                // log.info("结束时间：" + stFileInfo[i].endtime.toDate());
+                FileData fileData = new FileData();
+                fileData.setFilename(fileName);
+                fileData.setStartDate(stFileInfo[i].starttime.toDate());
+                fileData.setStopDate(stFileInfo[i].endtime.toDate());
+                fileDataList.add(fileData);
             }
         }
         else
         {
             return RestResult.failure(lastError());
         }
-        return RestResult.ok();
+        return RestResult.ok(fileDataList);
     }
 
     @Override
@@ -569,13 +577,29 @@ public class DHNetSDKClient implements INetSDKService
     @Override
     public RestResult<?> controlStart(int command, int speed)
     {
-        return control(command, 0, speed);
+        // 开始水平旋转
+        if (command == DHNetSDK.NET_EXTPTZ_ControlType.NET_EXTPTZ_STARTPANCRUISE)
+        {
+            return control(command, 1, speed);
+        }
+        else
+        {
+            return control(command, 0, speed);
+        }
     }
 
     @Override
     public RestResult<?> controlStop(int command, int speed)
     {
-        return control(command, 1, speed);
+        // 开始水平旋转
+        if (command == DHNetSDK.NET_EXTPTZ_ControlType.NET_EXTPTZ_STARTPANCRUISE)
+        {
+            return control(DHNetSDK.NET_EXTPTZ_ControlType.NET_EXTPTZ_STOPPANCRUISE, 1, speed);
+        }
+        else
+        {
+            return control(command, 1, speed);
+        }
     }
 
     @Override
@@ -719,14 +743,14 @@ public class DHNetSDKClient implements INetSDKService
         // 配置信息
         // hcNetSDKClient.getDVRConfig();
         // 通道状态查询
-        log.info(JSONObject.toJSONString(hcNetSDKClient.getChannelStatus()));
+        // log.info(JSONObject.toJSONString(hcNetSDKClient.getChannelStatus()));
         // 月份录像查询
         // System.out.println(hcNetSDKClient.getMonthVideoRecord(2023, 6));
         // 录像起止时间查询
         // hcNetSDKClient.getVideoRecordTime();
         // 根据文件类型、时间查找设备录像文件
-        // RestResult<?> videoRecordFile = hcNetSDKClient.getVideoRecordFileList(DateUtil.parseDateTime("2023-06-29 07:00:00"), DateUtil.parseDateTime("2023-06-29 09:00:00"));
-        // log.info(JSONObject.toJSONString(videoRecordFile.getData()));
+        RestResult<?> videoRecordFile = hcNetSDKClient.getVideoRecordFileList(DateUtil.parseDateTime("2023-06-29 07:00:00"), DateUtil.parseDateTime("2023-06-29 09:00:00"));
+        log.info(JSONObject.toJSONString(videoRecordFile.getData()));
         // String parentPath = Util.fileUtil.getFilePath() + File.separator + "video" + File.separator;
         // FileUtil.mkdir(parentPath);
         // hcNetSDKClient.getVideoRecordFile(DateUtil.parseDateTime("2023-06-29 07:00:00"), DateUtil.parseDateTime("2023-06-29 07:00:30"), parentPath + newName + ".mp4");

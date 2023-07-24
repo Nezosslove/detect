@@ -13,6 +13,7 @@ import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.model.ZtreeEntity;
+import com.gdctjt.core.utils.RSA;
 import com.gdctjt.core.utils.TreeUtil;
 import com.gdctjt.core.utils.Util;
 import com.gdctjt.feign.upload.file.IFileFeign;
@@ -314,20 +315,20 @@ public class UserController extends BackController<User>
 	@ApiOperation(value="修改密码.")
 	public RestResult changePwd(@RequestBody @Validated ChangePasswordDTO changePasswordDTO)
 	{
-		String inputOrignPassword = Util.rsa.decrypt(changePasswordDTO.getOriginPassword());
 		String userId = getUserId();
-		User user = this.userService.getOne(userId);
-		boolean flag = PasswordEncoderFactories.createDelegatingPasswordEncoder().matches(inputOrignPassword, user.getPassword());
-		if(!flag)
-		{
-			return toOpFailure("输入原密码不正确");
-		}
-		String inputNewPassword = PasswordEncoderFactories.createDelegatingPasswordEncoder().encode(Util.rsa.decrypt(changePasswordDTO.getNewPassword()));
+		User user = userService.getOne(userId);
+		String originalPassWord = RSA.decrypt(changePasswordDTO.getOriginPassword());
+		String newPassWord = RSA.decrypt(changePasswordDTO.getNewPassword());
+		boolean flag = false;
 		Pattern p = Pattern.compile("^(?!.*\\s)(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[\\W_]).{8,20}$");
-		Matcher m = p.matcher(inputNewPassword);
+		Matcher m = p.matcher(newPassWord);
 		if (m.find()) {
-			userService.changePassword(userId, inputNewPassword);
-			return toOpSuccess("修改密码成功");
+			flag = true;
+		}
+		if(flag)
+		{
+			Boolean b = this.userService.updatePasswd(this.getUserId(), originalPassWord, newPassWord);
+			return b ? toOpSuccess("修改密码成功") : toOpFailure("原始密码不一致");
 		}
 		return toOpFailure("密码不符合要求");
 	}

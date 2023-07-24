@@ -204,6 +204,16 @@ public class ChannelManagerController extends BackController<ChannelManager>
 		return toOp(videoUrl);
 	}
 
+	@PostMapping(value = "/common/backList")
+	@ApiOperation(value = "回放文件列表")
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "id", value = "通道管理id", required = true)
+	})
+	public RestResult backList(@NotBlank String id, @NotBlank String startDate, @NotBlank String stopDate)
+	{
+		return channelManagerService.backList(id, startDate, stopDate);
+	}
+
 	@PostMapping(value = "/common/ptzControl")
 	@ApiOperation(value = "云台控制")
 	@ApiImplicitParams({
