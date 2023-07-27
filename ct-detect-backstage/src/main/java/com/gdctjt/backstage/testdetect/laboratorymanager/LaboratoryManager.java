@@ -99,6 +99,10 @@ public class LaboratoryManager extends BackEntity
     @ApiModelProperty(value = "楼层")
     @Transient
     private List<FloorAreaSetting> floorAreaSettingList;
+
+    @ApiModelProperty(value = "遗器设备数据")
+    @Transient
+    private Integer instrumentNum;
     
     public ZtreeEntity toTypeZtree()
 	{
