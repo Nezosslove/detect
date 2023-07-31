@@ -40,6 +40,13 @@ public interface IDictionaryService extends IBackService<Dictionary>
 	List<Dictionary> findAllByValue(String code);
 
 	/**
+	 * 根据编码值获取数据字典信息
+	 * @param code
+	 * @return
+	 */
+	List<Dictionary> findAllByValueOrderByDisplayNameAsc(String value);
+
+	/**
 	 * 根据父id进行查询所有子节点的数量.
 	 * @author liyuci
 	 * @date 2018-04-28 10:55:56

@@ -6,6 +6,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * 实验室信息管理接口
@@ -56,4 +57,24 @@ public interface ILaboratoryManagerService extends IBackService<LaboratoryManage
      * @date 2023-05-09 10:12:52
      */
     List<LaboratoryManager> findByDeptIdIn(List<String> deptIds);
+    
+    /**
+     * 看板展示-场所信息
+     * @author leiyunhong
+     * @date 2023-06-07 11:30:05
+     * @param type 场所类型
+     * @param deptIdList 部门ids
+     */
+    List<LaboratoryManager> getLaboratoryManager(String type, List<String> deptIdList);
+    
+    
+    /**
+     * 查询实验室列表
+     * @author leiyunhong
+     * @date 2023-02-21 10:46:45
+     * @param deptIds 有权限查看的机构ids
+     * @param deptName 名称
+     */
+    List<LaboratoryManager> findByDeptIdInAndDeptNameContaining(List<String> deptIds, String deptName);
+
 }

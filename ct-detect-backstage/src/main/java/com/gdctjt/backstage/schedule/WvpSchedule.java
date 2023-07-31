@@ -34,4 +34,16 @@ public class WvpSchedule
             log.error("*****重新构建摄像头的拉流代理失败，失败原因：" + resultResult + "*****");
         }
     }
+
+    /**
+     * 定时删除回放拉流代理
+     * @author leiyunhong
+     * @date 2023-07-11 14:15:02
+     * @param
+     */
+    @Scheduled(cron = "0 0 3 * * ?")
+    private void removeWvpTracksProxy()
+    {
+        this.monitorManagerService.removeWvpTracksProxy();
+    }
 }

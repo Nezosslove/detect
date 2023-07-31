@@ -5,6 +5,7 @@ import com.gdctjt.core.repository.IBaseRepository;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 /**
@@ -67,4 +68,28 @@ public interface VideoRecorderManagerRepository extends IBaseRepository<VideoRec
 	 */
 	@Query(value = "SELECT * FROM bs_video_recorder_manager WHERE laboratory_manager_id in ?1 and del_flag = ?2 ORDER BY CONVERT(`name` USING GBK) ", nativeQuery = true)
 	List<VideoRecorderManager> findByLaboratoryManagerIdInAndDelFlagOrderByNameAsc(List<String> laboratoryManagerIdList, String delFlag);
+
+	/**
+	 *
+	 * @author xiaoqiang
+	 * @date 2023年7月7日
+	 * @param laboratoryManagerIdList
+	 * @param isOutMonitor
+	 * @param delFlag
+	 * @return List<VideoRecorderManager>
+	 */
+	List<VideoRecorderManager> findByLaboratoryManagerIdInAndIsOutMonitorAndDelFlag(
+			List<String> laboratoryManagerIdList, String isOutMonitor, String delFlag);
+
+	/**
+	 *
+	 * @author xiaoqiang
+	 * @date 2023年7月7日
+	 * @param laboratoryManagerIdList
+	 * @param yES
+	 * @return
+	 * @return List<String>
+	 */
+	@Query(value = "select id from bs_video_recorder_manager where laboratory_manager_id in :laboratoryManagerIdList and del_flag =:delFlag", nativeQuery = true)
+	List<String> findIdByLaboratoryManagerIdInAndDelFlag(@Param("laboratoryManagerIdList")List<String> laboratoryManagerIdList, @Param("delFlag")String delFlag);
 }

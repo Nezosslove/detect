@@ -10,6 +10,7 @@ import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
 import com.gdctjt.upload.base.minio.MinioConfig;
 import com.gdctjt.upload.base.util.FileUtil;
+import com.gdctjt.upload.base.util.MinioUtil;
 import com.gdctjt.upload.base.util.TokenUtil;
 import com.gdctjt.upload.upload.attachment.Attachment;
 import com.gdctjt.upload.upload.attachment.IAttachmentService;
@@ -55,14 +56,13 @@ public class FileController extends BaseController<File>
 	@Autowired
 	private MinioClient minioClient;
 	@Autowired
-	private MinioClient intranetMinioClient;
-	@Autowired
-	private MinioConfig minioConfig;
-	@Autowired
 	private TokenUtil tokenUtil;
 	//获取桶为public的桶名
 	@Value("${minio.bucketName.public}")
 	private String publicBucketName;
+
+	@Autowired
+	private MinioUtil minioUtil;
 
 	@PostMapping("exist")
 	@ApiOperation(value = "检测该文件是否已存在")
@@ -483,7 +483,7 @@ public class FileController extends BaseController<File>
 		{
 			String url = this.fileService.getDownloadUrl(attachment, 86400); // 默认一天
 			Map<String, Object> map = new HashMap<String, Object>();
-			map.put("url", url);
+			map.put("url", this.minioUtil.replaceIntranetEndpoint(url));
 			map.put("item", attachment);
 			return RestResult.ok(map);
 		}

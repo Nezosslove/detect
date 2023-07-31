@@ -1,8 +1,11 @@
 package com.gdctjt.backstage.core.hikvision.isup.cmds;
 
 
+import java.io.File;
 import java.util.UUID;
 
+import cn.hutool.core.io.FileUtil;
+import com.gdctjt.backstage.core.util.JarUtils;
 import org.springframework.amqp.rabbit.connection.CorrelationData;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -55,12 +58,16 @@ public class AlarmCmd
 				try
 				{
 					if(BaseUtils.system.isWindows())
+					{
 						// win系统加载库路径(路径不要带中文)
 						strDllPath = BaseConstants.isup.win64Path + "HCISUPAlarm.dll";
+					}
 					else if(BaseUtils.system.isLinux())
+					{
 						// Linux系统加载库路径(路径不要带中文)
 						strDllPath = BaseConstants.isup.linuxPath + "libHCISUPAlarm.so";
-					hcEHomeAlarm = (HCISUPAlarm)Native.loadLibrary(strDllPath, HCISUPAlarm.class);
+					}
+					hcEHomeAlarm = (HCISUPAlarm)Native.load(strDllPath, HCISUPAlarm.class);
 				}
 				catch(Exception ex)
 				{

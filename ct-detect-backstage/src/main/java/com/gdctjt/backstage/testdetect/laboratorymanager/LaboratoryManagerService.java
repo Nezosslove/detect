@@ -2,6 +2,9 @@ package com.gdctjt.backstage.testdetect.laboratorymanager;
 
 import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.backstage.testdetect.instrument.IInstrumentService;
+import com.gdctjt.backstage.testdetect.instrument.Instrument;
+import com.gdctjt.backstage.testdetect.instrument.InstrumentRepository;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.DictionaryData;
 import com.gdctjt.core.utils.Util;
@@ -12,6 +15,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 实验室信息管理 Service
@@ -23,7 +27,7 @@ import java.util.List;
 public class LaboratoryManagerService extends BackService<LaboratoryManager> implements ILaboratoryManagerService
 {
     private final LaboratoryManagerRepository laboratoryManagerRepository;
-
+    private final InstrumentRepository instrumentRepository;
     @Override
     public Page<LaboratoryManager> listJson(String deptName, String type, String location, List<String> deptIds, Pageable pageable)
     {
@@ -72,4 +76,22 @@ public class LaboratoryManagerService extends BackService<LaboratoryManager> imp
     public List<LaboratoryManager> findByDeptIdIn(List<String> deptIds) {
         return this.laboratoryManagerRepository.findByDeptIdInAndDelFlagOrderByCreateDateDesc(deptIds, Constant.operate.YES);
     }
+
+    @Override
+    public List<LaboratoryManager> getLaboratoryManager(String type, List<String>  deptIdList)
+    {
+        List<LaboratoryManager> laboratoryManagerList = laboratoryManagerRepository.findByTypeAndDeptIdInAndMapPointIsNotNullAndDelFlag(type, deptIdList, Constant.operate.YES);
+        for(LaboratoryManager laboratoryManager:laboratoryManagerList)
+        {
+            List<Instrument> instrumentList = instrumentRepository.findByDeptIdAndDelFlagOrderByCodeAsc(laboratoryManager.getDeptId(), Constant.operate.YES);
+            laboratoryManager.setInstrumentNum(instrumentList.size());
+        }
+        return laboratoryManagerList;
+    }
+
+	@Override
+	public List<LaboratoryManager> findByDeptIdInAndDeptNameContaining(List<String> deptIds, String deptName)
+	{
+		return laboratoryManagerRepository.findByDeptIdInAndDeptNameContainingAndDelFlag(deptIds, deptName, Constant.operate.YES);
+	}
 }

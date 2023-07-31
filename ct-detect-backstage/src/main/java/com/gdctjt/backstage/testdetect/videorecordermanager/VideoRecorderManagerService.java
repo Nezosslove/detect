@@ -1,13 +1,13 @@
 package com.gdctjt.backstage.testdetect.videorecordermanager;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
+import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
+import com.gdctjt.backstage.testdetect.videorecordermanager.monitoringobject.IMonitoringObjectService;
+import com.gdctjt.backstage.testdetect.videorecordermanager.monitoringobject.MonitoringObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.data.domain.Page;
@@ -20,6 +20,8 @@ import com.gdctjt.backstage.core.entity.HKChanStatusMessage.ChanStatus;
 import com.gdctjt.backstage.core.service.BackService;
 import com.gdctjt.backstage.core.util.ISAPIUtil;
 import com.gdctjt.backstage.core.util.SocketUtil;
+import com.gdctjt.backstage.sys.bs.dictionary.Dictionary;
+import com.gdctjt.backstage.sys.bs.dictionary.IDictionaryService;
 import com.gdctjt.backstage.testdetect.laboratorymanager.ILaboratoryManagerService;
 import com.gdctjt.backstage.testdetect.laboratorymanager.LaboratoryManager;
 import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
@@ -28,6 +30,7 @@ import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.utils.Util;
 
 import cn.hutool.core.collection.CollectionUtil;
+import cn.hutool.core.util.StrUtil;
 
 /**
  * 录像机管理
@@ -45,9 +48,13 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 	private VideoRecorderManagerRepository repository;
 	@Autowired
 	private ILaboratoryManagerService laboratoryManagerService;
+	@Autowired
+	private IDictionaryService dictionaryService;
+	@Autowired
+	private IMonitoringObjectService monitoringObjectService;
 	
 	@Override
-	public Page<VideoRecorderManager> listJson(String search, String laboratoryManagerName, String name, String ip, String brandModel,
+	public Page<VideoRecorderManager> listJson(String search, String laboratoryManagerName, String name, String ip, String brandModel, String modelNumber,
 			List<String> laboratoryManagerIdList, Pageable pageable)
 	{
 		if (Util.blank.isBlank(laboratoryManagerIdList))
@@ -71,7 +78,17 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 		}
 		if (Util.blank.isNotBlank(brandModel))
 		{
+			List<Dictionary> list = dictionaryService.listByValue("brandModel");
+			if (Util.blank.isNotBlank(list))
+			{
+				Map<String, String> map = list.stream().collect(Collectors.toMap(Dictionary::getDisplayName, Dictionary::getDisplayValue));
+				brandModel = map.getOrDefault(brandModel, brandModel);
+			}
 			condition.append("brandModel like '%").append(brandModel).append("%' and ");
+		}
+		if (Util.blank.isNotBlank(modelNumber))
+		{
+			condition.append("modelNumber like '%").append(modelNumber).append("%' and ");
 		}
 		return this.fuzzySearch(search, pageable, condition.toString(), null, null);
 	}
@@ -89,9 +106,11 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 	}
 
 	@Override
-	public List<VideoRecorderManager> findIsOutMonitorListAndChannelManagerList()
+	public List<VideoRecorderManager> findIsOutMonitorListAndChannelManagerList(List<String> rangDeptIdOriginList)
 	{
-		List<VideoRecorderManager> list = repository.findByIsOutMonitorAndDelFlag(Constant.operate.YES, Constant.operate.YES);
+		List<LaboratoryManager> laboratoryManagerList = laboratoryManagerService.findByDeptIdIn(rangDeptIdOriginList);
+        List<String> laboratoryManagerIdList = laboratoryManagerList.stream().map(LaboratoryManager::getId).collect(Collectors.toList());
+		List<VideoRecorderManager> list = repository.findByLaboratoryManagerIdInAndIsOutMonitorAndDelFlag(laboratoryManagerIdList, Constant.operate.YES, Constant.operate.YES);
 		if(CollectionUtil.isNotEmpty(list)) 
 		{
 			List<String> IdList = list.stream().map(VideoRecorderManager::getId).collect(Collectors.toList());
@@ -188,13 +207,23 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 	}
 
 	@Override
-	public List<VideoRecorderManager> getInstrumentChannelTree(List<String> deptIdList, String instrumentCode, Boolean isPlayback)
+	public List<VideoRecorderManager> getInstrumentChannelTree(List<String> deptIdList, String instrumentId, Boolean isPlayback)
 	{
+		List<VideoRecorderManager> videoRecorderManagerList = new ArrayList<>();
 		List<LaboratoryManager> laboratoryManagerList = laboratoryManagerService.findByDeptIdIn(deptIdList);
 		if (Util.blank.isBlank(laboratoryManagerList))
 		{
-			return new ArrayList<VideoRecorderManager>(0);
+			return new ArrayList<>(0);
 		}
+		// 设备关联通道
+		List<MonitoringObject> monitoringObjectList = this.monitoringObjectService.findByInstrumentIdIn(Collections.singletonList(instrumentId));
+		// 没有关联通道返回空
+		if (Util.blank.isBlank(monitoringObjectList))
+		{
+			return videoRecorderManagerList;
+		}
+		List<String> channelManagerIds = monitoringObjectList.stream().map(MonitoringObject::getChannelManagerId).collect(Collectors.toList());
+
 		List<String> laboratoryManagerIdList = laboratoryManagerList.stream().map(LaboratoryManager::getId).collect(Collectors.toList());
 		// 录像机按名称排序
 		List<VideoRecorderManager> list = repository.findByLaboratoryManagerIdInAndDelFlagOrderByNameAsc(laboratoryManagerIdList, Constant.operate.YES);
@@ -208,6 +237,12 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 				List<ChannelManager> subList = null;
 				for (VideoRecorderManager videoRecorderManager : list)
 				{
+					subList = channelManagerList.stream().filter(o -> videoRecorderManager.getId().equals(o.getVideoRecorderManagerId()) && channelManagerIds.contains(o.getId())).collect(Collectors.toList());
+					// 不包含设备关联通道跳过
+					if (CollectionUtil.isEmpty(subList))
+					{
+						continue;
+					}
 					// 离线的录像机，显示灰色，并且不显示其下级通道列表
 					if (Constant.entity.NO.equals(videoRecorderManager.getIsOnline()))
 					{
@@ -215,7 +250,6 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 					}
 					Integer channelNum = 0;
 					Integer channelOlineNum = 0;
-					subList = channelManagerList.stream().filter(o -> videoRecorderManager.getId().equals(o.getVideoRecorderManagerId())).collect(Collectors.toList());
 					if(CollectionUtil.isNotEmpty(subList))
 					{
 						channelNum = subList.size();
@@ -236,10 +270,11 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 					videoRecorderManager.setChannelManagerList(subList);
 					videoRecorderManager.setChannelNum(channelNum);
 					videoRecorderManager.setChannelOlineNum(channelOlineNum);
+					videoRecorderManagerList.add(videoRecorderManager);
 				}
 			}
 		}
-		return list;
+		return videoRecorderManagerList;
 	}
 
 	@Override
@@ -255,7 +290,18 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 				// 判断录像机是否在线
 				videoRecorderManager.setIsOnline(SocketUtil.online(videoRecorderManager.getIp(), videoRecorderManager.getPort()) ? Constant.entity.YES : Constant.entity.NO);
 				List<ChannelManager> subList = channelManagerList.stream().filter(o -> videoRecorderManager.getId().equals(o.getVideoRecorderManagerId())).collect(Collectors.toList());
-				List<ChanStatus> chanStatuList = ISAPIUtil.getAllChannelStatus(videoRecorderManager.getIp(), videoRecorderManager.getPort(), videoRecorderManager.getUserName(), videoRecorderManager.getPassword());
+				List<ChanStatus> chanStatuList = null;
+				try
+				{					
+					if (!StrUtil.isNumeric(videoRecorderManager.getPort()))
+					{
+						continue;
+					}
+					chanStatuList = ISAPIUtil.getAllChannelStatus(videoRecorderManager.getIp(), Integer.valueOf(videoRecorderManager.getPort()), videoRecorderManager.getUserName(), videoRecorderManager.getPassword());
+				} catch (Exception e)
+				{
+					e.printStackTrace();
+				}
 				Map<Integer, List<ChanStatus>> map = null;
 				if (Util.blank.isNotBlank(chanStatuList))
 				{
@@ -264,11 +310,61 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 				// 判断通道是否在线
 				for (ChannelManager channelManager : subList)
 				{
-					channelManager.setIsOnline(Util.blank.isNotBlank(map) && map.containsKey(channelManager.getChannelCode()) && map.get(channelManager.getChannelCode()).size() > 0 && map.get(channelManager.getChannelCode()).get(0).getOnline() == 1? Constant.entity.YES : Constant.entity.NO);
+					channelManager.setIsOnline(Util.blank.isNotBlank(map) && map.containsKey(Integer.valueOf(channelManager.getChannelCode())) && map.get(Integer.valueOf(channelManager.getChannelCode())).size() > 0 && map.get(Integer.valueOf(channelManager.getChannelCode())).get(0).getOnline() == 1? Constant.entity.YES : Constant.entity.NO);
 				}
 			}
 			channelManagerService.batchUpdate(channelManagerList);
 			this.batchUpdate(videoRecorderManagerList);
 		}
+		// 判断摄像头是否在线：开启经纬度
+		channelManagerService.updateIsOnline();
+	}
+	
+	@Override
+	public List<ChannelManager> getVideoRecorderManager(String laboratoryManagerId)
+	{
+		List<ChannelManager> channelManagers = new ArrayList<>();
+		List<VideoRecorderManager> videoRecorderManagerList = repository.findByLaboratoryManagerIdAndDelFlagOrderByCreateDateDesc(laboratoryManagerId, Constant.operate.YES);
+		if(CollectionUtil.isNotEmpty(videoRecorderManagerList))
+		{
+			List<String> IdList = videoRecorderManagerList.stream().map(VideoRecorderManager::getId).collect(Collectors.toList());
+			List<ChannelManager> channelManagerList = channelManagerService.findByVideoRecorderManagerIdIn(IdList);
+			if(CollectionUtil.isNotEmpty(channelManagerList))
+			{
+				List<ChannelManager> subList;
+				for (VideoRecorderManager videoRecorderManager : videoRecorderManagerList)
+				{
+					subList = channelManagerList.stream().filter(o -> videoRecorderManager.getId().equals(o.getVideoRecorderManagerId())).collect(Collectors.toList());
+					if(CollectionUtil.isNotEmpty(subList))
+					{
+						subList = subList.stream().sorted(Comparator.comparing(ChannelManager::getChannelName)).collect(Collectors.toList());
+					}
+					for (ChannelManager channelManager : subList)
+					{
+						channelManager.setCodeStream(videoRecorderManager.getCodeStream());
+						channelManager.setDevicePort(videoRecorderManager.getDevicePort());
+						channelManager.setIp(videoRecorderManager.getIp());
+						channelManager.setPassword(videoRecorderManager.getPassword());
+						channelManager.setPort(videoRecorderManager.getPort());
+						channelManager.setRtspPort(videoRecorderManager.getRtspPort());
+						channelManager.setUserName(videoRecorderManager.getUserName());
+					}
+					channelManagers.addAll(subList);
+				}
+			}
+		}
+		return channelManagers;
+	}
+
+	@Override
+	public VideoRecorderManager getOne(@NotBlank String id)
+	{
+		return repository.findById(id).orElse(new VideoRecorderManager());
+	}
+
+	@Override
+	public List<String> findIdByLaboratoryManagerIdIn(List<String> laboratoryManagerIdList)
+	{
+		return repository.findIdByLaboratoryManagerIdInAndDelFlag(laboratoryManagerIdList, Constant.operate.YES);
 	}
 }

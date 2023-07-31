@@ -7,7 +7,6 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
-import javax.persistence.Column;
 import java.util.Date;
 import java.util.List;
 
@@ -37,8 +36,11 @@ public class InstrumentVO
     @ApiModelProperty(value = "所属机构名称")
     private String deptName;
 
+    @ApiModelProperty(value="型号字典")
+    private String instrumentType;
+
     @ApiModelProperty(value = "密码数量")
-    private Integer passwordNumber;
+    private Long passwordNumber;
 
     @ApiModelProperty(value="创建人")
     private String createBy;
@@ -60,4 +62,7 @@ public class InstrumentVO
 
     @ApiModelProperty(value="设备密码管理列表")
     List<InstrumentPassword> instrumentPasswordList;
+
+    @ApiModelProperty(value="待删除的设备密码ids")
+    List<String> removeIds;
 }

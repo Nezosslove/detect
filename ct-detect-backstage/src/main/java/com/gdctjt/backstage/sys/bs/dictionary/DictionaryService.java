@@ -80,6 +80,12 @@ public class DictionaryService extends BaseService<Dictionary> implements IDicti
 	}
 
 	@Override
+	public List<Dictionary> findAllByValueOrderByDisplayNameAsc(String value)
+	{
+		return this.dictionaryRepository.findByValueAndDelFlagOrderByDisplayNameAsc(value, Constant.operate.YES);
+	}
+
+	@Override
 	public int getCountByParentId(String parentId)
 	{
 		String delFlag = Constant.operate.YES;

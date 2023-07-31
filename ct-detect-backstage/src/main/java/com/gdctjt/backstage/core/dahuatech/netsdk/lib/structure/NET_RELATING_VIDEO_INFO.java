@@ -1,0 +1,22 @@
+package com.gdctjt.backstage.core.dahuatech.netsdk.lib.structure;
+
+import com.gdctjt.backstage.core.dahuatech.netsdk.lib.DHNetSDK;
+
+/**
+ * @author 251823
+ * @description 违章关联的多个视频信息
+ * @date 2022/06/16 10:26:31
+ */
+public class NET_RELATING_VIDEO_INFO extends DHNetSDK.SdkStructure {
+	/**
+	 * 违章关联视频FTP上传路径
+	 */
+	public byte[] szVideoPath = new byte[256];
+	/**
+	 * 保留字节
+	 */
+	public byte[] szReserved = new byte[128];
+
+	public NET_RELATING_VIDEO_INFO() {
+	}
+}

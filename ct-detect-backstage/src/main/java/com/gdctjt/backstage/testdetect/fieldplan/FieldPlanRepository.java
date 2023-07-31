@@ -26,6 +26,6 @@ public interface FieldPlanRepository extends IBaseRepository<FieldPlan, String>
 	 * @return List<FieldPlan>
 	 * @date 2023-05-18 12:02:05
 	 */
-	@Query(value = "SELECT a.* FROM bs_field_plan a LEFT JOIN bs_field_plan_channel b ON a.id = b.field_plan_id WHERE a.dept_id IN :deptIdList AND a.del_flag = 1 AND b.del_flag = 1 AND b.id IS NOT NULL AND (a.real_end_date <= :nowDate OR a.real_end_date IS NULL) order by plan_start_date desc", nativeQuery = true)
-	List<FieldPlan> findByDeptIdInAndRealEndDateAndISChannel(@Param("deptIdList")List<String> deptIdList, @Param("nowDate")String nowDate);
+	@Query(value = "SELECT a.* FROM bs_field_plan a LEFT JOIN (SELECT field_plan_id FROM bs_field_plan_channel WHERE del_flag = 1 group by field_plan_id) AS b ON a.id = b.field_plan_id WHERE a.id IN :idList AND a.del_flag = 1 AND b.field_plan_id IS NOT NULL AND if(:name !='' && :name is not null, a.name like CONCAT('%',:name,'%'),1=1) AND (a.real_end_date >= :nowDate OR a.real_end_date IS NULL) order by a.plan_start_date desc", nativeQuery = true)
+	List<FieldPlan> findByIdInAndRealEndDateAndISChannel(@Param("idList")List<String> idList, @Param("nowDate")String nowDate, @Param("name")String name);
 }

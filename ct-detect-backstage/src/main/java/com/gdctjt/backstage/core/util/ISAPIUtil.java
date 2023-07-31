@@ -1,10 +1,7 @@
 package com.gdctjt.backstage.core.util;
 
 import cn.hutool.core.io.FileUtil;
-import cn.hutool.core.util.XmlUtil;
-
 import com.alibaba.fastjson.JSONObject;
-import com.gdctjt.backstage.core.entity.GPSPoint;
 import com.gdctjt.backstage.core.entity.HKChanStatusMessage;
 import com.gdctjt.backstage.core.entity.HKChanStatusMessage.ChanStatus;
 import com.gdctjt.core.utils.Util;
@@ -33,8 +30,6 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.Map.Entry;
 
 /**
  * 录像机ISAPI工具类
@@ -139,13 +134,19 @@ public class ISAPIUtil
      * @param password 密码
      * @return List<ChanStatus>
      */
-    public static List<ChanStatus> getAllChannelStatus(String ip, String port, String userName, String password)
-    {
-    	 String xml = getXml(ip, Integer.valueOf(port), userName, password, "/ISAPI/System/workingstatus/chanStatus?format=json", null);
-    	 HKChanStatusMessage HKChanStatusMessage = JSONObject.parseObject(xml, HKChanStatusMessage.class);
-    	 List<ChanStatus> chanStatus = HKChanStatusMessage.getChanStatusList().getChanStatus();
-    	 return chanStatus;
-    }
+    public static List<ChanStatus> getAllChannelStatus(String ip, Integer port, String userName, String password)
+	{
+    	List<ChanStatus> result = new ArrayList<ChanStatus>();
+		String xml = getXml(ip, port, userName, password,
+				"/ISAPI/System/workingstatus/chanStatus?format=json", null);
+		HKChanStatusMessage HKChanStatusMessage = JSONObject.parseObject(xml, HKChanStatusMessage.class);
+		if (BaseUtils.blank.isNotBlank(HKChanStatusMessage)
+				&& BaseUtils.blank.isNotBlank(HKChanStatusMessage.getChanStatusList()))
+		{
+			result = HKChanStatusMessage.getChanStatusList().getChanStatus();
+		}
+		return result;
+	}
 //    /**
 //     * 获取摄像头经纬度
 //     * @author xiaoqiang

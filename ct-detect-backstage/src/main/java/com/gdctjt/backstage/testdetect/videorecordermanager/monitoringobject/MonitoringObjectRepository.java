@@ -33,5 +33,13 @@ public interface MonitoringObjectRepository extends IBaseRepository<MonitoringOb
 	 * @return void
 	 */
 	void removeByChannelManagerIdIn(List<String> channelManagerIdList);
-	
+
+	/**
+	 * 设备id关联通道
+	 * @author leiyunhong
+	 * @date 2023-06-29 16:32:19
+	 * @param instrumentIdList 设备ids
+	 * @param delFlag 删除标识
+	 */
+	List<MonitoringObject> findByInstrumentIdInAndDelFlag(List<String> instrumentIdList, String delFlag);
 }

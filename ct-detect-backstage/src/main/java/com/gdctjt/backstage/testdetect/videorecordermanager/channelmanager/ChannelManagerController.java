@@ -1,6 +1,8 @@
 package com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager;
 
+import cn.hutool.core.date.DatePattern;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.core.util.BaseUtils;
 import com.gdctjt.backstage.testdetect.instrument.IInstrumentService;
 import com.gdctjt.backstage.testdetect.instrument.Instrument;
 import com.gdctjt.backstage.testdetect.videorecordermanager.IVideoRecorderManagerService;
@@ -16,13 +18,16 @@ import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
+import java.time.LocalDateTime;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -57,6 +62,7 @@ public class ChannelManagerController extends BackController<ChannelManager>
     	List<ChannelManager> channelManagerList = channelManagerService.findByVideoRecorderManagerId(videoRecorderManagerId);
     	if (Util.blank.isNotBlank(channelManagerList))
 		{
+    		channelManagerList = channelManagerList.stream().sorted(Comparator.comparing(ChannelManager::getChannelCode)).collect(Collectors.toList());
     		List<String> videoRecorderManagerIdList = channelManagerList.stream().map(ChannelManager::getVideoRecorderManagerId).collect(Collectors.toList());
     		List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findByIdIn(videoRecorderManagerIdList);
     		Map<String, VideoRecorderManager> videoMap = videoRecorderManagerList.stream().collect(Collectors.toMap(VideoRecorderManager::getId, Function.identity()));
@@ -158,31 +164,75 @@ public class ChannelManagerController extends BackController<ChannelManager>
         return toOpSuccess();
     }
     
-//    @PostMapping(value = "/live")
-//    @ApiOperation(value = "直播")
-//    @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "通道管理id", required = true)})
-//    public RestResult live(@RequestParam @NotBlank String id)
-//    {
-//    	String videoUrl = channelManagerService.live(id);
-//        return toOp(videoUrl);
-//    }
-//    
-//    @PostMapping(value = "/playback")
-//    @ApiOperation(value = "回放")
-//    @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "通道管理id", required = true)})
-//    public RestResult playback(@RequestParam @NotBlank String id)
-//    {
-//    	LocalDateTime endTime = LocalDateTime.now();
-//    	LocalDateTime startTime = endTime.plusHours(-24);
-//    	String videoUrl = channelManagerService.playback(id, getUserId(), startTime, endTime);
-//        return toOp(videoUrl);
-//    }  
-    
-//    @GetMapping(value = "/common/showVideo")
-//    @ApiOperation(value = "观看监控")
-//    @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "监控设备管理id", required = true)})
-//    public RestResult showVideo(@NotBlank @RequestParam(value = "id") String id)
-//    {
-//        return toOp(this.monitorManagerService.getVideoUrl(id));
-//    }
+	@PostMapping(value = "/common/live")
+	@ApiOperation(value = "直播")
+	@ApiImplicitParams({@ApiImplicitParam(name = "id", value = "通道管理id", required = true)})
+	public RestResult live(@NotBlank String id)
+	{
+	String videoUrl = channelManagerService.live(id);
+	   return toOp(videoUrl);
+	}
+
+	@PostMapping(value = "/common/playback")
+	@ApiOperation(value = "回放")
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "id", value = "通道管理id", required = true),
+			@ApiImplicitParam(name = "startDate", value = "开始时间"),
+			@ApiImplicitParam(name = "endDate", value = "结束时间")
+	})
+	public RestResult playback(@NotBlank String id, String startDate, String endDate)
+	{
+		LocalDateTime endTime;
+		if (BaseUtils.blank.isNotBlank(endDate))
+		{
+			endTime = LocalDateTime.parse(endDate, DatePattern.NORM_DATETIME_FORMATTER);
+		}
+		else
+		{
+			endTime = LocalDateTime.now();
+		}
+		LocalDateTime startTime;
+		if (BaseUtils.blank.isNotBlank(endDate))
+		{
+			startTime = LocalDateTime.parse(startDate, DatePattern.NORM_DATETIME_FORMATTER);
+		}
+		else
+		{
+			startTime = endTime.plusHours(-24);
+		}
+		String videoUrl = channelManagerService.playback(id, getUserId(), startTime, endTime);
+		return toOp(videoUrl);
+	}
+
+	@PostMapping(value = "/common/backList")
+	@ApiOperation(value = "回放文件列表")
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "id", value = "通道管理id", required = true)
+	})
+	public RestResult backList(@NotBlank String id, @NotBlank String startDate, @NotBlank String stopDate)
+	{
+		return channelManagerService.backList(id, startDate, stopDate);
+	}
+
+	@PostMapping(value = "/common/ptzControl")
+	@ApiOperation(value = "云台控制")
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "id", value = "通道管理id", required = true),
+			@ApiImplicitParam(name = "command", value = "控制指令", required = true),
+			@ApiImplicitParam(name = "stop", value = "云台停止动作或开始动作：0-开始；1-停止", required = true)
+	})
+	public RestResult ptzControl(@NotBlank String id, @NotBlank String command, @NotBlank String stop)
+	{
+		return channelManagerService.ptzControl(id, command, stop);
+	}
+
+	@PostMapping(value = "/common/getPic")
+	@ApiOperation(value = "抓拍图片")
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "id", value = "通道管理id", required = true)
+	})
+	public Object getPic(@NotBlank String id)
+	{
+		return channelManagerService.getPic(id);
+	}
 }

@@ -37,7 +37,7 @@ public class InstrumentPasswordService extends BaseService<InstrumentPassword> i
     }
 
     @Override
-    public Page<InstrumentVO> listJson(List<String> rangDeptIdOriginList, String code, String deptName, Pageable pageable)
+    public Page<InstrumentVO> listJson(List<String> rangDeptIdOriginList, String code, String deptName, String instrumentType, Pageable pageable)
     {
         if (Util.blank.isBlank(rangDeptIdOriginList))
         {
@@ -45,23 +45,17 @@ public class InstrumentPasswordService extends BaseService<InstrumentPassword> i
         }
         // 设备密码管理存在的设备：编号-数量
         List<Object[]> instrumentPasswordList = this.instrumentPasswordRepository.findCodeNumberByDelFlag(Constant.entity.YES);
-        if (Util.blank.isBlank(instrumentPasswordList))
-        {
-            return new PageImpl<>(new ArrayList<>(0), pageable, 0);
-        }
-        Map<String, Integer> map = new HashMap<>();
-        Set<String> set = new HashSet<>();
+        Map<String, Long> map = new HashMap<>();
         for (Object[] objects : instrumentPasswordList)
         {
             if (objects.length > 1)
             {
-                map.put(objects[0].toString(), (Integer) objects[1]);
-                set.add(objects[0].toString());
+                map.put(objects[0].toString(), (Long) objects[1]);
             }
         }
-        StringBuffer condition = new StringBuffer();
-        String codes = set.stream().map(o->"'" + o + "'").distinct().collect(Collectors.joining(","));
-        condition.append("code in (").append(codes).append(") and ");
+        StringBuilder condition = new StringBuilder();
+        // 型号字典不为空
+        condition.append("instrumentType is not null and ");
         // 有权查看部门
         String collect = rangDeptIdOriginList.stream().map(o->"'" + o + "'").collect(Collectors.joining(","));
         condition.append("deptId in (").append(collect).append(") and ");
@@ -72,12 +66,19 @@ public class InstrumentPasswordService extends BaseService<InstrumentPassword> i
         if (Util.blank.isNotBlank(deptName))
         {
             List<String> deptIdList = deptService.findIdListByNameLike(deptName);
-            String deptIdStr = "";
             if (Util.blank.isNotBlank(deptIdList))
             {
-                deptIdStr = deptIdList.stream().map(o->"'" + o + "'").collect(Collectors.joining(","));
+                String deptIdStr = deptIdList.stream().map(o->"'" + o + "'").collect(Collectors.joining(","));
+                condition.append("deptId in (").append(deptIdStr).append(") and ");
             }
-            condition.append("deptId in (").append(deptIdStr).append(") and ");
+            else
+            {
+                return new PageImpl<>(new ArrayList<>(0), pageable, 0);
+            }
+        }
+        if (Util.blank.isNotBlank(instrumentType))
+        {
+            condition.append("instrumentType like '%").append(instrumentType).append("%' and ");
         }
         Page<Instrument> instrumentPage = this.instrumentService.fuzzySearch(null, pageable, condition.toString(), null, null);
         if (Util.blank.isNotBlank(instrumentPage.getContent()))
@@ -93,10 +94,7 @@ public class InstrumentPasswordService extends BaseService<InstrumentPassword> i
                 {
                     instrumentVO.setDeptName(deptIdAndNameMap.get(instrument.getDeptId()));
                 }
-                if (map.containsKey(instrument.getCode()))
-                {
-                    instrumentVO.setPasswordNumber(map.get(instrument.getCode()));
-                }
+                instrumentVO.setPasswordNumber(map.getOrDefault(instrument.getCode(), 0L));
                 instrumentVOList.add(instrumentVO);
             }
             return new PageImpl<>(instrumentVOList, pageable, instrumentPage.getTotalElements());

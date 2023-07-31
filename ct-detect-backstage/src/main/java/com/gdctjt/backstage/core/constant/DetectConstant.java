@@ -85,4 +85,17 @@ public interface DetectConstant
 	 * 项目完成状态：已完成
 	 */
 	String PROJECT_STATUS_COMPLETE = "已完成";
+
+	/**
+	 * 实验数据库类型：mdb
+	 */
+	String TEST_DATABASE_TYPE_MDB = "mdb";
+	/**
+	 * 实验数据库类型：dat
+	 */
+	String TEST_DATABASE_TYPE_DAT = "dat";
+	/**
+	 * 实验数据库类型：txt
+	 */
+	String TEST_DATABASE_TYPE_TXT = "txt";
 }

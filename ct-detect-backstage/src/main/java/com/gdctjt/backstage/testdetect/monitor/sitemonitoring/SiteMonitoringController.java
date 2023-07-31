@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.testdetect.laboratorymanager.LaboratoryManager;
 import com.gdctjt.backstage.testdetect.monitor.monitoringplansettings.IMonitoringPlanSettingsService;
 import com.gdctjt.backstage.testdetect.monitor.monitoringplansettings.MonitoringPlanSettings;
 import com.gdctjt.core.model.RestResult;
@@ -47,6 +48,19 @@ public class SiteMonitoringController extends BackController<MonitoringPlanSetti
 		//获取用户可以查看的（下属）机构Id
         List<String> rangDeptIdOriginList = getCurUserDeptAuthorityDeptId();
 		List<ZtreeEntity> list = monitoringPlanSettingsService.getSiteMonitoringTree(rangDeptIdOriginList);
+		Map<String, Object> extMap = new HashMap<String, Object>(1);
+		extMap.put("list", list);
+		return toOpExt(extMap);
+	}
+	
+	
+	@PostMapping(value = "getAppList")
+	@ApiOperation(value = "获取左侧场所楼层区域")
+	public RestResult getAppList(String search)
+	{
+		//获取用户可以查看的（下属）机构Id
+        List<String> rangDeptIdOriginList = getCurUserDeptAuthorityDeptId();
+		List<LaboratoryManager> list = monitoringPlanSettingsService.getAppList(rangDeptIdOriginList, search);
 		Map<String, Object> extMap = new HashMap<String, Object>(1);
 		extMap.put("list", list);
 		return toOpExt(extMap);

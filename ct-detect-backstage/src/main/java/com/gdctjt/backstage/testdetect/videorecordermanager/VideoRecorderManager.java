@@ -47,7 +47,7 @@ public class VideoRecorderManager extends BackEntity
 {
 	@NotBlank
     @ApiModelProperty(value = "场所id")
-    @Column(columnDefinition = ("varchar(36) COMMENT '场所id'"))
+    @Column(columnDefinition = ("varchar(64) COMMENT '场所id'"))
     private String laboratoryManagerId;
 
 	@NotBlank
@@ -75,14 +75,14 @@ public class VideoRecorderManager extends BackEntity
 	
 	@NotBlank
     @Length(max = 50)
-    @ApiModelProperty(value = "端口号")
-    @Column(columnDefinition = ("varchar(50) COMMENT '端口号'"))
+    @ApiModelProperty(value = "http端口")
+    @Column(columnDefinition = ("varchar(50) COMMENT 'http端口'"))
     private String port;
 	
 	@NotBlank
     @Length(max = 50)
-    @ApiModelProperty(value = "设备端口")
-    @Column(columnDefinition = ("varchar(50) COMMENT '设备端口'"))
+    @ApiModelProperty(value = "TCP端口")
+    @Column(columnDefinition = ("varchar(50) COMMENT 'TCP端口'"))
     private String devicePort;
     
 	@NotBlank
@@ -103,10 +103,16 @@ public class VideoRecorderManager extends BackEntity
     @Column(columnDefinition = ("varchar(50) COMMENT '密码'"))
     private String password;
 	
+	@Dict(value = "brandModel")
     @Length(max = 50)
-    @ApiModelProperty(value = "品牌型号")
-    @Column(columnDefinition = ("varchar(50) COMMENT '品牌型号'"))
+    @ApiModelProperty(value = "品牌:海康，大华")
+    @Column(columnDefinition = ("varchar(50) COMMENT '品牌:海康，大华'"))
     private String brandModel;
+    
+    @Length(max = 50)
+    @ApiModelProperty(value = "型号")
+    @Column(columnDefinition = ("varchar(50) COMMENT '型号'"))
+    private String modelNumber;
     
     @Length(max = 50)
     @ApiModelProperty(value = "设备序列号")

@@ -2,9 +2,11 @@ package com.gdctjt.backstage.testdetect.fieldplan;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
@@ -24,6 +26,7 @@ import com.gdctjt.backstage.testdetect.fieldplan.fieldplanchannel.IFieldPlanChan
 import com.gdctjt.backstage.testdetect.videorecordermanager.IVideoRecorderManagerService;
 import com.gdctjt.backstage.testdetect.videorecordermanager.VideoRecorderManager;
 import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
+import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.IChannelManagerService;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
@@ -58,6 +61,8 @@ public class FieldPlanController extends BackController<FieldPlan>
 	private IFieldPlanDeptService fieldDeptService;
 	@Autowired
 	private IVideoRecorderManagerService videoRecorderManagerService;
+	@Autowired
+	private IChannelManagerService channelManagerService;
 
     @PostMapping(value = "/listPage")
     @ApiOperation(value = "外业计划")
@@ -86,7 +91,7 @@ public class FieldPlanController extends BackController<FieldPlan>
     {
     	Map<String, Object> map = new HashMap<String, Object>(2);
     	map.put("deptTree", getDeptAuthorityTree());
-    	List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findIsOutMonitorListAndChannelManagerList();
+    	List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findIsOutMonitorListAndChannelManagerList(getCurUserDeptAuthorityDeptId());
     	map.put("videoRecorderManagerList", toZtreeEntityList(videoRecorderManagerList));
     	return toAddEditExt(new FieldPlan(), map);
     }
@@ -101,7 +106,7 @@ public class FieldPlanController extends BackController<FieldPlan>
     	fieldPlan.setChannelIdList(channelIdList);
         Map<String, Object> map = new HashMap<String, Object>(2);
     	map.put("deptTree", getDeptAuthorityTree());
-    	List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findIsOutMonitorListAndChannelManagerList();
+    	List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findIsOutMonitorListAndChannelManagerList(getCurUserDeptAuthorityDeptId());
     	map.put("videoRecorderManagerList", toZtreeEntityList(videoRecorderManagerList));
         return toAddEditExt(fieldPlan, map);
     }
@@ -116,8 +121,32 @@ public class FieldPlanController extends BackController<FieldPlan>
     	fieldPlan.setChannelIdList(channelIdList);
         Map<String, Object> map = new HashMap<String, Object>(2);
     	map.put("deptTree", getDeptAuthorityTree());
-    	List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findIsOutMonitorListAndChannelManagerList();
+    	List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findIsOutMonitorListAndChannelManagerList(getCurUserDeptAuthorityDeptId());
     	map.put("videoRecorderManagerList", toZtreeEntityList(videoRecorderManagerList));
+        return toShowExt(fieldPlan, map);
+    }
+    
+    @PostMapping(value = "/common/getChannelTree")
+    @ApiOperation(value = "直播回放列表")
+    @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "id", required = true)})
+    public RestResult channelList(@NotBlank @RequestParam String id)
+    {
+    	Map<String, Object> map = new HashMap<String, Object>(2);
+    	FieldPlan fieldPlan = this.fieldPlanService.getOne(id);
+    	List<String> channelIdList = fieldPlanChannelService.findChannelIdListByFieldPlanId(id);
+    	fieldPlan.setChannelIdList(channelIdList);
+    	List<ChannelManager> channelManagerList = channelManagerService.findByIdIn(channelIdList);
+    	if(CollectionUtil.isNotEmpty(channelManagerList)) 
+    	{
+    		List<String> ids = channelManagerList.stream().map(ChannelManager::getVideoRecorderManagerId).collect(Collectors.toList());
+        	List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findByIdIn(ids);
+        	videoRecorderManagerList = getChannelTree(videoRecorderManagerList, channelManagerList);
+        	map.put("videoRecorderManagerList", videoRecorderManagerList);
+    	}
+    	else 
+    	{
+    		map.put("videoRecorderManagerList", new ArrayList<>());
+    	}
         return toShowExt(fieldPlan, map);
     }
 
@@ -150,6 +179,33 @@ public class FieldPlanController extends BackController<FieldPlan>
         }
         return result ? toOpSuccess() : toOpFailure();
     }
+	
+	private List<VideoRecorderManager> getChannelTree(List<VideoRecorderManager> videoRecorderManagerList, List<ChannelManager> channelManagerList)
+	{
+		if(CollectionUtil.isNotEmpty(videoRecorderManagerList)) 
+		{
+			videoRecorderManagerList = videoRecorderManagerList.stream().sorted(Comparator.comparing(VideoRecorderManager::getName)).collect(Collectors.toList());
+			if(CollectionUtil.isNotEmpty(channelManagerList)) 
+			{
+				List<ChannelManager> subList = null;
+				for (VideoRecorderManager videoRecorderManager : videoRecorderManagerList)
+				{
+					// 离线的录像机，显示灰色，并且不显示其下级通道列表
+					if (Constant.entity.NO.equals(videoRecorderManager.getIsOnline()))
+					{
+						continue;
+					}
+					subList = channelManagerList.stream().filter(o -> videoRecorderManager.getId().equals(o.getVideoRecorderManagerId())).collect(Collectors.toList());
+					if(CollectionUtil.isNotEmpty(subList)) 
+					{
+						subList = subList.stream().sorted(Comparator.comparing(ChannelManager::getChannelName)).collect(Collectors.toList());
+					}
+					videoRecorderManager.setChannelManagerList(subList);
+				}
+			}
+		}
+		return videoRecorderManagerList;
+	}
 	
 	
 	private List<ZtreeEntity> toZtreeEntityList(List<VideoRecorderManager> videoRecorderManagerList)

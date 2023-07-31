@@ -2,8 +2,10 @@ package com.gdctjt.backstage.testdetect.videorecordermanager;
 
 import java.util.List;
 
+import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
+import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -29,7 +31,7 @@ public interface IVideoRecorderManagerService extends IBackService<VideoRecorder
 	 * @param buildNativePageRequest
 	 * @return Page<VideoRecorderManager>
 	 */
-	Page<VideoRecorderManager> listJson(String search, String laboratoryManagerName, String name, String ip, String brandModel,
+	Page<VideoRecorderManager> listJson(String search, String laboratoryManagerName, String name, String ip, String brandModel, String modelNumber,
 			List<String> laboratoryManagerIdList, Pageable pageable);
 
 	/**
@@ -45,10 +47,11 @@ public interface IVideoRecorderManagerService extends IBackService<VideoRecorder
 	 * @MethodName: findListAndChannelManagerList
 	 * @Description: TODO
 	 * @author durenniu
+	 * @param deptIdList 
 	 * @return List<VideoRecorderManager>
 	 * @date 2023-05-17 03:24:08
 	 */
-	List<VideoRecorderManager> findIsOutMonitorListAndChannelManagerList();
+	List<VideoRecorderManager> findIsOutMonitorListAndChannelManagerList(List<String> deptIdList);
 	
 	
 	/**
@@ -85,10 +88,10 @@ public interface IVideoRecorderManagerService extends IBackService<VideoRecorder
 	 * @author leiyunhong
 	 * @date 2023-05-19 16:47:15
 	 * @param deptIdList 
-	 * @param instrumentCode 设备编号
+	 * @param instrumentId 设备id
 	 * @param isPlayback 是否回放
 	 */
-	List<VideoRecorderManager> getInstrumentChannelTree(List<String> deptIdList, String instrumentCode, Boolean isPlayback);
+	List<VideoRecorderManager> getInstrumentChannelTree(List<String> deptIdList, String instrumentId, Boolean isPlayback);
 
 	/**
 	 * 更新录像机和通道是否在线
@@ -97,5 +100,33 @@ public interface IVideoRecorderManagerService extends IBackService<VideoRecorder
 	 * @return void
 	 */
 	void updateIsOnline();
+
+	/**
+	 * 查询场所的所有录像机通道
+	 * @author leiyunhong
+	 * @date 2023-06-07 12:03:08
+	 * @param laboratoryManagerId 场所id
+	 */
+	List<ChannelManager> getVideoRecorderManager(String laboratoryManagerId);
+
+	/**
+	 *
+	 * @author xiaoqiang
+	 * @date 2023年6月12日
+	 * @param id
+	 * @return
+	 * @return VideoRecorderManager
+	 */
+	VideoRecorderManager getOne(@NotBlank String id);
+
+	/**
+	 *
+	 * @author xiaoqiang
+	 * @date 2023年7月7日
+	 * @param laboratoryManagerIdList
+	 * @return
+	 * @return List<String>
+	 */
 	
+	List<String> findIdByLaboratoryManagerIdIn(List<String> laboratoryManagerIdList);
 }

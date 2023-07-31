@@ -7,8 +7,10 @@ import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.serializer.SimplePropertyPreFilter;
+import com.gdctjt.backstage.core.constant.DetectConstant;
 import com.gdctjt.backstage.core.minio.MinioConfig;
 import com.gdctjt.backstage.core.util.MdbUtils;
+import com.gdctjt.backstage.testdata.detectmdbdata.IDetectMdbDataService;
 import com.gdctjt.backstage.testdetect.datareturnrecord.DataReturnRecord;
 import com.gdctjt.backstage.testdetect.datareturnrecord.IDataReturnRecordService;
 import com.gdctjt.backstage.testdetect.datareturnrecord.MinioMsgDTO;
@@ -61,6 +63,7 @@ public class DetectMDBReceiver
 	private final IAttachmentFeign attachmentFeign;
 	private final IDataReturnRecordService dataReturnRecordService;
 	private final IInstrumentPasswordService instrumentPasswordService;
+	private final IDetectMdbDataService detectMdbDataService;
 
 	@SuppressWarnings("static-access")
 	@RabbitListener(queues = DetectRabbitMQConstant.DETECT_MDB_QUEUE)
@@ -151,10 +154,10 @@ public class DetectMDBReceiver
 			}
 			String suffix = FileUtil.getSuffix(fileName);
 			// 如果是mdb文件尝试获取试验类型
-			if ("mdb".equals(suffix))
+			List<InstrumentPassword> instrumentPasswordList = instrumentPasswordService.findByInstrumentCode(instrument.getCode());
+			if (DetectConstant.TEST_DATABASE_TYPE_MDB.equals(suffix))
 			{
 				String testType = null;
-				List<InstrumentPassword> instrumentPasswordList = instrumentPasswordService.findByInstrumentCode(instrument.getCode());
 				Connection connection = null;
 				if (Util.blank.isNotBlank(instrumentPasswordList))
 				{
@@ -171,16 +174,18 @@ public class DetectMDBReceiver
 				{
 					connection = MdbUtils.getConnection(filePath, "", "");
 				}
-				if (Util.blank.isNotBlank(connection))
+				// 连接成功存在ReportParam表
+				if (Util.blank.isNotBlank(connection) && MdbUtils.existTable(connection, DataReturnRecord.TESTTYPE_TABLE))
 				{
-					ResultSet resultSet = MdbUtils.getResultSet(connection, "ReportParam");
+					// 获取实验类型
+					ResultSet resultSet = MdbUtils.getResultSet(connection, DataReturnRecord.TESTTYPE_TABLE);
 					if (Util.blank.isNotBlank(resultSet))
 					{
 						while (resultSet.next())
 						{
-							if (Util.blank.isNotBlank(resultSet.getString("TestPreceptName")))
+							if (Util.blank.isNotBlank(resultSet.getString(DataReturnRecord.TESTTYPE_COLUMN)))
 							{
-								testType = resultSet.getString("TestPreceptName");
+								testType = resultSet.getString(DataReturnRecord.TESTTYPE_COLUMN);
 							}
 						}
 					}
@@ -198,7 +203,9 @@ public class DetectMDBReceiver
 				this.attachmentFeign.deleteBySessionId(dataReturnRecord.getSessionId());
 			}
 			dataReturnRecord.setSessionId(sessionId);
-			dataReturnRecordService.saveOrUpdate(dataReturnRecord);
+			dataReturnRecord = dataReturnRecordService.saveOrUpdate(dataReturnRecord);
+			// 读取实验数据
+			this.detectMdbDataService.readMdbData(instrument, dataReturnRecord, filePath, suffix, instrumentPasswordList);
 		}
 		catch (Exception e)
 		{

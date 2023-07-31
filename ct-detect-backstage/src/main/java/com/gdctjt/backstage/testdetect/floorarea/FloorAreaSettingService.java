@@ -25,6 +25,6 @@ public class FloorAreaSettingService extends BackService<FloorAreaSetting> imple
 	@Override
 	public List<FloorAreaSetting> findByLaboratoryManagerId(List<String> laboratoryManagerIdList)
 	{
-		return floorAreaSettingRepository.findByLaboratoryManagerIdInAndDelFlagOrderByCreateDateDesc(laboratoryManagerIdList, Constant.operate.YES);
+		return floorAreaSettingRepository.findByLaboratoryManagerIdInAndDelFlagOrderByCreateDate(laboratoryManagerIdList, Constant.operate.YES);
 	}
 }

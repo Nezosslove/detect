@@ -1,0 +1,18 @@
+package com.gdctjt.backstage.core.dahuatech.netsdk.lib.structure;
+
+import com.gdctjt.backstage.core.dahuatech.netsdk.lib.DHNetSDK;
+
+/**
+ * @author 47081
+ * @version 1.0
+ * @description 增益设置
+ * @date 2021/2/22
+ */
+public class CFG_THERMO_GAIN extends DHNetSDK.SdkStructure {
+  /** 自动增益控制 [0-255]具体取值范围由能力决定 */
+  public int nAgc;
+  /** 最大自动增益 [0-255]具体取值范围由能力决定 */
+  public int nAgcMaxGain;
+  /** 增益均衡 具体取值范围由能力决定 */
+  public int nAgcPlateau;
+}
