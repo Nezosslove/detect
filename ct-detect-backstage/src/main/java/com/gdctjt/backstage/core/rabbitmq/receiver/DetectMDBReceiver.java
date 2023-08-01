@@ -78,6 +78,7 @@ public class DetectMDBReceiver
 				log.info("DetectMDBReceiver消费Json【"+ json +"】");
 				messgeHandler(json);
 			}
+			result = true;
 		}
 		catch(Exception e)
 		{
@@ -147,14 +148,15 @@ public class DetectMDBReceiver
 				dataReturnRecord = returnRecord;
 			}
 			Instrument instrument = instrumentService.findByCode(instrumentCode);
+			List<InstrumentPassword> instrumentPasswordList = null;
 			if (Util.blank.isNotBlank(instrument))
 			{
 				dataReturnRecord.setDeptId(instrument.getDeptId());
 				dataReturnRecord.setTestType(instrument.getTestType());
+				instrumentPasswordList = instrumentPasswordService.findByInstrumentCode(instrument.getCode());
 			}
 			String suffix = FileUtil.getSuffix(fileName);
 			// 如果是mdb文件尝试获取试验类型
-			List<InstrumentPassword> instrumentPasswordList = instrumentPasswordService.findByInstrumentCode(instrument.getCode());
 			if (DetectConstant.TEST_DATABASE_TYPE_MDB.equals(suffix))
 			{
 				String testType = null;
