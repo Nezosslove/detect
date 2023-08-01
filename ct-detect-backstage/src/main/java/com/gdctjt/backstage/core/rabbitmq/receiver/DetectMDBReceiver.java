@@ -78,6 +78,7 @@ public class DetectMDBReceiver
 				log.info("DetectMDBReceiver消费Json【"+ json +"】");
 				messgeHandler(json);
 			}
+			result = true;
 		}
 		catch(Exception e)
 		{
