@@ -78,14 +78,14 @@ spec:
           containerPort: 30788
         resources:
           limits:
-            cpu: 2
-            memory: 4G
+            cpu: 3
+            memory: 8G
           requests:
-            cpu: 500m
-            memory: 3G
+            cpu: 1
+            memory: 6G
         env:
         - name: JAVA_OPTS
-          value: -Xms3G -Xmx3G
+          value: -Xms6G -Xmx6G
         volumeMounts:
         - name: host-time
           mountPath: /etc/localtime

@@ -29,6 +29,7 @@ import com.rabbitmq.client.Channel;
 import io.minio.MinioClient;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.hsqldb.Database;
 import org.springframework.amqp.core.Message;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
@@ -121,6 +122,7 @@ public class DetectMDBReceiver
 		String key = minioMsgDTO.getKey();
 		InputStream inputStream = null;
 		Connection connection = null;
+		String filePath = "";
 		try
 		{
 			String sessionId = IdUtil.fastSimpleUUID();
@@ -137,7 +139,7 @@ public class DetectMDBReceiver
 			String[] split1 = fileName.split("_");
 			Date testDate = DateUtil.parse(split1[0], DatePattern.PURE_DATETIME_PATTERN);
 			fileName = fileName.replace(split1[0] + "_", "");
-			String filePath = path + StrUtil.SLASH + fileName;
+			filePath = path + StrUtil.SLASH + fileName;
 			inputStream = mdbMinioClient.getObject(mdbBucketName, key.replace(mdbBucketName + "/", ""));
 			File file = FileUtil.writeFromStream(inputStream, filePath);
 			dataReturnRecord.setFileName(fileName);
@@ -223,6 +225,11 @@ public class DetectMDBReceiver
 					inputStream.close();
 				}
 				MdbUtils.closeA1l(connection, null, null, null);
+				File dbFile = new File(filePath);
+				if(dbFile.exists())
+				{
+					boolean delete = dbFile.delete();
+				}
 			}
 			catch (Exception e)
 			{

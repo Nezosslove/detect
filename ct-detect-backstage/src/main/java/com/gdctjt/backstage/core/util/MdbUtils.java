@@ -86,13 +86,13 @@ public class MdbUtils
         prop.put("charSet", "UTF-8");
         prop.put("user", username);
         prop.put("password", password);
-        // 数据地址，添加;memory=false
-        String dbUrl = "jdbc:ucanaccess://" + mdbPath + ";memory=false";
+        // 数据地址，添加;immediatelyReleaseResources=true
+        String dbUrl = "jdbc:ucanaccess://" + mdbPath + ";immediatelyReleaseResources=true";
         Connection conn = null;
         try
         {
             // 引入驱动
-            Class.forName("net.ucanaccess.jdbc.UcanaccessDriver").newInstance();
+            Class.forName("net.ucanaccess.jdbc.UcanaccessDriver");
             // 连接数据库资源
             conn = DriverManager.getConnection(dbUrl, prop);
         }
