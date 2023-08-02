@@ -40,6 +40,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
@@ -119,6 +120,7 @@ public class DetectMDBReceiver
 		}
 		String key = minioMsgDTO.getKey();
 		InputStream inputStream = null;
+		Connection connection = null;
 		try
 		{
 			String sessionId = IdUtil.fastSimpleUUID();
@@ -160,7 +162,6 @@ public class DetectMDBReceiver
 			if (DetectConstant.TEST_DATABASE_TYPE_MDB.equals(suffix))
 			{
 				String testType = null;
-				Connection connection = null;
 				if (Util.blank.isNotBlank(instrumentPasswordList))
 				{
 					for (InstrumentPassword instrumentPassword : instrumentPasswordList)
@@ -221,6 +222,7 @@ public class DetectMDBReceiver
 				{
 					inputStream.close();
 				}
+				MdbUtils.closeA1l(connection, null, null, null);
 			}
 			catch (Exception e)
 			{
