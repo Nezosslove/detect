@@ -150,6 +150,11 @@
 			<artifactId>examples</artifactId>
 			<version>20221108</version>
 		</dependency>
+		<!-- prometheus https://prometheus.io/ -->
+		<dependency>
+			<groupId>io.micrometer</groupId>
+			<artifactId>micrometer-registry-prometheus</artifactId>
+		</dependency>
 	</dependencies>
 	<build>
 		<plugins>
