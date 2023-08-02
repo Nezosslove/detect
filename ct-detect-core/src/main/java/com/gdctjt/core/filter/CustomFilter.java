@@ -46,13 +46,14 @@ public class CustomFilter implements Filter {
 		String feignHeader = request.getHeader(Constant.authority.FEIGN_FLAG);
 		RestResult<String> result = null;
 		String uri = request.getRequestURI();
+		boolean flag = false;
 		if(uri.contains("swagger") || uri.contains("api-docs") || uri.contains("actuator")
 				|| uri.contains("reportJsp") || uri.contains("favicon.ico") || uri.contains("raqsoft")
 				 || uri.contains("reportServlet") || uri.contains("myWebSocket"))
 		{
-			System.err.println("doFilter" + uri);
+			flag = true;
 		}
-		if(Util.blank.isBlank(securityHeader) && Util.blank.isBlank(feignHeader))
+		if(Util.blank.isBlank(securityHeader) && Util.blank.isBlank(feignHeader) && !flag)
 		{//如果请求不是来源于网关、服务内部、swagger，则全部禁止访问
 			result = new RestResult<String>(RestCode.UNAUTHORIZED.getCode(), RestCode.UNAUTHORIZED.getMessage());
 			response.setContentType("application/json");

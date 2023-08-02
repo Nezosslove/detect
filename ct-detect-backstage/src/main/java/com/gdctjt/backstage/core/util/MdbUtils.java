@@ -86,8 +86,8 @@ public class MdbUtils
         prop.put("charSet", "UTF-8");
         prop.put("user", username);
         prop.put("password", password);
-        // 数据地址
-        String dbUrl = "jdbc:ucanaccess://" + mdbPath;
+        // 数据地址，添加;memory=false
+        String dbUrl = "jdbc:ucanaccess://" + mdbPath + ";memory=false";
         Connection conn = null;
         try
         {

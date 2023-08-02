@@ -6,6 +6,7 @@ import java.util.stream.Collectors;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
+import com.gdctjt.backstage.core.constant.VideoRecorderManagerConstant;
 import com.gdctjt.backstage.testdetect.videorecordermanager.monitoringobject.IMonitoringObjectService;
 import com.gdctjt.backstage.testdetect.videorecordermanager.monitoringobject.MonitoringObject;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -293,7 +294,7 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 				List<ChanStatus> chanStatuList = null;
 				try
 				{					
-					if (!StrUtil.isNumeric(videoRecorderManager.getPort()))
+					if (!StrUtil.isNumeric(videoRecorderManager.getPort()) || VideoRecorderManagerConstant.DIC_BRAND_MODEL_DH.equals(videoRecorderManager.getBrandModel()))
 					{
 						continue;
 					}

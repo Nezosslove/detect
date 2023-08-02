@@ -57,6 +57,6 @@ public class TaskApplication
 	@Bean
 	MeterRegistryCustomizer<MeterRegistry> metricesCommonTags()
 	{
-		return registry -> registry.config().commonTags("application", "detect-task");
+		return registry -> registry.config().commonTags("application", "ct-detect-task");
 	}
 }
