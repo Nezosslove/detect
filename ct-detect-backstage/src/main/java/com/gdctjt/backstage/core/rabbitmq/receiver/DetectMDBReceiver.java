@@ -139,7 +139,8 @@ public class DetectMDBReceiver
 			String[] split1 = fileName.split("_");
 			Date testDate = DateUtil.parse(split1[0], DatePattern.PURE_DATETIME_PATTERN);
 			fileName = fileName.replace(split1[0] + "_", "");
-			filePath = path + StrUtil.SLASH + fileName;
+			String suffix = FileUtil.getSuffix(fileName);
+			filePath = path + StrUtil.SLASH + sessionId + StrUtil.DOT + suffix;
 			inputStream = mdbMinioClient.getObject(mdbBucketName, key.replace(mdbBucketName + "/", ""));
 			File file = FileUtil.writeFromStream(inputStream, filePath);
 			dataReturnRecord.setFileName(fileName);
@@ -159,7 +160,6 @@ public class DetectMDBReceiver
 				dataReturnRecord.setTestType(instrument.getTestType());
 				instrumentPasswordList = instrumentPasswordService.findByInstrumentCode(instrument.getCode());
 			}
-			String suffix = FileUtil.getSuffix(fileName);
 			// 如果是mdb文件尝试获取试验类型
 			if (DetectConstant.TEST_DATABASE_TYPE_MDB.equals(suffix))
 			{
@@ -201,7 +201,7 @@ public class DetectMDBReceiver
 					dataReturnRecord.setTestType(testType);
 				}
 			}
-			uploadFile(suffix, Collections.singletonList(filePath), sessionId, new Date());
+			uploadFile(suffix, filePath, fileName, sessionId, new Date());
 			// 删除旧的附件
 			if (Util.blank.isNotBlank(dataReturnRecord.getSessionId()))
 			{
@@ -243,66 +243,63 @@ public class DetectMDBReceiver
 	 * @author leiyunhong
 	 * @date 2021-07-05 16:40:30
 	 * @param suffixFileName 文件后缀
-	 * @param filePaths 文件名称列表
+	 * @param filePath 文件路径
+	 * @param fileName 文件名称
 	 * @param sessionId 附件关联id
 	 * @param uploadTime 上传时间
 	 */
 	@SuppressWarnings("deprecation")
-	private RestResult uploadFile(String suffixFileName, List<String> filePaths, String sessionId, Date uploadTime)
+	private RestResult uploadFile(String suffixFileName, String filePath, String fileName, String sessionId, Date uploadTime)
 	{
 		List<AttachmentVO> attachmentVOList = new ArrayList<>();
 		FileInputStream inputStream = null;
-		for (String filePath : filePaths)
+		try
 		{
-			try
+			if (StrUtil.endWith(filePath, suffixFileName) && FileUtil.exist(filePath))
 			{
-				if (StrUtil.endWith(filePath, suffixFileName) && FileUtil.exist(filePath))
+				AttachmentVO attachmentVO = new AttachmentVO();
+				// minio上传文件
+				File file = new File(filePath);
+				inputStream = new FileInputStream(file);
+				String bucketName = minioConfig.getBucketName();
+				String objectName = "file-" + IdUtil.fastSimpleUUID() + "." + suffixFileName;
+				this.minioClient.putObject(bucketName, objectName, inputStream, inputStream.available(), "application/octet-stream");
+				// 上传时间
+				attachmentVO.setUploadTime(uploadTime);
+				// 上传后的文件名
+				attachmentVO.setFileName(objectName);
+				// 文件大小
+				attachmentVO.setFileSize(file.length());
+				// 文件类型
+				attachmentVO.setFileType(suffixFileName);
+				// 原文件名
+				attachmentVO.setOriginalFileName(fileName);
+				// 文件存储节点
+				attachmentVO.setBucketName(bucketName);
+				// 相关联sessionId
+				attachmentVO.setSessionId(sessionId);
+				// 状态status
+				attachmentVO.setStatus(Constant.file.FILE_FINISHED);
+				// 确认标识
+				attachmentVO.setConfirmFlag(Constant.operate.YES);
+				attachmentVOList.add(attachmentVO);
+			}
+		}
+		catch (Exception e)
+		{
+			e.printStackTrace();
+		}
+		finally
+		{
+			if (inputStream != null)
+			{
+				try
 				{
-					AttachmentVO attachmentVO = new AttachmentVO();
-					// minio上传文件
-					File file = new File(filePath);
-					inputStream = new FileInputStream(file);
-					String bucketName = minioConfig.getBucketName();
-					String objectName = "file-" + IdUtil.fastSimpleUUID() + "." + suffixFileName;
-					this.minioClient.putObject(bucketName, objectName, inputStream, inputStream.available(), "application/octet-stream");
-					// 上传时间
-					attachmentVO.setUploadTime(uploadTime);
-					// 上传后的文件名
-					attachmentVO.setFileName(objectName);
-					// 文件大小
-					attachmentVO.setFileSize(file.length());
-					// 文件类型
-					attachmentVO.setFileType(suffixFileName);
-					// 原文件名
-					String originalFileName = FileUtil.getName(filePath);
-					attachmentVO.setOriginalFileName(originalFileName);
-					// 文件存储节点
-					attachmentVO.setBucketName(bucketName);
-					// 相关联sessionId
-					attachmentVO.setSessionId(sessionId);
-					// 状态status
-					attachmentVO.setStatus(Constant.file.FILE_FINISHED);
-					// 确认标识
-					attachmentVO.setConfirmFlag(Constant.operate.YES);
-					attachmentVOList.add(attachmentVO);
+					inputStream.close();
 				}
-			}
-			catch (Exception e)
-			{
-				e.printStackTrace();
-			}
-			finally
-			{
-				if (inputStream != null)
+				catch (IOException e)
 				{
-					try
-					{
-						inputStream.close();
-					}
-					catch (IOException e)
-					{
-						e.printStackTrace();
-					}
+					e.printStackTrace();
 				}
 			}
 		}
