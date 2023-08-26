@@ -43,6 +43,7 @@ public class DetectVideoChannelGPSReceiver
 				log.info("DetectVideoChannelGPSReceiver消费Json【"+ json +"】");
 				messgeHandler(json);
 			}
+			result = true;
 		}
 		catch(Exception e)
 		{

@@ -263,6 +263,11 @@
 			<artifactId>report-mail</artifactId>
 			<version>20190830</version>
 		</dependency>
+		<!-- prometheus https://prometheus.io/ -->
+		<dependency>
+			<groupId>io.micrometer</groupId>
+			<artifactId>micrometer-registry-prometheus</artifactId>
+		</dependency>
 	</dependencies>
 		<build>
 		<plugins>
