@@ -81,8 +81,10 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 									   String recordDateStart, String recordDateEnd, Pageable pageable)
 	{
 		StringBuilder condition = new StringBuilder();
-		//只显示指定任务登记（工程名称）的试验检测数据
-		condition.append("taskRegisterId = '").append(taskRegisterId.trim()).append("' and ");
+		if (Util.blank.isNotBlank(taskRegisterId)) {
+			//只显示指定任务登记（工程名称）的试验检测数据
+			condition.append("taskRegisterId = '").append(taskRegisterId.trim()).append("' and ");
+		}
 		//查询条件：记录编号
 		if (Util.blank.isNotBlank(recordCode))
 		{
@@ -124,10 +126,12 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 										  String recordDateStart, String recordDateEnd, String userId, Pageable pageable)
 	{
 		StringBuilder condition = new StringBuilder();
-		//只显示指定任务登记（工程名称）的试验检测数据
-		condition.append("taskRegisterId = '").append(taskRegisterId.trim()).append("' and ");
 		//只显示检测人为用户的数据
 		condition.append("userIds like '%").append(userId.trim()).append("%' and ");
+		if (Util.blank.isNotBlank(taskRegisterId)) {
+			//只显示指定任务登记（工程名称）的试验检测数据
+			condition.append("taskRegisterId = '").append(taskRegisterId.trim()).append("' and ");
+		}
 		//查询条件：记录编号
 		if (Util.blank.isNotBlank(recordCode))
 		{
