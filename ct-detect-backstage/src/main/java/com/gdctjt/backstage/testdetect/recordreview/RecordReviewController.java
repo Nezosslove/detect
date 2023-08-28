@@ -263,11 +263,11 @@ public class RecordReviewController extends BackController<RecordReview>
 	/***********20230217新增（T023151）********************/
 	@GetMapping(value = "/web/getTaskRegisterList")
 	@ApiOperation(value = "web端-我的任务列表")
-	public RestResult getTaskRegisterList()
+	public RestResult getTaskRegisterList(@RequestParam(value = "status")String status)
 	{
 		Map<String, Object> map = new HashMap<>();
 		// 1、指派的检测人含有我的任务；2、任务完成状态=未完成；3、按任务日期的开始日期进行排序，最早的日期在前面。
-		List<TaskRegister> taskRegisterList = this.taskRegisterService.findByUserIdAndStatus(this.getUserId(), DetectConstant.TASK_REGISTER_STATUS_NOTCOMPLETE);
+		List<TaskRegister> taskRegisterList = this.taskRegisterService.findByUserIdAndStatus(this.getUserId(), status);
 		map.put("tableList", taskRegisterList);
 		return toOpExt(map);
 	}
