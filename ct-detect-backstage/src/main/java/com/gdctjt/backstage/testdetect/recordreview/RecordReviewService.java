@@ -743,11 +743,20 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		// 检测单位名称
 		bridgeTechnicalCondition.setDeptName(deptName);
 		// 桥梁名称
-		bridgeTechnicalCondition.setBridgeName(this.parseObjectToString(lineList.get(1).get(1)));
+		if(lineList.get(1).size() >= 2)
+		{
+			bridgeTechnicalCondition.setBridgeName(this.parseObjectToString(lineList.get(1).get(1)));
+		}
 		// 线路名称
-		bridgeTechnicalCondition.setRouteName(this.parseObjectToString(lineList.get(2).get(1)));
+		if(lineList.get(2).size() >= 2)
+		{
+			bridgeTechnicalCondition.setRouteName(this.parseObjectToString(lineList.get(2).get(1)));
+		}
 		// 委托/任务编号
-		bridgeTechnicalCondition.setTaskNumber(this.parseObjectToString(lineList.get(3).get(1)));
+		if(lineList.get(3).size() >= 2)
+		{
+			bridgeTechnicalCondition.setTaskNumber(this.parseObjectToString(lineList.get(3).get(1)));
+		}
 		// 仪器编号会存在多个
 		List<Object> instrumentNameList = lineList.get(4);
 		String instrumentName = "";
@@ -761,11 +770,20 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			}
 		}
 		// 仪器名称及编号
-		bridgeTechnicalCondition.setInstrumentName(instrumentName.substring(0, instrumentName.length() - 1));
+		if(Util.blank.isNotBlank(instrumentName))
+		{
+			bridgeTechnicalCondition.setInstrumentName(instrumentName.substring(0, instrumentName.length() - 1));
+		}
 		// 检测环境
-		bridgeTechnicalCondition.setDetectEnvironment(this.parseObjectToString(lineList.get(5).get(1)));
+		if(lineList.get(5).size() >= 2)
+		{
+			bridgeTechnicalCondition.setDetectEnvironment(this.parseObjectToString(lineList.get(5).get(1)));
+		}
 		// 检测日期
-		bridgeTechnicalCondition.setDetectDate(this.parseDate(String.valueOf(lineList.get(6).get(1))));
+		if(lineList.get(6).size() >= 2)
+		{
+			bridgeTechnicalCondition.setDetectDate(this.parseDate(String.valueOf(lineList.get(6).get(1))));
+		}
 		bridgeTechnicalCondition = this.bridgeTechnicalConditionService.saveOrUpdate(bridgeTechnicalCondition);
 
 		// 列表头
@@ -786,44 +804,77 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			bridgeTechnicalConditionRow.setRecordReviewId(recordReviewId);
 			bridgeTechnicalConditionRow.setRowParentId(bridgeTechnicalCondition.getId());
 			// 构件名称
-			bridgeTechnicalConditionRow.setComponentName(this.parseObjectToString(columnList.get(1)));
+			if(columnList.size() >= 2)
+			{
+				bridgeTechnicalConditionRow.setComponentName(this.parseObjectToString(columnList.get(1)));
+			}
 			// 构件编号
-			bridgeTechnicalConditionRow.setComponentNo(this.parseObjectToString(columnList.get(2)));
+			if(columnList.size() >= 3)
+			{
+				bridgeTechnicalConditionRow.setComponentNo(this.parseObjectToString(columnList.get(2)));
+			}
 			// 病害类型
-			bridgeTechnicalConditionRow.setDiseaseType(this.parseObjectToString(columnList.get(3)));
+			if(columnList.size() >= 4)
+			{
+				bridgeTechnicalConditionRow.setDiseaseType(this.parseObjectToString(columnList.get(3)));
+			}
 			// 位置及描述
-			bridgeTechnicalConditionRow.setPosition(this.parseObjectToString(columnList.get(4)));
+			if(columnList.size() >= 5)
+			{
+				bridgeTechnicalConditionRow.setPosition(this.parseObjectToString(columnList.get(4)));
+			}
 			// 从第6-12行，选择有值的两个设置特征参数1,2；面积、长度、宽度、高差、角度、厚度、深度、重要性，如果它值为"/"，忽略
 			for(int columnLen=5; columnLen < 12; columnLen++)
 			{
-				String columnValue = this.parseObjectToString(columnList.get(columnLen));
-				if(BaseUtils.blank.isNotBlank(columnValue) && BaseUtils.blank.isBlank(bridgeTechnicalConditionRow.getFeatureOne()))
+				if(columnList.size() >= columnLen)
 				{
-					// 特征参数1
-					bridgeTechnicalConditionRow.setFeatureOne(numAndcolumnHeadMap.get(columnLen));
-					// 值1
-					bridgeTechnicalConditionRow.setValueOne(columnValue);
-				}
-				else if(BaseUtils.blank.isNotBlank(columnValue) && BaseUtils.blank.isBlank(bridgeTechnicalConditionRow.getFeatureTwo()))
-				{
-					// 特征参数2
-					bridgeTechnicalConditionRow.setFeatureTwo(numAndcolumnHeadMap.get(columnLen));
-					// 值2
-					bridgeTechnicalConditionRow.setValueTwo(columnValue);
+					String columnValue = this.parseObjectToString(columnList.get(columnLen));
+					if(BaseUtils.blank.isNotBlank(columnValue) && BaseUtils.blank.isBlank(bridgeTechnicalConditionRow.getFeatureOne()))
+					{
+						// 特征参数1
+						bridgeTechnicalConditionRow.setFeatureOne(numAndcolumnHeadMap.get(columnLen));
+						// 值1
+						bridgeTechnicalConditionRow.setValueOne(columnValue);
+					}
+					else if(BaseUtils.blank.isNotBlank(columnValue) && BaseUtils.blank.isBlank(bridgeTechnicalConditionRow.getFeatureTwo()))
+					{
+						// 特征参数2
+						bridgeTechnicalConditionRow.setFeatureTwo(numAndcolumnHeadMap.get(columnLen));
+						// 值2
+						bridgeTechnicalConditionRow.setValueTwo(columnValue);
+					}
 				}
 			}
 			// 重要性
-			bridgeTechnicalConditionRow.setImportance(this.parseObjectToString(columnList.get(12)));
+			if(columnList.size() >= 13)
+			{
+				bridgeTechnicalConditionRow.setImportance(this.parseObjectToString(columnList.get(12)));
+			}
 			// 标度
-			bridgeTechnicalConditionRow.setScale(this.parseObjectToString(columnList.get(13)));
+			if(columnList.size() >= 14)
+			{
+				bridgeTechnicalConditionRow.setScale(this.parseObjectToString(columnList.get(13)));
+			}
 			// 趋势
-			bridgeTechnicalConditionRow.setTrend(this.parseObjectToString(columnList.get(14)));
+			if(columnList.size() >= 5)
+			{
+				bridgeTechnicalConditionRow.setTrend(this.parseObjectToString(columnList.get(14)));
+			}
 			// 是否新增
-			bridgeTechnicalConditionRow.setIsAdd(this.parseObjectToString(columnList.get(15)));
+			if(columnList.size() >= 16)
+			{
+				bridgeTechnicalConditionRow.setIsAdd(this.parseObjectToString(columnList.get(15)));
+			}
 			// 照片编号，不导入
-//			bridgeTechnicalConditionRow.setPhotoNo(this.parseObjectToString(columnList.get(16)));
+			if(columnList.size() >= 17)
+			{
+				bridgeTechnicalConditionRow.setPhotoNo(this.parseObjectToString(columnList.get(16)));
+			}
 			// 图片编号，不导入
-//			bridgeTechnicalConditionRow.setPictureNo(this.parseObjectToString(columnList.get(17)));
+			if(columnList.size() >= 18)
+			{
+				bridgeTechnicalConditionRow.setPictureNo(this.parseObjectToString(columnList.get(17)));
+			}
 			bridgeTechnicalConditionRow.setPageNo(pageNo);
 			bridgeTechnicalConditionRow.setRowNo(rowNo);
 			// 满一页要换行
