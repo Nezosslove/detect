@@ -830,7 +830,7 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			// 从第6-12行，选择有值的两个设置特征参数1,2；面积、长度、宽度、高差、角度、厚度、深度、重要性，如果它值为"/"，忽略
 			for(int columnLen=5; columnLen < 12; columnLen++)
 			{
-				if(columnList.size() >= columnLen)
+				if(columnList.size() >= (columnLen+1))
 				{
 					String columnValue = this.parseObjectToString(columnList.get(columnLen));
 					if(BaseUtils.blank.isNotBlank(columnValue) && BaseUtils.blank.isBlank(bridgeTechnicalConditionRow.getFeatureOne()))
@@ -860,7 +860,7 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 				bridgeTechnicalConditionRow.setScale(this.parseObjectToString(columnList.get(13)));
 			}
 			// 趋势
-			if(columnList.size() >= 5)
+			if(columnList.size() >= 15)
 			{
 				bridgeTechnicalConditionRow.setTrend(this.parseObjectToString(columnList.get(14)));
 			}
@@ -915,11 +915,20 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		// 检测单位名称
 		tunnelTechnicalStatus.setDeptName(deptName);
 		// 桥梁名称
-		tunnelTechnicalStatus.setTunnelName(this.parseObjectToString(lineList.get(1).get(1)));
+		if(lineList.get(1).size() >= 2)
+		{
+			tunnelTechnicalStatus.setTunnelName(this.parseObjectToString(lineList.get(1).get(1)));
+		}
 		// 线路名称
-		tunnelTechnicalStatus.setLineName(this.parseObjectToString(lineList.get(2).get(1)));
+		if(lineList.get(2).size() >= 2)
+		{
+			tunnelTechnicalStatus.setLineName(this.parseObjectToString(lineList.get(2).get(1)));
+		}
 		// 委托/任务编号
-		tunnelTechnicalStatus.setTaskCode(this.parseObjectToString(lineList.get(3).get(1)));
+		if(lineList.get(3).size() >= 2)
+		{
+			tunnelTechnicalStatus.setTaskCode(this.parseObjectToString(lineList.get(3).get(1)));
+		}
 		// 仪器编号会存在多个
 		List<Object> instrumentCodeList = lineList.get(4);
 		String instrumentCode = "";
@@ -933,11 +942,20 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			}
 		}
 		// 仪器名称及编号
-		tunnelTechnicalStatus.setInstrumentCode(instrumentCode.substring(0, instrumentCode.length() - 1));
+		if(Util.blank.isNotBlank(instrumentCode))
+		{
+			tunnelTechnicalStatus.setInstrumentCode(instrumentCode.substring(0, instrumentCode.length() - 1));
+		}
 		// 检测环境
-		tunnelTechnicalStatus.setDetectInstrument(this.parseObjectToString(lineList.get(5).get(1)));
+		if(lineList.get(5).size() >= 2)
+		{
+			tunnelTechnicalStatus.setDetectInstrument(this.parseObjectToString(lineList.get(5).get(1)));
+		}
 		// 检测日期
-		tunnelTechnicalStatus.setDetectDate(this.parseDate(String.valueOf(lineList.get(6).get(1))));
+		if(lineList.get(6).size() >= 2)
+		{
+			tunnelTechnicalStatus.setDetectDate(this.parseDate(String.valueOf(lineList.get(6).get(1))));
+		}
 		tunnelTechnicalStatus = this.tunnelTechnicalStatusService.saveOrUpdate(tunnelTechnicalStatus);
 
 		// 列表头
@@ -958,44 +976,77 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			tunnelTechnicalStatusRow.setRecordReviewId(recordReviewId);
 			tunnelTechnicalStatusRow.setRowParentId(tunnelTechnicalStatus.getId());
 			// 部件名称
-			tunnelTechnicalStatusRow.setPartName(this.parseObjectToString(columnList.get(1)));
+			if(columnList.size() >= 2)
+			{
+				tunnelTechnicalStatusRow.setPartName(this.parseObjectToString(columnList.get(1)));
+			}
 			// 里程桩号
-			tunnelTechnicalStatusRow.setMileage(this.parseObjectToString(columnList.get(2)));
+			if(columnList.size() >= 3)
+			{
+				tunnelTechnicalStatusRow.setMileage(this.parseObjectToString(columnList.get(2)));
+			}
 			// 病害类型
-			tunnelTechnicalStatusRow.setDiseaseType(this.parseObjectToString(columnList.get(3)));
+			if(columnList.size() >= 4)
+			{
+				tunnelTechnicalStatusRow.setDiseaseType(this.parseObjectToString(columnList.get(3)));
+			}
 			// 位置及描述
-			tunnelTechnicalStatusRow.setPosition(this.parseObjectToString(columnList.get(4)));
+			if(columnList.size() >= 5)
+			{
+				tunnelTechnicalStatusRow.setPosition(this.parseObjectToString(columnList.get(4)));
+			}
 			// 从第6-12行，选择有值的两个设置特征参数1,2；面积、长度、宽度、高差、角度、厚度、深度、重要性，如果它值为"/"，忽略
 			for(int columnLen=5; columnLen < 12; columnLen++)
 			{
-				String columnValue = this.parseObjectToString(columnList.get(columnLen));
-				if(BaseUtils.blank.isNotBlank(columnValue) && BaseUtils.blank.isBlank(tunnelTechnicalStatusRow.getFeatureOne()))
+				if(columnList.size() >= (columnLen+1))
 				{
-					// 特征参数1
-					tunnelTechnicalStatusRow.setFeatureOne(numAndcolumnHeadMap.get(columnLen));
-					// 值1
-					tunnelTechnicalStatusRow.setValueOne(columnValue);
-				}
-				else if(BaseUtils.blank.isNotBlank(columnValue) && BaseUtils.blank.isBlank(tunnelTechnicalStatusRow.getFeatureTwo()))
-				{
-					// 特征参数2
-					tunnelTechnicalStatusRow.setFeatureTwo(numAndcolumnHeadMap.get(columnLen));
-					// 值2
-					tunnelTechnicalStatusRow.setValueTwo(columnValue);
+					String columnValue = this.parseObjectToString(columnList.get(columnLen));
+					if(BaseUtils.blank.isNotBlank(columnValue) && BaseUtils.blank.isBlank(tunnelTechnicalStatusRow.getFeatureOne()))
+					{
+						// 特征参数1
+						tunnelTechnicalStatusRow.setFeatureOne(numAndcolumnHeadMap.get(columnLen));
+						// 值1
+						tunnelTechnicalStatusRow.setValueOne(columnValue);
+					}
+					else if(BaseUtils.blank.isNotBlank(columnValue) && BaseUtils.blank.isBlank(tunnelTechnicalStatusRow.getFeatureTwo()))
+					{
+						// 特征参数2
+						tunnelTechnicalStatusRow.setFeatureTwo(numAndcolumnHeadMap.get(columnLen));
+						// 值2
+						tunnelTechnicalStatusRow.setValueTwo(columnValue);
+					}
 				}
 			}
 			// 重要性
-			tunnelTechnicalStatusRow.setImportance(this.parseObjectToString(columnList.get(12)));
+			if(columnList.size() >= 13)
+			{
+				tunnelTechnicalStatusRow.setImportance(this.parseObjectToString(columnList.get(12)));
+			}
 			// 标度
-			tunnelTechnicalStatusRow.setScale(this.parseObjectToString(columnList.get(13)));
+			if(columnList.size() >= 14)
+			{
+				tunnelTechnicalStatusRow.setScale(this.parseObjectToString(columnList.get(13)));
+			}
 			// 趋势
-			tunnelTechnicalStatusRow.setTrend(this.parseObjectToString(columnList.get(14)));
+			if(columnList.size() >= 15)
+			{
+				tunnelTechnicalStatusRow.setTrend(this.parseObjectToString(columnList.get(14)));
+			}
 			// 是否新增
-			tunnelTechnicalStatusRow.setIsAdd(this.parseObjectToString(columnList.get(15)));
+			if(columnList.size() >= 16)
+			{
+				tunnelTechnicalStatusRow.setIsAdd(this.parseObjectToString(columnList.get(15)));
+			}
 			// 照片编号，不导入
-//			tunnelTechnicalStatusRow.setPhotoCode(this.parseObjectToString(columnList.get(16)));
+			if(columnList.size() >= 17)
+			{
+				tunnelTechnicalStatusRow.setPhotoCode(this.parseObjectToString(columnList.get(16)));
+			}
 			// 图片编号，不导入
-//			tunnelTechnicalStatusRow.setImgCode(this.parseObjectToString(columnList.get(17)));
+			if(columnList.size() >= 18)
+			{
+				tunnelTechnicalStatusRow.setImgCode(this.parseObjectToString(columnList.get(17)));
+			}
 			// 页数和行号
 			tunnelTechnicalStatusRow.setPageNo(pageNo);
 			tunnelTechnicalStatusRow.setRowNo(rowNo);
@@ -1033,11 +1084,20 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		// 检测单位名称
 		culvertTechnicalStatus.setDeptName(deptName);
 		// 涵洞名称
-		culvertTechnicalStatus.setCulvertName(this.parseObjectToString(lineList.get(1).get(1)));
+		if(lineList.get(1).size() >= 2)
+		{
+			culvertTechnicalStatus.setCulvertName(this.parseObjectToString(lineList.get(1).get(1)));
+		}
 		// 线路名称
-		culvertTechnicalStatus.setLineName(this.parseObjectToString(lineList.get(2).get(1)));
+		if(lineList.get(2).size() >= 2)
+		{
+			culvertTechnicalStatus.setLineName(this.parseObjectToString(lineList.get(2).get(1)));
+		}
 		// 委托/任务编号
-		culvertTechnicalStatus.setTaskCode(this.parseObjectToString(lineList.get(3).get(1)));
+		if(lineList.get(3).size() >= 2)
+		{
+			culvertTechnicalStatus.setTaskCode(this.parseObjectToString(lineList.get(3).get(1)));
+		}
 		// 仪器编号会存在多个
 		List<Object> instrumentCodeList = lineList.get(4);
 		String instrumentCode = "";
@@ -1053,9 +1113,15 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		// 仪器名称及编号
 		culvertTechnicalStatus.setInstrumentCode(instrumentCode.substring(0, instrumentCode.length() - 1));
 		// 检测环境
-		culvertTechnicalStatus.setDetectInstrument(this.parseObjectToString(lineList.get(5).get(1)));
+		if(lineList.get(5).size() >= 2)
+		{
+			culvertTechnicalStatus.setDetectInstrument(this.parseObjectToString(lineList.get(5).get(1)));
+		}
 		// 检测日期
-		culvertTechnicalStatus.setDetectDate(this.parseDate(String.valueOf(lineList.get(6).get(1))));
+		if(lineList.get(6).size() >= 2)
+		{
+			culvertTechnicalStatus.setDetectDate(this.parseDate(String.valueOf(lineList.get(6).get(1))));
+		}
 		culvertTechnicalStatus = this.culvertTechnicalStatusService.saveOrUpdate(culvertTechnicalStatus);
 
 		// 列表头
@@ -1076,44 +1142,77 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			culvertTechnicalStatusRow.setRecordReviewId(recordReviewId);
 			culvertTechnicalStatusRow.setRowParentId(culvertTechnicalStatus.getId());
 			// 构件名称
-			culvertTechnicalStatusRow.setComponentName(this.parseObjectToString(columnList.get(1)));
+			if(columnList.size() >= 2)
+			{
+				culvertTechnicalStatusRow.setComponentName(this.parseObjectToString(columnList.get(1)));
+			}
 			// 构件编号
-			culvertTechnicalStatusRow.setComponentCode(this.parseObjectToString(columnList.get(2)));
+			if(columnList.size() >= 3)
+			{
+				culvertTechnicalStatusRow.setComponentCode(this.parseObjectToString(columnList.get(2)));
+			}
 			// 病害类型
-			culvertTechnicalStatusRow.setDiseaseType(this.parseObjectToString(columnList.get(3)));
+			if(columnList.size() >= 4)
+			{
+				culvertTechnicalStatusRow.setDiseaseType(this.parseObjectToString(columnList.get(3)));
+			}
 			// 病害位置及描述
-			culvertTechnicalStatusRow.setPosition(this.parseObjectToString(columnList.get(4)));
+			if(columnList.size() >= 5)
+			{
+				culvertTechnicalStatusRow.setPosition(this.parseObjectToString(columnList.get(4)));
+			}
 			// 从第6-12行，选择有值的两个设置特征参数1,2；面积、长度、宽度、高差、角度、厚度、深度、重要性，如果它值为"/"，忽略
 			for(int columnLen=5; columnLen < 12; columnLen++)
 			{
-				String columnValue = this.parseObjectToString(columnList.get(columnLen));
-				if(BaseUtils.blank.isNotBlank(columnValue) && BaseUtils.blank.isBlank(culvertTechnicalStatusRow.getFeatureOne()))
+				if(columnList.size() >= (columnLen+1))
 				{
-					// 特征参数1
-					culvertTechnicalStatusRow.setFeatureOne(numAndcolumnHeadMap.get(columnLen));
-					// 值1
-					culvertTechnicalStatusRow.setValueOne(columnValue);
-				}
-				else if(BaseUtils.blank.isNotBlank(columnValue) && BaseUtils.blank.isBlank(culvertTechnicalStatusRow.getFeatureTwo()))
-				{
-					// 特征参数2
-					culvertTechnicalStatusRow.setFeatureTwo(numAndcolumnHeadMap.get(columnLen));
-					// 值2
-					culvertTechnicalStatusRow.setValueTwo(columnValue);
+					String columnValue = this.parseObjectToString(columnList.get(columnLen));
+					if(BaseUtils.blank.isNotBlank(columnValue) && BaseUtils.blank.isBlank(culvertTechnicalStatusRow.getFeatureOne()))
+					{
+						// 特征参数1
+						culvertTechnicalStatusRow.setFeatureOne(numAndcolumnHeadMap.get(columnLen));
+						// 值1
+						culvertTechnicalStatusRow.setValueOne(columnValue);
+					}
+					else if(BaseUtils.blank.isNotBlank(columnValue) && BaseUtils.blank.isBlank(culvertTechnicalStatusRow.getFeatureTwo()))
+					{
+						// 特征参数2
+						culvertTechnicalStatusRow.setFeatureTwo(numAndcolumnHeadMap.get(columnLen));
+						// 值2
+						culvertTechnicalStatusRow.setValueTwo(columnValue);
+					}
 				}
 			}
 			// 重要性
-			culvertTechnicalStatusRow.setImportance(this.parseObjectToString(columnList.get(12)));
+			if(columnList.size() >= 13)
+			{
+				culvertTechnicalStatusRow.setImportance(this.parseObjectToString(columnList.get(12)));
+			}
 			// 标度
-			culvertTechnicalStatusRow.setScale(this.parseObjectToString(columnList.get(13)));
+			if(columnList.size() >= 14)
+			{
+				culvertTechnicalStatusRow.setScale(this.parseObjectToString(columnList.get(13)));
+			}
 			// 趋势
-			culvertTechnicalStatusRow.setTrend(this.parseObjectToString(columnList.get(14)));
+			if(columnList.size() >= 15)
+			{
+				culvertTechnicalStatusRow.setTrend(this.parseObjectToString(columnList.get(14)));
+			}
 			// 是否新增
-			culvertTechnicalStatusRow.setIsAdd(this.parseObjectToString(columnList.get(15)));
+			if(columnList.size() >= 16)
+			{
+				culvertTechnicalStatusRow.setIsAdd(this.parseObjectToString(columnList.get(15)));
+			}
 			// 照片编号，不导入
-//			culvertTechnicalStatusRow.setPhotoCode(this.parseObjectToString(columnList.get(16)));
+			if(columnList.size() >= 17)
+			{
+				culvertTechnicalStatusRow.setPhotoCode(this.parseObjectToString(columnList.get(16)));
+			}
 			// 图片编号，不导入
-//			culvertTechnicalStatusRow.setImgCode(this.parseObjectToString(columnList.get(17)));
+			if(columnList.size() >= 18)
+			{
+				culvertTechnicalStatusRow.setImgCode(this.parseObjectToString(columnList.get(17)));
+			}
 			// 页数和行号
 			culvertTechnicalStatusRow.setPageNo(pageNo);
 			culvertTechnicalStatusRow.setRowNo(rowNo);
