@@ -595,18 +595,25 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 			while(listIterator.hasNext())
 			{
 				List<Object> objectList = listIterator.next();
-				int blankNum = 0;
-				for (Object object : objectList)
+				if(BaseUtils.blank.isNotBlank(objectList))
 				{
-					if(Util.blank.isBlank(object) || "".equals(object))
+					int blankNum = 0;
+					for (Object object : objectList)
 					{
-						blankNum++;
+						if(Util.blank.isBlank(object) || "".equals(object))
+						{
+							blankNum++;
+						}
+					}
+					// 如果一行所有数据都是空，则删除这一行
+					if(blankNum == objectList.size())
+					{
+						listIterator.remove();
 					}
 				}
-				// 如果一行所有数据都是空，则删除这一行
-				if(blankNum == objectList.size())
+				else
 				{
-					listIterator.remove();
+					System.out.println("存在空白行");
 				}
 			}
 		}
@@ -804,6 +811,10 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		for(int len=8; len < lineList.size(); len++)
 		{
 			List<Object> columnList = lineList.get(len);
+			if(BaseUtils.blank.isBlank(columnList))
+			{
+				continue;
+			}
 			BridgeTechnicalConditionRow bridgeTechnicalConditionRow = new BridgeTechnicalConditionRow();
 			bridgeTechnicalConditionRow.setRecordReviewId(recordReviewId);
 			bridgeTechnicalConditionRow.setRowParentId(bridgeTechnicalCondition.getId());
@@ -972,6 +983,10 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		for(int len=8; len < lineList.size(); len++)
 		{
 			List<Object> columnList = lineList.get(len);
+			if(BaseUtils.blank.isBlank(columnList))
+			{
+				continue;
+			}
 			TunnelTechnicalStatusRow tunnelTechnicalStatusRow = new TunnelTechnicalStatusRow();
 			tunnelTechnicalStatusRow.setRecordReviewId(recordReviewId);
 			tunnelTechnicalStatusRow.setRowParentId(tunnelTechnicalStatus.getId());
@@ -1138,6 +1153,10 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 		for(int len=8; len < lineList.size(); len++)
 		{
 			List<Object> columnList = lineList.get(len);
+			if(BaseUtils.blank.isBlank(columnList))
+			{
+				continue;
+			}
 			CulvertTechnicalStatusRow culvertTechnicalStatusRow = new CulvertTechnicalStatusRow();
 			culvertTechnicalStatusRow.setRecordReviewId(recordReviewId);
 			culvertTechnicalStatusRow.setRowParentId(culvertTechnicalStatus.getId());
