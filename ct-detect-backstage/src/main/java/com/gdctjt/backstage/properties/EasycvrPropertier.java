@@ -74,5 +74,13 @@ public class EasycvrPropertier
      * 获取设备录像回看流地址
      */
     private String playbackApi;
+    /**
+     * 获取通道Gps信息
+     */
+    private String gpsApi;
+    /**
+     * 获取搜索树信息
+     */
+    private String searchApi;
 
 }

@@ -17,6 +17,7 @@ import com.gdctjt.core.utils.Util;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import javax.servlet.http.HttpServletRequest;
 import java.net.HttpCookie;
 import java.net.InetAddress;
 import java.util.*;
@@ -131,9 +132,9 @@ public class EasycvrApiUtil
      * @param channel 分页大小
      * @param token 用户名
      */
-    public static Channelstream channelstreamconfig(String address, String channelsconfigApi, String device,String channel,HttpCookie httpCookie,String token)
+    public static Channelstream channelstreamconfig(String address, String channelsconfigApi, String device,String channel,String protocol,HttpCookie httpCookie,String token)
     {
-        String url = address+channelsconfigApi+"?device="+device+"&channel="+channel+"&protocol=flv&stream=main";
+        String url = address+channelsconfigApi+"?device="+device+"&channel="+channel+"&protocol="+protocol+"&stream=main";
         HashMap<String, String> headers = new HashMap<>();//存放请求头，可以存放多个请求头
         headers.put("Content-Type", "application/json");
         headers.put("charset", "UTF-8");
@@ -271,10 +272,18 @@ public class EasycvrApiUtil
      * @param stime 开始时间
      * @param token 用户名
      */
-    public static String playbackApiconfig(String address, String querydailyApi,String file,String duration,String stime,String etime,String channel,HttpCookie httpCookie,String token)
+    public static String playbackApiconfig(String address, String querydailyApi,String file,String duration,String stime,String etime,String channel,String protocol,HttpCookie httpCookie,String token,String backUrl)
     {
         List<Recording> recordingList = new ArrayList<>();
-        String url = address+querydailyApi+"?file="+file+"&duration="+duration+"&stime="+stime+"&etime="+etime+"&channel="+channel+"&protocol=flv";
+        String url = "";
+        if(Util.blank.isNotBlank(backUrl))
+        {
+            url = address+querydailyApi+"?file="+file+"&duration="+duration+"&stime="+stime+"&etime="+etime+"&channel="+channel+"&protocol="+protocol;
+        }
+        else
+        {
+            url = address+querydailyApi+"?file="+file+"&duration="+duration+"&stime="+stime+"&etime="+etime+"&channel="+channel+"&protocol="+protocol+"&url="+backUrl;
+        }
         HashMap<String, String> headers = new HashMap<>();//存放请求头，可以存放多个请求头
         headers.put("Content-Type", "application/json");
         headers.put("charset", "UTF-8");
@@ -287,6 +296,13 @@ public class EasycvrApiUtil
         String body = resultObjectEasyDarwin.getString("Body");
         JSONObject resultObjectBody = JSONObject.parseObject(body);
         String URL = resultObjectBody.getString("URL");
+        try {
+            String ip = InetAddress.getLocalHost().getHostAddress();
+            URL = URL.replace(ip,"192.1.40.233");
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+        }
         if(Util.blank.isNotBlank(URL))
         {
             URL = address+URL;
@@ -307,10 +323,10 @@ public class EasycvrApiUtil
      * @param limit 分页大小
      * @param token 用户名
      */
-    public static List<Channel> gpsApiconfig(String address, String querydailyApi,String channel,String starttime,String endtime,String start,String limit,HttpCookie httpCookie,String token)
+    public static List<Channel> gpsApiconfig(String address, String querydailyApi,String channel,String device,String starttime,String endtime,String start,String limit,HttpCookie httpCookie,String token)
     {
         List<Channel> channelList = new ArrayList<>();
-        String url = address+querydailyApi+"?channel="+channel+"&starttime="+starttime+"&endtime="+endtime+"&start="+start+"&limit="+limit;
+        String url = address+querydailyApi+"?channel="+channel+"&device="+device+"&starttime="+starttime+"&endtime="+endtime+"&start="+start+"&limit="+limit;
         HashMap<String, String> headers = new HashMap<>();//存放请求头，可以存放多个请求头
         headers.put("Content-Type", "application/json");
         headers.put("charset", "UTF-8");
@@ -318,9 +334,36 @@ public class EasycvrApiUtil
         String response = HttpRequest.get(url).timeout(timeout).addHeaders(headers).cookie(httpCookie).execute().body();
         System.out.println(response);
         JSONObject resultObject = JSONObject.parseObject(response);
+        String body = resultObject.getString("Body");
+        JSONObject resultBody = JSONObject.parseObject(body);
         String list = resultObject.getString("list");
         channelList = JSONObject.parseArray(list, Channel.class);
         return channelList;
+    }
+
+    /**
+     * 设备列表
+     * @author 钱星辉
+     * @date 2024-01-23 17:43:24
+     * @param address ip+端口
+     * @param searchApi 登录api
+     * @param key 搜索
+     * @param token 用户名
+     */
+    public static List<TreeNode> searchApiconfig(String address, String searchApi,String key,HttpCookie httpCookie,String token)
+    {
+        List<TreeNode> treeNodeList = new ArrayList<>();
+        String url = address+searchApi+"?key="+key;
+        HashMap<String, String> headers = new HashMap<>();//存放请求头，可以存放多个请求头
+        headers.put("Content-Type", "application/json");
+        headers.put("charset", "UTF-8");
+        headers.put("Token",token);
+        String response = HttpRequest.get(url).timeout(timeout).addHeaders(headers).cookie(httpCookie).execute().body();
+        System.out.println(response);
+        JSONObject resultObject = JSONObject.parseObject(response);
+        String data = resultObject.getString("data");
+        treeNodeList = JSONObject.parseArray(data, TreeNode.class);
+        return treeNodeList;
     }
 
     public static void main(String[] args)
@@ -339,7 +382,7 @@ public class EasycvrApiUtil
             String querydailyApi = "/api/v1/record/querydaily";
             String playbackApi = "/api/v1/devices/record/playback";
             String gpsApi = "/api/v1/gps";
-
+            String searchApi = "/api/v1/labels/search";
 
             String username = "easycvr";
             String password = "easycvr";
@@ -350,12 +393,12 @@ public class EasycvrApiUtil
             if (Util.blank.isNotBlank(httpCookie))
             {
 //                // 2.获取设备列表
-                List<Devices> devicesList =  devicesconfig(address, devicesconfigApi,"0","50", httpCookie,token);
+//                List<Devices> devicesList =  devicesconfig(address, devicesconfigApi,"0","50", httpCookie,token);
 //
 //                // 3.获取通道列表
-                List<Channel> channelList =  channelsconfig(address, channelsconfigApi,"0","1000", httpCookie,token);
+//                List<Channel> channelList =  channelsconfig(address, channelsconfigApi,"0","1000", httpCookie,token);
 //                // 4.获取设备通道直播链接
-                Channelstream channelstream =  channelstreamconfig(address, channelstreamApi,"10","194", httpCookie,token);
+                Channelstream channelstream =  channelstreamconfig(address, channelstreamApi,"10","194","FLV", httpCookie,token);
 //
 //                // 5.分组列表
 //                List<GroupTree> groupTreeList =  labellistconfig(address, labellistApi,"0","50", httpCookie,token);
@@ -368,9 +411,11 @@ public class EasycvrApiUtil
                 //8.按日查询通道录像（云端/设备）
 //                List<Recording> recordingList = querydailyApiconfig(address, querydailyApi,"194","20240123","0","20", httpCookie,token);
                 //9.获取设备录像回看流地址
-//                String url  = playbackApiconfig(address, playbackApi,recordingList.get(0).name,recordingList.get(0).getDuration(),recordingList.get(0).getStartAt(),"194", httpCookie,token);
-                // 10.获取设备通道直播链接
-                List<Channel> gps =  gpsApiconfig(address, gpsApi,"194","20240120000000","20240125000000","0","1000", httpCookie,token);
+//                String url  = playbackApiconfig(address, playbackApi,recordingList.get(0).name,recordingList.get(0).getDuration(),recordingList.get(0).getStartAt(),recordingList.get(0).getStartAt(),"194", httpCookie,token);
+                // 10.获取通道Gps信息
+//                List<Channel> gps =  gpsApiconfig(address, gpsApi,"194","10","20240120000000","20240125000000","0","1000", httpCookie,token);
+                // 11.搜索树
+                List<TreeNode> treeNodeList =  searchApiconfig(address, searchApi,"", httpCookie,token);
 
             }
         }
@@ -618,6 +663,10 @@ public class EasycvrApiUtil
          */
         private String startAt;
         /**
+         * 结束时间, YYYYMMDDHHmmss
+         */
+        private String endAt;
+        /**
          * 录像时长(秒)
          */
         private String duration;
@@ -640,12 +689,47 @@ public class EasycvrApiUtil
     }
 
     /**
-     * 获取直播实体
+     * 树
      */
     @Data
-    public static class Gps
+    public static class TreeNode
     {
-
+        /**
+         * 分组ID
+         */
+        private String ID;
+        /**
+         * 分组名称
+         */
+        private String Name;
+        /**
+         * 节点编码
+         */
+        private String CustomID;
+        /**
+         * 父级ID
+         */
+        private String ParentID;
+        /**
+         * 子级分组
+         */
+        private List<TreeNode> Children;
+        /**
+         * 更新时间
+         */
+        private String UpdateTime;
+        /**
+         * 创建时间
+         */
+        private String CreateTime;
+        /**
+         * 在线状态
+         */
+        private String Online;
+        /**
+         * 节点类型 directory/device 分组/设备
+         */
+        private String NodeType;
     }
 
 

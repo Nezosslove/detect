@@ -2,14 +2,10 @@ package com.gdctjt.backstage.testdetect.easycvr.channel;
 
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.core.util.EasycvrApiUtil;
-import com.gdctjt.backstage.core.util.WvpApiUtil;
 import com.gdctjt.backstage.properties.EasycvrPropertier;
-import com.gdctjt.backstage.properties.WvpConfigPropertier;
 import com.gdctjt.backstage.sys.bs.deptauthority.IDeptAuthorityService;
 import com.gdctjt.backstage.testdetect.instrument.IInstrumentService;
 import com.gdctjt.backstage.testdetect.instrument.Instrument;
-import com.gdctjt.backstage.testdetect.laboratorymanager.ILaboratoryManagerService;
-import com.gdctjt.backstage.testdetect.laboratorymanager.LaboratoryManager;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
@@ -162,13 +158,14 @@ public class ChannelController extends BackController<Channel>
     @PostMapping(value = "/common/channelstreamconfig")
     @ApiOperation(value = "直播")
     @ApiImplicitParams({@ApiImplicitParam(name = "deviceId", value = "设备管理id", required = true),
+            @ApiImplicitParam(name = "protocol", value = "直播协议", required = true),
             @ApiImplicitParam(name = "channelId", value = "通道管理id", required = true)})
-    public RestResult channelstreamconfig(@NotBlank String deviceId,String channelId)
+    public RestResult channelstreamconfig(@NotBlank String deviceId,String channelId,String protocol)
     {
         Map<String,Object> map = EasycvrApiUtil.login(easycvrPropertier.getAddress(), easycvrPropertier.getLoginApi(), easycvrPropertier.getUsername(), easycvrPropertier.getPassword());
         HttpCookie httpCookie = (HttpCookie)map.getOrDefault("httpCookie","");
         String token = map.getOrDefault("token","").toString();
-        EasycvrApiUtil.Channelstream channelstream =  EasycvrApiUtil.channelstreamconfig(easycvrPropertier.getAddress(), easycvrPropertier.getChannelstreamApi(),deviceId,channelId, httpCookie,token);
+        EasycvrApiUtil.Channelstream channelstream =  EasycvrApiUtil.channelstreamconfig(easycvrPropertier.getAddress(), easycvrPropertier.getChannelstreamApi(),deviceId,channelId,protocol, httpCookie,token);
         return toOp(channelstream);
     }
 
@@ -213,8 +210,10 @@ public class ChannelController extends BackController<Channel>
 
     @PostMapping(value = "/common/querydailyApiconfig")
     @ApiOperation(value = "回放")
-    @ApiImplicitParams({@ApiImplicitParam(name = "channelId", value = "通道id", required = true),@ApiImplicitParam(name = "date", value = "日期", required = true)})
-    public RestResult querydailyApiconfig(@NotBlank String channelId,String date)
+    @ApiImplicitParams({@ApiImplicitParam(name = "channelId", value = "通道id", required = true),
+            @ApiImplicitParam(name = "date", value = "日期", required = true),
+            @ApiImplicitParam(name = "protocol", value = "直播协议", required = true)})
+    public RestResult querydailyApiconfig(@NotBlank String channelId,String date,String protocol)
     {
         Map<String,Object> map = EasycvrApiUtil.login(easycvrPropertier.getAddress(), easycvrPropertier.getLoginApi(), easycvrPropertier.getUsername(), easycvrPropertier.getPassword());
         HttpCookie httpCookie = (HttpCookie)map.getOrDefault("httpCookie","");
@@ -225,27 +224,71 @@ public class ChannelController extends BackController<Channel>
         {
             String etime = "";
             SimpleDateFormat sdfSimple = new SimpleDateFormat("yyyyMMddHHmmss");
-            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
             try {
                 Date date1 = sdfSimple.parse(recording.getStartAt());
-                String startTime = sdf.format(date1);
-                recording.setStartAt(startTime);
                 Calendar calendar = Calendar.getInstance();
                 calendar.setTime(date1);
                 calendar.add(Calendar.SECOND,Integer.parseInt(recording.getDuration()));
                 etime = sdfSimple.format(calendar.getTime());
+                recording.setEndAt(etime);
             }catch (Exception e)
             {
                 e.printStackTrace();
             }
-
-            String url  = EasycvrApiUtil.playbackApiconfig(easycvrPropertier.getAddress(), easycvrPropertier.getPlaybackApi(),recording.getName(),recording.getDuration(),recording.getStartAt(),etime,channelId, httpCookie,token);
+            String url  = EasycvrApiUtil.playbackApiconfig(easycvrPropertier.getAddress(), easycvrPropertier.getPlaybackApi(),recording.getName(),recording.getDuration(),recording.getStartAt(),etime,channelId,protocol, httpCookie,token,"");
             recording.setUrl(url);
         }
 
         return toOp(recordingList);
     }
 
+    @PostMapping(value = "/common/playbackApiconfig")
+    @ApiOperation(value = "获取设备录像回看流地址")
+    @ApiImplicitParams({@ApiImplicitParam(name = "file", value = "文件名", required = true),
+            @ApiImplicitParam(name = "channel", value = "通道id", required = true),
+            @ApiImplicitParam(name = "duration", value = "录像时长", required = true),
+            @ApiImplicitParam(name = "stime", value = "开始时间", required = true),
+            @ApiImplicitParam(name = "etime", value = "结束时间", required = true),
+            @ApiImplicitParam(name = "url", value = "路径", required = true),
+            @ApiImplicitParam(name = "protocol", value = "直播协议", required = true)})
+    public RestResult playbackApiconfig(@NotBlank String file,String channel,String duration,String stime,String etime,String url,String protocol)
+    {
+        Map<String,Object> map = EasycvrApiUtil.login(easycvrPropertier.getAddress(), easycvrPropertier.getLoginApi(), easycvrPropertier.getUsername(), easycvrPropertier.getPassword());
+        HttpCookie httpCookie = (HttpCookie)map.getOrDefault("httpCookie","");
+        String token = map.getOrDefault("token","").toString();
+        // 7.分组包含的下级分组和设备
+        String backurl  = EasycvrApiUtil.playbackApiconfig(easycvrPropertier.getAddress(), easycvrPropertier.getPlaybackApi(),file,duration,stime,etime,channel,protocol, httpCookie,token,url);
+        return toOp(backurl);
+    }
+
+    @PostMapping(value = "/common/gpsApiconfig")
+    @ApiOperation(value = "获取通道Gps信息")
+    @ApiImplicitParams({@ApiImplicitParam(name = "channel", value = "通道", required = true),
+            @ApiImplicitParam(name = "device", value = "设备", required = true),
+            @ApiImplicitParam(name = "starttime", value = "开始时间", required = true),
+            @ApiImplicitParam(name = "endtime", value = "结束时间", required = true)})
+    public RestResult gpsApiconfig(@NotBlank String channel,String device,String starttime,String endtime)
+    {
+        Map<String,Object> map = EasycvrApiUtil.login(easycvrPropertier.getAddress(), easycvrPropertier.getLoginApi(), easycvrPropertier.getUsername(), easycvrPropertier.getPassword());
+        HttpCookie httpCookie = (HttpCookie)map.getOrDefault("httpCookie","");
+        String token = map.getOrDefault("token","").toString();
+        // 10.获取通道Gps信息
+        List<EasycvrApiUtil.Channel> gps = EasycvrApiUtil.gpsApiconfig(easycvrPropertier.getAddress(), easycvrPropertier.getGpsApi(),channel,device,starttime,endtime,"0","1000", httpCookie,token);
+        return toOp(gps);
+    }
+
+    @PostMapping(value = "/common/searchApiconfig")
+    @ApiOperation(value = "获取搜索树信息")
+    @ApiImplicitParams({@ApiImplicitParam(name = "key", value = "内容", required = true)})
+    public RestResult searchApiconfig(String key)
+    {
+        Map<String,Object> map = EasycvrApiUtil.login(easycvrPropertier.getAddress(), easycvrPropertier.getLoginApi(), easycvrPropertier.getUsername(), easycvrPropertier.getPassword());
+        HttpCookie httpCookie = (HttpCookie)map.getOrDefault("httpCookie","");
+        String token = map.getOrDefault("token","").toString();
+        // 10.获取搜索树信息
+        List<EasycvrApiUtil.TreeNode> treeNodeList =  EasycvrApiUtil.searchApiconfig(easycvrPropertier.getAddress(), easycvrPropertier.getSearchApi(),key, httpCookie,token);
+        return toOp(treeNodeList);
+    }
 
 
 }
