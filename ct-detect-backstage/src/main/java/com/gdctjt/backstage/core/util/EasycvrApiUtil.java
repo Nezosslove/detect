@@ -297,8 +297,8 @@ public class EasycvrApiUtil
         JSONObject resultObjectBody = JSONObject.parseObject(body);
         String URL = resultObjectBody.getString("URL");
         try {
-            String ip = InetAddress.getLocalHost().getHostAddress();
-            URL = URL.replace(ip,"192.1.40.233");
+//            String ip = InetAddress.getLocalHost().getHostAddress();
+//            URL = URL.replace(ip,"192.1.40.233");
         }catch (Exception e)
         {
             e.printStackTrace();
@@ -308,6 +308,33 @@ public class EasycvrApiUtil
             URL = address+URL;
         }
         return URL;
+    }
+
+
+    /**
+     * 关闭
+     * @author 钱星辉
+     * @date 2024-01-23 17:43:24
+     * @param address ip+端口
+     * @param stopchannelstreamApi 登录api
+     * @param token 用户名
+     */
+    public static String stopchannelstreamApiconfig(String address, String stopchannelstreamApi,String device,String channel,HttpCookie httpCookie,String token,String backUrl)
+    {
+        String url = address+stopchannelstreamApi+"?stream_type=playback&device="+device+"&channel="+channel+"&url="+backUrl;
+        HashMap<String, String> headers = new HashMap<>();//存放请求头，可以存放多个请求头
+        headers.put("Content-Type", "application/json");
+        headers.put("charset", "UTF-8");
+        headers.put("Token",token);
+        String response = HttpRequest.get(url).timeout(timeout).addHeaders(headers).cookie(httpCookie).execute().body();
+        System.out.println(response);
+        JSONObject resultObject = JSONObject.parseObject(response);
+        String easyDarwin = resultObject.getString("EasyDarwin");
+        JSONObject resultObjectEasyDarwin = JSONObject.parseObject(easyDarwin);
+        String body = resultObjectEasyDarwin.getString("Body");
+        JSONObject resultObjectBody = JSONObject.parseObject(body);
+        String status = resultObjectBody.getString("Status");
+        return status;
     }
 
     /**
@@ -342,7 +369,7 @@ public class EasycvrApiUtil
     }
 
     /**
-     * 设备列表
+     * 搜索树
      * @author 钱星辉
      * @date 2024-01-23 17:43:24
      * @param address ip+端口
@@ -363,7 +390,183 @@ public class EasycvrApiUtil
         JSONObject resultObject = JSONObject.parseObject(response);
         String data = resultObject.getString("data");
         treeNodeList = JSONObject.parseArray(data, TreeNode.class);
+        for(TreeNode treeNode:treeNodeList)
+        {
+            int sum = 0;
+            int number = 0;
+            List<Channel> channelList = treeNode.getChildren();
+            for(Channel channel:channelList)
+            {
+               if(channel.getNodeType().equals("device"))
+               {
+                   int i = 0;
+                   List<Channel> channelList2 = channel.getChildren();
+                   for(Channel channel2:channelList2)
+                   {
+                       if(channel2.getOnline().equals("1"))
+                       {
+                            i++;
+                       }
+                   }
+                   sum = sum+channelList2.size();
+                   number = number+i;
+                   channel.setSum(channelList2.size());
+                   channel.setNumber(i);
+               }
+            }
+            treeNode.setSum(sum);
+            treeNode.setNumber(number);
+        }
         return treeNodeList;
+    }
+
+    /**
+     * 云台控制
+     * @author 钱星辉
+     * @date 2024-01-23 17:43:24
+     * @param address ip+端口
+     * @param ptzcontrolstreamApi 登录api
+     * @param token 用户名
+     */
+    public static String ptzcontrolstreamApiconfig(String address, String ptzcontrolstreamApi,String device,String channel,String command,String direction,String speed,HttpCookie httpCookie,String token)
+    {
+        String url = address+ptzcontrolstreamApi+"?device="+device+"&channel="+channel+"&command="+command+"&direction="+direction+"&speed="+speed;
+        HashMap<String, String> headers = new HashMap<>();//存放请求头，可以存放多个请求头
+        headers.put("Content-Type", "application/json");
+        headers.put("charset", "UTF-8");
+        headers.put("Token",token);
+        String response = HttpRequest.get(url).timeout(timeout).addHeaders(headers).cookie(httpCookie).execute().body();
+        System.out.println(response);
+        JSONObject resultObject = JSONObject.parseObject(response);
+        String easyDarwin = resultObject.getString("EasyDarwin");
+        JSONObject resultObjectEasyDarwin = JSONObject.parseObject(easyDarwin);
+        String header = resultObjectEasyDarwin.getString("Header");
+        JSONObject resultObjectBody = JSONObject.parseObject(header);
+        String errorNum = resultObjectBody.getString("ErrorNum");
+        return errorNum;
+    }
+
+    /**
+     * 获取预置位列表
+     * @author 钱星辉
+     * @date 2024-01-23 17:43:24
+     * @param address ip+端口
+     * @param onvifgetpresetlistApi 登录api
+     * @param channel id
+     * @param token 用户名
+     */
+    public static List<Preset> onvifgetpresetlistApiconfig(String address, String onvifgetpresetlistApi,String channel,HttpCookie httpCookie,String token)
+    {
+        List<Preset> presetList = new ArrayList<>();
+        String url = address+onvifgetpresetlistApi+"?channel="+channel;
+        HashMap<String, String> headers = new HashMap<>();//存放请求头，可以存放多个请求头
+        headers.put("Content-Type", "application/json");
+        headers.put("charset", "UTF-8");
+        headers.put("Token",token);
+        String response = HttpRequest.get(url).timeout(timeout).addHeaders(headers).cookie(httpCookie).execute().body();
+        System.out.println(response);
+        JSONObject resultObject = JSONObject.parseObject(response);
+        String easyDarwin = resultObject.getString("EasyDarwin");
+        JSONObject resultEasyDarwin = JSONObject.parseObject(easyDarwin);
+        String body = resultEasyDarwin.getString("Body");
+        presetList = JSONObject.parseArray(body, Preset.class);
+        return presetList;
+    }
+
+    /**
+     * 跳转到预置位
+     * @author 钱星辉
+     * @date 2024-01-23 17:43:24
+     * @param address ip+端口
+     * @param onvifgotopresetApi 登录api
+     * @param channel id
+     * @param token 用户名
+     */
+    public static String onvifgotopresetApiconfig(String address, String onvifgotopresetApi,String channel,String presettoken,HttpCookie httpCookie,String token)
+    {
+        List<Preset> presetList = new ArrayList<>();
+        String url = address+onvifgotopresetApi+"?channel="+channel+"&presettoken="+presettoken;
+        HashMap<String, String> headers = new HashMap<>();//存放请求头，可以存放多个请求头
+        headers.put("Content-Type", "application/json");
+        headers.put("charset", "UTF-8");
+        headers.put("Token",token);
+        String response = HttpRequest.get(url).timeout(timeout).addHeaders(headers).cookie(httpCookie).execute().body();
+        System.out.println(response);
+        JSONObject resultObject = JSONObject.parseObject(response);
+        String easyDarwin = resultObject.getString("EasyDarwin");
+        JSONObject resultEasyDarwin = JSONObject.parseObject(easyDarwin);
+        String header = resultEasyDarwin.getString("Header");
+        JSONObject resultObjectBody = JSONObject.parseObject(header);
+        String errorNum = resultObjectBody.getString("ErrorNum");
+        return errorNum;
+    }
+
+    /**
+     * 语音喊话
+     * @author 钱星辉
+     * @date 2024-01-23 17:43:24
+     * @param address ip+端口
+     * @param talkApi 登录api
+     * @param deviceid id
+     * @param channelid id
+     * @param token 用户名
+     */
+    public static String talkApiconfig(String address, String talkApi,String deviceid,String channelid,HttpCookie httpCookie,String token)
+    {
+        String url = address+talkApi+"/"+deviceid+"/"+channelid;
+        HashMap<String, String> headers = new HashMap<>();//存放请求头，可以存放多个请求头
+        headers.put("Content-Type", "application/json");
+        headers.put("charset", "UTF-8");
+        headers.put("Token",token);
+        String response = HttpRequest.get(url).timeout(timeout).addHeaders(headers).cookie(httpCookie).execute().body();
+        return response;
+    }
+
+    /**
+     * 获取通道快照地址
+     * @author 钱星辉
+     * @date 2024-01-23 17:43:24
+     * @param address ip+端口
+     * @param getsnapurlApi 登录api
+     * @param channel id
+     * @param token 用户名
+     */
+    public static String getsnapurlApiconfig(String address, String getsnapurlApi,String channel,HttpCookie httpCookie,String token)
+    {
+        String url = address+getsnapurlApi+"?channel="+channel;
+        HashMap<String, String> headers = new HashMap<>();//存放请求头，可以存放多个请求头
+        headers.put("Content-Type", "application/json");
+        headers.put("charset", "UTF-8");
+        headers.put("Token",token);
+        String response = HttpRequest.get(url).timeout(timeout).addHeaders(headers).cookie(httpCookie).execute().body();
+        JSONObject resultObject = JSONObject.parseObject(response);
+        String easyDarwin = resultObject.getString("EasyDarwin");
+        JSONObject resultEasyDarwin = JSONObject.parseObject(easyDarwin);
+        String body = resultEasyDarwin.getString("Body");
+        JSONObject resultObjectBody = JSONObject.parseObject(body);
+        String snapURL = address+resultObjectBody.getString("SnapURL");
+        return snapURL;
+    }
+
+    /**
+     * 语音喊话
+     * @author 钱星辉
+     * @date 2024-01-23 17:43:24
+     * @param address ip+端口
+     * @param downloaddevicerecordApi 登录api
+     * @param id id
+     * @param filename id
+     * @param token 用户名
+     */
+    public static String downloaddevicerecordApiconfig(String address, String downloaddevicerecordApi,String id,String filename,String duration,String startTime,String endTime,HttpCookie httpCookie,String token)
+    {
+        String url = address+downloaddevicerecordApi+"/"+id+"/"+filename+"/"+duration+"?start_time="+startTime+"&end_time="+endTime;
+        HashMap<String, String> headers = new HashMap<>();//存放请求头，可以存放多个请求头
+        headers.put("Content-Type", "application/json");
+        headers.put("charset", "UTF-8");
+        headers.put("Token",token);
+        String response = HttpRequest.get(url).timeout(timeout).addHeaders(headers).cookie(httpCookie).execute().body();
+        return response;
     }
 
     public static void main(String[] args)
@@ -383,6 +586,14 @@ public class EasycvrApiUtil
             String playbackApi = "/api/v1/devices/record/playback";
             String gpsApi = "/api/v1/gps";
             String searchApi = "/api/v1/labels/search";
+            String stopchannelstreamApi = "/api/v1/devices/stopchannelstream";
+            String ptzcontrolstreamApi = "/api/v1/ptzcontrol";
+            String onvifgetpresetlistApi = "/api/v1/onvifgetpresetlist";
+            String onvifgotopresetApi = "/api/v1/onvifgotopreset";
+            String talkApi = "/api/v1/ws_talk";
+            String getsnapurlApi = "/api/v1/devices/getsnapurl";
+            String downloaddevicerecordApi = "/api/v1/record/downloaddevicerecord";
+
 
             String username = "easycvr";
             String password = "easycvr";
@@ -398,7 +609,7 @@ public class EasycvrApiUtil
 //                // 3.获取通道列表
 //                List<Channel> channelList =  channelsconfig(address, channelsconfigApi,"0","1000", httpCookie,token);
 //                // 4.获取设备通道直播链接
-                Channelstream channelstream =  channelstreamconfig(address, channelstreamApi,"10","194","FLV", httpCookie,token);
+//                Channelstream channelstream =  channelstreamconfig(address, channelstreamApi,"10","194","FLV", httpCookie,token);
 //
 //                // 5.分组列表
 //                List<GroupTree> groupTreeList =  labellistconfig(address, labellistApi,"0","50", httpCookie,token);
@@ -414,8 +625,22 @@ public class EasycvrApiUtil
 //                String url  = playbackApiconfig(address, playbackApi,recordingList.get(0).name,recordingList.get(0).getDuration(),recordingList.get(0).getStartAt(),recordingList.get(0).getStartAt(),"194", httpCookie,token);
                 // 10.获取通道Gps信息
 //                List<Channel> gps =  gpsApiconfig(address, gpsApi,"194","10","20240120000000","20240125000000","0","1000", httpCookie,token);
-                // 11.搜索树
-                List<TreeNode> treeNodeList =  searchApiconfig(address, searchApi,"", httpCookie,token);
+//                // 11.搜索树
+//                List<TreeNode> treeNodeList =  searchApiconfig(address, searchApi,"", httpCookie,token);
+                // 12.关闭
+//                String status =  stopchannelstreamApiconfig(address, stopchannelstreamApi,"10","194", httpCookie,token,"http://192.1.80.89:18000/flv/live/stream_192.1.40.19_33_ch0001_00000001687000100_2024124224326_2024125105842.flv");
+                //13.云台控制
+//              String errorNum = ptzcontrolstreamApiconfig(address, ptzcontrolstreamApi,"10","194","down","up","5", httpCookie,token);
+                //14.获取预置位列表
+//                List<Preset> presetList = onvifgetpresetlistApiconfig(address, onvifgetpresetlistApi,"194", httpCookie,token);
+//                //15.跳转到预置位
+//                String errorNum = onvifgotopresetApiconfig(address, onvifgotopresetApi,"194","0", httpCookie,token);
+                // 16.语音喊话
+//                String errorNum = talkApiconfig(address, talkApi,"10","194", httpCookie,token);
+                // 17.获取通道快照地址
+//                String getsnapurl = getsnapurlApiconfig(address, getsnapurlApi,"194", httpCookie,token);
+                // 18.下载设备录像文件
+                String errorNum = downloaddevicerecordApiconfig(address, downloaddevicerecordApi,"194","ch0001_00000001705000000","14662","20240125210942","20240126011404", httpCookie,token);
 
             }
         }
@@ -572,6 +797,43 @@ public class EasycvrApiUtil
          */
         private String Online;
 
+        /**
+         * 分组ID
+         */
+        private String ID;
+        /**
+         * 节点编码
+         */
+        private String CustomID;
+        /**
+         * 父级ID
+         */
+        private String ParentID;
+        /**
+         * 子级分组
+         */
+        private List<Channel> Children;
+        /**
+         * 更新时间
+         */
+        private String UpdateTime;
+        /**
+         * 创建时间
+         */
+        private String CreateTime;
+        /**
+         * 节点类型 directory/device 分组/设备
+         */
+        private String NodeType;
+        /**
+         * 总数
+         */
+        private int sum;
+        /**
+         * 数量
+         */
+        private int number;
+
     }
     /**
      * 获取直播实体
@@ -713,7 +975,7 @@ public class EasycvrApiUtil
         /**
          * 子级分组
          */
-        private List<TreeNode> Children;
+        private List<Channel> Children;
         /**
          * 更新时间
          */
@@ -730,6 +992,31 @@ public class EasycvrApiUtil
          * 节点类型 directory/device 分组/设备
          */
         private String NodeType;
+        /**
+         * 总数
+         */
+        private int sum;
+        /**
+         * 数量
+         */
+        private int number;
+    }
+
+    /**
+     * 预置位
+     */
+    @Data
+    public static class Preset
+    {
+        /**
+         * 预置位名称
+         */
+        private String PresetName;
+        /**
+         * 预置位Token
+         */
+        private String PresetToken;
+
     }
 
 

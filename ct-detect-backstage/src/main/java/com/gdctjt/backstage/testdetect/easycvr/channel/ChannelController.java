@@ -235,8 +235,8 @@ public class ChannelController extends BackController<Channel>
             {
                 e.printStackTrace();
             }
-            String url  = EasycvrApiUtil.playbackApiconfig(easycvrPropertier.getAddress(), easycvrPropertier.getPlaybackApi(),recording.getName(),recording.getDuration(),recording.getStartAt(),etime,channelId,protocol, httpCookie,token,"");
-            recording.setUrl(url);
+//            String url  = EasycvrApiUtil.playbackApiconfig(easycvrPropertier.getAddress(), easycvrPropertier.getPlaybackApi(),recording.getName(),recording.getDuration(),recording.getStartAt(),etime,channelId,protocol, httpCookie,token,"");
+//            recording.setUrl(url);
         }
 
         return toOp(recordingList);
@@ -290,5 +290,100 @@ public class ChannelController extends BackController<Channel>
         return toOp(treeNodeList);
     }
 
+    @PostMapping(value = "/common/stopchannelstreamApiconfig")
+    @ApiOperation(value = "关闭")
+    @ApiImplicitParams({@ApiImplicitParam(name = "deviceId", value = "设备管理id", required = true),
+            @ApiImplicitParam(name = "url", value = "地址", required = true),
+            @ApiImplicitParam(name = "channelId", value = "通道管理id", required = true)})
+    public RestResult stopchannelstreamApiconfig(@NotBlank String deviceId,String channelId,String url)
+    {
+        Map<String,Object> map = EasycvrApiUtil.login(easycvrPropertier.getAddress(), easycvrPropertier.getLoginApi(), easycvrPropertier.getUsername(), easycvrPropertier.getPassword());
+        HttpCookie httpCookie = (HttpCookie)map.getOrDefault("httpCookie","");
+        String token = map.getOrDefault("token","").toString();
+        String str =  EasycvrApiUtil.stopchannelstreamApiconfig(easycvrPropertier.getAddress(), easycvrPropertier.getStopchannelstreamApi(),deviceId,channelId, httpCookie,token,url);
+        return toOp(str);
+    }
+
+    @PostMapping(value = "/common/ptzcontrolstreamApiconfig")
+    @ApiOperation(value = "云台控制")
+    @ApiImplicitParams({@ApiImplicitParam(name = "deviceId", value = "设备管理id", required = true),
+            @ApiImplicitParam(name = "url", value = "地址", required = true),
+            @ApiImplicitParam(name = "channelId", value = "通道管理id", required = true)})
+    public RestResult ptzcontrolstreamApiconfig(@NotBlank String device,String channel,String command,String direction,String speed)
+    {
+        Map<String,Object> map = EasycvrApiUtil.login(easycvrPropertier.getAddress(), easycvrPropertier.getLoginApi(), easycvrPropertier.getUsername(), easycvrPropertier.getPassword());
+        HttpCookie httpCookie = (HttpCookie)map.getOrDefault("httpCookie","");
+        String token = map.getOrDefault("token","").toString();
+        String str =  EasycvrApiUtil.ptzcontrolstreamApiconfig(easycvrPropertier.getAddress(), easycvrPropertier.getPtzcontrolstreamApi(),device,channel,command,direction,speed,httpCookie,token);
+        return toOp(str);
+    }
+
+    @PostMapping(value = "/common/onvifgetpresetlistApiconfig")
+    @ApiOperation(value = "获取预置位列表")
+    @ApiImplicitParams({@ApiImplicitParam(name = "channel", value = "通道", required = true)})
+    public RestResult onvifgetpresetlistApiconfig(String channel)
+    {
+        Map<String,Object> map = EasycvrApiUtil.login(easycvrPropertier.getAddress(), easycvrPropertier.getLoginApi(), easycvrPropertier.getUsername(), easycvrPropertier.getPassword());
+        HttpCookie httpCookie = (HttpCookie)map.getOrDefault("httpCookie","");
+        String token = map.getOrDefault("token","").toString();
+        // 10.获取搜索树信息
+        List<EasycvrApiUtil.Preset> presetList =  EasycvrApiUtil.onvifgetpresetlistApiconfig(easycvrPropertier.getAddress(), easycvrPropertier.getOnvifgetpresetlistApi(),channel, httpCookie,token);
+        return toOp(presetList);
+    }
+
+    @PostMapping(value = "/common/onvifgotopresetApiconfig")
+    @ApiOperation(value = "跳转到预置位")
+    @ApiImplicitParams({@ApiImplicitParam(name = "channel", value = "通道管理id", required = true),
+            @ApiImplicitParam(name = "presettoken", value = "预置位序列号", required = true)})
+    public RestResult onvifgotopresetApiconfig(@NotBlank String channel,String presettoken)
+    {
+        Map<String,Object> map = EasycvrApiUtil.login(easycvrPropertier.getAddress(), easycvrPropertier.getLoginApi(), easycvrPropertier.getUsername(), easycvrPropertier.getPassword());
+        HttpCookie httpCookie = (HttpCookie)map.getOrDefault("httpCookie","");
+        String token = map.getOrDefault("token","").toString();
+        String str =  EasycvrApiUtil.onvifgotopresetApiconfig(easycvrPropertier.getAddress(), easycvrPropertier.getOnvifgotopresetApi(),channel,presettoken,httpCookie,token);
+        return toOp(str);
+    }
+
+    @PostMapping(value = "/common/talkApiconfig")
+    @ApiOperation(value = "语音喊话")
+    @ApiImplicitParams({@ApiImplicitParam(name = "deviceid", value = "设备id", required = true),
+            @ApiImplicitParam(name = "channelid", value = "通道id", required = true)})
+    public RestResult talkApiconfig(@NotBlank String deviceid,String channelid)
+    {
+        Map<String,Object> map = EasycvrApiUtil.login(easycvrPropertier.getAddress(), easycvrPropertier.getLoginApi(), easycvrPropertier.getUsername(), easycvrPropertier.getPassword());
+        HttpCookie httpCookie = (HttpCookie)map.getOrDefault("httpCookie","");
+        String token = map.getOrDefault("token","").toString();
+        String str =  EasycvrApiUtil.talkApiconfig(easycvrPropertier.getAddress(), easycvrPropertier.getTalkApi(),deviceid,channelid,httpCookie,token);
+        return toOp(str);
+    }
+
+    @PostMapping(value = "/common/getsnapurlApiconfig")
+    @ApiOperation(value = "获取通道快照地址")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "channel", value = "通道id", required = true)})
+    public RestResult getsnapurlApiconfig(@NotBlank String channel)
+    {
+        Map<String,Object> map = EasycvrApiUtil.login(easycvrPropertier.getAddress(), easycvrPropertier.getLoginApi(), easycvrPropertier.getUsername(), easycvrPropertier.getPassword());
+        HttpCookie httpCookie = (HttpCookie)map.getOrDefault("httpCookie","");
+        String token = map.getOrDefault("token","").toString();
+        String str =  EasycvrApiUtil.getsnapurlApiconfig(easycvrPropertier.getAddress(), easycvrPropertier.getGetsnapurlApi(),channel,httpCookie,token);
+        return toOp(str);
+    }
+
+    @PostMapping(value = "/common/downloaddevicerecordApiconfig")
+    @ApiOperation(value = "下载设备录像文件")
+    @ApiImplicitParams({@ApiImplicitParam(name = "id", value = "通道id", required = true),
+            @ApiImplicitParam(name = "filename", value = "文件名", required = true),
+            @ApiImplicitParam(name = "duration", value = "持续时间", required = true),
+            @ApiImplicitParam(name = "startTime", value = "开始时间", required = true),
+            @ApiImplicitParam(name = "endTime", value = "结束时间", required = true)})
+    public RestResult downloaddevicerecordApiconfig(@NotBlank String id,String filename,String duration,String startTime,String endTime)
+    {
+        Map<String,Object> map = EasycvrApiUtil.login(easycvrPropertier.getAddress(), easycvrPropertier.getLoginApi(), easycvrPropertier.getUsername(), easycvrPropertier.getPassword());
+        HttpCookie httpCookie = (HttpCookie)map.getOrDefault("httpCookie","");
+        String token = map.getOrDefault("token","").toString();
+        String str =  EasycvrApiUtil.downloaddevicerecordApiconfig(easycvrPropertier.getAddress(), easycvrPropertier.getDownloaddevicerecordApi(),id,filename,duration,startTime,endTime,httpCookie,token);
+        return toOp(str);
+    }
 
 }

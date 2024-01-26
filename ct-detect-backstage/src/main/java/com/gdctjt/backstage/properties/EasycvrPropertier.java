@@ -82,5 +82,32 @@ public class EasycvrPropertier
      * 获取搜索树信息
      */
     private String searchApi;
-
+    /**
+     * 关闭
+     */
+    private String stopchannelstreamApi;
+    /**
+     * 云台控制
+     */
+    private String ptzcontrolstreamApi;
+    /**
+     * 获取预置位列表
+     */
+    private String onvifgetpresetlistApi;
+    /**
+     * 跳转到预置位
+     */
+    private String onvifgotopresetApi;
+    /**
+     * 语音喊话
+     */
+    private String talkApi;
+    /**
+     * 获取通道快照地址
+     */
+    private String getsnapurlApi;
+    /**
+     * 下载设备录像文件
+     */
+    private String downloaddevicerecordApi;
 }
