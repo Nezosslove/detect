@@ -52,12 +52,11 @@ public class FieldPlan extends BackEntity
     @Column(columnDefinition = ("varchar(50) COMMENT '外检项目名称'"))
     private String name;
 	
-	@NotBlank
-	@Transient
+	@Column(columnDefinition = ("text COMMENT '所属机构Id'"))
     @ApiModelProperty(value = "所属机构Id")
     private String deptId;
 
-	@Transient
+	@Column(columnDefinition = ("text COMMENT '所属机构名称'"))
     @ApiModelProperty(value = "所属机构名称")
     private String deptName;
 	

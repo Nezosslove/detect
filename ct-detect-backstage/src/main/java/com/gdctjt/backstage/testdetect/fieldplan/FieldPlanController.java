@@ -22,6 +22,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.gdctjt.backstage.core.controller.BackController;
 import com.gdctjt.backstage.core.util.BaseUtils;
+import com.gdctjt.backstage.sys.bs.dept.Dept;
+import com.gdctjt.backstage.sys.bs.dept.IDeptService;
 import com.gdctjt.backstage.testdetect.easycvr.channel.Channel;
 import com.gdctjt.backstage.testdetect.easycvr.channel.IChannelService;
 import com.gdctjt.backstage.testdetect.fieldplan.deptfield.FieldPlanDept;
@@ -69,6 +71,8 @@ public class FieldPlanController extends BackController<FieldPlan>
 	private IChannelManagerService channelManagerService;
 	@Autowired
 	private IChannelService channelService;
+	@Autowired
+	private IDeptService deptService;
 
     @PostMapping(value = "/listPage")
     @ApiOperation(value = "外业计划")
@@ -115,8 +119,21 @@ public class FieldPlanController extends BackController<FieldPlan>
     	List<FieldPlanDept> fieldPlanDeptList = fieldDeptService.findByFieldPlanId(id);
     	if (BaseUtils.blank.isNotBlank(fieldPlanDeptList))
 		{
-    		String deptIds = fieldPlanDeptList.stream().map(FieldPlanDept::getDeptId).collect(Collectors.joining(","));
+    		List<String> deptIdList = fieldPlanDeptList.stream().map(FieldPlanDept::getDeptId).collect(Collectors.toList());
+    		String deptIds = CollectionUtil.join(deptIdList, ",");
     		fieldPlan.setDeptId(deptIds);
+    		List<String> deptNameList = null;
+    		List<Dept> deptList = deptService.findByDeptIdIn(deptIdList);
+    		if (BaseUtils.blank.isNotBlank(deptList))
+			{
+    			deptNameList = new ArrayList<>();
+    			Map<String, String> map = deptList.stream().collect(Collectors.toMap(Dept::getId, Dept::getName));
+    			for (String deptId : deptIdList)
+    			{
+    				deptNameList.add(map.get(deptId));
+    			}
+			}
+    		fieldPlan.setDeptName(CollectionUtil.join(deptNameList, ","));
 		}
         Map<String, Object> map = new HashMap<String, Object>(2);
     	map.put("deptTree", getDeptAuthorityTree());
@@ -138,8 +155,20 @@ public class FieldPlanController extends BackController<FieldPlan>
     	List<FieldPlanDept> fieldPlanDeptList = fieldDeptService.findByFieldPlanId(id);
     	if (BaseUtils.blank.isNotBlank(fieldPlanDeptList))
 		{
-    		String deptIds = fieldPlanDeptList.stream().map(FieldPlanDept::getDeptId).collect(Collectors.joining(","));
+    		List<String> deptIdList = fieldPlanDeptList.stream().map(FieldPlanDept::getDeptId).collect(Collectors.toList());
+    		String deptIds = CollectionUtil.join(deptIdList, ",");
     		fieldPlan.setDeptId(deptIds);
+    		String deptName = null;
+    		List<Dept> deptList = deptService.findByDeptIdIn(deptIdList);
+    		if (BaseUtils.blank.isNotBlank(deptList))
+			{
+    			Map<String, String> map = deptList.stream().collect(Collectors.toMap(Dept::getId, Dept::getName));
+    			for (String deptId : deptIdList)
+    			{
+    				deptName += map.get(deptId);
+    			}
+			}
+    		fieldPlan.setDeptName(deptName);
 		}
         Map<String, Object> map = new HashMap<String, Object>(2);
     	map.put("deptTree", getDeptAuthorityTree());
@@ -157,7 +186,7 @@ public class FieldPlanController extends BackController<FieldPlan>
     {
     	Map<String, Object> map = new HashMap<String, Object>(2);
     	FieldPlan fieldPlan = this.fieldPlanService.getOne(id);
-    	List<String> channelIdList = fieldPlanChannelService.findEasycvrChannelIdByFieldPlanId(id);
+    	List<String> channelIdList = fieldPlanChannelService.findChannelIdListByFieldPlanId(id);
     	fieldPlan.setChannelIdList(channelIdList);
     	List<Channel> channelList = channelService.findByIdIn(channelIdList);
     	map.put("videoRecorderManagerList", channelList);
