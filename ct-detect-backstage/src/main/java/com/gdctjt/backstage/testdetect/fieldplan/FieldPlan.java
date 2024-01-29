@@ -53,13 +53,12 @@ public class FieldPlan extends BackEntity
     private String name;
 	
 	@NotBlank
+	@Transient
     @ApiModelProperty(value = "所属机构Id")
-    @Column(columnDefinition = ("varchar(36) COMMENT '所属机构Id'"))
     private String deptId;
 
-	@NotBlank
+	@Transient
     @ApiModelProperty(value = "所属机构名称")
-    @Column(columnDefinition = ("varchar(255) COMMENT '所属机构名称'"))
     private String deptName;
 	
 	@NotBlank

@@ -34,10 +34,7 @@ public interface FieldPlanChannelRepository extends IBaseRepository<FieldPlanCha
 	
 	List<FieldPlanChannel> findByFieldPlanIdInAndDelFlag(List<String> fieldPlanIdList, String delFlag);
 	
-	/*
-	 * 查询
-	 */
-	@Query(value = "select t.channelId from FieldPlanChannel t where t.fieldPlanId =:fieldPlanId and t.delFlag =:delFlag")
+	@Query(value = "select easycvr_channel_id from bs_field_plan_channel where field_plan_id =:fieldPlanId and del_flag =:delFlag", nativeQuery = true)
 	List<String> findChannelIdListByFieldPlanId(@Param("fieldPlanId")String fieldPlanId, @Param("delFlag")String delFlag);
 	
 	/**

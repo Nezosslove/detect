@@ -21,8 +21,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.core.util.BaseUtils;
 import com.gdctjt.backstage.testdetect.easycvr.channel.Channel;
 import com.gdctjt.backstage.testdetect.easycvr.channel.IChannelService;
+import com.gdctjt.backstage.testdetect.fieldplan.deptfield.FieldPlanDept;
 import com.gdctjt.backstage.testdetect.fieldplan.deptfield.IFieldPlanDeptService;
 import com.gdctjt.backstage.testdetect.fieldplan.fieldplanchannel.IFieldPlanChannelService;
 import com.gdctjt.backstage.testdetect.videorecordermanager.IVideoRecorderManagerService;
@@ -110,6 +112,12 @@ public class FieldPlanController extends BackController<FieldPlan>
     	FieldPlan fieldPlan = this.fieldPlanService.getOne(id);
     	List<String> channelIdList = fieldPlanChannelService.findChannelIdListByFieldPlanId(id);
     	fieldPlan.setChannelIdList(channelIdList);
+    	List<FieldPlanDept> fieldPlanDeptList = fieldDeptService.findByFieldPlanId(id);
+    	if (BaseUtils.blank.isNotBlank(fieldPlanDeptList))
+		{
+    		String deptIds = fieldPlanDeptList.stream().map(FieldPlanDept::getDeptId).collect(Collectors.joining(","));
+    		fieldPlan.setDeptId(deptIds);
+		}
         Map<String, Object> map = new HashMap<String, Object>(2);
     	map.put("deptTree", getDeptAuthorityTree());
 //    	List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findIsOutMonitorListAndChannelManagerList(getCurUserDeptAuthorityDeptId());
@@ -127,6 +135,12 @@ public class FieldPlanController extends BackController<FieldPlan>
     	FieldPlan fieldPlan = this.fieldPlanService.getOne(id);
     	List<String> channelIdList = fieldPlanChannelService.findChannelIdListByFieldPlanId(id);
     	fieldPlan.setChannelIdList(channelIdList);
+    	List<FieldPlanDept> fieldPlanDeptList = fieldDeptService.findByFieldPlanId(id);
+    	if (BaseUtils.blank.isNotBlank(fieldPlanDeptList))
+		{
+    		String deptIds = fieldPlanDeptList.stream().map(FieldPlanDept::getDeptId).collect(Collectors.joining(","));
+    		fieldPlan.setDeptId(deptIds);
+		}
         Map<String, Object> map = new HashMap<String, Object>(2);
     	map.put("deptTree", getDeptAuthorityTree());
 //    	List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findIsOutMonitorListAndChannelManagerList(getCurUserDeptAuthorityDeptId());

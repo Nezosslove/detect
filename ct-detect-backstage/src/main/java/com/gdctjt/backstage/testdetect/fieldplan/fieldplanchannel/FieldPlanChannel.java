@@ -36,12 +36,10 @@ import lombok.EqualsAndHashCode;
 public class FieldPlanChannel extends BackEntity
 {
 
-	@NotBlank
     @ApiModelProperty(value = "录像机通道id")
     @Column(columnDefinition = ("varchar(36) COMMENT '录像机通道id'"))
     private String channelId;
 	
-	@NotBlank
     @ApiModelProperty(value = "easycvr通道id")
     @Column(columnDefinition = ("varchar(64) COMMENT 'easycvr通道id'"))
     private String easycvrChannelId;
