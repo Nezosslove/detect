@@ -395,27 +395,30 @@ public class EasycvrApiUtil
             int sum = 0;
             int number = 0;
             List<Channel> channelList = treeNode.getChildren();
-            for(Channel channel:channelList)
+            if(Util.blank.isNotBlank(channelList))
             {
-               if(channel.getNodeType().equals("device"))
-               {
-                   int i = 0;
-                   List<Channel> channelList2 = channel.getChildren();
-                   for(Channel channel2:channelList2)
-                   {
-                       if(channel2.getOnline().equals("1"))
-                       {
-                            i++;
-                       }
-                   }
-                   sum = sum+channelList2.size();
-                   number = number+i;
-                   channel.setSum(channelList2.size());
-                   channel.setNumber(i);
-               }
+                for(Channel channel:channelList)
+                {
+                    if(channel.getNodeType().equals("device"))
+                    {
+                        int i = 0;
+                        List<Channel> channelList2 = channel.getChildren();
+                        for(Channel channel2:channelList2)
+                        {
+                            if(channel2.getOnline().equals("1"))
+                            {
+                                i++;
+                            }
+                        }
+                        sum = sum+channelList2.size();
+                        number = number+i;
+                        channel.setSum(channelList2.size());
+                        channel.setNumber(i);
+                    }
+                }
+                treeNode.setSum(sum);
+                treeNode.setNumber(number);
             }
-            treeNode.setSum(sum);
-            treeNode.setNumber(number);
         }
         return treeNodeList;
     }
