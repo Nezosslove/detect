@@ -1,21 +1,12 @@
 package com.gdctjt.backstage.testdetect.easycvr.channel;
 
-import cn.hutool.core.util.StrUtil;
 import com.gdctjt.backstage.core.service.BackService;
-import com.gdctjt.backstage.testdetect.instrument.Instrument;
-import com.gdctjt.backstage.testdetect.instrument.InstrumentRepository;
-import com.gdctjt.backstage.testdetect.laboratorymanager.ILaboratoryManagerService;
-import com.gdctjt.backstage.testdetect.laboratorymanager.LaboratoryManager;
-import com.gdctjt.backstage.testdetect.laboratorymanager.LaboratoryManagerRepository;
 import com.gdctjt.core.constants.Constant;
-import com.gdctjt.core.model.DictionaryData;
-import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -33,4 +24,24 @@ public class ChannelService extends BackService<Channel> implements IChannelServ
     {
         return channelRepository.findByParentDeviceIDAndNameAndOnlineAndDelFlag(parentDeviceID,name, online, Constant.operate.YES, pageable);
     }
+	@Override
+	public List<Channel> findAllOrderByParentDeviceIdAsc()
+	{
+		return channelRepository.findAllOrderByParentDeviceIdAsc();
+	}
+	@Override
+	public List<Channel> findByIdIn(List<String> idList)
+	{
+		return channelRepository.findByIdIn(idList);
+	}
+	@Override
+	public List<Channel> findByIsField(String isField)
+	{
+		return channelRepository.findByIsFieldOrderByCreateDateDesc(isField);
+	}
+	@Override
+	public List<Channel> findByMonitorObjectIdContainingOrderByNameAsc(String monitorObjectId)
+	{
+		return channelRepository.findByMonitorObjectIdContainingOrderByNameAsc(monitorObjectId);
+	}
 }

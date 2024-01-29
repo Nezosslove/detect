@@ -41,4 +41,14 @@ public interface IFieldPlanService extends IBackService<FieldPlan>
 	 * @date 2023-05-18 02:51:09
 	 */
 	List<FieldPlan> findByDeptIdInAndRealEndDateAndISChannel(List<String> deptIdList, String name);
+
+
+	/**
+	 * @author: xiaoqiang
+	 * @date: 2024年1月26日 下午4:20:55
+	 * @param deptIdList
+	 * @param name
+	 * @return List<FieldPlan>
+	 */
+	List<FieldPlan> findByDeptIdInAndRealEndDateAndISChannel2(List<String> deptIdList, String name);
 }

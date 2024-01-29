@@ -21,6 +21,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.testdetect.easycvr.channel.Channel;
+import com.gdctjt.backstage.testdetect.easycvr.channel.IChannelService;
 import com.gdctjt.backstage.testdetect.fieldplan.deptfield.IFieldPlanDeptService;
 import com.gdctjt.backstage.testdetect.fieldplan.fieldplanchannel.IFieldPlanChannelService;
 import com.gdctjt.backstage.testdetect.videorecordermanager.IVideoRecorderManagerService;
@@ -63,6 +65,8 @@ public class FieldPlanController extends BackController<FieldPlan>
 	private IVideoRecorderManagerService videoRecorderManagerService;
 	@Autowired
 	private IChannelManagerService channelManagerService;
+	@Autowired
+	private IChannelService channelService;
 
     @PostMapping(value = "/listPage")
     @ApiOperation(value = "外业计划")
@@ -91,8 +95,10 @@ public class FieldPlanController extends BackController<FieldPlan>
     {
     	Map<String, Object> map = new HashMap<String, Object>(2);
     	map.put("deptTree", getDeptAuthorityTree());
-    	List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findIsOutMonitorListAndChannelManagerList(getCurUserDeptAuthorityDeptId());
-    	map.put("videoRecorderManagerList", toZtreeEntityList(videoRecorderManagerList));
+//    	List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findIsOutMonitorListAndChannelManagerList(getCurUserDeptAuthorityDeptId());
+//    	map.put("videoRecorderManagerList", toZtreeEntityList(videoRecorderManagerList));
+    	List<Channel> channelList = channelService.findByIsField(Constant.entity.YES);
+    	map.put("videoRecorderManagerList", channelList);
     	return toAddEditExt(new FieldPlan(), map);
     }
 
@@ -106,8 +112,10 @@ public class FieldPlanController extends BackController<FieldPlan>
     	fieldPlan.setChannelIdList(channelIdList);
         Map<String, Object> map = new HashMap<String, Object>(2);
     	map.put("deptTree", getDeptAuthorityTree());
-    	List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findIsOutMonitorListAndChannelManagerList(getCurUserDeptAuthorityDeptId());
-    	map.put("videoRecorderManagerList", toZtreeEntityList(videoRecorderManagerList));
+//    	List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findIsOutMonitorListAndChannelManagerList(getCurUserDeptAuthorityDeptId());
+//    	map.put("videoRecorderManagerList", toZtreeEntityList(videoRecorderManagerList));
+    	List<Channel> channelList = channelService.findByIsField(Constant.entity.YES);
+    	map.put("videoRecorderManagerList", channelList);
         return toAddEditExt(fieldPlan, map);
     }
 
@@ -121,8 +129,10 @@ public class FieldPlanController extends BackController<FieldPlan>
     	fieldPlan.setChannelIdList(channelIdList);
         Map<String, Object> map = new HashMap<String, Object>(2);
     	map.put("deptTree", getDeptAuthorityTree());
-    	List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findIsOutMonitorListAndChannelManagerList(getCurUserDeptAuthorityDeptId());
-    	map.put("videoRecorderManagerList", toZtreeEntityList(videoRecorderManagerList));
+//    	List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findIsOutMonitorListAndChannelManagerList(getCurUserDeptAuthorityDeptId());
+//    	map.put("videoRecorderManagerList", toZtreeEntityList(videoRecorderManagerList));
+    	List<Channel> channelList = channelService.findByIsField(Constant.entity.YES);
+    	map.put("videoRecorderManagerList", channelList);
         return toShowExt(fieldPlan, map);
     }
     
@@ -133,20 +143,22 @@ public class FieldPlanController extends BackController<FieldPlan>
     {
     	Map<String, Object> map = new HashMap<String, Object>(2);
     	FieldPlan fieldPlan = this.fieldPlanService.getOne(id);
-    	List<String> channelIdList = fieldPlanChannelService.findChannelIdListByFieldPlanId(id);
+    	List<String> channelIdList = fieldPlanChannelService.findEasycvrChannelIdByFieldPlanId(id);
     	fieldPlan.setChannelIdList(channelIdList);
-    	List<ChannelManager> channelManagerList = channelManagerService.findByIdIn(channelIdList);
-    	if(CollectionUtil.isNotEmpty(channelManagerList)) 
-    	{
-    		List<String> ids = channelManagerList.stream().map(ChannelManager::getVideoRecorderManagerId).collect(Collectors.toList());
-        	List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findByIdIn(ids);
-        	videoRecorderManagerList = getChannelTree(videoRecorderManagerList, channelManagerList);
-        	map.put("videoRecorderManagerList", videoRecorderManagerList);
-    	}
-    	else 
-    	{
-    		map.put("videoRecorderManagerList", new ArrayList<>());
-    	}
+    	List<Channel> channelList = channelService.findByIdIn(channelIdList);
+    	map.put("videoRecorderManagerList", channelList);
+//    	List<ChannelManager> channelManagerList = channelManagerService.findByIdIn(channelIdList);
+//    	if(CollectionUtil.isNotEmpty(channelList)) 
+//    	{
+//    		List<String> ids = channelManagerList.stream().map(ChannelManager::getVideoRecorderManagerId).collect(Collectors.toList());
+//        	List<VideoRecorderManager> videoRecorderManagerList = videoRecorderManagerService.findByIdIn(ids);
+//        	videoRecorderManagerList = getChannelTree(videoRecorderManagerList, channelManagerList);
+//        	map.put("videoRecorderManagerList", videoRecorderManagerList);
+//    	}
+//    	else 
+//    	{
+//    		map.put("videoRecorderManagerList", new ArrayList<>());
+//    	}
         return toShowExt(fieldPlan, map);
     }
 

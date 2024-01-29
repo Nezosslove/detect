@@ -5,6 +5,7 @@ import java.util.List;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
+import com.gdctjt.backstage.testdetect.easycvr.channel.Channel;
 import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -129,4 +130,12 @@ public interface IVideoRecorderManagerService extends IBackService<VideoRecorder
 	 */
 	
 	List<String> findIdByLaboratoryManagerIdIn(List<String> laboratoryManagerIdList);
+
+	/**
+	 * @author: xiaoqiang
+	 * @date: 2024年1月29日 上午9:25:50
+	 * @param laboratoryManagerId
+	 * @return List<Channel>
+	 */
+	List<Channel> getVideoRecorderManager2(String laboratoryManagerId);
 }

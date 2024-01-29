@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import javax.validation.constraints.NotBlank;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -43,8 +45,8 @@ public class FieldPlanChannelService extends BackService<FieldPlanChannel> imple
 			for (String channelId : channelIdList)
 			{
 				channel = new FieldPlanChannel();
-				channel.setChannelId(channelId);
 				channel.setFieldPlanId(id);
+				channel.setEasycvrChannelId(channelId);
 				list.add(channel);
 			}
 			repository.saveAll(list);
@@ -73,6 +75,12 @@ public class FieldPlanChannelService extends BackService<FieldPlanChannel> imple
 	public List<FieldPlanChannel> findByFieldPlanIdIn(List<String> fieldPlanIdList)
 	{
 		return repository.findByFieldPlanIdInAndDelFlag(fieldPlanIdList, Constant.operate.YES);
+	}
+
+	@Override
+	public List<String> findEasycvrChannelIdByFieldPlanId(@NotBlank String fieldPlanId)
+	{
+		return repository.findEasycvrChannelIdByFieldPlanId(fieldPlanId);
 	}
 	
 	

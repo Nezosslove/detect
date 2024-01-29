@@ -2,6 +2,9 @@ package com.gdctjt.backstage.testdetect.fieldplan.fieldplanchannel;
 
 import java.util.List;
 
+import javax.validation.constraints.NotBlank;
+
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -44,6 +47,16 @@ public interface FieldPlanChannelRepository extends IBaseRepository<FieldPlanCha
 	 * @param fieldPlanIdList void
 	 * @date 2023-05-17 02:50:18
 	 */
-	@Query(value = "update FieldPlanChannel t set t.delFlag = '0' where t.fieldPlanId IN :fieldPlanIdList")
+	@Modifying
+	@Query(value = "update bs_field_plan_channel set del_flag = '0' where field_plan_id IN :fieldPlanIdList", nativeQuery = true)
 	void removeByFieldPlanId(@Param("fieldPlanIdList") List<String> fieldPlanIdList);
+
+
+	/**
+	 * @author: xiaoqiang
+	 * @date: 2024年1月26日 下午4:07:59
+	 * @param fieldPlanId
+	 * @return List<String>
+	 */
+	List<String> findEasycvrChannelIdByFieldPlanId(@NotBlank String fieldPlanId);
 }

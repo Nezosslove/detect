@@ -1,11 +1,8 @@
 package com.gdctjt.backstage.testdetect.monitor.monitoringplansettings;
 
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
-
 import javax.validation.constraints.NotEmpty;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,13 +14,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.gdctjt.backstage.core.controller.BackController;
-import com.gdctjt.backstage.testdetect.videorecordermanager.VideoRecorderManager;
-import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
-import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.model.ZtreeEntity;
 
-import cn.hutool.core.collection.CollectionUtil;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -62,27 +55,28 @@ public class MonitoringPlanSettingsController extends BackController<MonitoringP
 	@ApiImplicitParams({ @ApiImplicitParam(name = "laboratoryManagerId", value = "场所Id", required = true) })
 	public RestResult getVideoRecorderManager(@NotEmpty @RequestParam String laboratoryManagerId)
 	{
-		List<VideoRecorderManager> list = monitoringPlanSettingsService.getVideoRecorderManager(laboratoryManagerId);
-		List<MonitoringPlanSettings> monitoringPlanSettingList = monitoringPlanSettingsService.findByLaboratoryManagerIdIn(Arrays.asList(laboratoryManagerId));
-		if (CollectionUtil.isNotEmpty(monitoringPlanSettingList))
-		{
-			List<String> channelIdList = monitoringPlanSettingList.stream().map(MonitoringPlanSettings::getChannelId).collect(Collectors.toList());
-			List<ChannelManager> channelManagerList = null;
-			for (VideoRecorderManager videoRecorderManager : list)
-			{
-				channelManagerList = videoRecorderManager.getChannelManagerList();
-				if (CollectionUtil.isNotEmpty(channelManagerList))
-				{
-					for (ChannelManager channelManager : channelManagerList)
-					{
-						if (channelIdList.contains(channelManager.getId()))
-						{
-							channelManager.setIsUsed(Constant.operate.YES);
-						}
-					}
-				}
-			}
-		}
+//		List<VideoRecorderManager> list = monitoringPlanSettingsService.getVideoRecorderManager(laboratoryManagerId);
+//		List<MonitoringPlanSettings> monitoringPlanSettingList = monitoringPlanSettingsService.findByLaboratoryManagerIdIn(Arrays.asList(laboratoryManagerId));
+//		if (CollectionUtil.isNotEmpty(monitoringPlanSettingList))
+//		{
+//			List<String> channelIdList = monitoringPlanSettingList.stream().map(MonitoringPlanSettings::getChannelId).collect(Collectors.toList());
+//			List<ChannelManager> channelManagerList = null;
+//			for (VideoRecorderManager videoRecorderManager : list)
+//			{
+//				channelManagerList = videoRecorderManager.getChannelManagerList();
+//				if (CollectionUtil.isNotEmpty(channelManagerList))
+//				{
+//					for (ChannelManager channelManager : channelManagerList)
+//					{
+//						if (channelIdList.contains(channelManager.getId()))
+//						{
+//							channelManager.setIsUsed(Constant.operate.YES);
+//						}
+//					}
+//				}
+//			}
+//		}
+		List<EasycvrChannelVO> list = monitoringPlanSettingsService.getVideoRecorderManager();
 		Map<String, Object> extMap = new HashMap<String, Object>(1);
 		extMap.put("list", list);
 		return toOpExt(extMap);
@@ -93,7 +87,8 @@ public class MonitoringPlanSettingsController extends BackController<MonitoringP
 	@ApiImplicitParams({ @ApiImplicitParam(name = "floorAreaSettingId", value = "通道Id", required = true) })
 	public RestResult list(@NotEmpty @RequestParam String floorAreaSettingId)
 	{
-		List<MonitoringPlanSettings> list = monitoringPlanSettingsService.list(floorAreaSettingId);
+//		List<MonitoringPlanSettings> list = monitoringPlanSettingsService.list(floorAreaSettingId);
+		List<MonitoringPlanSettings> list = monitoringPlanSettingsService.list2(floorAreaSettingId);
 		return toList(list);
 	}
 
@@ -112,5 +107,4 @@ public class MonitoringPlanSettingsController extends BackController<MonitoringP
 		boolean result = this.monitoringPlanSettingsService.removeByIds(ids);
 		return result ? toOpSuccess() : toOpFailure();
 	}
-
 }

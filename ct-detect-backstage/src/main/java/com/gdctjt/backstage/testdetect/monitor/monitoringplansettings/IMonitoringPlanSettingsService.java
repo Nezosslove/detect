@@ -90,4 +90,46 @@ public interface IMonitoringPlanSettingsService extends IBackService<MonitoringP
 	 */
 	List<LaboratoryManager> getAppList(List<String> rangDeptIdOriginList, String search);
 
+	/**
+	 * @author: xiaoqiang
+	 * @date: 2024年1月26日 上午11:02:08
+	 * @return List<EasycvrChannelVO>
+	 */
+	List<EasycvrChannelVO> getVideoRecorderManager();
+
+	/**
+	 * @author: xiaoqiang
+	 * @date: 2024年1月26日 上午11:05:20
+	 * @param floorAreaSettingId
+	 * @return List<MonitoringPlanSettings>
+	 */
+	List<MonitoringPlanSettings> list2(@NotEmpty String floorAreaSettingId);
+
+	/**
+	 * @author: xiaoqiang
+	 * @date: 2024年1月26日 下午2:07:29
+	 * @param rangDeptIdOriginList
+	 * @return List<ZtreeEntity>
+	 */
+	List<ZtreeEntity> getSiteMonitoringTree2(List<String> rangDeptIdOriginList);
+
+	/**
+	 * @author: xiaoqiang
+	 * @date: 2024年1月26日 下午2:26:36
+	 * @param rangDeptIdOriginList
+	 * @param search
+	 * @return List<LaboratoryManager>
+	 */
+	List<LaboratoryManager> getAppList2(List<String> rangDeptIdOriginList, String search);
+
+	/**
+	 * @author: xiaoqiang
+	 * @date: 2024年1月26日 下午3:23:25
+	 * @param floorAreaSettingId
+	 * @return
+	 * @return List<MonitoringPlanSettings>
+	 * @throws
+	 */
+	List<MonitoringPlanSettings> siteMonitoringlist2(@NotEmpty String floorAreaSettingId);
+
 }

@@ -42,6 +42,11 @@ public class FieldPlanChannel extends BackEntity
     private String channelId;
 	
 	@NotBlank
+    @ApiModelProperty(value = "easycvr通道id")
+    @Column(columnDefinition = ("varchar(64) COMMENT 'easycvr通道id'"))
+    private String easycvrChannelId;
+	
+	@NotBlank
     @ApiModelProperty(value = "外业计划id")
     @Column(columnDefinition = ("varchar(36) COMMENT '外业计划id'"))
     private String fieldPlanId;

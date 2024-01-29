@@ -14,6 +14,7 @@ import org.hibernate.annotations.Where;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 
 /**
  * easycvr通道信息
@@ -198,6 +199,15 @@ public class Channel extends BackEntity
     @Column(name = "monitorObjectId", columnDefinition = ("text COMMENT '监控对象id'"))
     private String monitorObjectId;
 
-
+    /**
+     * 通道号ID，用于排序
+     */
+    @Transient
+    private Long sortChannelId;
+    /**
+     * 设备ID，用于排序
+     */
+    @Transient
+    private Long sortParentDeviceId;
 
 }

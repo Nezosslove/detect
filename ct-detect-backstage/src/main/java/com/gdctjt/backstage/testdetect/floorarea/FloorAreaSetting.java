@@ -12,6 +12,7 @@ import org.hibernate.annotations.SQLDeleteAll;
 import org.hibernate.annotations.Where;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.gdctjt.backstage.testdetect.easycvr.channel.Channel;
 import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
 import com.gdctjt.core.model.BackEntity;
 import com.gdctjt.core.model.ZtreeEntity;
@@ -61,6 +62,10 @@ public class FloorAreaSetting extends BackEntity
     @ApiModelProperty(value = "摄像机")
     @Transient
     private List<ChannelManager> channelManagerList;
+    
+    @ApiModelProperty(value = "esaycvr通道")
+    @Transient
+    private List<Channel> channelList;
     
     public ZtreeEntity toZtree()
   	{

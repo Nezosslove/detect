@@ -5,10 +5,11 @@ import cn.hutool.core.convert.Convert;
 import cn.hutool.core.date.DateTime;
 import cn.hutool.core.date.DateUtil;
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.core.util.BaseUtils;
+import com.gdctjt.backstage.testdetect.easycvr.channel.Channel;
+import com.gdctjt.backstage.testdetect.easycvr.channel.IChannelService;
 import com.gdctjt.backstage.testdetect.instrument.IInstrumentService;
 import com.gdctjt.backstage.testdetect.instrument.Instrument;
-import com.gdctjt.backstage.testdetect.videorecordermanager.IVideoRecorderManagerService;
-import com.gdctjt.backstage.testdetect.videorecordermanager.VideoRecorderManager;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.DictionaryData;
 import com.gdctjt.core.model.GridPageInfo;
@@ -20,6 +21,8 @@ import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import lombok.AllArgsConstructor;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -42,7 +45,8 @@ public class DataReturnRecordController extends BackController<DataReturnRecord>
 {
     private final IDataReturnRecordService dataReturnRecordService;
     private final IInstrumentService instrumentService;
-    private final IVideoRecorderManagerService videoRecorderManagerService;
+    @Autowired
+    private IChannelService channelService;
 
     @GetMapping(value = "/listJson")
     @ApiOperation(value = "列表")
@@ -99,10 +103,15 @@ public class DataReturnRecordController extends BackController<DataReturnRecord>
         map.put("startDate", DateUtil.formatDateTime(startDate));
         map.put("endDate", DateUtil.formatDateTime(DateUtil.endOfDay(testDate)));
         // 查询录像机设备树
-        List<String> rangDeptIdOriginList = getCurUserDeptAuthorityDeptId();
+//        List<String> rangDeptIdOriginList = getCurUserDeptAuthorityDeptId();
         Instrument instrument = this.instrumentService.findByCode(dataReturnRecord.getInstrumentCode());
-        List<VideoRecorderManager> channelTree = this.videoRecorderManagerService.getInstrumentChannelTree(rangDeptIdOriginList, instrument.getId(), true);
-        map.put("videoRecorderManagerList", channelTree);
+//      List<VideoRecorderManager> channelTree = this.videoRecorderManagerService.getInstrumentChannelTree(rangDeptIdOriginList, instrument.getId(), true);
+        List<Channel> channelList = null;
+        if (BaseUtils.blank.isNotBlank(instrument))
+		{
+        	channelList = channelService.findByMonitorObjectIdContainingOrderByNameAsc(instrument.getId());
+		}
+        map.put("videoRecorderManagerList", channelList);
         return toOpExt(dataReturnRecord, map);
     }
 }

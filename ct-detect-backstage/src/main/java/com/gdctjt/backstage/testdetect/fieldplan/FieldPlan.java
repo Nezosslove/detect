@@ -17,6 +17,7 @@ import org.hibernate.validator.constraints.Length;
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.gdctjt.backstage.testdetect.easycvr.channel.Channel;
 import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
 import com.gdctjt.core.model.BackEntity;
 
@@ -124,6 +125,10 @@ public class FieldPlan extends BackEntity
     @ApiModelProperty(value = "摄像机")
     @Transient
     private List<ChannelManager> channelManagerList;
+    
+    @ApiModelProperty(value = "easycvr通道")
+    @Transient
+    private List<Channel> easycvrChannelList;
 
 	public String getChannelId()
 	{

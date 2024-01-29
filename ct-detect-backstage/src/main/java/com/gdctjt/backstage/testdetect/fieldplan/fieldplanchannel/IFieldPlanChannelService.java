@@ -2,6 +2,8 @@ package com.gdctjt.backstage.testdetect.fieldplan.fieldplanchannel;
 
 import java.util.List;
 
+import javax.validation.constraints.NotBlank;
+
 import com.gdctjt.backstage.core.service.IBackService;
 
 /**
@@ -61,4 +63,12 @@ public interface IFieldPlanChannelService extends IBackService<FieldPlanChannel>
 	 * @date 2023-05-18 03:08:46
 	 */
 	List<FieldPlanChannel> findByFieldPlanIdIn(List<String> fieldPlanIdList);
+
+	/**
+	 * @author: xiaoqiang
+	 * @date: 2024年1月26日 下午4:07:11
+	 * @param fieldPlanId
+	 * @return List<String>
+	 */
+	List<String> findEasycvrChannelIdByFieldPlanId(@NotBlank String fieldPlanId);
 }

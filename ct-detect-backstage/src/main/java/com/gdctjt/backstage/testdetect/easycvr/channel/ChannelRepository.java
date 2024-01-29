@@ -1,6 +1,5 @@
 package com.gdctjt.backstage.testdetect.easycvr.channel;
 
-import com.gdctjt.backstage.testdetect.laboratorymanager.LaboratoryManager;
 import com.gdctjt.core.repository.IBaseRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -34,4 +33,36 @@ public interface ChannelRepository extends IBaseRepository<Channel, String>
             , nativeQuery = true)
     Page<Channel> findByParentDeviceIDAndNameAndOnlineAndDelFlag(@Param("parentDeviceID") String parentDeviceID,@Param("name") String name, @Param("online") String online,
                                                                            @Param("delFlag") String delFlag, Pageable pageable);
+
+	/**
+	 * @author: xiaoqiang
+	 * @date: 2024年1月26日 上午10:07:37
+	 * @return List<Channel>
+	 */
+    @Query(value = "SELECT * FROM bs_easycvr_channel WHERE del_flag = '1' ORDER BY parent_deviceid ASC", nativeQuery = true)
+	List<Channel> findAllOrderByParentDeviceIdAsc();
+
+	/**
+	 * @author: xiaoqiang
+	 * @date: 2024年1月26日 下午1:54:39
+	 * @param idList
+	 * @return List<Channel>
+	 */
+	List<Channel> findByIdIn(List<String> idList);
+
+	/**
+	 * @author: xiaoqiang
+	 * @date: 2024年1月26日 下午3:58:34
+	 * @param isField
+	 * @return List<Channel>
+	 */
+	List<Channel> findByIsFieldOrderByCreateDateDesc(String isField);
+
+	/**
+	 * @author: xiaoqiang
+	 * @date: 2024年1月29日 上午9:54:10
+	 * @param monitorObjectId
+	 * @return List<Channel>
+	 */
+	List<Channel> findByMonitorObjectIdContainingOrderByNameAsc(String monitorObjectId);
 }
