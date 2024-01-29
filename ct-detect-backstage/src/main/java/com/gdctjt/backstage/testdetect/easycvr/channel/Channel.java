@@ -209,5 +209,11 @@ public class Channel extends BackEntity
      */
     @Transient
     private Long sortParentDeviceId;
+    
+    /**
+     * 是否被使用
+     */
+    @Transient
+    private String isUsed;
 
 }

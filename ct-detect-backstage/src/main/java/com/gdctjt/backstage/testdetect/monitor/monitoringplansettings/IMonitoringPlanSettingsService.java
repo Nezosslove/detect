@@ -92,10 +92,11 @@ public interface IMonitoringPlanSettingsService extends IBackService<MonitoringP
 
 	/**
 	 * @author: xiaoqiang
+	 * @param laboratoryManagerId 
 	 * @date: 2024年1月26日 上午11:02:08
 	 * @return List<EasycvrChannelVO>
 	 */
-	List<EasycvrChannelVO> getVideoRecorderManager();
+	List<EasycvrChannelVO> getVideoRecorderManager2(String laboratoryManagerId);
 
 	/**
 	 * @author: xiaoqiang

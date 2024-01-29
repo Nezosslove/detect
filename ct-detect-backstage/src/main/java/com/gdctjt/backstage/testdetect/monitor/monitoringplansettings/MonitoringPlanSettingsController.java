@@ -1,5 +1,6 @@
 package com.gdctjt.backstage.testdetect.monitor.monitoringplansettings;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -14,9 +15,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.gdctjt.backstage.core.controller.BackController;
+import com.gdctjt.backstage.core.util.BaseUtils;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.model.ZtreeEntity;
 
+import cn.hutool.core.collection.CollectionUtil;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -76,7 +79,7 @@ public class MonitoringPlanSettingsController extends BackController<MonitoringP
 //				}
 //			}
 //		}
-		List<EasycvrChannelVO> list = monitoringPlanSettingsService.getVideoRecorderManager();
+		List<EasycvrChannelVO> list = monitoringPlanSettingsService.getVideoRecorderManager2(laboratoryManagerId);
 		Map<String, Object> extMap = new HashMap<String, Object>(1);
 		extMap.put("list", list);
 		return toOpExt(extMap);

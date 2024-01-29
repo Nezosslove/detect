@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.testdetect.monitor.monitoringplansettings;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -442,16 +443,27 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 	}
 
 	@Override
-	public List<EasycvrChannelVO> getVideoRecorderManager()
+	public List<EasycvrChannelVO> getVideoRecorderManager2(String laboratoryManagerId)
 	{
 		List<EasycvrChannelVO> list = null;
 		List<Channel> channelList = channelService.findAllOrderByParentDeviceIdAsc();
 		if (BaseUtils.blank.isNotBlank(channelList))
 		{
+			List<MonitoringPlanSettings> monitoringPlanSettingList = this.findByLaboratoryManagerIdIn(Arrays.asList(laboratoryManagerId));
 			for (Channel channel : channelList)
 			{
 				channel.setSortChannelId(Long.valueOf(channel.getChannelID()));
 				channel.setSortParentDeviceId(Long.valueOf(channel.getParentDeviceID()));
+				if (CollectionUtil.isNotEmpty(monitoringPlanSettingList))
+				{
+					for (MonitoringPlanSettings monitoringPlanSettings : monitoringPlanSettingList)
+					{						
+						if (channel.getId().equals(monitoringPlanSettings.getEasycvrChannelId()))
+						{
+							channel.setIsUsed(Constant.operate.YES);
+						}
+					}
+				}
 			}
 			List<Long> parentDeviceIDList = channelList.stream().sorted(Comparator.comparing(Channel::getSortParentDeviceId)).map(Channel::getSortParentDeviceId).distinct().collect(Collectors.toList());
 			list = new ArrayList<>(parentDeviceIDList.size());
