@@ -150,9 +150,7 @@ public class FieldPlanService extends BackService<FieldPlan> implements IFieldPl
 			List<FieldPlanChannel> fieldPlanChannelList = fieldPlanChannelService.findByFieldPlanIdIn(idList);
 			if(CollectionUtil.isNotEmpty(fieldPlanChannelList)) 
 			{
-				// 获取用户能够看到的通道
-		        List<String> authorityChannelIdList = channelManagerService.getCurUserDeptAuthorityChannelManagerId(deptIdList);
-				List<String> easycvrChannelIdList = fieldPlanChannelList.stream().map(FieldPlanChannel::getEasycvrChannelId).filter(o->authorityChannelIdList.contains(o)).collect(Collectors.toList());
+				List<String> easycvrChannelIdList = fieldPlanChannelList.stream().map(FieldPlanChannel::getEasycvrChannelId).collect(Collectors.toList());
 				List<Channel> channelList = channelService.findByIdIn(easycvrChannelIdList);
 				List<Channel> channelSubList = null;
 				String channelSize = "";
@@ -174,8 +172,10 @@ public class FieldPlanService extends BackService<FieldPlan> implements IFieldPl
 						// 通道排序规则：先按在线状态分组，在线的在前面。再按通道名称首字母排序、升序。
 						List<Channel> onLineChannelList = channelSubList.stream().filter(o->Constant.entity.YES.equals(o.getOnline())).sorted(Comparator.comparing(Channel::getName)).collect(Collectors.toList());
 						List<Channel> offLineChannelList = channelSubList.stream().filter(o->Constant.entity.NO.equals(o.getOnline())).sorted(Comparator.comparing(Channel::getName)).collect(Collectors.toList());
-						onLineChannelList.addAll(offLineChannelList);
-						fieldPlan.setEasycvrChannelList(onLineChannelList);
+						List<Channel> list = new ArrayList<>(channelSubList.size());
+						list.addAll(onLineChannelList);
+						list.addAll(offLineChannelList);
+						fieldPlan.setEasycvrChannelList(list);
 						channelSize = "(监控" + channelSubList.size() + "/在线";
 						channelSubList = channelSubList.stream().filter(o -> Constant.operate.YES.equals(o.getOnline())).collect(Collectors.toList());
 						channelSize += channelSubList.size() + ")";
