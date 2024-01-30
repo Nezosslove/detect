@@ -159,13 +159,14 @@ public class ChannelController extends BackController<Channel>
     @ApiOperation(value = "直播")
     @ApiImplicitParams({@ApiImplicitParam(name = "deviceId", value = "设备管理id", required = true),
             @ApiImplicitParam(name = "protocol", value = "直播协议", required = true),
+            @ApiImplicitParam(name = "type", value = "type", required = true),
             @ApiImplicitParam(name = "channelId", value = "通道管理id", required = true)})
-    public RestResult channelstreamconfig(@NotBlank String deviceId,String channelId,String protocol)
+    public RestResult channelstreamconfig(String deviceId,String channelId,String protocol,String type)
     {
         Map<String,Object> map = EasycvrApiUtil.login(easycvrPropertier.getAddress(), easycvrPropertier.getLoginApi(), easycvrPropertier.getUsername(), easycvrPropertier.getPassword());
         HttpCookie httpCookie = (HttpCookie)map.getOrDefault("httpCookie","");
         String token = map.getOrDefault("token","").toString();
-        EasycvrApiUtil.Channelstream channelstream =  EasycvrApiUtil.channelstreamconfig(easycvrPropertier.getAddress(), easycvrPropertier.getChannelstreamApi(),deviceId,channelId,protocol, httpCookie,token);
+        EasycvrApiUtil.Channelstream channelstream =  EasycvrApiUtil.channelstreamconfig(easycvrPropertier.getAddress(), easycvrPropertier.getChannelstreamApi(),deviceId,channelId,protocol,type, httpCookie,token);
         return toOp(channelstream);
     }
 
@@ -306,9 +307,9 @@ public class ChannelController extends BackController<Channel>
 
     @PostMapping(value = "/common/ptzcontrolstreamApiconfig")
     @ApiOperation(value = "云台控制")
-    @ApiImplicitParams({@ApiImplicitParam(name = "deviceId", value = "设备管理id", required = true),
-            @ApiImplicitParam(name = "url", value = "地址", required = true),
-            @ApiImplicitParam(name = "channelId", value = "通道管理id", required = true)})
+    @ApiImplicitParams({@ApiImplicitParam(name = "device", value = "设备管理", required = true),
+            @ApiImplicitParam(name = "channel", value = "通道管理", required = true),
+            @ApiImplicitParam(name = "command", value = "动作命令", required = true)})
     public RestResult ptzcontrolstreamApiconfig(@NotBlank String device,String channel,String command,String direction,String speed)
     {
         Map<String,Object> map = EasycvrApiUtil.login(easycvrPropertier.getAddress(), easycvrPropertier.getLoginApi(), easycvrPropertier.getUsername(), easycvrPropertier.getPassword());

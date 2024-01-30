@@ -132,9 +132,17 @@ public class EasycvrApiUtil
      * @param channel 分页大小
      * @param token 用户名
      */
-    public static Channelstream channelstreamconfig(String address, String channelsconfigApi, String device,String channel,String protocol,HttpCookie httpCookie,String token)
+    public static Channelstream channelstreamconfig(String address, String channelsconfigApi, String device,String channel,String protocol,String type,HttpCookie httpCookie,String token)
     {
-        String url = address+channelsconfigApi+"?device="+device+"&channel="+channel+"&protocol="+protocol+"&stream=main";
+        String url = "";
+        if(Util.blank.isBlank(type))
+        {
+            url = address+channelsconfigApi+"?device="+device+"&channel="+channel+"&protocol="+protocol+"&stream=main";
+        }
+        else
+        {
+            url = address+channelsconfigApi+"?device="+device+"&channel="+channel+"&protocol="+protocol+"&stream=main&type="+type;
+        }
         HashMap<String, String> headers = new HashMap<>();//存放请求头，可以存放多个请求头
         headers.put("Content-Type", "application/json");
         headers.put("charset", "UTF-8");
@@ -364,7 +372,24 @@ public class EasycvrApiUtil
         String body = resultObject.getString("Body");
         JSONObject resultBody = JSONObject.parseObject(body);
         String list = resultObject.getString("list");
-        channelList = JSONObject.parseArray(list, Channel.class);
+//        channelList = JSONObject.parseArray(list, Channel.class);
+        Channel channel1 = new Channel();
+        channel1.setGpsLatitude("113.300");
+        channel1.setLongitude("23.051");
+        channel1.setOnline("1");
+        channelList.add(channel1);
+
+        Channel channel2 = new Channel();
+        channel2.setGpsLatitude("113.350");
+        channel2.setLongitude("23.081");
+        channel2.setOnline("1");
+        channelList.add(channel2);
+
+        Channel channel3 = new Channel();
+        channel3.setGpsLatitude("113.400");
+        channel3.setLongitude("23.111");
+        channel2.setOnline("0");
+        channelList.add(channel3);
         return channelList;
     }
 
@@ -472,7 +497,9 @@ public class EasycvrApiUtil
         String easyDarwin = resultObject.getString("EasyDarwin");
         JSONObject resultEasyDarwin = JSONObject.parseObject(easyDarwin);
         String body = resultEasyDarwin.getString("Body");
-        presetList = JSONObject.parseArray(body, Preset.class);
+        JSONObject resultBody = JSONObject.parseObject(body);
+        String presets = resultBody.getString("Presets");
+        presetList = JSONObject.parseArray(presets, Preset.class);
         return presetList;
     }
 
@@ -632,10 +659,10 @@ public class EasycvrApiUtil
 //                List<TreeNode> treeNodeList =  searchApiconfig(address, searchApi,"", httpCookie,token);
                 // 12.关闭
 //                String status =  stopchannelstreamApiconfig(address, stopchannelstreamApi,"10","194", httpCookie,token,"http://192.1.80.89:18000/flv/live/stream_192.1.40.19_33_ch0001_00000001687000100_2024124224326_2024125105842.flv");
-                //13.云台控制
-//              String errorNum = ptzcontrolstreamApiconfig(address, ptzcontrolstreamApi,"10","194","down","up","5", httpCookie,token);
+                // 13.云台控制
+//              String errorNum = ptzcontrolstreamApiconfig(address, ptzcontrolstreamApi,"34","268","left","right","50", httpCookie,token);
                 //14.获取预置位列表
-//                List<Preset> presetList = onvifgetpresetlistApiconfig(address, onvifgetpresetlistApi,"194", httpCookie,token);
+//                List<Preset> presetList = onvifgetpresetlistApiconfig(address, onvifgetpresetlistApi,"268", httpCookie,token);
 //                //15.跳转到预置位
 //                String errorNum = onvifgotopresetApiconfig(address, onvifgotopresetApi,"194","0", httpCookie,token);
                 // 16.语音喊话
@@ -643,7 +670,7 @@ public class EasycvrApiUtil
                 // 17.获取通道快照地址
 //                String getsnapurl = getsnapurlApiconfig(address, getsnapurlApi,"194", httpCookie,token);
                 // 18.下载设备录像文件
-                String errorNum = downloaddevicerecordApiconfig(address, downloaddevicerecordApi,"194","ch0001_00000001705000000","14662","20240125210942","20240126011404", httpCookie,token);
+//                String errorNum = downloaddevicerecordApiconfig(address, downloaddevicerecordApi,"194","ch0001_00000001705000000","14662","20240125210942","20240126011404", httpCookie,token);
 
             }
         }
