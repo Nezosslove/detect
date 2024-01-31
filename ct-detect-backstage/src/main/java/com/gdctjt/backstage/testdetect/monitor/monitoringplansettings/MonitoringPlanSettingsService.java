@@ -552,7 +552,7 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 				ZtreeEntity ztree = null;
 				List<LaboratoryManager> laboratoryManagerSub = null;
 				Integer size = 0;
-				String path = "(监控0/在线0)";
+				String path = "(0/在线0)";
 				for (LaboratoryManager laboratoryManager : laboratoryManagerList)
 				{
 					// 拼装分类ztree
@@ -574,7 +574,7 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 							if (CollectionUtil.isNotEmpty(monitoringPlanSettingSub))
 							{
 								size = monitoringPlanSettingSub.size();
-								path = "(监控" + size + "/在线";
+								path = "(" + size + "/在线";
 								monitoringPlanSettingSub = monitoringPlanSettingSub.stream()
 										.filter(o -> Constant.operate.YES.equals(o.getIsOnline()))
 										.collect(Collectors.toList());
@@ -582,7 +582,7 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 							}
 							else 
 							{
-								path = "(监控0/在线0)";
+								path = "(0/在线0)";
 							}
 						}
 						ztree.setText(ztree.getText() + path);
@@ -599,7 +599,7 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 						if (CollectionUtil.isNotEmpty(monitoringPlanSettingSub))
 						{
 							size = monitoringPlanSettingSub.size();
-							path = "(监控" + size + "/在线";
+							path = "(" + size + "/在线";
 							monitoringPlanSettingSub = monitoringPlanSettingSub.stream()
 									.filter(o -> Constant.operate.YES.equals(o.getIsOnline()))
 									.collect(Collectors.toList());
@@ -607,7 +607,7 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 						}
 						else 
 						{
-							path = "(监控0/在线0)";
+							path = "(0/在线0)";
 						}
 						ztree.setText(ztree.getText() + path);
 						ztreeEntityList.add(ztree);
@@ -631,7 +631,7 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 							if (CollectionUtil.isNotEmpty(monitoringPlanSettingListSub))
 							{
 								size = monitoringPlanSettingListSub.size();
-								path = "(监控" + size + "/在线";
+								path = "(" + size + "/在线";
 								monitoringPlanSettingListSub = monitoringPlanSettingListSub.stream()
 										.filter(o -> Constant.operate.YES.equals(o.getIsOnline()))
 										.collect(Collectors.toList());
@@ -639,7 +639,7 @@ public class MonitoringPlanSettingsService extends BackService<MonitoringPlanSet
 							}
 							else 
 							{
-								path = "(监控0/在线0)";
+								path = "(0/在线0)";
 							}
 							ztree.setText(ztree.getText() + path);
 							ztreeEntityList.add(ztree);
