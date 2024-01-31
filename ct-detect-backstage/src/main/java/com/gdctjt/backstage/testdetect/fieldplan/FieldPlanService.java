@@ -176,7 +176,7 @@ public class FieldPlanService extends BackService<FieldPlan> implements IFieldPl
 						list.addAll(onLineChannelList);
 						list.addAll(offLineChannelList);
 						fieldPlan.setEasycvrChannelList(list);
-						channelSize = "(监控" + channelSubList.size() + "/在线";
+						channelSize = "(" + channelSubList.size() + "/在线";
 						channelSubList = channelSubList.stream().filter(o -> Constant.operate.YES.equals(o.getOnline())).collect(Collectors.toList());
 						channelSize += channelSubList.size() + ")";
 						fieldPlan.setChannelSize(channelSize);
