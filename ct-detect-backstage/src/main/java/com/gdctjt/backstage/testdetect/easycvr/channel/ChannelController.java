@@ -110,6 +110,10 @@ public class ChannelController extends BackController<Channel>
     public RestResult save(@Validated @RequestBody Channel channel)
     {
         this.channelService.saveOrUpdate(channel);
+        //把更新的人和时间放入编辑时间
+        channel.setExitBy(channel.getUpdateBy());
+        channel.setExitDate(channel.getUpdateDate());
+        this.channelService.saveOrUpdate(channel);
         return toOpSuccess();
     }
 
@@ -118,7 +122,11 @@ public class ChannelController extends BackController<Channel>
     @ApiImplicitParams({@ApiImplicitParam(name = "ids", value = "ids", required = true)})
     public RestResult remove(@RequestBody @NotNull List<String> ids)
     {
-        this.channelService.removeByIds(ids);
+        for(String id:ids)
+        {
+            //硬删除
+            this.channelRepository.removeById(id);
+        }
         return toOpSuccess();
     }
 
@@ -261,6 +269,27 @@ public class ChannelController extends BackController<Channel>
         String backurl  = EasycvrApiUtil.playbackApiconfig(easycvrPropertier.getAddress(), easycvrPropertier.getPlaybackApi(),file,duration,stime,etime,channel,protocol, httpCookie,token,url);
         return toOp(backurl);
     }
+
+
+    @PostMapping(value = "/common/playbackControlApiconfig")
+    @ApiOperation(value = "录像回看控制")
+    @ApiImplicitParams({@ApiImplicitParam(name = "file", value = "文件名", required = true),
+            @ApiImplicitParam(name = "channel", value = "通道id", required = true),
+            @ApiImplicitParam(name = "duration", value = "录像时长", required = true),
+            @ApiImplicitParam(name = "stime", value = "开始时间", required = true),
+            @ApiImplicitParam(name = "etime", value = "结束时间", required = true),
+            @ApiImplicitParam(name = "url", value = "路径", required = true),
+            @ApiImplicitParam(name = "protocol", value = "直播协议", required = true)})
+    public RestResult playbackControlApiconfig(@NotBlank String channel,String backurl,String command,String scale,String url,String protocol)
+    {
+        Map<String,Object> map = EasycvrApiUtil.login(easycvrPropertier.getAddress(), easycvrPropertier.getLoginApi(), easycvrPropertier.getUsername(), easycvrPropertier.getPassword());
+        HttpCookie httpCookie = (HttpCookie)map.getOrDefault("httpCookie","");
+        String token = map.getOrDefault("token","").toString();
+        // 7.分组包含的下级分组和设备
+        String status = EasycvrApiUtil.playbackControlApiconfig(easycvrPropertier.getAddress(), easycvrPropertier.getPlaybackControlApi(),channel,backurl,command,scale, httpCookie,token);
+        return toOp(status);
+    }
+
 
     @PostMapping(value = "/common/gpsApiconfig")
     @ApiOperation(value = "获取通道Gps信息")

@@ -110,4 +110,8 @@ public class EasycvrPropertier
      * 下载设备录像文件
      */
     private String downloaddevicerecordApi;
+    /**
+     * 录像回看控制
+     */
+    private String playbackControlApi;
 }

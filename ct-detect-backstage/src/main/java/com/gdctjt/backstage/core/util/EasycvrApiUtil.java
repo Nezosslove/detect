@@ -372,24 +372,24 @@ public class EasycvrApiUtil
         String body = resultObject.getString("Body");
         JSONObject resultBody = JSONObject.parseObject(body);
         String list = resultObject.getString("list");
-//        channelList = JSONObject.parseArray(list, Channel.class);
-        Channel channel1 = new Channel();
-        channel1.setGpsLatitude("113.300");
-        channel1.setLongitude("23.051");
-        channel1.setOnline("1");
-        channelList.add(channel1);
-
-        Channel channel2 = new Channel();
-        channel2.setGpsLatitude("113.350");
-        channel2.setLongitude("23.081");
-        channel2.setOnline("1");
-        channelList.add(channel2);
-
-        Channel channel3 = new Channel();
-        channel3.setGpsLatitude("113.400");
-        channel3.setLongitude("23.111");
-        channel2.setOnline("0");
-        channelList.add(channel3);
+        channelList = JSONObject.parseArray(list, Channel.class);
+//        Channel channel1 = new Channel();
+//        channel1.setGpsLatitude("113.300");
+//        channel1.setLongitude("23.051");
+//        channel1.setOnline("1");
+//        channelList.add(channel1);
+//
+//        Channel channel2 = new Channel();
+//        channel2.setGpsLatitude("113.350");
+//        channel2.setLongitude("23.081");
+//        channel2.setOnline("1");
+//        channelList.add(channel2);
+//
+//        Channel channel3 = new Channel();
+//        channel3.setGpsLatitude("113.400");
+//        channel3.setLongitude("23.111");
+//        channel2.setOnline("0");
+//        channelList.add(channel3);
         return channelList;
     }
 
@@ -574,7 +574,11 @@ public class EasycvrApiUtil
         JSONObject resultEasyDarwin = JSONObject.parseObject(easyDarwin);
         String body = resultEasyDarwin.getString("Body");
         JSONObject resultObjectBody = JSONObject.parseObject(body);
-        String snapURL = address+resultObjectBody.getString("SnapURL");
+        String snapURL = resultObjectBody.getString("SnapURL");
+        if(Util.blank.isNotBlank(snapURL))
+        {
+            snapURL = address+snapURL;
+        }
         return snapURL;
     }
 
@@ -597,6 +601,33 @@ public class EasycvrApiUtil
         headers.put("Token",token);
         String response = HttpRequest.get(url).timeout(timeout).addHeaders(headers).cookie(httpCookie).execute().body();
         return response;
+    }
+
+    /**
+     * 控制回放速度
+     * @author 钱星辉
+     * @date 2024-01-23 17:43:24
+     * @param address ip+端口
+     * @param playbackControlApi 登录api
+     * @param channel id
+     * @param backurl 地址
+     * @param token 用户名
+     */
+    public static String playbackControlApiconfig(String address, String playbackControlApi,String channel,String backurl,String command,String scale,HttpCookie httpCookie,String token)
+    {
+        String url = address+playbackControlApi+"?channel="+channel+"&url="+backurl+"&command="+command+"&scale="+scale;
+        HashMap<String, String> headers = new HashMap<>();//存放请求头，可以存放多个请求头
+        headers.put("Content-Type", "application/json");
+        headers.put("charset", "UTF-8");
+        headers.put("Token",token);
+        String response = HttpRequest.get(url).timeout(timeout).addHeaders(headers).cookie(httpCookie).execute().body();
+        JSONObject resultObject = JSONObject.parseObject(response);
+        String easyDarwin = resultObject.getString("EasyDarwin");
+        JSONObject resultEasyDarwin = JSONObject.parseObject(easyDarwin);
+        String body = resultEasyDarwin.getString("Body");
+        JSONObject resultObjectBody = JSONObject.parseObject(body);
+        String status = resultObjectBody.getString("Status");
+        return status;
     }
 
     public static void main(String[] args)
@@ -623,6 +654,7 @@ public class EasycvrApiUtil
             String talkApi = "/api/v1/ws_talk";
             String getsnapurlApi = "/api/v1/devices/getsnapurl";
             String downloaddevicerecordApi = "/api/v1/record/downloaddevicerecord";
+            String playbackControlApi = "/api/v1/devices/record/playback/control";
 
 
             String username = "easycvr";
@@ -671,7 +703,9 @@ public class EasycvrApiUtil
 //                String getsnapurl = getsnapurlApiconfig(address, getsnapurlApi,"194", httpCookie,token);
                 // 18.下载设备录像文件
 //                String errorNum = downloaddevicerecordApiconfig(address, downloaddevicerecordApi,"194","ch0001_00000001705000000","14662","20240125210942","20240126011404", httpCookie,token);
-
+                // 19.控制回放速度
+//                String url = "http://192.1.80.89:18000/flv/live/44011101071182005001_34020000001320000001_1170999.flv";
+//                String status = playbackControlApiconfig(address, playbackControlApi,"280",url,"scale","1", httpCookie,token);
             }
         }
         catch (Exception e)

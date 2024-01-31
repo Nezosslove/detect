@@ -1,5 +1,7 @@
 package com.gdctjt.backstage.testdetect.easycvr.channel;
 
+import com.alibaba.fastjson.annotation.JSONField;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.gdctjt.backstage.core.entity.BackEntity;
 import com.gdctjt.core.annotation.Dict;
@@ -10,11 +12,13 @@ import lombok.EqualsAndHashCode;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.SQLDeleteAll;
 import org.hibernate.annotations.Where;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.persistence.Transient;
+import java.util.Date;
 
 /**
  * easycvr通道信息
@@ -199,6 +203,18 @@ public class Channel extends BackEntity
     @Column(name = "monitorObjectId", columnDefinition = ("text COMMENT '监控对象id'"))
     private String monitorObjectId;
 
+    @Column(name = "exitBy", columnDefinition = ("varchar(255) COMMENT '编辑人'"))
+    @ApiModelProperty(value="编辑人")
+    public String exitBy;
+
+    /**
+     * 创建日期.
+     */
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", locale = "zh", timezone = "GMT+8")
+    @JSONField(format="yyyy-MM-dd HH:mm:ss")
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    @Column(name = "exitDate", columnDefinition = ("datetime COMMENT '编辑人.'"))
+    public Date exitDate;
     /**
      * 通道号ID，用于排序
      */
