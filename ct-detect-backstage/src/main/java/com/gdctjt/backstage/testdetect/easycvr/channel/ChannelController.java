@@ -134,6 +134,12 @@ public class ChannelController extends BackController<Channel>
     @ApiOperation(value = "获取通道")
     public RestResult channelsconfig()
     {
+        Map<String,Channel> mapChannel = new HashMap<>();
+        List<Channel> channelListOld = this.channelRepository.findAll();
+        for(Channel channel:channelListOld)
+        {
+            mapChannel.put(channel.getId(),channel);
+        }
         Map<String,String> mapDevices = new HashMap<>();
         Map<String,Object> map = EasycvrApiUtil.login(easycvrPropertier.getAddress(), easycvrPropertier.getLoginApi(), easycvrPropertier.getUsername(), easycvrPropertier.getPassword());
         HttpCookie httpCookie = (HttpCookie)map.getOrDefault("httpCookie","");
@@ -150,6 +156,12 @@ public class ChannelController extends BackController<Channel>
             Channel channel = new Channel();
             BeanUtils.copyProperties(apiChannel, channel,"snapUrl");
             String deviceName = mapDevices.getOrDefault(apiChannel.getParentDeviceID(),"");
+            Channel channelOld = mapChannel.getOrDefault(apiChannel.getChannelID(),new Channel());
+            channel.setIsField(channelOld.getIsField());
+            channel.setMonitorObject(channelOld.getMonitorObject());
+            channel.setMonitorObjectId(channelOld.getMonitorObjectId());
+            channel.setExitBy(channelOld.getExitBy());
+            channel.setExitDate(channelOld.getExitDate());
             channel.setParentDeviceName(deviceName);
             channel.setId(channel.getChannelID());
             if(apiChannel.getOnline().equals("1"))
@@ -160,7 +172,7 @@ public class ChannelController extends BackController<Channel>
             channelList.add(channel);
         }
         channelRepository.saveAll(channelList);
-        return toOp(channelList);
+        return toOpSuccess();
     }
 
     @PostMapping(value = "/common/channelstreamconfig")
