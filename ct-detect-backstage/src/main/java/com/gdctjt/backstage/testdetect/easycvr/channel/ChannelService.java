@@ -55,6 +55,7 @@ public class ChannelService extends BackService<Channel> implements IChannelServ
 			//高级搜索所属机构对应的任务登记Id
 			condition.append("parentDeviceID IN ").append(searchTaskRegisterIdStr).append(" and ");
 		}
+//		condition.append(" ORDER BY parent_deviceid ASC");
 		return condition.toString();
 	}
 

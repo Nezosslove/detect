@@ -66,8 +66,8 @@ public class ChannelController extends BackController<Channel>
         extMap.put("devicesList",devicesList);
         if(Util.blank.isBlank(gridPageInfo.getSort()))
         {
-            gridPageInfo.setSort("createDate");
-            gridPageInfo.setDirection(Constant.sortDirection.DESC);
+            gridPageInfo.setSort("parentDeviceid");
+            gridPageInfo.setDirection(Constant.sortDirection.ASC);
         }
 //        //获取用户可以查看的（下属）机构Id
 //        List<String> rangDeptIdOriginList = deptAuthorityService.findByParentDeptIdIn(this.getDeptIds());
@@ -314,8 +314,13 @@ public class ChannelController extends BackController<Channel>
         Map<String,Object> map = EasycvrApiUtil.login(easycvrPropertier.getAddress(), easycvrPropertier.getLoginApi(), easycvrPropertier.getUsername(), easycvrPropertier.getPassword());
         HttpCookie httpCookie = (HttpCookie)map.getOrDefault("httpCookie","");
         String token = map.getOrDefault("token","").toString();
+        String stime = "";
+        String etime = "";
+        SimpleDateFormat sdfSimple = new SimpleDateFormat("yyyyMMddHHmmss");
+        stime = sdfSimple.format(starttime);
+        etime = sdfSimple.format(endtime);
         // 10.获取通道Gps信息
-        List<EasycvrApiUtil.Channel> gps = EasycvrApiUtil.gpsApiconfig(easycvrPropertier.getAddress(), easycvrPropertier.getGpsApi(),channel,device,starttime,endtime,"0","1000", httpCookie,token);
+        List<EasycvrApiUtil.Channel> gps = EasycvrApiUtil.gpsApiconfig(easycvrPropertier.getAddress(), easycvrPropertier.getGpsApi(),channel,device,stime,etime,"0","1000", httpCookie,token);
         return toOp(gps);
     }
 

@@ -369,27 +369,12 @@ public class EasycvrApiUtil
         String response = HttpRequest.get(url).timeout(timeout).addHeaders(headers).cookie(httpCookie).execute().body();
         System.out.println(response);
         JSONObject resultObject = JSONObject.parseObject(response);
-        String body = resultObject.getString("Body");
-        JSONObject resultBody = JSONObject.parseObject(body);
-        String list = resultObject.getString("list");
+        String easyDarwin = resultObject.getString("EasyDarwin");
+        JSONObject resultObjectEasyDarwin = JSONObject.parseObject(easyDarwin);
+        String body = resultObjectEasyDarwin.getString("Body");
+        JSONObject resultObjectBody = JSONObject.parseObject(body);
+        String list = resultObjectBody.getString("List");
         channelList = JSONObject.parseArray(list, Channel.class);
-//        Channel channel1 = new Channel();
-//        channel1.setGpsLatitude("113.300");
-//        channel1.setLongitude("23.051");
-//        channel1.setOnline("1");
-//        channelList.add(channel1);
-//
-//        Channel channel2 = new Channel();
-//        channel2.setGpsLatitude("113.350");
-//        channel2.setLongitude("23.081");
-//        channel2.setOnline("1");
-//        channelList.add(channel2);
-//
-//        Channel channel3 = new Channel();
-//        channel3.setGpsLatitude("113.400");
-//        channel3.setLongitude("23.111");
-//        channel2.setOnline("0");
-//        channelList.add(channel3);
         return channelList;
     }
 
@@ -686,7 +671,7 @@ public class EasycvrApiUtil
                 //9.获取设备录像回看流地址
 //                String url  = playbackApiconfig(address, playbackApi,recordingList.get(0).name,recordingList.get(0).getDuration(),recordingList.get(0).getStartAt(),recordingList.get(0).getStartAt(),"194", httpCookie,token);
                 // 10.获取通道Gps信息
-//                List<Channel> gps =  gpsApiconfig(address, gpsApi,"194","10","20240120000000","20240125000000","0","1000", httpCookie,token);
+                List<Channel> gps =  gpsApiconfig(address, gpsApi,"277","45","20240201000000","20240201235959","0","1000", httpCookie,token);
 //                // 11.搜索树
 //                List<TreeNode> treeNodeList =  searchApiconfig(address, searchApi,"", httpCookie,token);
                 // 12.关闭
