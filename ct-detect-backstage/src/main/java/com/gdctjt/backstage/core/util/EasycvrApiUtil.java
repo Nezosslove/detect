@@ -20,6 +20,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import javax.servlet.http.HttpServletRequest;
 import java.net.HttpCookie;
 import java.net.InetAddress;
+import java.text.SimpleDateFormat;
 import java.util.*;
 
 /**
@@ -360,6 +361,7 @@ public class EasycvrApiUtil
      */
     public static List<Channel> gpsApiconfig(String address, String querydailyApi,String channel,String device,String starttime,String endtime,String start,String limit,HttpCookie httpCookie,String token)
     {
+        List<Channel> channelListNew = new ArrayList<>();
         List<Channel> channelList = new ArrayList<>();
         String url = address+querydailyApi+"?channel="+channel+"&device="+device+"&starttime="+starttime+"&endtime="+endtime+"&start="+start+"&limit="+limit;
         HashMap<String, String> headers = new HashMap<>();//存放请求头，可以存放多个请求头
@@ -375,7 +377,27 @@ public class EasycvrApiUtil
         JSONObject resultObjectBody = JSONObject.parseObject(body);
         String list = resultObjectBody.getString("List");
         channelList = JSONObject.parseArray(list, Channel.class);
-        return channelList;
+        Map<Integer, List<Channel>> minutes = new HashMap<>();
+        for (Channel channelOrigin : channelList)
+        {
+            try {
+                SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+                Date date = sdf.parse(channelOrigin.getCreatedAt());
+                int minute = date.getMinutes();
+                minutes.putIfAbsent(minute, new ArrayList<>());
+                minutes.get(minute).add(channelOrigin);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        List<Channel> result = new ArrayList<>();
+        for (int minute : minutes.keySet()) {
+            List<Channel> group = minutes.get(minute);
+            if (!group.isEmpty()) {
+                result.add(group.get(0)); // 添加每组的第一个条目
+            }
+        }
+        return result;
     }
 
     /**
@@ -671,13 +693,13 @@ public class EasycvrApiUtil
                 //9.获取设备录像回看流地址
 //                String url  = playbackApiconfig(address, playbackApi,recordingList.get(0).name,recordingList.get(0).getDuration(),recordingList.get(0).getStartAt(),recordingList.get(0).getStartAt(),"194", httpCookie,token);
                 // 10.获取通道Gps信息
-                List<Channel> gps =  gpsApiconfig(address, gpsApi,"277","45","20240201000000","20240201235959","0","1000", httpCookie,token);
+                List<Channel> gps =  gpsApiconfig(address, gpsApi,"277","45","20240131000000","20240201235959","0","100000", httpCookie,token);
 //                // 11.搜索树
 //                List<TreeNode> treeNodeList =  searchApiconfig(address, searchApi,"", httpCookie,token);
                 // 12.关闭
 //                String status =  stopchannelstreamApiconfig(address, stopchannelstreamApi,"10","194", httpCookie,token,"http://192.1.80.89:18000/flv/live/stream_192.1.40.19_33_ch0001_00000001687000100_2024124224326_2024125105842.flv");
                 // 13.云台控制
-//              String errorNum = ptzcontrolstreamApiconfig(address, ptzcontrolstreamApi,"34","268","left","right","50", httpCookie,token);
+              String errorNum = ptzcontrolstreamApiconfig(address, ptzcontrolstreamApi,"49","292","right","right","50", httpCookie,token);
                 //14.获取预置位列表
 //                List<Preset> presetList = onvifgetpresetlistApiconfig(address, onvifgetpresetlistApi,"268", httpCookie,token);
 //                //15.跳转到预置位
@@ -882,7 +904,18 @@ public class EasycvrApiUtil
          * 数量
          */
         private int number;
-
+        /**
+         * 更新时间
+         */
+        private String UpdatedAt;
+        /**
+         * 创建时间
+         */
+        private String CreatedAt;
+        /**
+         * 设备id
+         */
+        private String DeviceID;
     }
     /**
      * 获取直播实体

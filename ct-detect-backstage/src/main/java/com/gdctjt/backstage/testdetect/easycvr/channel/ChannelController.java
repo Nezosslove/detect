@@ -168,6 +168,14 @@ public class ChannelController extends BackController<Channel>
             {
                 channel.setSnapUrl(easycvrPropertier.getAddress()+apiChannel.getSnapUrl());
             }
+            if(Util.blank.isNotBlank(apiChannel.getGpsLatitude()))
+            {
+                channel.setGpsLatitude(apiChannel.getGpsLatitude());
+            }
+            if(Util.blank.isNotBlank(apiChannel.getGpsLongitude()))
+            {
+                channel.setGpsLongitude(apiChannel.getGpsLongitude());
+            }
 
             channelList.add(channel);
         }
@@ -317,10 +325,18 @@ public class ChannelController extends BackController<Channel>
         String stime = "";
         String etime = "";
         SimpleDateFormat sdfSimple = new SimpleDateFormat("yyyyMMddHHmmss");
-        stime = sdfSimple.format(starttime);
-        etime = sdfSimple.format(endtime);
+        SimpleDateFormat sdf =new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        try {
+            Date startDate = sdf.parse(starttime);
+            Date endDate = sdf.parse(endtime);
+            stime = sdfSimple.format(startDate);
+            etime = sdfSimple.format(endDate);
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+        }
         // 10.获取通道Gps信息
-        List<EasycvrApiUtil.Channel> gps = EasycvrApiUtil.gpsApiconfig(easycvrPropertier.getAddress(), easycvrPropertier.getGpsApi(),channel,device,stime,etime,"0","1000", httpCookie,token);
+        List<EasycvrApiUtil.Channel> gps = EasycvrApiUtil.gpsApiconfig(easycvrPropertier.getAddress(), easycvrPropertier.getGpsApi(),channel,device,stime,etime,"0","100000", httpCookie,token);
         return toOp(gps);
     }
 
