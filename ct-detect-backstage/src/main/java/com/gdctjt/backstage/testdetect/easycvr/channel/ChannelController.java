@@ -157,6 +157,11 @@ public class ChannelController extends BackController<Channel>
             BeanUtils.copyProperties(apiChannel, channel,"snapUrl");
             String deviceName = mapDevices.getOrDefault(apiChannel.getParentDeviceID(),"");
             Channel channelOld = mapChannel.getOrDefault(apiChannel.getChannelID(),new Channel());
+            if(Util.blank.isNotBlank(channelOld))
+            {
+                channel.setCreateBy(channelOld.getCreateBy());
+                channel.setCreateDate(channelOld.getCreateDate());
+            }
             channel.setIsField(channelOld.getIsField());
             channel.setMonitorObject(channelOld.getMonitorObject());
             channel.setMonitorObjectId(channelOld.getMonitorObjectId());
