@@ -249,19 +249,30 @@ public class ChannelController extends BackController<Channel>
             @ApiImplicitParam(name = "protocol", value = "直播协议", required = true)})
     public RestResult querydailyApiconfig(@NotBlank String channelId,String date,String protocol)
     {
+        SimpleDateFormat sdf =new SimpleDateFormat("yyyy-MM-dd");
+        SimpleDateFormat sdfSimple1 =new SimpleDateFormat("yyyyMMdd");
+        String date1 = "";
+        try {
+            Date startDate = sdf.parse(date);
+            date1 = sdfSimple1.format(startDate);
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
         Map<String,Object> map = EasycvrApiUtil.login(easycvrPropertier.getAddress(), easycvrPropertier.getLoginApi(), easycvrPropertier.getUsername(), easycvrPropertier.getPassword());
         HttpCookie httpCookie = (HttpCookie)map.getOrDefault("httpCookie","");
         String token = map.getOrDefault("token","").toString();
         // 7.分组包含的下级分组和设备
-        List<EasycvrApiUtil.Recording> recordingList = EasycvrApiUtil.querydailyApiconfig(easycvrPropertier.getAddress(), easycvrPropertier.getQuerydailyApi(),channelId,date,"0","20", httpCookie,token);
+        List<EasycvrApiUtil.Recording> recordingList = EasycvrApiUtil.querydailyApiconfig(easycvrPropertier.getAddress(), easycvrPropertier.getQuerydailyApi(),channelId,date1,"0","20", httpCookie,token);
         for(EasycvrApiUtil.Recording recording:recordingList)
         {
             String etime = "";
             SimpleDateFormat sdfSimple = new SimpleDateFormat("yyyyMMddHHmmss");
             try {
-                Date date1 = sdfSimple.parse(recording.getStartAt());
+                Date date2 = sdfSimple.parse(recording.getStartAt());
                 Calendar calendar = Calendar.getInstance();
-                calendar.setTime(date1);
+                calendar.setTime(date2);
                 calendar.add(Calendar.SECOND,Integer.parseInt(recording.getDuration()));
                 etime = sdfSimple.format(calendar.getTime());
                 recording.setEndAt(etime);

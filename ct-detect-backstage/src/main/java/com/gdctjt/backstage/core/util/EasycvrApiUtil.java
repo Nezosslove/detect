@@ -285,7 +285,7 @@ public class EasycvrApiUtil
     {
         List<Recording> recordingList = new ArrayList<>();
         String url = "";
-        if(Util.blank.isNotBlank(backUrl))
+        if(Util.blank.isBlank(backUrl))
         {
             url = address+querydailyApi+"?file="+file+"&duration="+duration+"&stime="+stime+"&etime="+etime+"&channel="+channel+"&protocol="+protocol;
         }
