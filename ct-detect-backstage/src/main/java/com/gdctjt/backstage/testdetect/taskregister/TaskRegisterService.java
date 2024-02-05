@@ -164,6 +164,33 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
     }
 
     @Override
+    public List<TaskRegister> findByUserIdAndStatusAndSearch(String userId, String status, String search)
+    {
+        if(Util.blank.isNotBlank(status))
+        {
+            if(Util.blank.isNotBlank(search))
+            {
+                return this.taskRegisterRepository.findByUserIdsLikeAndStatusAndProjectNameLikeOrTaskRegisterNameLikeOrderByTaskDateStartAsc("%" + userId + "%", status,"%" + search + "%","%" + search + "%");
+            }
+            else
+            {
+                return this.taskRegisterRepository.findByUserIdsLikeAndStatusOrderByTaskDateStartAsc("%" + userId + "%", status);
+            }
+        }
+        else
+        {
+            if(Util.blank.isNotBlank(search))
+            {
+                return this.taskRegisterRepository.findByUserIdsLikeAndProjectNameLikeOrTaskRegisterNameLikeOrderByTaskDateStartAsc("%" + userId + "%","%" + search + "%","%" + search + "%");
+            }
+            else
+            {
+                return this.taskRegisterRepository.findByUserIdsLikeOrderByTaskDateStartAsc("%" + userId + "%");
+            }
+        }
+    }
+
+    @Override
     public List<TaskRegister> findByYear(String year)
     {
         String yearStart = year+"";

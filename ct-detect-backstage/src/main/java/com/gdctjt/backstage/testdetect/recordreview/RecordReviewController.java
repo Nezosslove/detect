@@ -263,13 +263,15 @@ public class RecordReviewController extends BackController<RecordReview>
 	/***********20230217新增（T023151）********************/
 	@GetMapping(value = "/web/getTaskRegisterList")
 	@ApiOperation(value = "web端-我的任务列表")
-	public RestResult getTaskRegisterList(String status)
+	public RestResult getTaskRegisterList(String status,String search)
 	{
 		Map<String, Object> map = new HashMap<>();
-		// 1、指派的检测人含有我的任务；2、任务完成状态=未完成；3、按任务日期的开始日期进行排序，最早的日期在前面。
-		List<TaskRegister> taskRegisterList = this.taskRegisterService.findByUserIdAndStatus(this.getUserId(), status);
+//		 1、指派的检测人含有我的任务；2、任务完成状态=未完成；3、按任务日期的开始日期进行排序，最早的日期在前面。
+		List<TaskRegister> taskRegisterList = this.taskRegisterService.findByUserIdAndStatusAndSearch(this.getUserId(), status,search);
+		Map<String, String> fieldNameAndDictValueMap = new HashMap<>();
+		fieldNameAndDictValueMap.put("taskRegisterStatus", "taskRegisterStatus");
 		map.put("tableList", taskRegisterList);
-		return toOpExt(map);
+		return toList(taskRegisterList, fieldNameAndDictValueMap);
 	}
 
 	@GetMapping(value = "/web/listJson")
@@ -284,7 +286,7 @@ public class RecordReviewController extends BackController<RecordReview>
 			gridPageInfo.setDirection(Constant.sortDirection.DESC);
 		}
 		Page<RecordReview> page = recordReviewService.listJson("", taskRegisterId, "", "", "", "", "", "", buildPageRequest(gridPageInfo));
-
+		TaskRegister taskRegister = this.taskRegisterService.findById(taskRegisterId);
 		List<RecordChartConfig> recordChartConfigList = this.recordChartConfigService.findAll();
 		Map<String, String> recordChartConfigIdAndIsExportMap = new HashMap<>();
 		for (RecordChartConfig chartConfig : recordChartConfigList)
@@ -293,11 +295,18 @@ public class RecordReviewController extends BackController<RecordReview>
 		}
 		for (RecordReview recordReview : page.getContent())
 		{
-			recordReview.getShowTableBtns().add("show");
-			recordReview.getShowTableBtns().add("edit");
-			if(Constant.operate.YES.equals(recordChartConfigIdAndIsExportMap.get(recordReview.getRecordChartConfigId())))
+			if(Constant.operate.YES.equals(taskRegister.getStatus()))
 			{
-				recordReview.getShowTableBtns().add("import");
+				recordReview.getShowTableBtns().add("show");
+			}
+			else
+			{
+				recordReview.getShowTableBtns().add("show");
+				recordReview.getShowTableBtns().add("edit");
+				if(Constant.operate.YES.equals(recordChartConfigIdAndIsExportMap.get(recordReview.getRecordChartConfigId())))
+				{
+					recordReview.getShowTableBtns().add("import");
+				}
 			}
 		}
 		Map<String, String> fieldNameAndDictValueMap = new HashMap<>();

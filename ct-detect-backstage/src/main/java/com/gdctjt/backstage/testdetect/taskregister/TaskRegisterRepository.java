@@ -95,6 +95,25 @@ public interface TaskRegisterRepository extends IBaseRepository<TaskRegister, St
     List<TaskRegister> findByUserIdsLikeOrderByTaskDateStartAsc(String userId);
 
     /**
+     * 根据检测人id和任务状态查询任务列表
+     * @author: yekuncai
+     * @date: 2023/2/17 10:51
+     * @param userId
+     * @param status
+     * @return:
+     */
+    List<TaskRegister> findByUserIdsLikeAndStatusAndProjectNameLikeOrTaskRegisterNameLikeOrderByTaskDateStartAsc(String userId, String status, String search1, String search2);
+
+    /**
+     * 根据检测人id和任务状态查询任务列表
+     * @author: yekuncai
+     * @date: 2023/2/17 10:51
+     * @param userId
+     * @return:
+     */
+    List<TaskRegister> findByUserIdsLikeAndProjectNameLikeOrTaskRegisterNameLikeOrderByTaskDateStartAsc(String userId, String search1, String search2);
+
+    /**
      * 更新项目名称
      * @author yeguanhong
      * @date 2023-03-24 10:47:38
