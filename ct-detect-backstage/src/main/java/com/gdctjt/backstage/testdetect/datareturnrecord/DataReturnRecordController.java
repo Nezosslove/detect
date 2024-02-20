@@ -106,12 +106,23 @@ public class DataReturnRecordController extends BackController<DataReturnRecord>
 //        List<String> rangDeptIdOriginList = getCurUserDeptAuthorityDeptId();
         Instrument instrument = this.instrumentService.findByCode(dataReturnRecord.getInstrumentCode());
 //      List<VideoRecorderManager> channelTree = this.videoRecorderManagerService.getInstrumentChannelTree(rangDeptIdOriginList, instrument.getId(), true);
-        List<Channel> channelList = null;
+        List<Channel> resultList = null;
         if (BaseUtils.blank.isNotBlank(instrument))
 		{
-        	channelList = channelService.findByMonitorObjectIdContainingOrderByNameAsc(instrument.getId());
+        	List<Channel> channelList = channelService.findByMonitorObjectIdContainingOrderByNameAsc(instrument.getId());
+        	if (BaseUtils.blank.isNotBlank(channelList))
+			{
+        		resultList = new ArrayList<>(channelList.size());
+        		List<Channel> onlineList = channelList.stream().filter(o->Constant.entity.YES.equals(o.getOnline())).collect(Collectors.toList());
+        		if (BaseUtils.blank.isNotBlank(onlineList))
+    			{        			
+        			channelList.removeAll(onlineList);
+    			}
+        		resultList.addAll(onlineList);
+        		resultList.addAll(channelList);
+			}
 		}
-        map.put("videoRecorderManagerList", channelList);
+        map.put("videoRecorderManagerList", resultList);
         return toOpExt(dataReturnRecord, map);
     }
 }
