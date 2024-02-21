@@ -75,6 +75,14 @@ public class ChannelController extends BackController<Channel>
         return toListExt(page,extMap);
     }
 
+    @GetMapping(value = "/findList")
+    @ApiOperation(value = "列表")
+    public RestResult findList()
+    {
+        List<Channel> channelList = this.channelService.findByIsField(Constant.entity.YES);
+        return toAddEdit(channelList);
+    }
+
 
     @GetMapping(value = "/edit")
     @ApiOperation(value = "编辑")
