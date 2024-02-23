@@ -29,10 +29,8 @@ import com.gdctjt.backstage.testdetect.easycvr.channel.IChannelService;
 import com.gdctjt.backstage.testdetect.fieldplan.deptfield.FieldPlanDept;
 import com.gdctjt.backstage.testdetect.fieldplan.deptfield.IFieldPlanDeptService;
 import com.gdctjt.backstage.testdetect.fieldplan.fieldplanchannel.IFieldPlanChannelService;
-import com.gdctjt.backstage.testdetect.videorecordermanager.IVideoRecorderManagerService;
 import com.gdctjt.backstage.testdetect.videorecordermanager.VideoRecorderManager;
 import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
-import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.IChannelManagerService;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.GridPageInfo;
 import com.gdctjt.core.model.RestPageResult;
@@ -65,10 +63,6 @@ public class FieldPlanController extends BackController<FieldPlan>
 	private IFieldPlanChannelService fieldPlanChannelService;
 	@Autowired
 	private IFieldPlanDeptService fieldDeptService;
-	@Autowired
-	private IVideoRecorderManagerService videoRecorderManagerService;
-	@Autowired
-	private IChannelManagerService channelManagerService;
 	@Autowired
 	private IChannelService channelService;
 	@Autowired
@@ -188,8 +182,20 @@ public class FieldPlanController extends BackController<FieldPlan>
     	FieldPlan fieldPlan = this.fieldPlanService.getOne(id);
     	List<String> channelIdList = fieldPlanChannelService.findChannelIdListByFieldPlanId(id);
     	fieldPlan.setChannelIdList(channelIdList);
-    	List<Channel> channelList = channelService.findByIdIn(channelIdList);
-    	map.put("videoRecorderManagerList", channelList);
+    	List<Channel> channelList = channelService.findByIdInOrderByNameAsc(channelIdList);
+        List<Channel> resultList = null;
+        if (BaseUtils.blank.isNotBlank(channelList))
+        {
+        	resultList = new ArrayList<>(channelList.size());
+        	List<Channel> onlineList = channelList.stream().filter(o->Constant.entity.YES.equals(o.getOnline())).collect(Collectors.toList());
+        	if (BaseUtils.blank.isNotBlank(onlineList))
+        	{        			
+        		channelList.removeAll(onlineList);
+        	}
+        	resultList.addAll(onlineList);
+        	resultList.addAll(channelList);
+        }
+        map.put("videoRecorderManagerList", resultList);
 //    	List<ChannelManager> channelManagerList = channelManagerService.findByIdIn(channelIdList);
 //    	if(CollectionUtil.isNotEmpty(channelList)) 
 //    	{

@@ -55,4 +55,12 @@ public interface IChannelService extends IBackService<Channel>
 	 */
 	List<Channel> findByMonitorObjectIdContainingOrderByNameAsc(String monitorObjectId);
 
+	/**
+	 * @author: xiaoqiang
+	 * @date: 2024年2月23日 上午9:31:42
+	 * @param channelIdList
+	 * @return List<Channel>
+	 */
+	List<Channel> findByIdInOrderByNameAsc(List<String> channelIdList);
+
 }
