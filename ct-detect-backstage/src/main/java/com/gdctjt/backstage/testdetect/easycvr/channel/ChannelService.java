@@ -1,15 +1,12 @@
 package com.gdctjt.backstage.testdetect.easycvr.channel;
 
 import com.gdctjt.backstage.core.service.BackService;
-import com.gdctjt.backstage.testdetect.projectregister.ProjectRegister;
-import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.utils.Util;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -88,5 +85,17 @@ public class ChannelService extends BackService<Channel> implements IChannelServ
 	public List<Channel> findByMonitorObjectIdContainingOrderByNameAsc(String monitorObjectId)
 	{
 		return channelRepository.findByMonitorObjectIdContainingOrderByNameAsc(monitorObjectId);
+	}
+
+	@Override
+	public List<Channel> findByIdInOrderByNameAsc(List<String> idList)
+	{
+		return channelRepository.findByIdInOrderByNameAsc(idList);
+	}
+
+	@Override
+	public List<Channel> findByIsFieldOrderByNameAsc(String isField)
+	{
+		return channelRepository.findByIsFieldOrderByNameAsc(isField);
 	}
 }

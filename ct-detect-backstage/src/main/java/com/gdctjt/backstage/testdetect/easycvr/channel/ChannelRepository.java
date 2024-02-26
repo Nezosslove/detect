@@ -73,4 +73,20 @@ public interface ChannelRepository extends IBaseRepository<Channel, String>
 	@Transactional(readOnly = false)
 	@Query("delete from Channel where id=:id")
 	public void removeById(@Param("id") String id);
+
+	/**
+	 * @author: xiaoqiang
+	 * @date: 2024年2月23日 上午9:32:31
+	 * @param idList
+	 * @return List<Channel>
+	 */
+	List<Channel> findByIdInOrderByNameAsc(List<String> idList);
+
+	/**
+	 * @author: xiaoqiang
+	 * @date: 2024年2月26日 上午8:51:31
+	 * @param isField
+	 * @return List<Channel>
+	 */
+	List<Channel> findByIsFieldOrderByNameAsc(String isField);
 }
