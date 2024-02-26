@@ -92,4 +92,10 @@ public class ChannelService extends BackService<Channel> implements IChannelServ
 	{
 		return channelRepository.findByIdInOrderByNameAsc(idList);
 	}
+
+	@Override
+	public List<Channel> findByIsFieldOrderByNameAsc(String isField)
+	{
+		return channelRepository.findByIsFieldOrderByNameAsc(isField);
+	}
 }

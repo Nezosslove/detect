@@ -120,7 +120,7 @@ public class FieldPlanController extends BackController<FieldPlan>
     		List<Dept> deptList = deptService.findByDeptIdIn(deptIdList);
     		if (BaseUtils.blank.isNotBlank(deptList))
 			{
-    			deptNameList = new ArrayList<>();
+    			deptNameList = new ArrayList<>(deptList.size());
     			Map<String, String> map = deptList.stream().collect(Collectors.toMap(Dept::getId, Dept::getName));
     			for (String deptId : deptIdList)
     			{
@@ -152,17 +152,18 @@ public class FieldPlanController extends BackController<FieldPlan>
     		List<String> deptIdList = fieldPlanDeptList.stream().map(FieldPlanDept::getDeptId).collect(Collectors.toList());
     		String deptIds = CollectionUtil.join(deptIdList, ",");
     		fieldPlan.setDeptId(deptIds);
-    		String deptName = null;
+    		List<String> deptNameList = null;
     		List<Dept> deptList = deptService.findByDeptIdIn(deptIdList);
     		if (BaseUtils.blank.isNotBlank(deptList))
 			{
+    			deptNameList = new ArrayList<>(deptList.size());
     			Map<String, String> map = deptList.stream().collect(Collectors.toMap(Dept::getId, Dept::getName));
     			for (String deptId : deptIdList)
     			{
-    				deptName += map.get(deptId);
+    				deptNameList.add(map.get(deptId));
     			}
 			}
-    		fieldPlan.setDeptName(deptName);
+    		fieldPlan.setDeptName(CollectionUtil.join(deptNameList, ","));
 		}
         Map<String, Object> map = new HashMap<String, Object>(2);
     	map.put("deptTree", getDeptAuthorityTree());

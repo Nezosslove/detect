@@ -81,4 +81,12 @@ public interface ChannelRepository extends IBaseRepository<Channel, String>
 	 * @return List<Channel>
 	 */
 	List<Channel> findByIdInOrderByNameAsc(List<String> idList);
+
+	/**
+	 * @author: xiaoqiang
+	 * @date: 2024年2月26日 上午8:51:31
+	 * @param isField
+	 * @return List<Channel>
+	 */
+	List<Channel> findByIsFieldOrderByNameAsc(String isField);
 }

@@ -46,6 +46,14 @@ public interface IChannelService extends IBackService<Channel>
 	 * @return List<Channel>
 	 */
 	List<Channel> findByIsField(String isField);
+	
+	/**
+	 * @author: xiaoqiang
+	 * @date: 2024年1月26日 下午3:57:55
+	 * @param isField
+	 * @return List<Channel>
+	 */
+	List<Channel> findByIsFieldOrderByNameAsc(String isField);
 
 	/**
 	 * @author: xiaoqiang
