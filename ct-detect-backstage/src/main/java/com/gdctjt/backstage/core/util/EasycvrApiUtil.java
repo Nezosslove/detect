@@ -394,7 +394,15 @@ public class EasycvrApiUtil
         for (int minute : minutes.keySet()) {
             List<Channel> group = minutes.get(minute);
             if (!group.isEmpty()) {
-                result.add(group.get(0)); // 添加每组的第一个条目
+                Channel channelNew = group.get(0);
+                if(Util.blank.isNotBlank(channelNew))
+                {
+                    if(!channelNew.getLatitude().equals("0"))
+                    {
+                        result.add(group.get(0)); // 添加每组的第一个条目
+                    }
+                }
+
             }
         }
         return result;
