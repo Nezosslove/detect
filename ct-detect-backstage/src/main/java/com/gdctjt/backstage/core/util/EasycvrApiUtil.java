@@ -397,7 +397,7 @@ public class EasycvrApiUtil
                 Channel channelNew = group.get(0);
                 if(Util.blank.isNotBlank(channelNew))
                 {
-                    if(!channelNew.getGpsLatitude().equals("0"))
+                    if(!channelNew.getLatitude().equals("0"))
                     {
                         result.add(group.get(0)); // 添加每组的第一个条目
                     }
