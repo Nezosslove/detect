@@ -386,7 +386,7 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 		if(BaseUtils.blank.isNotBlank(monitoringPlanSettingList))
 		{
 			List<String> idList = monitoringPlanSettingList.stream().map(MonitoringPlanSettings::getEasycvrChannelId).collect(Collectors.toList());
-			// 按通道名称首字母排序、升序
+			// 按通道名称首字母排序、升序 
 			resultList = channelService.findByIdInOrderByNameAsc(idList);
 		}
 		return resultList;
