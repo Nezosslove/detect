@@ -99,7 +99,7 @@ tag_maven-build:
     - sed -i "s/shName/bash/" deploy.sh
     - cat deploy.sh
     - chmod -R 777 deploy.sh
-    - sh deploy.sh "mavenBuild" "192.1.80.102" $COMMIT_TAG $envVal $systemList
+    - sh deploy.sh "mavenBuild" "192.1.80.171" $COMMIT_TAG $envVal $systemList
     - cp -R ct-detect-report/src/main/webapp/WEB-INF/reportFiles deploy_config/report/
   artifacts:
     paths:
@@ -108,7 +108,7 @@ tag_maven-build:
 
 tag_docker-build:
   before_script:
-    - docker login http://192.1.80.102:5000 -u "admin" -p "chengtai123.com"
+    - docker login http://192.1.80.171:5000 -u "admin" -p "GdCt@413.com"
   variables:
     DOCKER_HOST: tcp://192.1.80.102:2375/
   only:
@@ -128,7 +128,7 @@ tag_docker-build:
     - chmod -R 777 deploy.sh
     - cp -R ct-detect-backstage/src/main/resources/template deploy_config/backstage
     - cp -R ct-detect-backstage/src/main/resources/lib deploy_config/backstage
-    - sh deploy.sh "dockerBuild" "192.1.80.102" $COMMIT_TAG $envVal $systemList
+    - sh deploy.sh "dockerBuild" "192.1.80.171" $COMMIT_TAG $envVal $systemList
 
 tag_k8s-deploy:
   when: manual
@@ -146,4 +146,4 @@ tag_k8s-deploy:
     - echo ${CI_JOB_KUBE_CONFIG} | base64 -d > ~.kube/config
     - sed -i "s/shName/bash/" deploy.sh
     - cat deploy.sh
-    - bash deploy.sh "deploy" "192.1.80.102" $COMMIT_TAG $envVal $systemList
+    - bash deploy.sh "deploy" "192.1.80.171" $COMMIT_TAG $envVal $systemList
