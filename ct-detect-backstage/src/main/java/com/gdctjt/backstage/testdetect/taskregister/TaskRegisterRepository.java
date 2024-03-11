@@ -83,7 +83,7 @@ public interface TaskRegisterRepository extends IBaseRepository<TaskRegister, St
       * @param status
       * @return:
       */
-    List<TaskRegister> findByUserIdsLikeAndStatusOrderByTaskDateStartAsc(String userId, String status);
+    List<TaskRegister> findByUserIdsLikeAndStatusAndDelFlagOrderByTaskDateStartAsc(String userId, String status, String delFlag);
 
     /**
      * 根据检测人id和任务状态查询任务列表
@@ -92,7 +92,7 @@ public interface TaskRegisterRepository extends IBaseRepository<TaskRegister, St
      * @param userId
      * @return:
      */
-    List<TaskRegister> findByUserIdsLikeOrderByTaskDateStartAsc(String userId);
+    List<TaskRegister> findByUserIdsLikeAndDelFlagOrderByTaskDateStartAsc(String userId, String delFlag);
 
     /**
      * 根据检测人id和任务状态查询任务列表
@@ -102,8 +102,8 @@ public interface TaskRegisterRepository extends IBaseRepository<TaskRegister, St
      * @param status
      * @return:
      */
-    @Query(value = "select * from bs_task_register where user_ids like CONCAT('%',?1,'%') and status=?2 and (project_name like CONCAT('%',?3,'%') or task_register_name like CONCAT('%',?4,'%')) order by task_date_start asc", nativeQuery = true)
-    List<TaskRegister> findByUserIdsLikeAndStatusAndProjectNameLikeOrTaskRegisterNameLikeOrderByTaskDateStartAsc(String userId, String status, String search1, String search2);
+    @Query(value = "select * from bs_task_register where user_ids like CONCAT('%',?1,'%') and status=?2 and (project_name like CONCAT('%',?3,'%') or task_register_name like CONCAT('%',?4,'%')) and del_flag = ?5 order by task_date_start asc", nativeQuery = true)
+    List<TaskRegister> findByUserIdsLikeAndStatusAndProjectNameLikeOrTaskRegisterNameLikeOrderByTaskDateStartAsc(String userId, String status, String search1, String search2, String delFlag);
 
     /**
      * 根据检测人id和任务状态查询任务列表
@@ -112,8 +112,8 @@ public interface TaskRegisterRepository extends IBaseRepository<TaskRegister, St
      * @param userId
      * @return:
      */
-    @Query(value = "select * from bs_task_register where user_ids like CONCAT('%',?1,'%')  and (project_name like CONCAT('%',?2,'%') or task_register_name like CONCAT('%',?3,'%')) order by task_date_start asc", nativeQuery = true)
-    List<TaskRegister> findByUserIdsLikeAndProjectNameLikeOrTaskRegisterNameLikeOrderByTaskDateStartAsc(String userId, String search1, String search2);
+    @Query(value = "select * from bs_task_register where user_ids like CONCAT('%',?1,'%')  and (project_name like CONCAT('%',?2,'%') or task_register_name like CONCAT('%',?3,'%')) and del_flag = ?5 order by task_date_start asc", nativeQuery = true)
+    List<TaskRegister> findByUserIdsLikeAndProjectNameLikeOrTaskRegisterNameLikeOrderByTaskDateStartAsc(String userId, String search1, String search2, String delFlag);
 
     /**
      * 更新项目名称
