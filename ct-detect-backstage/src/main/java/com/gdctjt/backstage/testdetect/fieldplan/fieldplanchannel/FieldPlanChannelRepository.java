@@ -2,6 +2,7 @@ package com.gdctjt.backstage.testdetect.fieldplan.fieldplanchannel;
 
 import java.util.List;
 
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -31,10 +32,7 @@ public interface FieldPlanChannelRepository extends IBaseRepository<FieldPlanCha
 	
 	List<FieldPlanChannel> findByFieldPlanIdInAndDelFlag(List<String> fieldPlanIdList, String delFlag);
 	
-	/*
-	 * 查询
-	 */
-	@Query(value = "select t.channelId from FieldPlanChannel t where t.fieldPlanId =:fieldPlanId and t.delFlag =:delFlag")
+	@Query(value = "select easycvr_channel_id from bs_field_plan_channel where field_plan_id =:fieldPlanId and del_flag =:delFlag", nativeQuery = true)
 	List<String> findChannelIdListByFieldPlanId(@Param("fieldPlanId")String fieldPlanId, @Param("delFlag")String delFlag);
 	
 	/**
@@ -44,6 +42,7 @@ public interface FieldPlanChannelRepository extends IBaseRepository<FieldPlanCha
 	 * @param fieldPlanIdList void
 	 * @date 2023-05-17 02:50:18
 	 */
-	@Query(value = "update FieldPlanChannel t set t.delFlag = '0' where t.fieldPlanId IN :fieldPlanIdList")
+	@Modifying
+	@Query(value = "update bs_field_plan_channel set del_flag = '0' where field_plan_id IN :fieldPlanIdList", nativeQuery = true)
 	void removeByFieldPlanId(@Param("fieldPlanIdList") List<String> fieldPlanIdList);
 }

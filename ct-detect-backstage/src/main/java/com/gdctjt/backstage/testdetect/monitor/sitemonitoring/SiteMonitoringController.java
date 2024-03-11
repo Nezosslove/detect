@@ -47,7 +47,8 @@ public class SiteMonitoringController extends BackController<MonitoringPlanSetti
 	{
 		//获取用户可以查看的（下属）机构Id
         List<String> rangDeptIdOriginList = getCurUserDeptAuthorityDeptId();
-		List<ZtreeEntity> list = monitoringPlanSettingsService.getSiteMonitoringTree(rangDeptIdOriginList);
+//		List<ZtreeEntity> list = monitoringPlanSettingsService.getSiteMonitoringTree(rangDeptIdOriginList);
+		List<ZtreeEntity> list = monitoringPlanSettingsService.getSiteMonitoringTree2(rangDeptIdOriginList);
 		Map<String, Object> extMap = new HashMap<String, Object>(1);
 		extMap.put("list", list);
 		return toOpExt(extMap);
@@ -60,7 +61,8 @@ public class SiteMonitoringController extends BackController<MonitoringPlanSetti
 	{
 		//获取用户可以查看的（下属）机构Id
         List<String> rangDeptIdOriginList = getCurUserDeptAuthorityDeptId();
-		List<LaboratoryManager> list = monitoringPlanSettingsService.getAppList(rangDeptIdOriginList, search);
+//		List<LaboratoryManager> list = monitoringPlanSettingsService.getAppList(rangDeptIdOriginList, search);
+		List<LaboratoryManager> list = monitoringPlanSettingsService.getAppList2(rangDeptIdOriginList, search);
 		Map<String, Object> extMap = new HashMap<String, Object>(1);
 		extMap.put("list", list);
 		return toOpExt(extMap);
@@ -72,7 +74,8 @@ public class SiteMonitoringController extends BackController<MonitoringPlanSetti
 	@ApiImplicitParams({@ApiImplicitParam(name = "floorAreaSettingId", value = "通道Id", required = true)})
 	public RestResult list(@NotEmpty @RequestParam String floorAreaSettingId)
 	{
-		List<MonitoringPlanSettings> list = monitoringPlanSettingsService.siteMonitoringlist(floorAreaSettingId);
+//		List<MonitoringPlanSettings> list = monitoringPlanSettingsService.siteMonitoringlist(floorAreaSettingId);
+		List<MonitoringPlanSettings> list = monitoringPlanSettingsService.siteMonitoringlist2(floorAreaSettingId);
 		return toList(list);
 	}
 }

@@ -43,8 +43,8 @@ public class FieldPlanChannelService extends BackService<FieldPlanChannel> imple
 			for (String channelId : channelIdList)
 			{
 				channel = new FieldPlanChannel();
-				channel.setChannelId(channelId);
 				channel.setFieldPlanId(id);
+				channel.setEasycvrChannelId(channelId);
 				list.add(channel);
 			}
 			repository.saveAll(list);
@@ -74,6 +74,4 @@ public class FieldPlanChannelService extends BackService<FieldPlanChannel> imple
 	{
 		return repository.findByFieldPlanIdInAndDelFlag(fieldPlanIdList, Constant.operate.YES);
 	}
-	
-	
 }

@@ -5,6 +5,7 @@ import com.gdctjt.backstage.sys.bs.user.IUserService;
 import com.gdctjt.backstage.sys.bs.user.User;
 import com.gdctjt.backstage.testdata.detectmdbdata.IDetectMdbDataService;
 import com.gdctjt.backstage.testdetect.datareturnrecord.IDataReturnRecordService;
+import com.gdctjt.backstage.testdetect.easycvr.channel.Channel;
 import com.gdctjt.backstage.testdetect.instrument.IInstrumentService;
 import com.gdctjt.backstage.testdetect.instrument.Instrument;
 import com.gdctjt.backstage.testdetect.laboratorymanager.ILaboratoryManagerService;
@@ -140,8 +141,9 @@ public class BoardSetController extends BackController<BoardSet>
     })
     public RestResult getVideoRecorderManager(String laboratoryManagerId)
     {
-        List<ChannelManager> channelManagerList = this.videoRecorderManagerService.getVideoRecorderManager(laboratoryManagerId);
-        return toShow(channelManagerList);
+//        List<ChannelManager> channelManagerList = this.videoRecorderManagerService.getVideoRecorderManager(laboratoryManagerId);
+        List<Channel> channelList = this.videoRecorderManagerService.getVideoRecorderManager2(laboratoryManagerId);
+        return toShow(channelList);
     }
 
     @GetMapping(value = "/getDataReturnRecord")

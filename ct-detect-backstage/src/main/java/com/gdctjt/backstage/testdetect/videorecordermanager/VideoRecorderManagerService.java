@@ -19,12 +19,17 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.gdctjt.backstage.core.entity.HKChanStatusMessage.ChanStatus;
 import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.backstage.core.util.BaseUtils;
 import com.gdctjt.backstage.core.util.ISAPIUtil;
 import com.gdctjt.backstage.core.util.SocketUtil;
 import com.gdctjt.backstage.sys.bs.dictionary.Dictionary;
 import com.gdctjt.backstage.sys.bs.dictionary.IDictionaryService;
+import com.gdctjt.backstage.testdetect.easycvr.channel.Channel;
+import com.gdctjt.backstage.testdetect.easycvr.channel.IChannelService;
 import com.gdctjt.backstage.testdetect.laboratorymanager.ILaboratoryManagerService;
 import com.gdctjt.backstage.testdetect.laboratorymanager.LaboratoryManager;
+import com.gdctjt.backstage.testdetect.monitor.monitoringplansettings.IMonitoringPlanSettingsService;
+import com.gdctjt.backstage.testdetect.monitor.monitoringplansettings.MonitoringPlanSettings;
 import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
 import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.IChannelManagerService;
 import com.gdctjt.core.constants.Constant;
@@ -53,6 +58,10 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 	private IDictionaryService dictionaryService;
 	@Autowired
 	private IMonitoringObjectService monitoringObjectService;
+	@Autowired
+	private IMonitoringPlanSettingsService monitoringPlanSettingsService;
+	@Autowired
+	private IChannelService channelService;
 	
 	@Override
 	public Page<VideoRecorderManager> listJson(String search, String laboratoryManagerName, String name, String ip, String brandModel, String modelNumber,
@@ -367,5 +376,19 @@ public class VideoRecorderManagerService extends BackService<VideoRecorderManage
 	public List<String> findIdByLaboratoryManagerIdIn(List<String> laboratoryManagerIdList)
 	{
 		return repository.findIdByLaboratoryManagerIdInAndDelFlag(laboratoryManagerIdList, Constant.operate.YES);
+	}
+
+	@Override
+	public List<Channel> getVideoRecorderManager2(String laboratoryManagerId)
+	{
+		List<Channel> resultList = null;
+		List<MonitoringPlanSettings> monitoringPlanSettingList = monitoringPlanSettingsService.findByLaboratoryManagerIdIn(Arrays.asList(laboratoryManagerId));
+		if(BaseUtils.blank.isNotBlank(monitoringPlanSettingList))
+		{
+			List<String> idList = monitoringPlanSettingList.stream().map(MonitoringPlanSettings::getEasycvrChannelId).collect(Collectors.toList());
+			// 按通道名称首字母排序、升序 
+			resultList = channelService.findByIdInOrderByNameAsc(idList);
+		}
+		return resultList;
 	}
 }

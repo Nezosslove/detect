@@ -17,6 +17,7 @@ import org.hibernate.validator.constraints.Length;
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.gdctjt.backstage.testdetect.easycvr.channel.Channel;
 import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
 import com.gdctjt.core.model.BackEntity;
 
@@ -51,14 +52,12 @@ public class FieldPlan extends BackEntity
     @Column(columnDefinition = ("varchar(50) COMMENT '外检项目名称'"))
     private String name;
 	
-	@NotBlank
+	@Column(columnDefinition = ("text COMMENT '所属机构Id'"))
     @ApiModelProperty(value = "所属机构Id")
-    @Column(columnDefinition = ("varchar(36) COMMENT '所属机构Id'"))
     private String deptId;
 
-	@NotBlank
+	@Column(columnDefinition = ("text COMMENT '所属机构名称'"))
     @ApiModelProperty(value = "所属机构名称")
-    @Column(columnDefinition = ("varchar(255) COMMENT '所属机构名称'"))
     private String deptName;
 	
 	@NotBlank
@@ -124,6 +123,10 @@ public class FieldPlan extends BackEntity
     @ApiModelProperty(value = "摄像机")
     @Transient
     private List<ChannelManager> channelManagerList;
+    
+    @ApiModelProperty(value = "easycvr通道")
+    @Transient
+    private List<Channel> easycvrChannelList;
 
 	public String getChannelId()
 	{

@@ -11,6 +11,7 @@ import org.hibernate.annotations.SQLDeleteAll;
 import org.hibernate.annotations.Where;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.gdctjt.backstage.testdetect.easycvr.channel.Channel;
 import com.gdctjt.backstage.testdetect.videorecordermanager.channelmanager.ChannelManager;
 import com.gdctjt.core.model.BackEntity;
 
@@ -58,7 +59,11 @@ public class MonitoringPlanSettings extends BackEntity
     @Column(columnDefinition = ("varchar(36) COMMENT '录像机通道id'"))
     private String channelId;
     
-    @ApiModelProperty(value = "录像机通道名称")
+    @ApiModelProperty(value = "easyCVR通道id")
+    @Column(columnDefinition = ("varchar(64) COMMENT 'easyCVR通道id'"))
+    private String easycvrChannelId;
+    
+    @ApiModelProperty(value = "录像机通道名称/easyCVR通道名称")
     @Transient
     private String channelName;
     
@@ -77,5 +82,9 @@ public class MonitoringPlanSettings extends BackEntity
 	@ApiModelProperty(value = "通道管理")
 	@Transient
 	private ChannelManager channelManager;
+	
+	@ApiModelProperty(value = "esaycvr通道")
+	@Transient
+	private Channel easycvrChannel;
 	
 }
