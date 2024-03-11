@@ -112,7 +112,7 @@ public interface TaskRegisterRepository extends IBaseRepository<TaskRegister, St
      * @param userId
      * @return:
      */
-    @Query(value = "select * from bs_task_register where user_ids like CONCAT('%',?1,'%')  and (project_name like CONCAT('%',?2,'%') or task_register_name like CONCAT('%',?3,'%')) and del_flag = ?5 order by task_date_start asc", nativeQuery = true)
+    @Query(value = "select * from bs_task_register where user_ids like CONCAT('%',?1,'%')  and (project_name like CONCAT('%',?2,'%') or task_register_name like CONCAT('%',?3,'%')) and del_flag = ?4 order by task_date_start asc", nativeQuery = true)
     List<TaskRegister> findByUserIdsLikeAndProjectNameLikeOrTaskRegisterNameLikeOrderByTaskDateStartAsc(String userId, String search1, String search2, String delFlag);
 
     /**
