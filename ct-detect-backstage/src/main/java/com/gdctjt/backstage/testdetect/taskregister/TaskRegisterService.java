@@ -155,11 +155,11 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
     {
         if(Util.blank.isNotBlank(status))
         {
-            return this.taskRegisterRepository.findByUserIdsLikeAndStatusOrderByTaskDateStartAsc("%" + userId + "%", status);
+            return this.taskRegisterRepository.findByUserIdsLikeAndStatusAndDelFlagOrderByTaskDateStartAsc("%" + userId + "%", status,Constant.operate.YES);
         }
         else
         {
-            return this.taskRegisterRepository.findByUserIdsLikeOrderByTaskDateStartAsc("%" + userId + "%");
+            return this.taskRegisterRepository.findByUserIdsLikeAndDelFlagOrderByTaskDateStartAsc("%" + userId + "%",Constant.operate.YES);
         }
     }
 
@@ -170,22 +170,22 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
         {
             if(Util.blank.isNotBlank(search))
             {
-                return this.taskRegisterRepository.findByUserIdsLikeAndStatusAndProjectNameLikeOrTaskRegisterNameLikeOrderByTaskDateStartAsc("%" + userId + "%", status,"%" + search + "%","%" + search + "%");
+                return this.taskRegisterRepository.findByUserIdsLikeAndStatusAndProjectNameLikeOrTaskRegisterNameLikeOrderByTaskDateStartAsc("%" + userId + "%", status,"%" + search + "%","%" + search + "%",Constant.operate.YES);
             }
             else
             {
-                return this.taskRegisterRepository.findByUserIdsLikeAndStatusOrderByTaskDateStartAsc("%" + userId + "%", status);
+                return this.taskRegisterRepository.findByUserIdsLikeAndStatusAndDelFlagOrderByTaskDateStartAsc("%" + userId + "%", status,Constant.operate.YES);
             }
         }
         else
         {
             if(Util.blank.isNotBlank(search))
             {
-                return this.taskRegisterRepository.findByUserIdsLikeAndProjectNameLikeOrTaskRegisterNameLikeOrderByTaskDateStartAsc("%" + userId + "%","%" + search + "%","%" + search + "%");
+                return this.taskRegisterRepository.findByUserIdsLikeAndProjectNameLikeOrTaskRegisterNameLikeOrderByTaskDateStartAsc("%" + userId + "%","%" + search + "%","%" + search + "%",Constant.operate.YES);
             }
             else
             {
-                return this.taskRegisterRepository.findByUserIdsLikeOrderByTaskDateStartAsc("%" + userId + "%");
+                return this.taskRegisterRepository.findByUserIdsLikeAndDelFlagOrderByTaskDateStartAsc("%" + userId + "%",Constant.operate.YES);
             }
         }
     }
