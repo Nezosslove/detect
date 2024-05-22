@@ -192,7 +192,7 @@ public class InspectionReportController extends BackController<InspectionReport>
 		InspectionReport inspectionReport = inspectionReportService.getOne(id);
 
 		// 生成word文件
-		String templateFile = pathProperties.getTemplatePath() + "\\inspectionReportTemplate.docx";
+		String templateFile = pathProperties.getTemplatePath() + "/inspectionReportTemplate.docx";
 
 		String targetDirectory = Util.fileUtil.getFilePath();
 		// 文件名=项目简称+模块名称+巡视编号
