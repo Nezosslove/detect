@@ -157,9 +157,11 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			detectUserNameNum++;
 			data.put("detectUserName"+detectUserNameNum,detectUser);
 		}
-
-
-		BridgeInfoVO bridgeInfoVO = this.bridgeInfoService.findById(inspectionReport.getBridgeInfoId());
+		BridgeInfoVO bridgeInfoVO = new BridgeInfoVO();
+		if(Util.blank.isNotBlank(inspectionReport.getBridgeInfoId()))
+		{
+			bridgeInfoVO = this.bridgeInfoService.findById(inspectionReport.getBridgeInfoId());
+		}
 		data.put("bridgeInfoVO",bridgeInfoVO);
 		//桥梁结构信息-主梁
 		List<String> bridgeStructureKingpostList = new ArrayList<>();
