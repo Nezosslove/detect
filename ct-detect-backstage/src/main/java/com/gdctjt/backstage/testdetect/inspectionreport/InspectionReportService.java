@@ -200,7 +200,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 		{
 			bridgeStructureDeckPavingList.add(bridgeStructureDeckPaving.getMaterial());
 		}
-		data.put("bridgeStructureKingpostList",String.join(",",bridgeStructureDeckPavingList));
+		data.put("bridgeStructureDeckPavingList",String.join(",",bridgeStructureDeckPavingList));
 		//桥梁结构信息-伸缩缝
 		List<String> bridgeStructureExpansionJointList = new ArrayList<>();
 		for(BridgeStructureExpansionJoint bridgeStructureExpansionJoint:bridgeInfoVO.getBridgeStructureExpansionJointList())
