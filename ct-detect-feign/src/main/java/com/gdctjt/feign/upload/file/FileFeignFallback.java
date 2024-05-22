@@ -43,6 +43,19 @@ public class FileFeignFallback implements FallbackFactory<IFileFeign>{
 				log.error("获取文件信息失败：", arg0);
 				return RestResult.failure(RestCode.FAILURE);
 			}
+			@Override
+			public RestResult<Map<String, List<String>>> getBatchObjectUrl(List<String> idList)
+			{
+				log.error("批量获取文件外链失败：", arg0);
+				return RestResult.failure(RestCode.FAILURE);
+			}
+
+			@Override
+			public RestResult<String> getObjectUrl(String id)
+			{
+				log.error("获取文件外链失败：", arg0);
+				return RestResult.failure(RestCode.FAILURE);
+			}
 		};
 	}
 }

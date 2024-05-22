@@ -57,6 +57,12 @@ public class BridgeTechnicalStatusService extends BackService<BridgeTechnicalSta
     }
 
     @Override
+    public List<BridgeTechnicalStatus> findByRecordReviewIdIn(List<String> recordReviewIdIdList)
+    {
+        return bridgeTechnicalStatusRepository.findByRecordReviewIdInAndDelFlagOrderByPageNo(recordReviewIdIdList, Constant.entity.YES);
+    }
+
+    @Override
     public void updatePageNum(String id)
     {
         //重新排页码

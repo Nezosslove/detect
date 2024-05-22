@@ -488,6 +488,12 @@ public class RecordReviewService extends BackService<RecordReview> implements IR
 	}
 
 	@Override
+	public List<RecordReview> findByTaskRegisterIdIn(List<String> taskRegisterIdList)
+	{
+		return recordReviewRepository.findByTaskRegisterIdIn(taskRegisterIdList);
+	}
+
+	@Override
 	public List<RecordReview> findByTaskRegisterIdOrderByRecordCode(String taskRegisterId)
 	{
 		return recordReviewRepository.findByTaskRegisterIdOrderByRecordCode(taskRegisterId,Constant.operate.YES);

@@ -2,6 +2,7 @@ package com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalc
 
 import com.gdctjt.backstage.core.constant.BusinessTableEnum;
 import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.backstage.testdetect.businesstable.JGLP02005a.bridgetechnicalstatus.BridgeTechnicalStatus;
 import com.gdctjt.backstage.testdetect.businesstable.JGLP02005c.bridgetechnicalconditionschedule.BridgeTechnicalConditionSchedule;
 import com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.bridgetechnicalconditionrow.BridgeTechnicalConditionRow;
 import com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.bridgetechnicalconditionrow.BridgeTechnicalConditionRowRepository;
@@ -61,6 +62,12 @@ public class BridgeTechnicalConditionService extends BackService<BridgeTechnical
     public List<BridgeTechnicalCondition> findByIdIn(List<String> idList)
     {
         return bridgeTechnicalConditionRepository.findByIdInAndDelFlag(idList, Constant.entity.YES);
+    }
+
+    @Override
+    public List<BridgeTechnicalCondition> findByRecordReviewIdIn(List<String> recordReviewIdList)
+    {
+        return bridgeTechnicalConditionRepository.findByRecordReviewIdInAndDelFlag(recordReviewIdList, Constant.entity.YES);
     }
 
     @Override

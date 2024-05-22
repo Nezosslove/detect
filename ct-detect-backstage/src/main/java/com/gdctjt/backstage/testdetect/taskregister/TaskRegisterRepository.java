@@ -36,6 +36,15 @@ public interface TaskRegisterRepository extends IBaseRepository<TaskRegister, St
     List<TaskRegister> findByProjectId(String projectId);
 
     /**
+     * 根据项目登记Id列表查找对应的任务登记列表
+     * @author qianxinghui
+     * @date 2022/8/16 13:54
+     * @param idList Id
+     * @return java.util.List<com.gdctjt.backstage.testdetect.taskregister.TaskRegister>
+     */
+    List<TaskRegister> findByIdIn(List<String> idList);
+
+    /**
      * 根据项目id和任务名称查询任务列表
      * @author yeguanhong
      * @date 2022-08-30 12:02:10

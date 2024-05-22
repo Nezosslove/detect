@@ -250,7 +250,7 @@ public class BridgeInfo extends BackEntity
     @Column(name = "wingWallLeftBigPile", columnDefinition = ("varchar(64) COMMENT '翼墙、耳墙-左（大桩号侧）'"))
     private String wingWallLeftBigPile;
 
-    @ApiModelProperty(value="翼墙、耳墙-右（小桩号侧）")
+    @ApiModelProperty(value="翼墙、耳墙-右（大桩号侧）")
     @Column(name = "wingWallRightBigPile", columnDefinition = ("varchar(64) COMMENT '翼墙、耳墙-右（大桩号侧）'"))
     private String wingWallRightBigPile;
 

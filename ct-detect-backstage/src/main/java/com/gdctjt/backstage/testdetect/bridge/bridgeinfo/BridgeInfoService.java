@@ -264,6 +264,21 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
         this.getBridgeInfoVO(bridgeInfoVO, bridgeInfoId);
         return bridgeInfoVO;
     }
+
+    @Override
+    public BridgeInfoVO findById(String id)
+    {
+        BridgeInfoVO bridgeInfoVO = new BridgeInfoVO();
+        BridgeInfo bridgeInfo = this.bridgeInfoRepository.getOne(id);
+        if(Util.blank.isBlank(bridgeInfo))
+        {
+            return bridgeInfoVO;
+        }
+        bridgeInfoVO.setBridgeInfo(bridgeInfo);
+        String bridgeInfoId = bridgeInfo.getId();
+        this.getBridgeInfoVO(bridgeInfoVO, bridgeInfoId);
+        return bridgeInfoVO;
+    }
     
     /** 
       * 获取桥梁结构等信息

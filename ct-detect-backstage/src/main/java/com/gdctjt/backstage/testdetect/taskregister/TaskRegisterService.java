@@ -45,6 +45,12 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
     private final IUserService userService;
 
     @Override
+    public List<TaskRegister> findByIdIn(List<String> idList)
+    {
+        return taskRegisterRepository.findByIdIn(idList);
+    }
+
+    @Override
     public boolean isExistTaskRegister(List<String> projectRegisterIdList)
     {
         return Util.blank.isNotBlank(taskRegisterRepository.findByProjectIdIn(projectRegisterIdList));
@@ -529,4 +535,5 @@ public class TaskRegisterService extends BackService<TaskRegister> implements IT
             userNamesAndUserIdsMap.put("userNameNotExist", userNameNotExist);
         }
     }
+
 }

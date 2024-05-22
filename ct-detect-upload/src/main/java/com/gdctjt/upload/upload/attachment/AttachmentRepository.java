@@ -131,4 +131,16 @@ public interface AttachmentRepository extends IBaseRepository<Attachment, String
 	 * @return com.gdctjt.upload.upload.attachment.Attachment
 	 */
 	List<Attachment> findBySessionIdAndDelFlag(String sessionId, String delFlag);
+
+	/**
+	 *根据sessionId批量查询附件关联信息
+	 * @author xiaoqiang
+	 * @date 2021年8月29日
+	 * @param delFlag
+	 * @param sessionIdList
+	 * @param confirmFlag
+	 * @return List<Attachment>
+	 */
+	List<Attachment> findByDelFlagAndSessionIdInAndConfirmFlagOrderByUploadTimeDesc(String delFlag,
+																					List<String> sessionIdList, String confirmFlag);
 }

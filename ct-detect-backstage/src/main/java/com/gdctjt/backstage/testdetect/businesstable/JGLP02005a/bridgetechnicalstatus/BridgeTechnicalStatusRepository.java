@@ -36,6 +36,15 @@ public interface BridgeTechnicalStatusRepository extends IBaseRepository<BridgeT
      * 根据试验检测Id获取列表
      * @author qianxinghui
      * @date 2022/8/5 8:39
+     * @param recordReviewIdList 试验检测id
+     * @return com.gdctjt.backstage.testdetect.businesstable.cementwatercondense.CementWaterCondense
+     */
+    List<BridgeTechnicalStatus> findByRecordReviewIdInAndDelFlagOrderByPageNo(List<String> recordReviewIdList, String delFlag);
+
+    /**
+     * 根据试验检测Id获取列表
+     * @author qianxinghui
+     * @date 2022/8/5 8:39
      * @param recordReviewId 试验检测id
      * @return com.gdctjt.backstage.testdetect.businesstable.cementwatercondense.CementWaterCondense
      */
