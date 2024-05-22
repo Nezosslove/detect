@@ -1,9 +1,20 @@
 package com.gdctjt.backstage.testdetect.inspectionreport;
 
+import cn.hutool.core.io.FileUtil;
+import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
+import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson.serializer.SimplePropertyPreFilter;
+import com.deepoove.poi.XWPFTemplate;
+import com.deepoove.poi.config.Configure;
 import com.deepoove.poi.data.*;
+import com.deepoove.poi.plugin.table.HackLoopTableRenderPolicy;
+import com.deepoove.poi.xwpf.NiceXWPFDocument;
+import com.gdctjt.backstage.core.minio.MinioConfig;
 import com.gdctjt.backstage.core.service.BackService;
+import com.gdctjt.backstage.core.service.IExportService;
 import com.gdctjt.backstage.core.util.BaseUtils;
+import com.gdctjt.backstage.properties.PathProperties;
 import com.gdctjt.backstage.testdetect.bridge.bridgedetecthistory.BridgeDetectHistory;
 import com.gdctjt.backstage.testdetect.bridge.bridgeinfo.BridgeInfoVO;
 import com.gdctjt.backstage.testdetect.bridge.bridgeinfo.IBridgeInfoService;
@@ -35,16 +46,22 @@ import com.gdctjt.backstage.testdetect.taskregister.TaskRegister;
 import com.gdctjt.core.constants.Constant;
 import com.gdctjt.core.model.RestResult;
 import com.gdctjt.core.utils.Util;
+import com.gdctjt.feign.upload.attachment.IAttachmentFeign;
 import com.gdctjt.feign.upload.file.AttachmentVO;
 import com.gdctjt.feign.upload.file.IFileFeign;
+import io.minio.MinioClient;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.net.URL;
@@ -73,6 +90,12 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 	private final BridgeTechnicalConditionRowRepository bridgeTechnicalConditionRowRepository;
 	private final IFileFeign fileFeign;
 	private final InspectionReportDetailRepository inspectionReportDetailRepository;
+	private final PathProperties pathProperties;
+	@Autowired
+	private IExportService exportService;
+	private final MinioClient minioClient;
+	private final MinioConfig minioConfig;
+	private final IAttachmentFeign attachmentFeign;
 
 	@Override
 	public Page<InspectionReport> listJson(String name, String projectName, String status, Pageable pageable)
@@ -110,7 +133,8 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 	}
 
 	@Override
-	public Map<String,Object> getDetail(String id) throws IOException
+	@Async
+	public Map<String,Object> getDetail(String id) throws IOException,Exception
 	{
 		Map<String,Object> data = new HashMap<>();
 		//报告
@@ -841,7 +865,29 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 		RowRenderData[] renderDatasBridgeDeckStructure = this.setRowRenderDataStructure(cellRenderDataGroupVOListBridgeDeckAll);
 		data.put("tab26", Tables.of(renderDatasBridgeDeckStructure).create());
 
+		String targetDirectory = Util.fileUtil.getFilePath();
+		// 文件名=项目简称+模块名称+巡视编号
+		String targetFileName = inspectionReport.getName()+".docx";
+		String targetFileFullPath = targetDirectory + File.separator + targetFileName;
 
+		String templateFile = pathProperties.getTemplatePath() + "/inspectionReportTemplate.docx";
+		HackLoopTableRenderPolicy policy = new HackLoopTableRenderPolicy();
+		Configure config1 = Configure.newBuilder().bind("bridgeTechnicalConditionRowScaleList", policy).build();
+		XWPFTemplate template = XWPFTemplate.compile(templateFile,config1).render(data);
+		NiceXWPFDocument document = template.getXWPFDocument();
+
+		exportService.createFooter(document);
+		FileOutputStream out = new FileOutputStream(targetFileFullPath);
+		template.write(out);
+		out.flush();
+		out.close();
+		template.close();
+
+		String sessionId = IdUtil.fastSimpleUUID();
+		inspectionReport.setSessionId(sessionId);
+		inspectionReport.setStatus("已生成");
+		this.saveOrUpdate(inspectionReport);
+		uploadFile("docx",targetFileFullPath,targetFileName,sessionId,new Date());
 
 		return data;
 	}
@@ -1187,6 +1233,80 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			renderDatas[i] = rowRenderData;
 		}
 		return renderDatas;
+	}
+
+	/**
+	 * 将文件上传到minio服务器
+	 * @author leiyunhong
+	 * @date 2021-07-05 16:40:30
+	 * @param suffixFileName 文件后缀
+	 * @param filePath 文件路径
+	 * @param fileName 文件名称
+	 * @param sessionId 附件关联id
+	 * @param uploadTime 上传时间
+	 */
+	@SuppressWarnings("deprecation")
+	private RestResult uploadFile(String suffixFileName, String filePath, String fileName, String sessionId, Date uploadTime)
+	{
+		List<AttachmentVO> attachmentVOList = new ArrayList<>();
+		FileInputStream inputStream = null;
+		try
+		{
+			if (StrUtil.endWith(filePath, suffixFileName) && FileUtil.exist(filePath))
+			{
+				AttachmentVO attachmentVO = new AttachmentVO();
+				// minio上传文件
+				File file = new File(filePath);
+				inputStream = new FileInputStream(file);
+				String bucketName = minioConfig.getBucketName();
+				String objectName = "file-" + IdUtil.fastSimpleUUID() + "." + suffixFileName;
+				this.minioClient.putObject(bucketName, objectName, inputStream, inputStream.available(), "application/octet-stream");
+				// 上传时间
+				attachmentVO.setUploadTime(uploadTime);
+				// 上传后的文件名
+				attachmentVO.setFileName(objectName);
+				// 文件大小
+				attachmentVO.setFileSize(file.length());
+				// 文件类型
+				attachmentVO.setFileType(suffixFileName);
+				// 原文件名
+				attachmentVO.setOriginalFileName(fileName);
+				// 文件存储节点
+				attachmentVO.setBucketName(bucketName);
+				// 相关联sessionId
+				attachmentVO.setSessionId(sessionId);
+				// 状态status
+				attachmentVO.setStatus(Constant.file.FILE_FINISHED);
+				// 确认标识
+				attachmentVO.setConfirmFlag(Constant.operate.YES);
+				attachmentVOList.add(attachmentVO);
+			}
+		}
+		catch (Exception e)
+		{
+			e.printStackTrace();
+		}
+		finally
+		{
+			if (inputStream != null)
+			{
+				try
+				{
+					inputStream.close();
+				}
+				catch (IOException e)
+				{
+					e.printStackTrace();
+				}
+			}
+		}
+		// 发送附件信息到upload服务，保存附件信息，排除minioDTO中多余字段
+		SimplePropertyPreFilter filter = new SimplePropertyPreFilter(AttachmentVO.class);
+		filter.getExcludes().add("url");
+		filter.getExcludes().add("name");
+		filter.getExcludes().add("bytes");
+		String newAttachmentDtoListJson = JSONObject.toJSONString(attachmentVOList, filter);
+		return attachmentFeign.saveOrUpdateAttachmentList(newAttachmentDtoListJson);
 	}
 
 

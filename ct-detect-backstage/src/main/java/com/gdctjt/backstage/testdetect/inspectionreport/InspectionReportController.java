@@ -78,14 +78,7 @@ public class InspectionReportController extends BackController<InspectionReport>
 
 	private final BridgeInfoRepository bridgeInfoRepository;
 
-	private final PathProperties pathProperties;
 
-	private final IMinioFeign minioFeign;
-	private final MinioClient minioClient;
-	private final MinioConfig minioConfig;
-	private final IAttachmentFeign attachmentFeign;
-	@Autowired
-	private IExportService exportService;
 
 	@GetMapping(value = "/listJson")
 	@ApiOperation(value = "列表")
@@ -204,113 +197,17 @@ public class InspectionReportController extends BackController<InspectionReport>
 			return new RestResult(RestCode.INVALID_PARAM.getCode(),"参数id为空");
 		}
 
-		// 读取数据源
-		Map<String,Object> data = this.inspectionReportService.getDetail(id);
 		InspectionReport inspectionReport = inspectionReportService.getOne(id);
 		inspectionReport.setStatus("生成中");
 		inspectionReportService.saveOrUpdate(inspectionReport);
-		// 生成word文件
-		String templateFile = pathProperties.getTemplatePath() + "/inspectionReportTemplate.docx";
+		// 读取数据源
+		Map<String,Object> data = this.inspectionReportService.getDetail(id);
 
-		String targetDirectory = Util.fileUtil.getFilePath();
-		// 文件名=项目简称+模块名称+巡视编号
-		String targetFileName = inspectionReport.getName()+".docx";
-		String targetFileFullPath = targetDirectory + File.separator + targetFileName;
-		HackLoopTableRenderPolicy policy = new HackLoopTableRenderPolicy();
-		Configure config1 = Configure.newBuilder().bind("bridgeTechnicalConditionRowScaleList", policy).build();
-		XWPFTemplate template = XWPFTemplate.compile(templateFile,config1).render(data);
-		NiceXWPFDocument document = template.getXWPFDocument();
-		// 页脚
-		exportService.createFooter(document);
-		FileOutputStream out = new FileOutputStream(targetFileFullPath);
-		template.write(out);
-		out.flush();
-		out.close();
-		template.close();
-
-		String sessionId = IdUtil.fastSimpleUUID();
-		inspectionReport.setSessionId(sessionId);
-		inspectionReport.setStatus("已生成");
-		inspectionReportService.saveOrUpdate(inspectionReport);
-		uploadFile("docx",targetFileFullPath,targetFileName,sessionId,new Date());
-
-		return null;
+		return RestResult.ok();
 	}
 
 
-	/**
-	 * 将文件上传到minio服务器
-	 * @author leiyunhong
-	 * @date 2021-07-05 16:40:30
-	 * @param suffixFileName 文件后缀
-	 * @param filePath 文件路径
-	 * @param fileName 文件名称
-	 * @param sessionId 附件关联id
-	 * @param uploadTime 上传时间
-	 */
-	@SuppressWarnings("deprecation")
-	private RestResult uploadFile(String suffixFileName, String filePath, String fileName, String sessionId, Date uploadTime)
-	{
-		List<AttachmentVO> attachmentVOList = new ArrayList<>();
-		FileInputStream inputStream = null;
-		try
-		{
-			if (StrUtil.endWith(filePath, suffixFileName) && FileUtil.exist(filePath))
-			{
-				AttachmentVO attachmentVO = new AttachmentVO();
-				// minio上传文件
-				File file = new File(filePath);
-				inputStream = new FileInputStream(file);
-				String bucketName = minioConfig.getBucketName();
-				String objectName = "file-" + IdUtil.fastSimpleUUID() + "." + suffixFileName;
-				this.minioClient.putObject(bucketName, objectName, inputStream, inputStream.available(), "application/octet-stream");
-				// 上传时间
-				attachmentVO.setUploadTime(uploadTime);
-				// 上传后的文件名
-				attachmentVO.setFileName(objectName);
-				// 文件大小
-				attachmentVO.setFileSize(file.length());
-				// 文件类型
-				attachmentVO.setFileType(suffixFileName);
-				// 原文件名
-				attachmentVO.setOriginalFileName(fileName);
-				// 文件存储节点
-				attachmentVO.setBucketName(bucketName);
-				// 相关联sessionId
-				attachmentVO.setSessionId(sessionId);
-				// 状态status
-				attachmentVO.setStatus(Constant.file.FILE_FINISHED);
-				// 确认标识
-				attachmentVO.setConfirmFlag(Constant.operate.YES);
-				attachmentVOList.add(attachmentVO);
-			}
-		}
-		catch (Exception e)
-		{
-			e.printStackTrace();
-		}
-		finally
-		{
-			if (inputStream != null)
-			{
-				try
-				{
-					inputStream.close();
-				}
-				catch (IOException e)
-				{
-					e.printStackTrace();
-				}
-			}
-		}
-		// 发送附件信息到upload服务，保存附件信息，排除minioDTO中多余字段
-		SimplePropertyPreFilter filter = new SimplePropertyPreFilter(AttachmentVO.class);
-		filter.getExcludes().add("url");
-		filter.getExcludes().add("name");
-		filter.getExcludes().add("bytes");
-		String newAttachmentDtoListJson = JSONObject.toJSONString(attachmentVOList, filter);
-		return attachmentFeign.saveOrUpdateAttachmentList(newAttachmentDtoListJson);
-	}
+
 
 	
 

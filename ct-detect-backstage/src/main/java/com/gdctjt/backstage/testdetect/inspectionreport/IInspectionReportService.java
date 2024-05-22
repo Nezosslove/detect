@@ -28,6 +28,6 @@ public interface IInspectionReportService extends IBackService<InspectionReport>
 	 */
 	Page<InspectionReport> listJson(String search, String modular, String fileName,Pageable pageable);
 
-	Map<String,Object> getDetail(String id) throws IOException;
+	Map<String,Object> getDetail(String id) throws IOException,Exception;
 
 }
