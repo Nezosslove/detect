@@ -1,6 +1,7 @@
 package com.gdctjt.backstage.testdetect.businesstable.JGLP05017.bridgetechnicalcondition.bridgetechnicalconditionrow;
 
 import com.gdctjt.core.repository.IBaseRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -16,5 +17,6 @@ public interface BridgeTechnicalConditionRowRepository extends IBaseRepository<B
     List<BridgeTechnicalConditionRow> findByRecordReviewIdAndRowParentIdOrderBySortOrder(String recordReviewId, String rowParentId);
 
 
-    List<BridgeTechnicalConditionRow> findByRecordReviewIdInOrderBySortOrder(List<String> recordReviewId);
+    @Query(value = "SELECT * FROM bs_tb_bridge_technical_condition_row WHERE record_Review_id in (?1) and del_flag = ?2  ORDER BY page_no,row_no ", nativeQuery = true)
+    List<BridgeTechnicalConditionRow> findByRecordReviewIdInOrderBySortOrder(List<String> recordReviewId,String delFlag);
 }

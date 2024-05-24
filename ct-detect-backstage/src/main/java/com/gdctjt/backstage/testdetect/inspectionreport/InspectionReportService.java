@@ -253,7 +253,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 		}
 
 
-		List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowList = this.bridgeTechnicalConditionRowRepository.findByRecordReviewIdInOrderBySortOrder(recordReviewIdList);
+		List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowList = this.bridgeTechnicalConditionRowRepository.findByRecordReviewIdInOrderBySortOrder(recordReviewIdList,Constant.operate.YES);
 		//上部承重构件
 		List<InspectionReportDetail> inspectionReportDetailBearingList = this.inspectionReportDetailRepository.findByInspectionReportIdAndPartNameAndDelFlag(id,"上部承重构件", Constant.operate.YES);
 		Set<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowBearingSet = new HashSet<>();
@@ -1033,7 +1033,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			//病害数量
 			CellRenderData diseaseNum = Cells.of("【数字】处").center().create();
 			//病害程度
-			CellRenderData diseaseDegree = Cells.of(bridgeTechnicalConditionRow.getFeatureOne()).center().create();
+			CellRenderData diseaseDegree = Cells.of(bridgeTechnicalConditionRow.getFeatureOne()+bridgeTechnicalConditionRow.getValueOne()).center().create();
 			//照片编号
 			CellRenderData photoNo = Cells.of(bridgeTechnicalConditionRow.getPhotoNo()).center().create();
 			//备注
@@ -1086,7 +1086,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			//病害类型
 			CellRenderData diseaseType = Cells.of(bridgeTechnicalConditionRow.getDiseaseType()).center().create();
 			//病害程度
-			CellRenderData diseaseDegree = Cells.of(bridgeTechnicalConditionRow.getFeatureOne()).center().create();
+			CellRenderData diseaseDegree = Cells.of(bridgeTechnicalConditionRow.getFeatureOne()+bridgeTechnicalConditionRow.getValueOne()).center().create();
 			//照片编号
 			CellRenderData photoNo = Cells.of(bridgeTechnicalConditionRow.getPhotoNo()).center().create();
 			//备注
