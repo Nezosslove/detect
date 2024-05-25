@@ -986,6 +986,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 
 	public RowRenderData[] setRowRenderData(Map<String,Object> data,List<BridgeTechnicalConditionRow> list,String type)
 	{
+		list = list.stream().sorted(Comparator.comparing(BridgeTechnicalConditionRow::getSortOrder)).collect(Collectors.toList());
 		RowRenderData[] renderDatas = new RowRenderData [list.size()+1];
 		RowRenderData rowRenderData = Rows.of().bgColor("EDEDED").rowAtleastHeight(1).center().create();
 		rowRenderData.addCell(Cells.of("序号").center().create()).addCell(Cells.of("桥跨").center().create())

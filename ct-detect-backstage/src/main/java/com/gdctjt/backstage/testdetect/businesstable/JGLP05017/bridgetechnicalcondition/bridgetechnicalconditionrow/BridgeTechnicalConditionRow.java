@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.gdctjt.backstage.core.entity.BaseRowEntity;
 import com.gdctjt.core.annotation.FieldMetadataAnno;
 import com.gdctjt.core.annotation.TableMetadataAnno;
+import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -115,6 +116,14 @@ public class BridgeTechnicalConditionRow extends BaseRowEntity
 	@Column(columnDefinition = ("varchar(64) COMMENT '图片附件'"))
 	@FieldMetadataAnno(keys = {"字段名称"}, values = {"图片附件"})
 	private String pictureSessionId;
+
+	public String getFeatureOne() {
+		return Util.blank.isBlank(featureOne)?"":featureOne;
+	}
+
+	public String getValueOne() {
+		return Util.blank.isBlank(valueOne)?"":valueOne;
+	}
 
 	@Transient
 	private String type = "BridgeTechnicalConditionRow";

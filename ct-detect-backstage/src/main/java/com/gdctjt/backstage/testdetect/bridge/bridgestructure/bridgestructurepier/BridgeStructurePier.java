@@ -2,6 +2,7 @@ package com.gdctjt.backstage.testdetect.bridge.bridgestructure.bridgestructurepi
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.gdctjt.backstage.core.entity.DetectEntity;
+import com.gdctjt.core.utils.Util;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -46,6 +47,13 @@ public class BridgeStructurePier extends DetectEntity
     @Column(name = "material", columnDefinition = ("varchar(64) COMMENT '材料'"))
     private String material;
 
+    public String getMaterial() {
+        return Util.blank.isBlank(material)?"":material;
+    }
+
+    public String getShape() {
+        return Util.blank.isBlank(shape)?"":shape;
+    }
     @Override
     public Object toVO() {
         return null;
