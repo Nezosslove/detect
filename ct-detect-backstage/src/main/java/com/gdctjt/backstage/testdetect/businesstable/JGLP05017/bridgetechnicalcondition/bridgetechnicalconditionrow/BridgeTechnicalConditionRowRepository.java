@@ -17,6 +17,6 @@ public interface BridgeTechnicalConditionRowRepository extends IBaseRepository<B
     List<BridgeTechnicalConditionRow> findByRecordReviewIdAndRowParentIdOrderBySortOrder(String recordReviewId, String rowParentId);
 
 
-    @Query(value = "SELECT * FROM bs_tb_bridge_technical_condition_row WHERE record_Review_id in (?1) and del_flag = ?2  ORDER BY page_no,row_no ", nativeQuery = true)
-    List<BridgeTechnicalConditionRow> findByRecordReviewIdInOrderBySortOrder(List<String> recordReviewId,String delFlag);
+    @Query(value = "SELECT * FROM bs_tb_bridge_technical_condition_row WHERE row_parent_id in (?1) and del_flag = ?2  ORDER BY page_no,row_no ", nativeQuery = true)
+    List<BridgeTechnicalConditionRow> findByRowParentIdInOrderBySortOrder(List<String> recordReviewId,String delFlag);
 }
