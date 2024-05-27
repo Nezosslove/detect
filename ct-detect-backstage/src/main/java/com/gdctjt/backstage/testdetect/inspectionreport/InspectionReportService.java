@@ -541,7 +541,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 		data.put("photoNum","1");
 		String photoNoBridgeDeck = "5.3.1";
 		List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowBridgeDeckList = new ArrayList<>(bridgeTechnicalConditionRowBridgeDeckSet);
-		RowRenderData[] renderDatasBridgeDeck = this.setRowRenderData(data,bridgeTechnicalConditionRowCommonlyList,"BridgeDeck",1,3);
+		RowRenderData[] renderDatasBridgeDeck = this.setRowRenderData(data,bridgeTechnicalConditionRowBridgeDeckList,"BridgeDeck",1,3);
 		data.put("tab12", Tables.of(renderDatasBridgeDeck).create());
 		try {
 			RowRenderData[] rowRenderDataBridgeDeckArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowBridgeDeckList,1,3);
