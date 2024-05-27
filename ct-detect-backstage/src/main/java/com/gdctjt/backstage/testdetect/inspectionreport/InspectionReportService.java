@@ -796,7 +796,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 		for(BridgeTechnicalConditionRow bridgeTechnicalConditionRow:bridgeTechnicalConditionRowList)
 		{
 			//标度数据字典为0-4，大于3的只有3,4,写死这两种情况
-			if(bridgeTechnicalConditionRow.getScale().equals("3")||bridgeTechnicalConditionRow.getScale().equals("4"))
+			if("3".equals(bridgeTechnicalConditionRow.getScale())||"4".equals(bridgeTechnicalConditionRow.getScale()))
 			{
 				bridgeTechnicalConditionRowScaleList.add(bridgeTechnicalConditionRow);
 			}
