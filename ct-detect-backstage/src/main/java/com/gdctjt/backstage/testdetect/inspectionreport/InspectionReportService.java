@@ -563,7 +563,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 
 
 		//伸缩缝装置
-		List<InspectionReportDetail> inspectionReportDetailExpansionJointList = this.inspectionReportDetailRepository.findByInspectionReportIdAndPartNameAndDelFlag(id,"伸缩缝", Constant.operate.YES);
+		List<InspectionReportDetail> inspectionReportDetailExpansionJointList = this.inspectionReportDetailRepository.findByInspectionReportIdAndPartNameAndDelFlag(id,"伸缩缝装置", Constant.operate.YES);
 		Set<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowExpansionJointSet = new HashSet<>();
 		for(InspectionReportDetail inspectionReportDetail:inspectionReportDetailExpansionJointList)
 		{
@@ -580,7 +580,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 		data.put("expansionJointTitleNum","表5."+titleNum);
 		titleNum++;
 		List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowExpansionJointList = new ArrayList<>(bridgeTechnicalConditionRowExpansionJointSet);
-		RowRenderData[] renderDatasExpansionJoint = this.setRowRenderDataExpansionJoint(data,bridgeTechnicalConditionRowExpansionJointList,"ExpansionJoint");
+		RowRenderData[] renderDatasExpansionJoint = this.setRowRenderDataExpansionJoint(data,bridgeTechnicalConditionRowExpansionJointList,"ExpansionJoint",Integer.parseInt(data.getOrDefault("photoNum",1).toString()),3);
 		data.put("tab14", Tables.of(renderDatasExpansionJoint).create());
 		try {
 			RowRenderData[] rowRenderDataExpansionJointArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowExpansionJointList,Integer.parseInt(data.getOrDefault("photoNum",1).toString()),3);
@@ -1086,7 +1086,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 
 
 
-	public RowRenderData[] setRowRenderDataExpansionJoint(Map<String,Object> data,List<BridgeTechnicalConditionRow> list,String type)
+	public RowRenderData[] setRowRenderDataExpansionJoint(Map<String,Object> data,List<BridgeTechnicalConditionRow> list,String type,int photoNum,int numNo)
 	{
 		list = list.stream().distinct().collect(Collectors.toList());
 		list = list.stream().sorted(Comparator.comparing(BridgeTechnicalConditionRow::getSortOrder)).collect(Collectors.toList());
@@ -1128,8 +1128,16 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			else {
 				diseaseDegree = Cells.of("").center().create();
 			}
+			List<AttachmentVO> attachmentVOList = this.fileFeign.findBySessionId(bridgeTechnicalConditionRow.getPhotoSessionId()).getData();
 			//照片编号
-			CellRenderData photoNo = Cells.of(bridgeTechnicalConditionRow.getPhotoNo()).center().create();
+			String photoNoStr = "";
+			for(AttachmentVO attachmentVO:attachmentVOList)
+			{
+
+				photoNoStr = photoNoStr+"照片 5"+"."+numNo+"."+photoNum;
+				photoNum++;
+			}
+			CellRenderData photoNo = Cells.of(photoNoStr).center().create();
 			//备注
 			String isAdd = "";
 			if(bridgeTechnicalConditionRow.getIsAdd().equals("是"))
