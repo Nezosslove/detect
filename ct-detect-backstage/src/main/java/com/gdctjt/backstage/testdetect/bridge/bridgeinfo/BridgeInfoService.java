@@ -370,28 +370,28 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
             this.getImportBridgeInfo(taskRegisterId, nameAndeSubListMap, bridgeInfoVO);
 
             // 2、保存桥梁结构信息-主梁
-            this.getImportBridgeStructureKingpost(nameAndeSubListMap.get(BridgeConstant.BRIDGE_STRUCTURE_KINGPOST), bridgeInfoVO);
+            this.getImportBridgeStructureKingpost(nameAndeSubListMap.getOrDefault(BridgeConstant.BRIDGE_STRUCTURE_KINGPOST,new ArrayList<>()), bridgeInfoVO);
 
             // 3、保存桥梁结构信息-桥面铺装
-            this.getImportBridgeStructureDeckPaving(nameAndeSubListMap.get(BridgeConstant.BRIDGE_STRUCTURE_DECK_PAVING), bridgeInfoVO);
+            this.getImportBridgeStructureDeckPaving(nameAndeSubListMap.getOrDefault(BridgeConstant.BRIDGE_STRUCTURE_DECK_PAVING,new ArrayList<>()), bridgeInfoVO);
             // 4、保存桥梁结构信息-伸缩缝
-            this.getImportBridgeStructureExpansionJoint(nameAndeSubListMap.get(BridgeConstant.BRIDGE_STRUCTURE_EXPANSION_JOINT), bridgeInfoVO);
+            this.getImportBridgeStructureExpansionJoint(nameAndeSubListMap.getOrDefault(BridgeConstant.BRIDGE_STRUCTURE_EXPANSION_JOINT,new ArrayList<>()), bridgeInfoVO);
             // 5、保存桥梁结构信息-桥台
-            this.getImportBridgeStructureAbutment(nameAndeSubListMap.get(BridgeConstant.BRIDGE_STRUCTURE_ABUTMENT), bridgeInfoVO);
+            this.getImportBridgeStructureAbutment(nameAndeSubListMap.getOrDefault(BridgeConstant.BRIDGE_STRUCTURE_ABUTMENT,new ArrayList<>()), bridgeInfoVO);
             // 6、保存桥梁结构信息-桥墩
-            this.getImportBridgeStructurePier(nameAndeSubListMap.get(BridgeConstant.BRIDGE_STRUCTURE_PIER), bridgeInfoVO);
+            this.getImportBridgeStructurePier(nameAndeSubListMap.getOrDefault(BridgeConstant.BRIDGE_STRUCTURE_PIER,new ArrayList<>()), bridgeInfoVO);
             // 7、保存桥梁结构信息-基础
-            this.getImportBridgeStructureBasics(nameAndeSubListMap.get(BridgeConstant.BRIDGE_STRUCTURE_BASICS), bridgeInfoVO);
+            this.getImportBridgeStructureBasics(nameAndeSubListMap.getOrDefault(BridgeConstant.BRIDGE_STRUCTURE_BASICS,new ArrayList<>()), bridgeInfoVO);
             // 8、保存桥梁结构信息-锚碇（悬索桥）
-            this.getImportBridgeStructureAnchorage(nameAndeSubListMap.get(BridgeConstant.BRIDGE_STRUCTURE_ANCHORAGE), bridgeInfoVO);
+            this.getImportBridgeStructureAnchorage(nameAndeSubListMap.getOrDefault(BridgeConstant.BRIDGE_STRUCTURE_ANCHORAGE,new ArrayList<>()), bridgeInfoVO);
             // 9、保存桥梁结构信息-支座
-            this.getImportBridgeStructureSupport(nameAndeSubListMap.get(BridgeConstant.BRIDGE_STRUCTURE_SUPPORT), bridgeInfoVO);
+            this.getImportBridgeStructureSupport(nameAndeSubListMap.getOrDefault(BridgeConstant.BRIDGE_STRUCTURE_SUPPORT,new ArrayList<>()), bridgeInfoVO);
             // 10、保存桥梁结构信息-桥梁防撞设施
-            this.getImportBridgeStructureCollisionFacility(nameAndeSubListMap.get(BridgeConstant.BRIDGE_STRUCTURE_COLLISION_FACILITY), bridgeInfoVO);
+            this.getImportBridgeStructureCollisionFacility(nameAndeSubListMap.getOrDefault(BridgeConstant.BRIDGE_STRUCTURE_COLLISION_FACILITY,new ArrayList<>()), bridgeInfoVO);
             // 11、保存桥梁养护处治记录
-            this.getImportBridgeMaintenanceRecord(nameAndeSubListMap.get(BridgeConstant.BRIDGE_MAINTENANCE_RECORD), bridgeInfoVO);
+            this.getImportBridgeMaintenanceRecord(nameAndeSubListMap.getOrDefault(BridgeConstant.BRIDGE_MAINTENANCE_RECORD,new ArrayList<>()), bridgeInfoVO);
             // 12、保存桥梁检测评定历史
-            this.getImportBridgeDetectHistory(nameAndeSubListMap.get(BridgeConstant.BRIDGE_DETECT_HISTORY), bridgeInfoVO);
+            this.getImportBridgeDetectHistory(nameAndeSubListMap.getOrDefault(BridgeConstant.BRIDGE_DETECT_HISTORY,new ArrayList<>()), bridgeInfoVO);
             return bridgeInfoVO;
         }
         else
@@ -1278,152 +1278,196 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
         List<Object> columnList = nameAndeSubListMap.get("A桥梁所处行政区划代码");
         bridgeInfo.setAreaCode(this.parseObjectToString(columnList.get(2)));
         // 第4行：路线编号、路线名称、路线等级
-        columnList = nameAndeSubListMap.get("1.0");
+        columnList = nameAndeSubListMap.getOrDefault("1.0",nameAndeSubListMap.get("1"));
         bridgeInfo.setRouteCode(this.parseObjectToString(columnList.get(2)));
         bridgeInfo.setRouteName(this.parseObjectToString(columnList.get(6)));
         bridgeInfo.setRouteGrade(this.parseObjectToString(columnList.get(10)));
 
         // 第5行：桥梁编号、桥梁名称、桥位桩号
-        columnList = nameAndeSubListMap.get("4.0");
+        columnList = nameAndeSubListMap.getOrDefault("4.0",nameAndeSubListMap.get("4"));
         bridgeInfo.setBridgeCode(this.parseObjectToString(columnList.get(2)));
         bridgeInfo.setBridgeName(this.parseObjectToString(columnList.get(6)));
         bridgeInfo.setBridgePositionNum(this.parseObjectToString(columnList.get(10)));
 
         // 第6行：功能类型、被跨越道路（通道）名称、被跨越道路（通道）桩号
-        columnList = nameAndeSubListMap.get("7.0");
+        columnList = nameAndeSubListMap.getOrDefault("7.0",nameAndeSubListMap.get("7"));
         bridgeInfo.setFunctionType(this.parseObjectToString(columnList.get(2)));
         bridgeInfo.setAcrossRoadName(this.parseObjectToString(columnList.get(6)));
         bridgeInfo.setAcrossRoadNum(this.parseObjectToString(columnList.get(10)));
         // 第7行：设计荷载、桥梁坡度、桥梁平曲线半径
-        columnList = nameAndeSubListMap.get("10.0");
+        columnList = nameAndeSubListMap.getOrDefault("10.0",nameAndeSubListMap.get("10"));
         bridgeInfo.setDesignLoad(this.parseObjectToString(columnList.get(2)));
         bridgeInfo.setBridgeGrade(this.parseObjectToString(columnList.get(6)));
         bridgeInfo.setBridgeFlatCurveRadius(this.parseObjectToString(columnList.get(10)));
         // 第8行：建成时间、设计单位、施工单位
-        columnList = nameAndeSubListMap.get("13.0");
+        columnList = nameAndeSubListMap.getOrDefault("13.0",nameAndeSubListMap.get("13"));
         bridgeInfo.setBuildDate(this.parseObjectToDateStr(columnList.get(2)));
         bridgeInfo.setDesignUnit(this.parseObjectToString(columnList.get(6)));
         bridgeInfo.setConstructionUnit(this.parseObjectToString(columnList.get(10)));
         // 第9行：监理单位、业主单位、管养单位
-        columnList = nameAndeSubListMap.get("16.0");
+        columnList = nameAndeSubListMap.getOrDefault("16.0",nameAndeSubListMap.get("16"));
         bridgeInfo.setSupervisionUnit(this.parseObjectToString(columnList.get(2)));
         bridgeInfo.setOwnerUnit(this.parseObjectToString(columnList.get(6)));
         bridgeInfo.setCustodyUnit(this.parseObjectToString(columnList.get(10)));
         // 第11行：桥梁全长(m)、桥面总宽(m)、车道宽度(m)
-        columnList = nameAndeSubListMap.get("19.0");
+        columnList = nameAndeSubListMap.getOrDefault("19.0",nameAndeSubListMap.get("19"));
         bridgeInfo.setBridgeLength(this.parseObjectToString(columnList.get(2)));
         bridgeInfo.setBridgeWidth(this.parseObjectToString(columnList.get(6)));
         bridgeInfo.setLaneWidth(this.parseObjectToString(columnList.get(10)));
         // 第12行：人行道宽度(m)、护栏或防撞墙高度(m)、中央分隔带宽度(m)
-        columnList = nameAndeSubListMap.get("22.0");
+        columnList = nameAndeSubListMap.getOrDefault("22.0",nameAndeSubListMap.get("22"));
         bridgeInfo.setSidewalkWidth(this.parseObjectToString(columnList.get(2)));
         bridgeInfo.setGuardrailHeight(this.parseObjectToString(columnList.get(6)));
         bridgeInfo.setCentralDividerWidth(this.parseObjectToString(columnList.get(10)));
         // 第13行：桥面标准净空(m)、桥面实际净空(m)、桥下通航等级及标准净空(m)
-        columnList = nameAndeSubListMap.get("25.0");
+        columnList = nameAndeSubListMap.getOrDefault("25.0",nameAndeSubListMap.get("25"));
         bridgeInfo.setBridgeStandardClearance(this.parseObjectToString(columnList.get(2)));
         bridgeInfo.setBridgeActualClearance(this.parseObjectToString(columnList.get(6)));
         bridgeInfo.setUnderBridgeStandardClearance(this.parseObjectToString(columnList.get(10)));
         // 14、15行是合并在一起的
         // 第14行：桥下实际净空、引道总宽(m)、引道线形或曲线半径(m)
-        columnList = nameAndeSubListMap.get("28.0");
+        columnList = nameAndeSubListMap.getOrDefault("28.0",nameAndeSubListMap.get("28"));
         bridgeInfo.setUnderBridgeActualClearance(this.parseObjectToString(columnList.get(2)));
         bridgeInfo.setApproachWidth(this.parseObjectToString(columnList.get(6)));
         bridgeInfo.setApproachCurveRadiusOne(this.parseObjectToString(columnList.get(10)));
         // 第15行：引道线形或曲线半径(m)
         columnList = nameAndeSubListMap.get("28.1");
-        bridgeInfo.setApproachCurveRadiusTwo(this.parseObjectToString(columnList.get(10)));
+        if(Util.blank.isNotBlank(columnList))
+        {
+            bridgeInfo.setApproachCurveRadiusTwo(this.parseObjectToString(columnList.get(10)));
+        }
 
         // 16、17行是合并在一起的
         // 第16行：设计洪水频率及其水位、历史洪水位、设计地震动峰值加速度系数
-        columnList = nameAndeSubListMap.get("31.0");
+        columnList = nameAndeSubListMap.getOrDefault("31.0",nameAndeSubListMap.get("31"));
         bridgeInfo.setDesignFloodFrequencyOne(this.parseObjectToString(columnList.get(2)));
         bridgeInfo.setHistoricalFloodLevel(this.parseObjectToString(columnList.get(6)));
         bridgeInfo.setDesignEarthquakeCoefficient(this.parseObjectToString(columnList.get(10)));
         // 第17行：
         columnList = nameAndeSubListMap.get("31.1");
-        bridgeInfo.setDesignFloodFrequencyTwo(this.parseObjectToString(columnList.get(3)));
+        if(Util.blank.isNotBlank(columnList))
+        {
+            bridgeInfo.setDesignFloodFrequencyTwo(this.parseObjectToString(columnList.get(3)));
+        }
+
         // 第18行：桥面高程(m)
-        columnList = nameAndeSubListMap.get("34.0");
+        columnList = nameAndeSubListMap.getOrDefault("34.0",nameAndeSubListMap.get("34"));
         bridgeInfo.setBridgeElevation(this.parseObjectToString(columnList.get(2)));
         // 第20行：桥梁分孔（m）
-        columnList = nameAndeSubListMap.get("35.0");
+        columnList = nameAndeSubListMap.getOrDefault("35.0",nameAndeSubListMap.get("35"));
         bridgeInfo.setBridgeHole(this.parseObjectToString(columnList.get(2)));
         // 第21行：结构体系
-        columnList = nameAndeSubListMap.get("36.0");
+        columnList = nameAndeSubListMap.getOrDefault("36.0",nameAndeSubListMap.get("36"));
         bridgeInfo.setStructuralSystem(this.parseObjectToString(columnList.get(2)));
 
         // 22行之前是固定的行数内容，后面因为可以自由添加子项，所以结合数字和名称
         // 第28行：人行道、路缘-左
-        columnList = nameAndeSubListMap.get("47.0");
+        columnList = nameAndeSubListMap.getOrDefault("47.0",nameAndeSubListMap.get("47"));
         bridgeInfo.setSidewalkRight(this.parseObjectToString(columnList.get(6)));
         // 第29行：人行道、路缘-右
         columnList = nameAndeSubListMap.get("47.1");
-        bridgeInfo.setSidewalkLeft(this.parseObjectToString(columnList.get(6)));
+        if(Util.blank.isNotBlank(columnList))
+        {
+            bridgeInfo.setSidewalkLeft(this.parseObjectToString(columnList.get(6)));
+        }
+
         // 第30行：栏杆、护栏-中护栏
-        columnList = nameAndeSubListMap.get("48.0");
+        columnList = nameAndeSubListMap.getOrDefault("48.0",nameAndeSubListMap.get("48"));
         bridgeInfo.setCenterFenceGuardrailGrade(this.parseObjectToString(columnList.get(6)));
         // 第31行：栏杆、护栏-边护栏
         columnList = nameAndeSubListMap.get("48.1");
-        bridgeInfo.setSideFenceGuardrailGrade(this.parseObjectToString(columnList.get(6)));
+        if(Util.blank.isNotBlank(columnList))
+        {
+            bridgeInfo.setSideFenceGuardrailGrade(this.parseObjectToString(columnList.get(6)));
+        }
+
         // 第32行：照明、标志
-        columnList = nameAndeSubListMap.get("49.0");
+        columnList = nameAndeSubListMap.getOrDefault("49.0",nameAndeSubListMap.get("49"));
         bridgeInfo.setLightingAndSign(this.parseObjectToString(columnList.get(6)));
         // 第37行：锥坡、护坡-左（小桩号侧）
-        columnList = nameAndeSubListMap.get("52.0");
+        columnList = nameAndeSubListMap.getOrDefault("52.0",nameAndeSubListMap.get("52"));
         bridgeInfo.setConicalSlopeLeftSmallPile(this.parseObjectToString(columnList.get(6)));
         // 第38行：锥坡、护坡-右（小桩号侧）
         columnList = nameAndeSubListMap.get("52.1");
-        bridgeInfo.setConicalSlopeRightSmallPile(this.parseObjectToString(columnList.get(6)));
+        if(Util.blank.isNotBlank(columnList))
+        {
+            bridgeInfo.setConicalSlopeRightSmallPile(this.parseObjectToString(columnList.get(6)));
+        }
         // 第39行：锥坡、护坡-左（大桩号侧）
         columnList = nameAndeSubListMap.get("52.2");
-        bridgeInfo.setConicalSlopeLeftBigPile(this.parseObjectToString(columnList.get(6)));
+        if(Util.blank.isNotBlank(columnList))
+        {
+            bridgeInfo.setConicalSlopeLeftBigPile(this.parseObjectToString(columnList.get(6)));
+        }
         // 第40行：锥坡、护坡-右（大桩号侧）
         columnList = nameAndeSubListMap.get("52.3");
-        bridgeInfo.setConicalSlopeRightBigPile(this.parseObjectToString(columnList.get(6)));
+        if(Util.blank.isNotBlank(columnList))
+        {
+            bridgeInfo.setConicalSlopeRightBigPile(this.parseObjectToString(columnList.get(6)));
+        }
         // 第41行：翼墙、耳墙-左（小桩号侧）
-        columnList = nameAndeSubListMap.get("53.0");
+        columnList = nameAndeSubListMap.getOrDefault("53.0",nameAndeSubListMap.get("53"));
         bridgeInfo.setWingWallLeftSmallPile(this.parseObjectToString(columnList.get(6)));
         // 第42行：翼墙、耳墙-右（小桩号侧）
         columnList = nameAndeSubListMap.get("53.1");
-        bridgeInfo.setWingWallRightSmallPile(this.parseObjectToString(columnList.get(6)));
+        if(Util.blank.isNotBlank(columnList))
+        {
+            bridgeInfo.setWingWallRightSmallPile(this.parseObjectToString(columnList.get(6)));
+        }
+
         // 第43行：翼墙、耳墙-左（大桩号侧）
         columnList = nameAndeSubListMap.get("53.2");
-        bridgeInfo.setWingWallLeftBigPile(this.parseObjectToString(columnList.get(6)));
+        if(Util.blank.isNotBlank(columnList))
+        {
+            bridgeInfo.setWingWallLeftBigPile(this.parseObjectToString(columnList.get(6)));
+        }
+
         // 第44行：翼墙、耳墙-右（大桩号侧）
         columnList = nameAndeSubListMap.get("53.3");
-        bridgeInfo.setWingWallRightBigPile(this.parseObjectToString(columnList.get(6)));
+        if(Util.blank.isNotBlank(columnList))
+        {
+            bridgeInfo.setWingWallRightBigPile(this.parseObjectToString(columnList.get(6)));
+        }
+
         // 第53行：航标及排水系统-航标-位置、形式
         // 第54行：位置、形式的值
         columnList = nameAndeSubListMap.get("58.1");
-        bridgeInfo.setBeaconPosition(this.parseObjectToString(columnList.get(6)));
-        bridgeInfo.setBeaconForm(this.parseObjectToString(columnList.get(10)));
+        if(Util.blank.isNotBlank(columnList))
+        {
+            bridgeInfo.setBeaconPosition(this.parseObjectToString(columnList.get(6)));
+            bridgeInfo.setBeaconForm(this.parseObjectToString(columnList.get(10)));
+        }
+
         // 第55行：航标及排水系统-排水系统-位置、形式
         // 第56行：位置、形式的值
         columnList = nameAndeSubListMap.get("58.2");
-        bridgeInfo.setDrainageSystemPosition(this.parseObjectToString(columnList.get(6)));
-        bridgeInfo.setDrainageSystemForm(this.parseObjectToString(columnList.get(10)));
+        if(Util.blank.isNotBlank(columnList))
+        {
+            bridgeInfo.setDrainageSystemPosition(this.parseObjectToString(columnList.get(6)));
+            bridgeInfo.setDrainageSystemForm(this.parseObjectToString(columnList.get(10)));
+        }
+
         // 第57行：调治构造物
-        columnList = nameAndeSubListMap.get("59.0");
+        columnList = nameAndeSubListMap.getOrDefault("59.0",nameAndeSubListMap.get("59"));
         bridgeInfo.setRegulatingStructure(this.parseObjectToString(columnList.get(4)));
         // 第59行：设计图纸、设计文件、竣工图纸
-        columnList = nameAndeSubListMap.get("60.0");
+        columnList = nameAndeSubListMap.getOrDefault("60.0",nameAndeSubListMap.get("60"));
         bridgeInfo.setDesignDrawing(this.parseObjectToString(columnList.get(2)));
         bridgeInfo.setDesignDocument(this.parseObjectToString(columnList.get(6)));
         bridgeInfo.setCompletionDrawing(this.parseObjectToString(columnList.get(10)));
 
         // 第60行：施工文件（含施工缺陷处理）、验收文件、行政审批文件
-        columnList = nameAndeSubListMap.get("63.0");
+        columnList = nameAndeSubListMap.getOrDefault("63.0",nameAndeSubListMap.get("63"));
         bridgeInfo.setConstructionDocument(this.parseObjectToString(columnList.get(2)));
         bridgeInfo.setAcceptanceDocument(this.parseObjectToString(columnList.get(6)));
         bridgeInfo.setAdministrationApproveFile(this.parseObjectToString(columnList.get(10)));
         // 第61行：定期检查资料、特殊检查资料、历次维修、加固资料
-        columnList = nameAndeSubListMap.get("66.0");
+        columnList = nameAndeSubListMap.getOrDefault("66.0",nameAndeSubListMap.get("66"));
         bridgeInfo.setPeriodicCheckData(this.parseObjectToString(columnList.get(2)));
         bridgeInfo.setSpecialCheckData(this.parseObjectToString(columnList.get(6)));
         bridgeInfo.setPreviousMaintenanceInfo(this.parseObjectToString(columnList.get(10)));
         // 第62行：其他档案、档案形式、建档时间
-        columnList = nameAndeSubListMap.get("69.0");
+        columnList = nameAndeSubListMap.getOrDefault("69.0",nameAndeSubListMap.get("69"));
         bridgeInfo.setOtherFile(this.parseObjectToString(columnList.get(2)));
         bridgeInfo.setFileForm(this.parseObjectToString(columnList.get(6)));
         bridgeInfo.setFilingDate(this.parseObjectToDateStr(columnList.get(10)));
@@ -1432,7 +1476,7 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
 //        bridgeInfo.setBridgeOverallSessionId(this.parseObjectToString(columnList.get(2)));
 //        bridgeInfo.setBridgeFrontSessionId(this.parseObjectToString(columnList.get(8)));
         // 第75行：桥梁工程师、填卡人、填卡日期
-        columnList = nameAndeSubListMap.get("91.0");
+        columnList = nameAndeSubListMap.getOrDefault("91.0",nameAndeSubListMap.get("91"));
         bridgeInfo.setBridgeEngineerUserName(this.parseObjectToString(columnList.get(2)));
         bridgeInfo.setCardFillerUserName(this.parseObjectToString(columnList.get(6)));
         bridgeInfo.setCardFillingDate(this.parseObjectToDateStr(columnList.get(10)));
