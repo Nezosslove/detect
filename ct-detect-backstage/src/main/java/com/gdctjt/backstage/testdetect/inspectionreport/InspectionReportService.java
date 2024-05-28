@@ -207,6 +207,13 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 					detectDate.add(format.format(bridgeTechnicalCondition.getDetectDate()));
 				}
 			}
+			for(BridgeTechnicalStatus bridgeTechnicalStatus:bridgeTechnicalStatusList)
+			{
+				if(Util.blank.isNotBlank(bridgeTechnicalStatus.getDetectDate()))
+				{
+					detectDate.add(format.format(bridgeTechnicalStatus.getDetectDate()));
+				}
+			}
 			String detectDateString = String.join(",",detectDate);
 			data.put("detectDateString",detectDateString);
 			data.put("detectDateNum",detectDate.size());
@@ -641,7 +648,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 				}
 			}
 			List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowRailingList = new ArrayList<>(bridgeTechnicalConditionRowRailingSet);
-			if(Util.blank.isNotBlank(bridgeTechnicalStatusList))
+			if(Util.blank.isNotBlank(bridgeTechnicalConditionRowRailingList))
 			{
 				String railingWord = "检查发现，该桥栏杆、护栏整体技术状况【良好/较好/一般/较差】。现存的主要病害为【病害描述】，详细病害照见5.3."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString()));
 
@@ -1056,10 +1063,18 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 				if(bridgeTechnicalConditionRow.getComponentNo().contains("#"))
 				{
 					bridgeSpanStr = bridgeTechnicalConditionRow.getComponentNo().substring(1,bridgeTechnicalConditionRow.getComponentNo().indexOf('#'));
+					if("0".equals(bridgeSpanStr))
+					{
+						bridgeSpanStr = "1";
+					}
 				}
 				if(bridgeTechnicalConditionRow.getComponentNo().contains("-"))
 				{
 					bridgeSpanStr = bridgeTechnicalConditionRow.getComponentNo().substring(1,bridgeTechnicalConditionRow.getComponentNo().indexOf('-'));
+					if("0".equals(bridgeSpanStr))
+					{
+						bridgeSpanStr = "1";
+					}
 				}
 				if(!(bridgeTechnicalConditionRow.getComponentNo().contains("-")||bridgeTechnicalConditionRow.getComponentNo().contains("#")))
 				{
