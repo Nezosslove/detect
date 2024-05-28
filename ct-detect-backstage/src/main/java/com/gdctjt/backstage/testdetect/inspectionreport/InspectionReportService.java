@@ -377,7 +377,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			if(bridgeTechnicalStatusNew.getNumRow8().compareTo(new BigDecimal("0.00"))>0)
 			{
 				data.put("photoNum","1");
-				if(Util.blank.isNotBlank(bridgeTechnicalStatusList))
+				if(Util.blank.isNotBlank(bridgeTechnicalConditionRowWingWallList))
 				{
 					String wingWallWord = "检查发现，该桥翼墙、耳墙整体技术状况【良好/较好/一般/较差】，现存主要病害为：【病害描述】，与上次检查结果对比，原有病害【未见明显发展/有轻微发展/有明显发展】，新发现【病害】。详细病害情况汇总见表5."+titleNum+"，详细病害照见5.2.1";
 					data.put("wingWallTitle","表5."+titleNum+"  "+bridgeInfoVO.getBridgeInfo().getBridgeName()+"下部结构翼墙、耳墙详细病害汇总表");
@@ -423,14 +423,14 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowConicalSlopeList = new ArrayList<>(bridgeTechnicalConditionRowConicalSlopeSet);
 			if(bridgeTechnicalStatusNew.getNumRow9().compareTo(new BigDecimal("0.00"))>0)
 			{
-				if(Util.blank.isNotBlank(bridgeTechnicalStatusList))
+				if(Util.blank.isNotBlank(bridgeTechnicalConditionRowConicalSlopeList))
 				{
 					String conicalSlopeWord = "检查发现，该桥锥坡、护坡整体技术状况【良好/较好/一般/较差】，现存主要病害为：【病害描述】，与上次检查结果对比，原有病害【未见明显发展/有轻微发展/有明显发展】，新发现【病害】。详细病害情况汇总见表5."+titleNum+"，详细病害照见5.2."+Integer.parseInt(data.getOrDefault("photoNum",1).toString())+"";
 					data.put("conicalSlopeTitle","表5."+titleNum+"  "+bridgeInfoVO.getBridgeInfo().getBridgeName()+"下部结构锥坡、护坡详细病害汇总表");
 					data.put("conicalSlopeTitleNum","表5."+titleNum);
 					titleNum++;
-					RowRenderData[] renderDatasWingWall = this.setRowRenderData(data,bridgeTechnicalConditionRowConicalSlopeList,"ConicalSlope",Integer.parseInt(data.getOrDefault("photoNum",1).toString()),2);
-					data.put("tab6", Tables.of(renderDatasWingWall).create());
+					RowRenderData[] renderDatasConicalSlope = this.setRowRenderData(data,bridgeTechnicalConditionRowConicalSlopeList,"ConicalSlope",Integer.parseInt(data.getOrDefault("photoNum",1).toString()),2);
+					data.put("tab6", Tables.of(renderDatasConicalSlope).create());
 					try {
 						RowRenderData[] rowRenderDataWingWallArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowConicalSlopeList,Integer.parseInt(data.getOrDefault("photoNum",1).toString()),2);
 						data.put("tab7", Tables.of(rowRenderDataWingWallArray).create());
@@ -467,7 +467,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowPierList = new ArrayList<>(bridgeTechnicalConditionRowPierSet);
 			if(bridgeTechnicalStatusNew.getNumRow10().compareTo(new BigDecimal("0.00"))>0)
 			{
-				if(Util.blank.isNotBlank(bridgeTechnicalStatusList))
+				if(Util.blank.isNotBlank(bridgeTechnicalConditionRowPierList))
 				{
 					String pierWord = "检查发现，该桥桥墩整体状况【良好/较好/一般/较差】，现存主要病害为：【病害描述】，与上次检查结果对比，原有病害【未见明显发展/有轻微发展/有明显发展】，新发现【病害】。桥墩详细病害汇总情况见表5."+titleNum+"，详细病害照见";
 					String pierPhoto = "5.2."+Integer.parseInt(data.getOrDefault("photoNum",1).toString());
@@ -522,7 +522,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowAbutmentList = new ArrayList<>(bridgeTechnicalConditionRowAbutmentSet);
 			if(bridgeTechnicalStatusNew.getNumRow11().compareTo(new BigDecimal("0.00"))>0)
 			{
-				if(Util.blank.isNotBlank(bridgeTechnicalStatusList))
+				if(Util.blank.isNotBlank(bridgeTechnicalConditionRowAbutmentList))
 				{
 
 					String abutmentWord = "检查发现，该桥桥台整体状况【良好/较好/一般/较差】，现存主要病害为：【病害描述】，与上次检查结果对比，原有病害【未见明显发展/有轻微发展/有明显发展】，新发现【病害】。桥台详细病害汇总情况见表5."+titleNum+"，详细病害照见5.2."+Integer.parseInt(data.getOrDefault("photoNum",1).toString())+"";
