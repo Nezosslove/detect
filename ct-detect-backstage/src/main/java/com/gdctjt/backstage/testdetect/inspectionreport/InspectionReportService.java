@@ -174,6 +174,19 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			if(Util.blank.isNotBlank(bridgeTechnicalStatusList))
 			{
 				BeanUtil.copyProperties(bridgeTechnicalStatusList.get(0), bridgeTechnicalStatusNew);
+				bridgeTechnicalStatusNew.setNumRow8((new BigDecimal(0.0)));
+				bridgeTechnicalStatusNew.setNumRow9((new BigDecimal(0.0)));
+				bridgeTechnicalStatusNew.setNumRow10((new BigDecimal(0.0)));
+				bridgeTechnicalStatusNew.setNumRow11((new BigDecimal(0.0)));
+				bridgeTechnicalStatusNew.setNumRow12((new BigDecimal(0.0)));
+				bridgeTechnicalStatusNew.setNumRow13((new BigDecimal(0.0)));
+				bridgeTechnicalStatusNew.setNumRow14((new BigDecimal(0.0)));
+				bridgeTechnicalStatusNew.setNumRow15((new BigDecimal(0.0)));
+				bridgeTechnicalStatusNew.setNumRow16((new BigDecimal(0.0)));
+				bridgeTechnicalStatusNew.setNumRow17((new BigDecimal(0.0)));
+				bridgeTechnicalStatusNew.setNumRow18((new BigDecimal(0.0)));
+				bridgeTechnicalStatusNew.setNumRow19((new BigDecimal(0.0)));
+				bridgeTechnicalStatusNew.setNumRow20((new BigDecimal(0.0)));
 			}
 
 			for(BridgeTechnicalStatus bridgeTechnicalStatus:bridgeTechnicalStatusList)
