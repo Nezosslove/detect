@@ -1,5 +1,6 @@
 package com.gdctjt.backstage.testdetect.inspectionreport;
 
+import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
@@ -69,6 +70,9 @@ import java.math.BigDecimal;
 import java.net.URL;
 import java.text.SimpleDateFormat;
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 /**
@@ -165,10 +169,36 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 				.distinct()
 				.collect(Collectors.toList());
 		Set<String> detectDate =  new HashSet<>();
+        BridgeTechnicalStatus bridgeTechnicalStatusNew = new BridgeTechnicalStatus();
+		if(Util.blank.isNotBlank(bridgeTechnicalStatusList))
+		{
+			BeanUtil.copyProperties(bridgeTechnicalStatusList.get(0), bridgeTechnicalStatusNew);
+		}
+
 		for(BridgeTechnicalStatus bridgeTechnicalStatus:bridgeTechnicalStatusList)
 		{
-			detectDate.add(format.format(bridgeTechnicalStatus.getDetectDate()));
+//			bridgeTechnicalStatusNew.setNumRow1(bridgeTechnicalStatusNew.getNumRow1().add(bridgeTechnicalStatus.getNumRow1()));
+//			bridgeTechnicalStatusNew.setNumRow2(bridgeTechnicalStatusNew.getNumRow2().add(bridgeTechnicalStatus.getNumRow2()));
+//			bridgeTechnicalStatusNew.setNumRow3(bridgeTechnicalStatusNew.getNumRow3().add(bridgeTechnicalStatus.getNumRow3()));
+//			bridgeTechnicalStatusNew.setNumRow4(bridgeTechnicalStatusNew.getNumRow4().add(bridgeTechnicalStatus.getNumRow4()));
+//			bridgeTechnicalStatusNew.setNumRow5(bridgeTechnicalStatusNew.getNumRow5().add(bridgeTechnicalStatus.getNumRow5()));
+//			bridgeTechnicalStatusNew.setNumRow6(bridgeTechnicalStatusNew.getNumRow6().add(bridgeTechnicalStatus.getNumRow6()));
+//			bridgeTechnicalStatusNew.setNumRow7(bridgeTechnicalStatusNew.getNumRow7().add(bridgeTechnicalStatus.getNumRow7()));
+			bridgeTechnicalStatusNew.setNumRow8(bridgeTechnicalStatusNew.getNumRow8().add(bridgeTechnicalStatus.getNumRow8()));
+			bridgeTechnicalStatusNew.setNumRow9(bridgeTechnicalStatusNew.getNumRow9().add(bridgeTechnicalStatus.getNumRow9()));
+			bridgeTechnicalStatusNew.setNumRow10(bridgeTechnicalStatusNew.getNumRow10().add(bridgeTechnicalStatus.getNumRow10()));
+			bridgeTechnicalStatusNew.setNumRow11(bridgeTechnicalStatusNew.getNumRow11().add(bridgeTechnicalStatus.getNumRow11()));
+			bridgeTechnicalStatusNew.setNumRow12(bridgeTechnicalStatusNew.getNumRow12().add(bridgeTechnicalStatus.getNumRow12()));
+			bridgeTechnicalStatusNew.setNumRow13(bridgeTechnicalStatusNew.getNumRow13().add(bridgeTechnicalStatus.getNumRow13()));
+			bridgeTechnicalStatusNew.setNumRow14(bridgeTechnicalStatusNew.getNumRow14().add(bridgeTechnicalStatus.getNumRow14()));
+			bridgeTechnicalStatusNew.setNumRow15(bridgeTechnicalStatusNew.getNumRow15().add(bridgeTechnicalStatus.getNumRow15()));
+			bridgeTechnicalStatusNew.setNumRow16(bridgeTechnicalStatusNew.getNumRow16().add(bridgeTechnicalStatus.getNumRow16()));
+			bridgeTechnicalStatusNew.setNumRow17(bridgeTechnicalStatusNew.getNumRow17().add(bridgeTechnicalStatus.getNumRow17()));
+			bridgeTechnicalStatusNew.setNumRow18(bridgeTechnicalStatusNew.getNumRow18().add(bridgeTechnicalStatus.getNumRow18()));
+			bridgeTechnicalStatusNew.setNumRow19(bridgeTechnicalStatusNew.getNumRow19().add(bridgeTechnicalStatus.getNumRow19()));
+			bridgeTechnicalStatusNew.setNumRow20(bridgeTechnicalStatusNew.getNumRow20().add(bridgeTechnicalStatus.getNumRow20()));
 		}
+		data.put("bridgeTechnicalStatusNew",bridgeTechnicalStatusNew);
 		for(BridgeTechnicalCondition bridgeTechnicalCondition:bridgeTechnicalConditionList)
 		{
 			if(Util.blank.isNotBlank(bridgeTechnicalCondition.getDetectDate()))
@@ -346,7 +376,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 		if(Util.blank.isNotBlank(bridgeTechnicalStatusList))
 		{
 			data.put("photoNum","1");
-			if(bridgeTechnicalStatusList.get(0).getNumRow8().compareTo(new BigDecimal("0.00"))>0)
+			if(bridgeTechnicalStatusNew.getNumRow8().compareTo(new BigDecimal("0.00"))>0)
 			{
 				String wingWallWord = "检查发现，该桥翼墙、耳墙整体技术状况【良好/较好/一般/较差】，现存主要病害为：【病害描述】，与上次检查结果对比，原有病害【未见明显发展/有轻微发展/有明显发展】，新发现【病害】。详细病害情况汇总见表5."+titleNum+"，详细病害照见5.2.1";
 				data.put("wingWallTitle","表5."+titleNum+"  "+bridgeInfoVO.getBridgeInfo().getBridgeName()+"下部结构翼墙、耳墙详细病害汇总表");
@@ -392,7 +422,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 		List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowConicalSlopeList = new ArrayList<>(bridgeTechnicalConditionRowConicalSlopeSet);
 		if(Util.blank.isNotBlank(bridgeTechnicalStatusList))
 		{
-			if(bridgeTechnicalStatusList.get(0).getNumRow9().compareTo(new BigDecimal("0.00"))>0)
+			if(bridgeTechnicalStatusNew.getNumRow9().compareTo(new BigDecimal("0.00"))>0)
 			{
 				data.put("conicalSlopeStr","检查发现，该桥锥坡、护坡整体技术状况良好，未见明显病害。");
 				String conicalSlopeWord = "检查发现，该桥锥坡、护坡整体技术状况【良好/较好/一般/较差】，现存主要病害为：【病害描述】，与上次检查结果对比，原有病害【未见明显发展/有轻微发展/有明显发展】，新发现【病害】。详细病害情况汇总见表5."+titleNum+"，详细病害照见5.2."+Integer.parseInt(data.getOrDefault("photoNum",1).toString())+"";
@@ -437,7 +467,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 		List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowPierList = new ArrayList<>(bridgeTechnicalConditionRowPierSet);
 		if(Util.blank.isNotBlank(bridgeTechnicalStatusList))
 		{
-			if(bridgeTechnicalStatusList.get(0).getNumRow10().compareTo(new BigDecimal("0.00"))>0)
+			if(bridgeTechnicalStatusNew.getNumRow10().compareTo(new BigDecimal("0.00"))>0)
 			{
 				String pierWord = "检查发现，该桥桥墩整体状况【良好/较好/一般/较差】，现存主要病害为：【病害描述】，与上次检查结果对比，原有病害【未见明显发展/有轻微发展/有明显发展】，新发现【病害】。桥墩详细病害汇总情况见表5."+titleNum+"，详细病害照见";
 				String pierPhoto = "5.2."+Integer.parseInt(data.getOrDefault("photoNum",1).toString());
@@ -492,7 +522,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 		List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowAbutmentList = new ArrayList<>(bridgeTechnicalConditionRowAbutmentSet);
 		if(Util.blank.isNotBlank(bridgeTechnicalStatusList))
 		{
-			if(bridgeTechnicalStatusList.get(0).getNumRow11().compareTo(new BigDecimal("0.00"))>0)
+			if(bridgeTechnicalStatusNew.getNumRow11().compareTo(new BigDecimal("0.00"))>0)
 			{
 				data.put("abutmentStr","检查发现，该桥桥台整体技术状况良好，未见明显病害。");
 				String abutmentWord = "检查发现，该桥桥台整体状况【良好/较好/一般/较差】，现存主要病害为：【病害描述】，与上次检查结果对比，原有病害【未见明显发展/有轻微发展/有明显发展】，新发现【病害】。桥台详细病害汇总情况见表5."+titleNum+"，详细病害照见5.2."+Integer.parseInt(data.getOrDefault("photoNum",1).toString())+"";
@@ -801,7 +831,11 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 				bridgeTechnicalConditionRowScaleList.add(bridgeTechnicalConditionRow);
 			}
 		}
-		data.put("bridgeTechnicalConditionRowScaleList",bridgeTechnicalConditionRowScaleList);
+		bridgeTechnicalConditionRowScaleList  = bridgeTechnicalConditionRowScaleList.stream().distinct().collect(Collectors.toList());
+		List<BridgeTechnicalConditionRow> uniqueBridgeTechnicalConditionRow = bridgeTechnicalConditionRowScaleList.stream()
+				.filter(distinctByKey1(p -> Arrays.asList(p.getComponentName(), p.getComponentNo())))
+				.collect(Collectors.toList());
+		data.put("bridgeTechnicalConditionRowScaleList",uniqueBridgeTechnicalConditionRow);
 
 		//支座
 		List<InspectionReportDetail> inspectionReportDetailSupportList = this.inspectionReportDetailRepository.findByInspectionReportIdAndPartNameAndDelFlag(id,"支座", Constant.operate.YES);
@@ -1375,6 +1409,12 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 		filter.getExcludes().add("bytes");
 		String newAttachmentDtoListJson = JSONObject.toJSONString(attachmentVOList, filter);
 		return attachmentFeign.saveOrUpdateAttachmentList(newAttachmentDtoListJson);
+	}
+
+	// 次方法
+	private <T> Predicate<T> distinctByKey1(Function<? super T, ?> keyExtractor) {
+		Map<Object, Boolean> seen = new ConcurrentHashMap<>();
+		return t -> seen.putIfAbsent(keyExtractor.apply(t), Boolean.TRUE) == null;
 	}
 
 

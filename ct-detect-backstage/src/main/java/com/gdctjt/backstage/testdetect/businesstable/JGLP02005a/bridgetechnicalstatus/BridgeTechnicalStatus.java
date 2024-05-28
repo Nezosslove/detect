@@ -295,79 +295,79 @@ public class BridgeTechnicalStatus extends BackEntity
     @Range(min = 0)
     @Column(columnDefinition = ("decimal(6,2) COMMENT '数量第8行'"))
     @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"数量", "第8行"})
-    private BigDecimal numRow8;
+    private BigDecimal numRow8 = new BigDecimal(0.0);
 
     @ApiModelProperty(value="数量第9行")
     @Range(min = 0)
     @Column(columnDefinition = ("decimal(6,2) COMMENT '数量第9行'"))
     @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"数量", "第9行"})
-    private BigDecimal numRow9;
+    private BigDecimal numRow9 = new BigDecimal(0.0);
 
     @ApiModelProperty(value="数量第10行")
     @Range(min = 0)
     @Column(columnDefinition = ("decimal(6,2) COMMENT '数量第10行'"))
     @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"数量", "第10行"})
-    private BigDecimal numRow10;
+    private BigDecimal numRow10 = new BigDecimal(0.0);
 
     @ApiModelProperty(value="数量第11行")
     @Range(min = 0)
     @Column(columnDefinition = ("decimal(6,2) COMMENT '数量第11行'"))
     @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"数量", "第11行"})
-    private BigDecimal numRow11;
+    private BigDecimal numRow11 = new BigDecimal(0.0);
 
     @ApiModelProperty(value="数量第12行")
     @Range(min = 0)
     @Column(columnDefinition = ("decimal(6,2) COMMENT '数量第12行'"))
     @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"数量", "第12行"})
-    private BigDecimal numRow12;
+    private BigDecimal numRow12 = new BigDecimal(0.0);
 
     @ApiModelProperty(value="数量第13行")
     @Range(min = 0)
     @Column(columnDefinition = ("decimal(6,2) COMMENT '数量第13行'"))
     @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"数量", "第13行"})
-    private BigDecimal numRow13;
+    private BigDecimal numRow13 = new BigDecimal(0.0);
 
     @ApiModelProperty(value="数量第14行")
     @Range(min = 0)
     @Column(columnDefinition = ("decimal(6,2) COMMENT '数量第14行'"))
     @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"数量", "第14行"})
-    private BigDecimal numRow14;
+    private BigDecimal numRow14 = new BigDecimal(0.0);
 
     @ApiModelProperty(value="数量第15行")
     @Range(min = 0)
     @Column(columnDefinition = ("decimal(6,2) COMMENT '数量第15行'"))
     @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"数量", "第15行"})
-    private BigDecimal numRow15;
+    private BigDecimal numRow15 = new BigDecimal(0.0);
 
     @ApiModelProperty(value="数量第16行")
     @Range(min = 0)
     @Column(columnDefinition = ("decimal(6,2) COMMENT '数量第16行'"))
     @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"数量", "第16行"})
-    private BigDecimal numRow16;
+    private BigDecimal numRow16 = new BigDecimal(0.0);
 
     @ApiModelProperty(value="数量第17行")
     @Range(min = 0)
     @Column(columnDefinition = ("decimal(6,2) COMMENT '数量第17行'"))
     @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"数量", "第17行"})
-    private BigDecimal numRow17;
+    private BigDecimal numRow17 = new BigDecimal(0.0);
 
     @ApiModelProperty(value="数量第18行")
     @Range(min = 0)
     @Column(columnDefinition = ("decimal(6,2) COMMENT '数量第18行'"))
     @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"数量", "第18行"})
-    private BigDecimal numRow18;
+    private BigDecimal numRow18 = new BigDecimal(0.0);
 
     @ApiModelProperty(value="数量第19行")
     @Range(min = 0)
     @Column(columnDefinition = ("decimal(6,2) COMMENT '数量第19行'"))
     @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"数量", "第19行"})
-    private BigDecimal numRow19;
+    private BigDecimal numRow19 = new BigDecimal(0.0);
 
     @ApiModelProperty(value="数量第20行")
     @Range(min = 0)
     @Column(columnDefinition = ("decimal(6,2) COMMENT '数量第20行'"))
     @FieldMetadataAnno(keys = {"字段名称", "单元格位置"}, values = {"数量", "第20行"})
-    private BigDecimal numRow20;
+    private BigDecimal numRow20 = new BigDecimal(0.0);
 
     @ApiModelProperty(value="检测人姓名")
     @Column(columnDefinition = ("varchar(1000) COMMENT '检测人姓名'"))
