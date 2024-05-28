@@ -128,6 +128,12 @@ public class InspectionReportController extends BackController<InspectionReport>
 		{
 			inspectionReportDetail.setInspectionReportId(inspectionReport.getId());
 		}
+		List<InspectionReportDetail> inspectionReportDetailListOld = inspectionReportDetailRepository.findByInspectionReportIdAndDelFlagOrderBySortOrder(inspectionReport.getId(),Constant.operate.YES);
+		for(InspectionReportDetail inspectionReportDetail:inspectionReportDetailListOld)
+		{
+			inspectionReportDetail.setDelFlag(Constant.operate.No);
+		}
+		inspectionReportDetailRepository.saveAll(inspectionReportDetailListOld);
 		inspectionReportDetailRepository.saveAll(inspectionReportDetailList);
 		return toAddEdit(inspectionReport);
 	}
@@ -201,7 +207,13 @@ public class InspectionReportController extends BackController<InspectionReport>
 		inspectionReport.setStatus("生成中");
 		inspectionReportService.saveOrUpdate(inspectionReport);
 		// 读取数据源
-		Map<String,Object> data = this.inspectionReportService.getDetail(id);
+		try {
+			Map<String,Object> data = this.inspectionReportService.getDetail(id);
+		}catch (Exception e)
+		{
+			inspectionReport.setStatus("生成失败");
+			inspectionReportService.saveOrUpdate(inspectionReport);
+		}
 
 		return RestResult.ok();
 	}
