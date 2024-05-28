@@ -1241,7 +1241,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			for(AttachmentVO attachmentVO:attachmentVOList)
 			{
 
-				photoNoStr = photoNoStr+"照片 5"+"."+numNo+"."+photoNum;
+				photoNoStr = photoNoStr+"附照片3"+"."+photoNum;
 				photoNum++;
 			}
 			CellRenderData photoNo = Cells.of(photoNoStr).center().create();
