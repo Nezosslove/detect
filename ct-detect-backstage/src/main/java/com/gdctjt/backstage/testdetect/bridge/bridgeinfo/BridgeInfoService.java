@@ -1273,7 +1273,11 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
       */
     private void getImportBridgeInfo(String taskRegisterId, Map<String, List<Object>> nameAndeSubListMap, BridgeInfoVO bridgeInfoVO)
     {
-        BridgeInfo bridgeInfo = new BridgeInfo();
+        BridgeInfo bridgeInfo = this.bridgeInfoRepository.findByTaskRegisterId(taskRegisterId);
+        if(Util.blank.isBlank(bridgeInfo))
+        {
+            bridgeInfo = new BridgeInfo();
+        }
         // 第3行：行政识别数据
         List<Object> columnList = nameAndeSubListMap.get("A桥梁所处行政区划代码");
         bridgeInfo.setAreaCode(this.parseObjectToString(columnList.get(2)));

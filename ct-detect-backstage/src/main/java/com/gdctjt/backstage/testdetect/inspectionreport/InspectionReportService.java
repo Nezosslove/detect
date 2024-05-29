@@ -949,6 +949,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 
 		}catch (Exception e)
 		{
+			e.printStackTrace();
 			inspectionReport.setStatus("生成失败");
 			this.saveOrUpdate(inspectionReport);
 		}
