@@ -637,7 +637,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 				data.put("tab15", Tables.of(rowRenderDataExpansionJointArray).create());
 				if(Util.blank.isNotBlank(rowRenderDataExpansionJointArray))
 				{
-					data.put("photoNoExpansionJoint",photoNoExpansionJoint+" ~ 5.3"+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1));
+					data.put("photoNoExpansionJoint",photoNoExpansionJoint+" ~ 5.3."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1));
 				}
 				else
 				{
