@@ -227,7 +227,9 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 					detectDate.add(format.format(bridgeTechnicalStatus.getDetectDate()));
 				}
 			}
-			String detectDateString = String.join(",",detectDate);
+			List<String> detectDateList = new ArrayList<>(detectDate);
+			Collections.sort(detectDateList);
+			String detectDateString = String.join(",",detectDateList);
 			data.put("detectDateString",detectDateString);
 			data.put("detectDateNum",detectDate.size());
 			int detectUserNameNum = 0;

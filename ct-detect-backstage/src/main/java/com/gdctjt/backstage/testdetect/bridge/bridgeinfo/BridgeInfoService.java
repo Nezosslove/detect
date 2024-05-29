@@ -1176,7 +1176,7 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
             {
                 nameAndeSubListMap.put("48.1", columnList);
             }
-            else if(nameAndeSubListMap.containsKey("52.0") && !nameAndeSubListMap.containsKey("52.1"))
+            else if(nameAndeSubListMap.containsKey("52") && !nameAndeSubListMap.containsKey("52.1"))
             {
                 nameAndeSubListMap.put("52.1", columnList);
             }
