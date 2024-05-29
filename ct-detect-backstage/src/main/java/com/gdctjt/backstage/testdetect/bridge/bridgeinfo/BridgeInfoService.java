@@ -370,7 +370,7 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
             this.getImportBridgeInfo(taskRegisterId, nameAndeSubListMap, bridgeInfoVO);
 
             // 2、保存桥梁结构信息-主梁
-            this.getImportBridgeStructureKingpost(nameAndeSubListMap.getOrDefault(BridgeConstant.BRIDGE_STRUCTURE_KINGPOST,new ArrayList<>()), bridgeInfoVO);
+            this.getImportBridgeStructureKingpost(nameAndeSubListMap.getOrDefault("上部结构形式与材料",new ArrayList<>()), bridgeInfoVO);
 
             // 3、保存桥梁结构信息-桥面铺装
             this.getImportBridgeStructureDeckPaving(nameAndeSubListMap.getOrDefault(BridgeConstant.BRIDGE_STRUCTURE_DECK_PAVING,new ArrayList<>()), bridgeInfoVO);
@@ -1050,47 +1050,47 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
             List<Object> columnList = lineList.get(len);
 
             // 2、桥梁结构信息-主梁
-            if("37.0".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_KINGPOST.equals(this.parseObjectToString(columnList.get(2))))
+            if("37.0".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_KINGPOST.equals(this.parseObjectToString(columnList.get(2)))||("37".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_KINGPOST.equals(this.parseObjectToString(columnList.get(2)))))
             {
-                this.setNameAndeSubListMap(lineList, len+1, "主梁", nameAndeSubListMap);
+                this.setNameAndeSubListMap(lineList, len+1, "上部结构形式与材料", nameAndeSubListMap);
             }
             // 3、桥梁结构信息-桥面铺装
-            else if("45.0".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_DECK_PAVING.equals(this.parseObjectToString(columnList.get(2))))
+            else if("45.0".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_DECK_PAVING.equals(this.parseObjectToString(columnList.get(2)))||("45".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_DECK_PAVING.equals(this.parseObjectToString(columnList.get(2)))))
             {
                 this.setNameAndeSubListMap(lineList, len+1, BridgeConstant.BRIDGE_STRUCTURE_DECK_PAVING, nameAndeSubListMap);
             }
             // 4、桥梁结构信息-伸缩缝
-            else if("46.0".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_EXPANSION_JOINT.equals(this.parseObjectToString(columnList.get(2))))
+            else if("46.0".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_EXPANSION_JOINT.equals(this.parseObjectToString(columnList.get(2)))||("46".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_EXPANSION_JOINT.equals(this.parseObjectToString(columnList.get(2)))))
             {
                 this.setNameAndeSubListMap(lineList, len+1, BridgeConstant.BRIDGE_STRUCTURE_EXPANSION_JOINT, nameAndeSubListMap);
             }
             // 5、桥梁结构信息-桥台
-            else if("50.0".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_ABUTMENT.equals(this.parseObjectToString(columnList.get(2))))
+            else if("50.0".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_ABUTMENT.equals(this.parseObjectToString(columnList.get(2)))||"50".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_ABUTMENT.equals(this.parseObjectToString(columnList.get(2))))
             {
                 this.setNameAndeSubListMap(lineList, len+1, BridgeConstant.BRIDGE_STRUCTURE_ABUTMENT, nameAndeSubListMap);
             }
             // 6、桥梁结构信息-桥墩
-            else if("51.0".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_PIER.equals(this.parseObjectToString(columnList.get(2))))
+            else if("51.0".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_PIER.equals(this.parseObjectToString(columnList.get(2)))||"51".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_PIER.equals(this.parseObjectToString(columnList.get(2))))
             {
                 this.setNameAndeSubListMap(lineList, len+1, BridgeConstant.BRIDGE_STRUCTURE_PIER, nameAndeSubListMap);
             }
             // 7、桥梁结构信息-基础
-            else if("54.0".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_BASICS.equals(this.parseObjectToString(columnList.get(2))))
+            else if("54.0".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_BASICS.equals(this.parseObjectToString(columnList.get(2)))||"54".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_BASICS.equals(this.parseObjectToString(columnList.get(2))))
             {
                 this.setNameAndeSubListMap(lineList, len+1, "基础", nameAndeSubListMap);
             }
             // 8、保存桥梁结构信息-锚碇（悬索桥）
-            else if("55.0".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_ANCHORAGE.equals(this.parseObjectToString(columnList.get(2))))
+            else if("55.0".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_ANCHORAGE.equals(this.parseObjectToString(columnList.get(2)))||"55".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_ANCHORAGE.equals(this.parseObjectToString(columnList.get(2))))
             {
                 this.setNameAndeSubListMap(lineList, len+1, BridgeConstant.BRIDGE_STRUCTURE_ANCHORAGE, nameAndeSubListMap);
             }
             // 9、桥梁结构信息-支座
-            else if("56.0".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_SUPPORT.equals(this.parseObjectToString(columnList.get(2))))
+            else if("56.0".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_SUPPORT.equals(this.parseObjectToString(columnList.get(2)))||"56".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_SUPPORT.equals(this.parseObjectToString(columnList.get(2))))
             {
                 this.setNameAndeSubListMap(lineList, len+1, BridgeConstant.BRIDGE_STRUCTURE_SUPPORT, nameAndeSubListMap);
             }
             // 10、桥梁结构信息-桥梁防撞设施
-            else if("57.0".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_COLLISION_FACILITY.equals(this.parseObjectToString(columnList.get(2))))
+            else if("57.0".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_COLLISION_FACILITY.equals(this.parseObjectToString(columnList.get(2)))||"57".equals(this.parseObjectToString(columnList.get(1))) && BridgeConstant.BRIDGE_STRUCTURE_COLLISION_FACILITY.equals(this.parseObjectToString(columnList.get(2))))
             {
                 this.setNameAndeSubListMap(lineList, len+1, BridgeConstant.BRIDGE_STRUCTURE_COLLISION_FACILITY, nameAndeSubListMap);
             }
@@ -1273,12 +1273,13 @@ public class BridgeInfoService extends BackService<BridgeInfo> implements IBridg
       */
     private void getImportBridgeInfo(String taskRegisterId, Map<String, List<Object>> nameAndeSubListMap, BridgeInfoVO bridgeInfoVO)
     {
-        BridgeInfo bridgeInfo = this.bridgeInfoRepository.findByTaskRegisterId(taskRegisterId);
-        if(Util.blank.isBlank(bridgeInfo))
+        BridgeInfo bridgeInfoOld = this.bridgeInfoRepository.findByTaskRegisterId(taskRegisterId);
+        if(Util.blank.isNotBlank(bridgeInfoOld))
         {
-            bridgeInfo = new BridgeInfo();
+            bridgeInfoRepository.delete(bridgeInfoOld);
         }
-        // 第3行：行政识别数据
+        BridgeInfo bridgeInfo = new BridgeInfo();
+                // 第3行：行政识别数据
         List<Object> columnList = nameAndeSubListMap.get("A桥梁所处行政区划代码");
         bridgeInfo.setAreaCode(this.parseObjectToString(columnList.get(2)));
         // 第4行：路线编号、路线名称、路线等级
