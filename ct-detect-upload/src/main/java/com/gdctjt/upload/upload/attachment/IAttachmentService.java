@@ -2,6 +2,7 @@ package com.gdctjt.upload.upload.attachment;
 
 import java.io.InputStream;
 import java.util.List;
+import java.util.Map;
 
 import com.gdctjt.upload.base.service.IUploadService;
 
@@ -134,4 +135,31 @@ public interface IAttachmentService extends IUploadService<Attachment>
 	 * @param attachmentList
 	 */
 	List<Attachment> saveAll(List<Attachment> attachmentList);
+
+	/**
+	 * 批量获取文件外链
+	 * @author xiaoqiang
+	 * @date 2021年8月29日
+	 * @param idList 文件id集合
+	 * @return Map<String, List<String>>
+	 */
+	Map<String, List<String>> getBatchObjectUrl(List<String> idList);
+
+	/**
+	 * 根据sessionId批量查询附件关联信息
+	 * @author chenguang </p>
+	 * @date 2019-10-23 15:00:43 </p>
+	 * @param sessionIdList
+	 * @return </p>
+	 */
+	List<Attachment> findBySessionIdIn(List<String> sessionIdList);
+
+	/**
+	 * 获取文件外链
+	 * @author zhangke
+	 * @date 2021/8/14 16:48
+	 * @param id 文件id
+	 * @return 文件外链
+	 */
+	String getObjectUrl(String id);
 }

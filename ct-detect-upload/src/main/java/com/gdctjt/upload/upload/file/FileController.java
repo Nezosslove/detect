@@ -19,6 +19,8 @@ import com.gdctjt.upload.upload.chunk.IChunkService;
 import com.google.gson.Gson;
 import io.minio.MinioClient;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -568,5 +570,32 @@ public class FileController extends BaseController<File>
 		}
 		String url = this.fileService.getDownloadUrl(attachment, 5*60);
 		return RestResult.ok(url);
+	}
+
+	@ApiOperation(value = "批量获取文件外链")
+	@ApiImplicitParams({ @ApiImplicitParam(name = "idList", value = "文件id集合", required = true, paramType = "path") })
+	@ApiIgnore
+	@GetMapping("/batchObjectUrl/{idList}")
+	public RestResult<Map<String, List<String>>> getBatchObjectUrl(@PathVariable("idList") List<String> idList)
+	{
+		return RestResult.success(this.attachmentService.getBatchObjectUrl(idList));
+	}
+
+	/**
+	 * 获取文件外链
+	 *
+	 * @author zhangke
+	 * @date 2021/8/14 16:48
+	 * @param id 文件id
+	 * @return 文件外链
+	 */
+	@ApiOperation(value = "获取文件外链")
+	@ApiImplicitParams({ @ApiImplicitParam(name = "id", value = "文件id", required = true, paramType = "path") })
+	@ApiIgnore
+	@GetMapping("/objectUrl/{id}")
+	public RestResult<String> getObjectUrl(@PathVariable("id") String id)
+	{
+		String url = this.attachmentService.getObjectUrl(id);
+		return RestResult.success(this.minioUtil.replaceIntranetEndpoint(url));
 	}
 }

@@ -59,6 +59,15 @@ public interface ITaskRegisterService extends IBackService<TaskRegister>
     TaskRegister findById(String id);
 
     /**
+     * 获取列表
+     * @author qianxinghui
+     * @param idList Id
+     * @date 2024/5/15 10:16
+     * @return List<TaskRegister>
+     */
+    List<TaskRegister> findByIdIn(List<String> idList);
+
+    /**
      * 根据检测人id和任务状态查询任务列表
      * @author leiyunhong
      * @date 2023-02-15 13:59:34

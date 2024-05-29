@@ -154,6 +154,7 @@ public class TaskRegisterController extends BackController<TaskRegister>
         return toAddEditExt(taskRegister, map);
     }
 
+
     @PostMapping(value = "/remove")
     @ApiOperation(value = "删除")
     @ApiImplicitParams({@ApiImplicitParam(name = "ids", value = "任务登记ids", required = true, paramType = "query")})

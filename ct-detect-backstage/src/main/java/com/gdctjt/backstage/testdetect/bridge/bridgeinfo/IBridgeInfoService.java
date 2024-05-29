@@ -44,6 +44,8 @@ public interface IBridgeInfoService extends IBackService<BridgeInfo>
       */
     BridgeInfoVO findByTaskRegisterId(String taskRegisterId);
 
+    BridgeInfoVO findById(String id);
+
     /**
      * 导入桥梁基本信息
      * @author: yekuncai
