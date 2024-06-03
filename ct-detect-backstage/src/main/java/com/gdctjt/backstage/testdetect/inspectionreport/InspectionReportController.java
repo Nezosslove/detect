@@ -122,6 +122,9 @@ public class InspectionReportController extends BackController<InspectionReport>
 		{
 			inspectionReport.setBridgeInfoId(bridgeInfo.getId());
 		}
+		else {
+			return RestResult.failure("桥梁基本状况表无数据，请先填写或导入桥梁基本状况表的数据");
+		}
 		inspectionReportService.saveOrUpdate(inspectionReport);
 		List<InspectionReportDetail> inspectionReportDetailList = inspectionReport.getInspectionReportDetailList();
 		for(InspectionReportDetail inspectionReportDetail:inspectionReportDetailList)

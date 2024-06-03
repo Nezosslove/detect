@@ -976,9 +976,17 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			}
 		}
 		data.put("photoNum",photoNum);
-
+		RowRenderData[] rowRenderDataArray ;
 		// 设计附图表格
-		RowRenderData[] rowRenderDataArray = new RowRenderData[photoQuantity * 2];
+		if(attachmentVOAllList.size() % 2 == 0)
+		{
+			rowRenderDataArray = new RowRenderData[photoQuantity];
+		}
+		else
+		{
+			rowRenderDataArray = new RowRenderData[photoQuantity+1];
+		}
+
 		int rowNumber = 0;
 		// 表格宽度(单位cm)，表格的最大宽度 = 页面宽度 - 页边距宽度 * 2，
 		// 页面宽度为A4【20.99 * 29.6，页边距为3.18 * 2.54】的文档最大表格宽度14.63cm。
@@ -988,8 +996,12 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 		double a4Height = 24.52f - 2.0f;
 		for (int i = 0; i < attachmentVOAllList.size() * 2; i++)
 		{
+			if(i % 4 == 2||i % 4 == 3)
+			{
+				continue;
+			}
 			// 表格这一行为图片
-			if (i % 2 == 0)
+			if (i % 4 == 0)
 			{
 				AttachmentVO attachmentVO = attachmentVOAllList.get(i / 2);
 				String url = fileFeign.getObjectUrl(attachmentVO.id).getData();
@@ -1026,6 +1038,51 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 				CellRenderData cellRenderData = Cells.of(pictureRenderData).create();
 				RowRenderData rowRenderData = Rows.of().rowAtleastHeight(a4Height / 12 * 3 ).center().create();
 				rowRenderData.addCell(cellRenderData);
+				int j = i/2;
+				if(j<attachmentVOAllList.size()-1)
+				{
+					AttachmentVO attachmentVO2 = attachmentVOAllList.get(j+1);
+					String url2 = fileFeign.getObjectUrl(attachmentVO2.id).getData();
+					BufferedImage bufferedImage2 = ImageIO.read(new URL(url2));
+					double imageWidth2 = bufferedImage2.getWidth();
+					double imageHeight2 = bufferedImage2.getHeight();
+					PictureRenderData pictureRenderData2;
+					if (imageWidth2 > imageHeight2)
+					{
+						// 后面减号数据为 图片边距
+						double width = a4Width - 1.0f;
+						double ratio = width / imageWidth2;
+						while ((imageHeight2 * ratio) > (a4Height / 12 * 3))
+						{
+							width = width - 1.0f;
+							ratio = width / imageWidth2;
+						}
+
+						pictureRenderData2 = Pictures.ofBufferedImage(bufferedImage2, PictureType.PNG)
+								.sizeInCm( width, imageHeight2 * ratio).center().create();
+					}else {
+						double height = (a4Height / 12 * 3);
+						double ratio = height / imageHeight2;
+						// 由于表格中放置图片的空间呈现竖向的矩形，因此还得对照片的宽度进行判断
+						while ((imageWidth2 * ratio) > (a4Width))
+						{
+							height = height - 1.0f;
+							ratio = height / imageHeight2;
+						}
+
+						pictureRenderData2 = Pictures.ofBufferedImage(bufferedImage2, PictureType.PNG)
+								.sizeInCm(  imageWidth2 * ratio, height).center().create();
+					}
+					CellRenderData cellRenderData2 = Cells.of(pictureRenderData2).create();
+//					RowRenderData rowRenderData2 = Rows.of().rowAtleastHeight(a4Height / 12 * 3 ).center().create();
+					rowRenderData.addCell(cellRenderData2);
+				}
+				else
+				{
+					CellRenderData cellRenderData2 = Cells.of().create();
+					rowRenderData.addCell(cellRenderData2);
+				}
+
 				rowRenderDataArray[rowNumber] = rowRenderData;
 			}
 			// 表格这一行为图片描述
@@ -1044,6 +1101,29 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 				CellRenderData cellRenderData = Cells.of(description).create();
 				RowRenderData rowRenderData = Rows.of().rowAtleastHeight(a4Height / 12).center().create();
 				rowRenderData.addCell(cellRenderData);
+				int j = i/2;
+				if(j<attachmentVOAllList.size()-1)
+				{
+					String description2 = "" ;
+					if(num == 4)
+					{
+						description2 = "附照片3."+photoNum;
+					}
+					else
+					{
+						description2 = "照片5."+num+"."+photoNum ;
+					}
+					photoNum++;
+					data.put("photoNum",photoNum);
+					CellRenderData cellRenderData2 = Cells.of(description2).create();
+//					RowRenderData rowRenderData = Rows.of().rowAtleastHeight(a4Height / 12).center().create();
+					rowRenderData.addCell(cellRenderData2);
+				}
+				else
+				{
+					CellRenderData cellRenderData2 = Cells.of().create();
+					rowRenderData.addCell(cellRenderData2);
+				}
 				rowRenderDataArray[rowNumber] = rowRenderData;
 			}
 			rowNumber++;
