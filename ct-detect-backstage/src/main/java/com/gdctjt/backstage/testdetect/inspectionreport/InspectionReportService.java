@@ -1,5 +1,6 @@
 package com.gdctjt.backstage.testdetect.inspectionreport;
 
+import cn.afterturn.easypoi.entity.ImageEntity;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.IdUtil;
@@ -244,6 +245,97 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 				bridgeInfoVO = this.bridgeInfoService.findById(inspectionReport.getBridgeInfoId());
 			}
 			data.put("bridgeInfoVO",bridgeInfoVO);
+
+			//桥梁总体照片
+			if(Util.blank.isNotBlank(bridgeInfoVO.getBridgeInfo().getBridgeOverallSessionId()))
+			{
+				List<AttachmentVO> attachmentVOList = fileFeign.findBySessionId(bridgeInfoVO.getBridgeInfo().getBridgeOverallSessionId()).getData();
+				double a4Width = 14.63f;
+				double a4Height = 24.52f - 2.0f;
+				for (int i = 0; i < attachmentVOList.size(); i++)
+				{
+					AttachmentVO attachmentVO = attachmentVOList.get(i);
+					String url = fileFeign.getObjectUrl(attachmentVO.id).getData();
+					BufferedImage bufferedImage = ImageIO.read(new URL(url));
+					double imageWidth = bufferedImage.getWidth();
+					double imageHeight = bufferedImage.getHeight();
+					PictureRenderData pictureRenderData1;
+					if (imageWidth > imageHeight)
+					{
+						// 后面减号数据为 图片边距
+						double width = a4Width - 1.0f;
+						double ratio = width / imageWidth;
+						while ((imageHeight * ratio) > (a4Height / 12 * 3))
+						{
+							width = width - 1.0f;
+							ratio = width / imageWidth;
+						}
+
+						pictureRenderData1 = Pictures.ofBufferedImage(bufferedImage, PictureType.PNG)
+								.sizeInCm( width, imageHeight * ratio).center().create();
+					}else {
+						double height = (a4Height / 12 * 3);
+						double ratio = height / imageHeight;
+						// 由于表格中放置图片的空间呈现竖向的矩形，因此还得对照片的宽度进行判断
+						while ((imageWidth * ratio) > (a4Width))
+						{
+							height = height - 1.0f;
+							ratio = height / imageHeight;
+						}
+						pictureRenderData1 = Pictures.ofBufferedImage(bufferedImage, PictureType.PNG)
+								.sizeInCm(  imageWidth * ratio, height).center().create();
+					}
+					data.put("pictureRenderData1",pictureRenderData1);
+
+				}
+
+			}
+			//桥梁正面照片
+			if(Util.blank.isNotBlank(bridgeInfoVO.getBridgeInfo().getBridgeFrontSessionId()))
+			{
+				List<AttachmentVO> attachmentVOList = fileFeign.findBySessionId(bridgeInfoVO.getBridgeInfo().getBridgeFrontSessionId()).getData();
+				double a4Width = 14.63f;
+				double a4Height = 24.52f - 2.0f;
+				for (int i = 0; i < attachmentVOList.size(); i++)
+				{
+					AttachmentVO attachmentVO = attachmentVOList.get(i);
+					String url = fileFeign.getObjectUrl(attachmentVO.id).getData();
+					BufferedImage bufferedImage = ImageIO.read(new URL(url));
+					double imageWidth = bufferedImage.getWidth();
+					double imageHeight = bufferedImage.getHeight();
+					PictureRenderData pictureRenderData2;
+					if (imageWidth > imageHeight)
+					{
+						// 后面减号数据为 图片边距
+						double width = a4Width - 1.0f;
+						double ratio = width / imageWidth;
+						while ((imageHeight * ratio) > (a4Height / 12 * 3))
+						{
+							width = width - 1.0f;
+							ratio = width / imageWidth;
+						}
+
+						pictureRenderData2 = Pictures.ofBufferedImage(bufferedImage, PictureType.PNG)
+								.sizeInCm( width, imageHeight * ratio).center().create();
+					}else {
+						double height = (a4Height / 12 * 3);
+						double ratio = height / imageHeight;
+						// 由于表格中放置图片的空间呈现竖向的矩形，因此还得对照片的宽度进行判断
+						while ((imageWidth * ratio) > (a4Width))
+						{
+							height = height - 1.0f;
+							ratio = height / imageHeight;
+						}
+
+						pictureRenderData2 = Pictures.ofBufferedImage(bufferedImage, PictureType.PNG)
+								.sizeInCm(  imageWidth * ratio, height).center().create();
+					}
+					data.put("pictureRenderData2",pictureRenderData2);
+
+				}
+			}
+
+
 			//桥梁结构信息-主梁
 			List<String> bridgeStructureKingpostList = new ArrayList<>();
 			for(BridgeStructureKingpost bridgeStructureKingpost:bridgeInfoVO.getBridgeStructureKingpostList())
@@ -931,7 +1023,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 
 			String templateFile = pathProperties.getTemplatePath() + "/inspectionReportTemplate.docx";
 			HackLoopTableRenderPolicy policy = new HackLoopTableRenderPolicy();
-			Configure config1 = Configure.newBuilder().bind("bridgeTechnicalConditionRowScaleList", policy).build();
+			Configure config1 = Configure.newBuilder().bind("bridgeTechnicalConditionRowScaleList", policy).bind("bridgeInfoVO.bridgeDetectHistoryList", policy).build();
 			XWPFTemplate template = XWPFTemplate.compile(templateFile,config1).render(data);
 			NiceXWPFDocument document = template.getXWPFDocument();
 

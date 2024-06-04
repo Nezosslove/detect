@@ -142,6 +142,6 @@ public class AttachmentService extends BaseService<Attachment> implements IAttac
 	public String getObjectUrl(String id)
 	{
 		Attachment attachment = this.attachmentRepository.getOne(id);
-		return minioClient.presignedGetObject(Constant.file.BUCKET_NAME, attachment.getFileName(), Constant.file.FILE_URL_TIME);
+		return minioClient.presignedGetObject(attachment.getBucketName(), attachment.getFileName(), Constant.file.FILE_URL_TIME);
 	}
 }
