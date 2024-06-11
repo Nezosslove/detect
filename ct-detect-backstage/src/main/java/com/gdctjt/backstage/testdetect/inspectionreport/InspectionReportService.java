@@ -1280,12 +1280,13 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 					.addCell(Cells.of("备注").center().create());
 			renderDatas[0] = rowRenderData;
 
-			rowRenderData.addCell(Cells.of("1").center().create()).addCell(Cells.of("/").center().create())
+			RowRenderData rowRenderData2 = Rows.of().rowAtleastHeight(1).center().create();
+			rowRenderData2.addCell(Cells.of("1").center().create()).addCell(Cells.of("/").center().create())
 					.addCell(Cells.of("/").center().create()).addCell(Cells.of("/").center().create())
 					.addCell(Cells.of("/").center().create()).addCell(Cells.of("/").center().create())
 					.addCell(Cells.of("/").center().create()).addCell(Cells.of("/").center().create())
 					.addCell(Cells.of("/").center().create());
-			renderDatas[1] = rowRenderData;
+			renderDatas[1] = rowRenderData2;
 		}
 		int i = 0;
 		int num = 0;
@@ -1406,12 +1407,13 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 					.addCell(Cells.of("备注").center().create());
 			renderDatas[0] = rowRenderData;
 
-			rowRenderData.addCell(Cells.of("1").center().create()).addCell(Cells.of("/").center().create())
+			RowRenderData rowRenderData2 = Rows.of().rowAtleastHeight(1).center().create();
+			rowRenderData2.addCell(Cells.of("1").center().create()).addCell(Cells.of("/").center().create())
 					.addCell(Cells.of("/").center().create()).addCell(Cells.of("/").center().create())
 					.addCell(Cells.of("/").center().create()).addCell(Cells.of("/").center().create())
 					.addCell(Cells.of("/").center().create()).addCell(Cells.of("/").center().create())
 					.addCell(Cells.of("/").center().create());
-			renderDatas[1] = rowRenderData;
+			renderDatas[1] = rowRenderData2;
 		}
 		int i = 0;
 		int num = 0;
@@ -1501,11 +1503,12 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 					.addCell(Cells.of("照片编号").center().create());
 			renderDatas[0] = rowRenderData;
 
-			rowRenderData.addCell(Cells.of("1").center().create()).addCell(Cells.of("/").center().create())
+			RowRenderData rowRenderData2 = Rows.of().rowAtleastHeight(1).center().create();
+			rowRenderData2.addCell(Cells.of("1").center().create()).addCell(Cells.of("/").center().create())
 					.addCell(Cells.of("/").center().create()).addCell(Cells.of("/").center().create())
 					.addCell(Cells.of("/").center().create())
 					.addCell(Cells.of("/").center().create());
-			renderDatas[1] = rowRenderData;
+			renderDatas[1] = rowRenderData2;
 		}
 		int i = 0;
 		int num = 0;
