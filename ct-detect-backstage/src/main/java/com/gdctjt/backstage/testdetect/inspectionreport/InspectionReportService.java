@@ -1382,16 +1382,30 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 	{
 		list = list.stream().distinct().collect(Collectors.toList());
 		list = list.stream().sorted(Comparator.comparing(BridgeTechnicalConditionRow::getSortOrder)).collect(Collectors.toList());
-		RowRenderData[] renderDatas = new RowRenderData [list.size()+1];
-		RowRenderData rowRenderData = Rows.of().textBold().bgColor("EDEDED").rowAtleastHeight(1).center().create();
-		rowRenderData.addCell(Cells.of("序号").center().create()).addCell(Cells.of("构件编号").center().create())
-				.addCell(Cells.of("墩顶位置").center().create()).addCell(Cells.of("型钢间距").center().create())
-				.addCell(Cells.of("病害描述").center().create()).addCell(Cells.of("病害类型").center().create())
-				.addCell(Cells.of("病害程度").center().create()).addCell(Cells.of("照片编号").center().create())
-				.addCell(Cells.of("备注").center().create());
-		renderDatas[0] = rowRenderData;
-		if(Util.blank.isBlank(list))
+		RowRenderData[] renderDatas;
+		RowRenderData rowRenderData;
+		if(Util.blank.isNotBlank(list))
 		{
+			renderDatas = new RowRenderData [list.size()+1];
+			rowRenderData = Rows.of().textBold().bgColor("EDEDED").rowAtleastHeight(1).center().create();
+			rowRenderData.addCell(Cells.of("序号").center().create()).addCell(Cells.of("构件编号").center().create())
+					.addCell(Cells.of("墩顶位置").center().create()).addCell(Cells.of("型钢间距").center().create())
+					.addCell(Cells.of("病害描述").center().create()).addCell(Cells.of("病害类型").center().create())
+					.addCell(Cells.of("病害程度").center().create()).addCell(Cells.of("照片编号").center().create())
+					.addCell(Cells.of("备注").center().create());
+			renderDatas[0] = rowRenderData;
+		}
+		else
+		{
+			renderDatas = new RowRenderData [list.size()+1];
+			rowRenderData = Rows.of().textBold().bgColor("EDEDED").rowAtleastHeight(1).center().create();
+			rowRenderData.addCell(Cells.of("序号").center().create()).addCell(Cells.of("构件编号").center().create())
+					.addCell(Cells.of("墩顶位置").center().create()).addCell(Cells.of("型钢间距").center().create())
+					.addCell(Cells.of("病害描述").center().create()).addCell(Cells.of("病害类型").center().create())
+					.addCell(Cells.of("病害程度").center().create()).addCell(Cells.of("照片编号").center().create())
+					.addCell(Cells.of("备注").center().create());
+			renderDatas[0] = rowRenderData;
+
 			renderDatas = new RowRenderData [list.size()+2];
 			rowRenderData.addCell(Cells.of("1").center().create()).addCell(Cells.of("/").center().create())
 					.addCell(Cells.of("/").center().create()).addCell(Cells.of("/").center().create())
@@ -1466,15 +1480,28 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 	{
 		list = list.stream().distinct().collect(Collectors.toList());
 		list = list.stream().sorted(Comparator.comparing(BridgeTechnicalConditionRow::getSortOrder)).collect(Collectors.toList());
-		RowRenderData[] renderDatas = new RowRenderData [list.size()+1];
-		RowRenderData rowRenderData = Rows.of().textBold().bgColor("EDEDED").rowAtleastHeight(1).center().create();
-		rowRenderData.addCell(Cells.of("序号").center().create()).addCell(Cells.of("构件编号").center().create())
-				.addCell(Cells.of("病害类型").center().create()).addCell(Cells.of("定性描述").center().create())
-				.addCell(Cells.of("定量描述").center().create())
-				.addCell(Cells.of("照片编号").center().create());
-		renderDatas[0] = rowRenderData;
-		if(Util.blank.isBlank(list))
+		RowRenderData[] renderDatas;
+		RowRenderData rowRenderData;
+		if(Util.blank.isNotBlank(list))
 		{
+			renderDatas = new RowRenderData [list.size()+1];
+			rowRenderData = Rows.of().textBold().bgColor("EDEDED").rowAtleastHeight(1).center().create();
+			rowRenderData.addCell(Cells.of("序号").center().create()).addCell(Cells.of("构件编号").center().create())
+					.addCell(Cells.of("病害类型").center().create()).addCell(Cells.of("定性描述").center().create())
+					.addCell(Cells.of("定量描述").center().create())
+					.addCell(Cells.of("照片编号").center().create());
+			renderDatas[0] = rowRenderData;
+		}
+		else
+		{
+			renderDatas = new RowRenderData [list.size()+1];
+			rowRenderData = Rows.of().textBold().bgColor("EDEDED").rowAtleastHeight(1).center().create();
+			rowRenderData.addCell(Cells.of("序号").center().create()).addCell(Cells.of("构件编号").center().create())
+					.addCell(Cells.of("病害类型").center().create()).addCell(Cells.of("定性描述").center().create())
+					.addCell(Cells.of("定量描述").center().create())
+					.addCell(Cells.of("照片编号").center().create());
+			renderDatas[0] = rowRenderData;
+
 			renderDatas = new RowRenderData [list.size()+2];
 			rowRenderData.addCell(Cells.of("1").center().create()).addCell(Cells.of("/").center().create())
 					.addCell(Cells.of("/").center().create()).addCell(Cells.of("/").center().create())
