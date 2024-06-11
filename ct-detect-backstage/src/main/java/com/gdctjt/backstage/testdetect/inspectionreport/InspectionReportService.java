@@ -1636,11 +1636,12 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 					.addCell(Cells.of("部件评分").center().create());
 			renderDatas[0] = rowRenderData;
 
-			rowRenderData.addCell(Cells.of(type).center().create()).addCell(Cells.of("/").center().create())
+			RowRenderData rowRenderData2 = Rows.of().rowAtleastHeight(1).center().create();
+			rowRenderData2.addCell(Cells.of(type).center().create()).addCell(Cells.of("/").center().create())
 					.addCell(Cells.of("/").center().create()).addCell(Cells.of("/").center().create())
 					.addCell(Cells.of("【数字与标度对应】").center().create())
 					.addCell(Cells.of("【数字构件评分平均值】").center().create());
-			renderDatas[1] = rowRenderData;
+			renderDatas[1] = rowRenderData2;
 		}
 		int i = 0;
 		for (CellRenderDataGroupVO cellRenderDataGroupVO:list)
