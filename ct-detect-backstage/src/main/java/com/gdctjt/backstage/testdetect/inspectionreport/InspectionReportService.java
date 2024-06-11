@@ -1271,7 +1271,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 
 		else
 		{
-			renderDatas = new RowRenderData [list.size()+1];
+			renderDatas = new RowRenderData [list.size()+2];
 			rowRenderData = Rows.of().textBold().bgColor("EDEDED").rowAtleastHeight(1).center().create();
 			rowRenderData.addCell(Cells.of("序号").center().create()).addCell(Cells.of("桥跨").center().create())
 					.addCell(Cells.of("构件编号").center().create()).addCell(Cells.of("病害描述").center().create())
@@ -1397,7 +1397,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 		}
 		else
 		{
-			renderDatas = new RowRenderData [list.size()+1];
+			renderDatas = new RowRenderData [list.size()+2];
 			rowRenderData = Rows.of().textBold().bgColor("EDEDED").rowAtleastHeight(1).center().create();
 			rowRenderData.addCell(Cells.of("序号").center().create()).addCell(Cells.of("构件编号").center().create())
 					.addCell(Cells.of("墩顶位置").center().create()).addCell(Cells.of("型钢间距").center().create())
@@ -1406,7 +1406,6 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 					.addCell(Cells.of("备注").center().create());
 			renderDatas[0] = rowRenderData;
 
-			renderDatas = new RowRenderData [list.size()+2];
 			rowRenderData.addCell(Cells.of("1").center().create()).addCell(Cells.of("/").center().create())
 					.addCell(Cells.of("/").center().create()).addCell(Cells.of("/").center().create())
 					.addCell(Cells.of("/").center().create()).addCell(Cells.of("/").center().create())
@@ -1494,7 +1493,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 		}
 		else
 		{
-			renderDatas = new RowRenderData [list.size()+1];
+			renderDatas = new RowRenderData [list.size()+2];
 			rowRenderData = Rows.of().textBold().bgColor("EDEDED").rowAtleastHeight(1).center().create();
 			rowRenderData.addCell(Cells.of("序号").center().create()).addCell(Cells.of("构件编号").center().create())
 					.addCell(Cells.of("病害类型").center().create()).addCell(Cells.of("定性描述").center().create())
@@ -1502,7 +1501,6 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 					.addCell(Cells.of("照片编号").center().create());
 			renderDatas[0] = rowRenderData;
 
-			renderDatas = new RowRenderData [list.size()+2];
 			rowRenderData.addCell(Cells.of("1").center().create()).addCell(Cells.of("/").center().create())
 					.addCell(Cells.of("/").center().create()).addCell(Cells.of("/").center().create())
 					.addCell(Cells.of("/").center().create())
@@ -1613,16 +1611,28 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 	}
 	public RowRenderData[] setRowRenderDataStructure(List<CellRenderDataGroupVO> list,String type)
 	{
-		RowRenderData[] renderDatas = new RowRenderData [list.size()+1];
-		RowRenderData rowRenderData = Rows.of().textBold().bgColor("EDEDED").rowAtleastHeight(1).center().create();
-		rowRenderData.addCell(Cells.of("部件名称").center().create()).addCell(Cells.of("构件编号").center().create())
-				.addCell(Cells.of("缺损类型").center().create()).addCell(Cells.of("标度").center().create())
-				.addCell(Cells.of("构件评分").center().create())
-				.addCell(Cells.of("部件评分").center().create());
-		renderDatas[0] = rowRenderData;
-		if(Util.blank.isBlank(list))
+		RowRenderData[] renderDatas;
+		RowRenderData rowRenderData;
+		if(Util.blank.isNotBlank(list))
+		{
+			renderDatas = new RowRenderData [list.size()+1];
+			rowRenderData = Rows.of().textBold().bgColor("EDEDED").rowAtleastHeight(1).center().create();
+			rowRenderData.addCell(Cells.of("部件名称").center().create()).addCell(Cells.of("构件编号").center().create())
+					.addCell(Cells.of("缺损类型").center().create()).addCell(Cells.of("标度").center().create())
+					.addCell(Cells.of("构件评分").center().create())
+					.addCell(Cells.of("部件评分").center().create());
+			renderDatas[0] = rowRenderData;
+		}
+		else
 		{
 			renderDatas = new RowRenderData [list.size()+2];
+			rowRenderData = Rows.of().textBold().bgColor("EDEDED").rowAtleastHeight(1).center().create();
+			rowRenderData.addCell(Cells.of("部件名称").center().create()).addCell(Cells.of("构件编号").center().create())
+					.addCell(Cells.of("缺损类型").center().create()).addCell(Cells.of("标度").center().create())
+					.addCell(Cells.of("构件评分").center().create())
+					.addCell(Cells.of("部件评分").center().create());
+			renderDatas[0] = rowRenderData;
+
 			rowRenderData.addCell(Cells.of(type).center().create()).addCell(Cells.of("/").center().create())
 					.addCell(Cells.of("/").center().create()).addCell(Cells.of("/").center().create())
 					.addCell(Cells.of("【数字与标度对应】").center().create())
