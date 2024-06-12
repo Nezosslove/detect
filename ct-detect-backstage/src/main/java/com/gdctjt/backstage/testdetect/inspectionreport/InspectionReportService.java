@@ -806,7 +806,8 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 				try {
 					RowRenderData[] rowRenderDataRailingArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowRailingList,Integer.parseInt(data.getOrDefault("photoNum",1).toString()),3);
 					data.put("tab16", Tables.of(rowRenderDataRailingArray).create());
-					if(Util.blank.isNotBlank(rowRenderDataRailingArray))
+					String str = rowRenderDataRailingArray[0].getCells().get(0).getParagraphs().get(0).getContents().get(0).toString();
+					if(Util.blank.isNotBlank(str))
 					{
 						railingWord = railingWord + "5.3."+photoNo+"~5.3."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1)+"。";
 					}
