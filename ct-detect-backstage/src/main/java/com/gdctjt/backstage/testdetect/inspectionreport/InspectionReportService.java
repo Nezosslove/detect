@@ -76,6 +76,8 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import java.util.function.Predicate;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
@@ -151,6 +153,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 		//报告
 		InspectionReport inspectionReport = this.getOne(id);
 		try {
+			int photoNo = 1;
 			data.put("inspectionReport",inspectionReport);
 			SimpleDateFormat format = new SimpleDateFormat("yyyy年MM月dd日");
 			String patrolTime = format.format(inspectionReport.getCreateDate());
@@ -434,7 +437,8 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			try {
 				RowRenderData[] rowRenderDataBearingArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowBearingList,1,1);
 				data.put("tab1", Tables.of(rowRenderDataBearingArray).create());
-				if(Util.blank.isNotBlank(rowRenderDataBearingArray))
+				String str = rowRenderDataBearingArray[0].getCells().get(0).getParagraphs().get(0).getContents().get(0).toString();
+				if(Util.blank.isNotBlank(str))
 				{
 					data.put("photoNoBearing","5.1.1 ~ 5.1."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1));
 				}
@@ -469,7 +473,8 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			try {
 				RowRenderData[] rowRenderDataCommonlyArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowCommonlyList,Integer.parseInt(data.getOrDefault("photoNum",1).toString()),1);
 				data.put("tab3", Tables.of(rowRenderDataCommonlyArray).create());
-				if(Util.blank.isNotBlank(rowRenderDataCommonlyArray))
+				String str = rowRenderDataCommonlyArray[0].getCells().get(0).getParagraphs().get(0).getContents().get(0).toString();
+				if(Util.blank.isNotBlank(str))
 				{
 					data.put("photoNoCommonly",photoNoCommonly+" ~ 5.1."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1));
 				}
@@ -481,7 +486,6 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			{
 				e.printStackTrace();
 			}
-
 
 			//翼墙、耳墙
 			List<InspectionReportDetail> inspectionReportDetailWingWallList = this.inspectionReportDetailRepository.findByInspectionReportIdAndPartNameAndDelFlag(id,"翼墙耳墙", Constant.operate.YES);
@@ -503,7 +507,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 				data.put("photoNum","1");
 				if(Util.blank.isNotBlank(bridgeTechnicalConditionRowWingWallList))
 				{
-					String wingWallWord = "检查发现，该桥翼墙、耳墙整体技术状况【良好/较好/一般/较差】，现存主要病害为：【病害描述】，与上次检查结果对比，原有病害【未见明显发展/有轻微发展/有明显发展】，新发现【病害】。详细病害情况汇总见表5."+titleNum+"，详细病害照见5.2.1";
+					String wingWallWord = "检查发现，该桥翼墙、耳墙整体技术状况【良好/较好/一般/较差】，现存主要病害为：【病害描述】，与上次检查结果对比，原有病害【未见明显发展/有轻微发展/有明显发展】，新发现【病害】。详细病害情况汇总见表5."+titleNum+"，详细病害照见";
 					data.put("wingWallTitle",Texts.of("表5."+titleNum+"  "+bridgeInfoVO.getBridgeInfo().getBridgeName()+"下部结构翼墙、耳墙详细病害汇总表").bold().create());
 					titleNum++;
 					RowRenderData[] renderDatasWingWall = this.setRowRenderData(data,bridgeTechnicalConditionRowWingWallList,"WingWall",1,2);
@@ -511,11 +515,19 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 					try {
 						RowRenderData[] rowRenderDataWingWallArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowWingWallList,1,2);
 						data.put("tab5", Tables.of(rowRenderDataWingWallArray).create());
+						String str = rowRenderDataWingWallArray[0].getCells().get(0).getParagraphs().get(0).getContents().get(0).toString();
+						if(Util.blank.isNotBlank(str))
+						{
+							wingWallWord = wingWallWord + "5.2.1~5.2."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1)+"。";
+						}
+						else
+						{
+							wingWallWord = wingWallWord + "【照片编号】~【照片编号】";
+						}
 					} catch (Exception e)
 					{
 						e.printStackTrace();
 					}
-					wingWallWord = wingWallWord + "~5.2."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1)+"。";
 					data.put("wingWallWord",wingWallWord);
 				}
 				else
@@ -549,20 +561,30 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			{
 				if(Util.blank.isNotBlank(bridgeTechnicalConditionRowConicalSlopeList))
 				{
-					String conicalSlopeWord = "检查发现，该桥锥坡、护坡整体技术状况【良好/较好/一般/较差】，现存主要病害为：【病害描述】，与上次检查结果对比，原有病害【未见明显发展/有轻微发展/有明显发展】，新发现【病害】。详细病害情况汇总见表5."+titleNum+"，详细病害照见5.2."+Integer.parseInt(data.getOrDefault("photoNum",1).toString())+"";
+					String conicalSlopeWord = "检查发现，该桥锥坡、护坡整体技术状况【良好/较好/一般/较差】，现存主要病害为：【病害描述】，与上次检查结果对比，原有病害【未见明显发展/有轻微发展/有明显发展】，新发现【病害】。详细病害情况汇总见表5."+titleNum+"，详细病害照见";
+					photoNo = Integer.parseInt(data.getOrDefault("photoNum",1).toString());
 					data.put("conicalSlopeTitle",Texts.of("表5."+titleNum+"  "+bridgeInfoVO.getBridgeInfo().getBridgeName()+"下部结构锥坡、护坡详细病害汇总表").bold().create());
 					data.put("conicalSlopeTitleNum","表5."+titleNum);
 					titleNum++;
 					RowRenderData[] renderDatasConicalSlope = this.setRowRenderData(data,bridgeTechnicalConditionRowConicalSlopeList,"ConicalSlope",Integer.parseInt(data.getOrDefault("photoNum",1).toString()),2);
 					data.put("tab6", Tables.of(renderDatasConicalSlope).width(16.63f, new double[]{16.33/14, 16.33/14, 16.33/14, 16.33*4/14, 16.33/14, 16.33/14, 16.33*3/14, 16.33/14, 16.63/14}).create());
 					try {
-						RowRenderData[] rowRenderDataWingWallArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowConicalSlopeList,Integer.parseInt(data.getOrDefault("photoNum",1).toString()),2);
-						data.put("tab7", Tables.of(rowRenderDataWingWallArray).create());
+						RowRenderData[] rowRenderDataConicalSlopeArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowConicalSlopeList,Integer.parseInt(data.getOrDefault("photoNum",1).toString()),2);
+						data.put("tab7", Tables.of(rowRenderDataConicalSlopeArray).create());
+						String str = rowRenderDataConicalSlopeArray[0].getCells().get(0).getParagraphs().get(0).getContents().get(0).toString();
+						if(Util.blank.isNotBlank(str))
+						{
+							conicalSlopeWord = conicalSlopeWord + "5.2."+photoNo+"~5.2."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1)+"。";
+						}
+						else
+						{
+							conicalSlopeWord = conicalSlopeWord + "【照片编号】~【照片编号】";
+						}
 					} catch (Exception e)
 					{
 						e.printStackTrace();
 					}
-					data.put("conicalSlopeWord",conicalSlopeWord+"~5.2."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1)+"。");
+					data.put("conicalSlopeWord",conicalSlopeWord);
 				}
 				else
 				{
@@ -604,7 +626,8 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 					try {
 						RowRenderData[] rowRenderDataPierArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowPierList,Integer.parseInt(data.getOrDefault("photoNum",1).toString()),2);
 						data.put("tab9", Tables.of(rowRenderDataPierArray).create());
-						if(Util.blank.isNotBlank(rowRenderDataPierArray))
+						String str = rowRenderDataPierArray[0].getCells().get(0).getParagraphs().get(0).getContents().get(0).toString();
+						if(Util.blank.isNotBlank(str))
 						{
 							data.put("pierWord",pierWord+pierPhoto+"~5.2."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1)+"。");
 						}
@@ -649,21 +672,30 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 				if(Util.blank.isNotBlank(bridgeTechnicalConditionRowAbutmentList))
 				{
 
-					String abutmentWord = "检查发现，该桥桥台整体状况【良好/较好/一般/较差】，现存主要病害为：【病害描述】，与上次检查结果对比，原有病害【未见明显发展/有轻微发展/有明显发展】，新发现【病害】。桥台详细病害汇总情况见表5."+titleNum+"，详细病害照见5.2."+Integer.parseInt(data.getOrDefault("photoNum",1).toString())+"";
-
+					String abutmentWord = "检查发现，该桥桥台整体状况【良好/较好/一般/较差】，现存主要病害为：【病害描述】，与上次检查结果对比，原有病害【未见明显发展/有轻微发展/有明显发展】，新发现【病害】。桥台详细病害汇总情况见表5."+titleNum+"，详细病害照见";
+					photoNo = Integer.parseInt(data.getOrDefault("photoNum",1).toString());
 					data.put("abutmentTitle",Texts.of("表5."+titleNum+"  "+bridgeInfoVO.getBridgeInfo().getBridgeName()+"下部结构桥台详细病害汇总表").bold().create());
 					data.put("abutmentTitleNum","表5."+titleNum);
 					titleNum++;
-					RowRenderData[] renderDatasPier = this.setRowRenderData(data,bridgeTechnicalConditionRowAbutmentList,"Abutment",Integer.parseInt(data.getOrDefault("photoNum",1).toString()),2);
-					data.put("tab10", Tables.of(renderDatasPier).width(16.63f, new double[]{16.33/14, 16.33/14, 16.33/14, 16.33*4/14, 16.33/14, 16.33/14, 16.33*3/14, 16.33/14, 16.63/14}).create());
+					RowRenderData[] renderDatasAbutment = this.setRowRenderData(data,bridgeTechnicalConditionRowAbutmentList,"Abutment",Integer.parseInt(data.getOrDefault("photoNum",1).toString()),2);
+					data.put("tab10", Tables.of(renderDatasAbutment).width(16.63f, new double[]{16.33/14, 16.33/14, 16.33/14, 16.33*4/14, 16.33/14, 16.33/14, 16.33*3/14, 16.33/14, 16.63/14}).create());
 					try {
-						RowRenderData[] rowRenderDataPierArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowAbutmentList,Integer.parseInt(data.getOrDefault("photoNum",1).toString()),2);
-						data.put("tab11", Tables.of(rowRenderDataPierArray).create());
+						RowRenderData[] rowRenderDataAbutmentArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowAbutmentList,Integer.parseInt(data.getOrDefault("photoNum",1).toString()),2);
+						data.put("tab11", Tables.of(rowRenderDataAbutmentArray).create());
+						String str = rowRenderDataAbutmentArray[0].getCells().get(0).getParagraphs().get(0).getContents().get(0).toString();
+						if(Util.blank.isNotBlank(str))
+						{
+							abutmentWord = abutmentWord + "5.2."+photoNo+"~5.2."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1)+"。";
+						}
+						else
+						{
+							abutmentWord = abutmentWord + "【照片编号】~【照片编号】";
+						}
 					} catch (Exception e)
 					{
 						e.printStackTrace();
 					}
-					data.put("abutmentWord",abutmentWord+"~5.2."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1)+"。");
+					data.put("abutmentWord",abutmentWord);
 				}
 				else
 				{
@@ -700,7 +732,8 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			try {
 				RowRenderData[] rowRenderDataBridgeDeckArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowBridgeDeckList,1,3);
 				data.put("tab13", Tables.of(rowRenderDataBridgeDeckArray).create());
-				if(Util.blank.isNotBlank(rowRenderDataBridgeDeckArray))
+				String str = rowRenderDataBridgeDeckArray[0].getCells().get(0).getParagraphs().get(0).getContents().get(0).toString();
+				if(Util.blank.isNotBlank(str))
 				{
 					data.put("photoNoBridgeDeck",photoNoBridgeDeck+" ~ 5.3."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1));
 				}
@@ -737,7 +770,8 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			try {
 				RowRenderData[] rowRenderDataExpansionJointArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowExpansionJointList,Integer.parseInt(data.getOrDefault("photoNum",1).toString()),3);
 				data.put("tab15", Tables.of(rowRenderDataExpansionJointArray).create());
-				if(Util.blank.isNotBlank(rowRenderDataExpansionJointArray))
+				String str = rowRenderDataExpansionJointArray[0].getCells().get(0).getParagraphs().get(0).getContents().get(0).toString();
+				if(Util.blank.isNotBlank(str))
 				{
 					data.put("photoNoExpansionJoint",photoNoExpansionJoint+" ~ 5.3."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1));
 				}
@@ -767,16 +801,24 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowRailingList = new ArrayList<>(bridgeTechnicalConditionRowRailingSet);
 			if(Util.blank.isNotBlank(bridgeTechnicalConditionRowRailingList))
 			{
-				String railingWord = "检查发现，该桥栏杆、护栏整体技术状况【良好/较好/一般/较差】。现存的主要病害为【病害描述】，详细病害照见5.3."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString()));
-
+				String railingWord = "检查发现，该桥栏杆、护栏整体技术状况【良好/较好/一般/较差】。现存的主要病害为【病害描述】，详细病害照见";
+				photoNo = Integer.parseInt(data.getOrDefault("photoNum",1).toString());
 				try {
 					RowRenderData[] rowRenderDataRailingArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowRailingList,Integer.parseInt(data.getOrDefault("photoNum",1).toString()),3);
 					data.put("tab16", Tables.of(rowRenderDataRailingArray).create());
+					if(Util.blank.isNotBlank(rowRenderDataRailingArray))
+					{
+						railingWord = railingWord + "5.3."+photoNo+"~5.3."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1)+"。";
+					}
+					else
+					{
+						railingWord = railingWord + "【照片编号】~【照片编号】";
+					}
 				} catch (Exception e)
 				{
 					e.printStackTrace();
 				}
-				data.put("railingWord",railingWord+"~5.3."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1)+"。");
+				data.put("railingWord",railingWord);
 			}
 			else
 			{
@@ -799,17 +841,25 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowWaterproofList = new ArrayList<>(bridgeTechnicalConditionRowWaterproofSet);
 			if(Util.blank.isNotBlank(bridgeTechnicalConditionRowWaterproofList))
 			{
-				String waterproofWord = "检查发现，该桥防排水系统整体技术状况【良好/较好/一般/较差】。现存的主要病害为【病害描述】，详细病害照见5.3."+Integer.parseInt(data.getOrDefault("photoNum",1).toString());
-
-
+				String waterproofWord = "检查发现，该桥防排水系统整体技术状况【良好/较好/一般/较差】。现存的主要病害为【病害描述】，详细病害照见";
+				photoNo = Integer.parseInt(data.getOrDefault("photoNum",1).toString());
 				try {
 					RowRenderData[] rowRenderDataWaterproofArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowWaterproofList,Integer.parseInt(data.getOrDefault("photoNum",1).toString()),3);
 					data.put("tab17", Tables.of(rowRenderDataWaterproofArray).create());
+					String str = rowRenderDataWaterproofArray[0].getCells().get(0).getParagraphs().get(0).getContents().get(0).toString();
+					if(Util.blank.isNotBlank(str))
+					{
+						waterproofWord = waterproofWord + "5.3."+photoNo+"~5.3."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1)+"。";
+					}
+					else
+					{
+						waterproofWord = waterproofWord + "【照片编号】~【照片编号】";
+					}
 				} catch (Exception e)
 				{
 					e.printStackTrace();
 				}
-				data.put("waterproofWord",waterproofWord+"~5.3."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1)+"。");
+				data.put("waterproofWord",waterproofWord);
 			}
 			else
 			{
@@ -832,15 +882,25 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowSignList = new ArrayList<>(bridgeTechnicalConditionRowSignSet);
 			if(Util.blank.isNotBlank(bridgeTechnicalConditionRowSignList))
 			{
-				String signWord = "检查发现，该桥【照明/标志】设施存在的主要病害为【病害描述】，详细病害照见5.3."+Integer.parseInt(data.getOrDefault("photoNum",1).toString());
+				String signWord = "检查发现，该桥【照明/标志】设施存在的主要病害为【病害描述】，详细病害照见";
+				photoNo = Integer.parseInt(data.getOrDefault("photoNum",1).toString());
 				try {
 					RowRenderData[] rowRenderDataSignArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowSignList,Integer.parseInt(data.getOrDefault("photoNum",1).toString()),3);
 					data.put("tab18", Tables.of(rowRenderDataSignArray).create());
+					String str = rowRenderDataSignArray[0].getCells().get(0).getParagraphs().get(0).getContents().get(0).toString();
+					if(Util.blank.isNotBlank(str))
+					{
+						signWord = signWord + "5.3."+photoNo+"~5.3."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1)+"。";
+					}
+					else
+					{
+						signWord = signWord + "【照片编号】~【照片编号】";
+					}
 				} catch (Exception e)
 				{
 					e.printStackTrace();
 				}
-				data.put("signWord",signWord+"~5.3."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1)+"。");
+				data.put("signWord",signWord);
 			}
 			else
 			{
@@ -863,15 +923,25 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowAnticollisionList = new ArrayList<>(bridgeTechnicalConditionRowAnticollisionSet);
 			if(Util.blank.isNotBlank(bridgeTechnicalConditionRowAnticollisionList))
 			{
-				String anticollisionWord = "检查发现，该桥桥下防撞墩存在的主要病害为【病害描述】，详细病害照见照片5.3."+Integer.parseInt(data.getOrDefault("photoNum",1).toString());
+				String anticollisionWord = "检查发现，该桥桥下防撞墩存在的主要病害为【病害描述】，详细病害照见照片";
+				photoNo = Integer.parseInt(data.getOrDefault("photoNum",1).toString());
 				try {
-					RowRenderData[] rowRenderDataSignArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowAnticollisionList,Integer.parseInt(data.getOrDefault("photoNum",1).toString()),3);
-					data.put("tab19", Tables.of(rowRenderDataSignArray).create());
+					RowRenderData[] rowRenderDataAnticollisionArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowAnticollisionList,Integer.parseInt(data.getOrDefault("photoNum",1).toString()),3);
+					data.put("tab19", Tables.of(rowRenderDataAnticollisionArray).create());
+					String str = rowRenderDataAnticollisionArray[0].getCells().get(0).getParagraphs().get(0).getContents().get(0).toString();
+					if(Util.blank.isNotBlank(str))
+					{
+						anticollisionWord = anticollisionWord + "5.3."+photoNo+"~5.3."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1)+"。";
+					}
+					else
+					{
+						anticollisionWord = anticollisionWord + "【照片编号】~【照片编号】";
+					}
 				} catch (Exception e)
 				{
 					e.printStackTrace();
 				}
-				data.put("anticollisionWord",anticollisionWord+"~5.3."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1)+"。");
+				data.put("anticollisionWord",anticollisionWord);
 			}
 			else
 			{
@@ -896,15 +966,25 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowSoundBarrierList = new ArrayList<>(bridgeTechnicalConditionRowSoundBarrierSet);
 			if(Util.blank.isNotBlank(bridgeTechnicalConditionRowSoundBarrierList))
 			{
-				String soundBarrierWord ="检查发现，该桥声屏障存在的主要病害为【病害描述】，详细病害照见5.3."+Integer.parseInt(data.getOrDefault("photoNum",1).toString());
+				String soundBarrierWord ="检查发现，该桥声屏障存在的主要病害为【病害描述】，详细病害照见";
+				photoNo = Integer.parseInt(data.getOrDefault("photoNum",1).toString());
 				try {
 					RowRenderData[] rowRenderDataSoundBarrierArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowSoundBarrierList,Integer.parseInt(data.getOrDefault("photoNum",1).toString()),3);
 					data.put("tab20", Tables.of(rowRenderDataSoundBarrierArray).create());
+					String str = rowRenderDataSoundBarrierArray[0].getCells().get(0).getParagraphs().get(0).getContents().get(0).toString();
+					if(Util.blank.isNotBlank(str))
+					{
+						soundBarrierWord = soundBarrierWord + "5.3."+photoNo+"~5.3."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1)+"。";
+					}
+					else
+					{
+						soundBarrierWord = soundBarrierWord + "【照片编号】~【照片编号】";
+					}
 				} catch (Exception e)
 				{
 					e.printStackTrace();
 				}
-				data.put("soundBarrierWord",soundBarrierWord+"~5.3."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1)+"。");
+				data.put("soundBarrierWord",soundBarrierWord);
 			}
 			else
 			{
@@ -930,15 +1010,25 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowAntiThrowList = new ArrayList<>(bridgeTechnicalConditionRowAntiThrowSet);
 			if(Util.blank.isNotBlank(bridgeTechnicalConditionRowAntiThrowList))
 			{
-				String antiThrowWord = "检查发现，该桥桥面防抛网存在的主要病害为【病害描述】，详细病害照见5.3."+Integer.parseInt(data.getOrDefault("photoNum",1).toString());
+				String antiThrowWord = "检查发现，该桥桥面防抛网存在的主要病害为【病害描述】，详细病害照见";
+				photoNo = Integer.parseInt(data.getOrDefault("photoNum",1).toString());
 				try {
 					RowRenderData[] rowRenderDataAntiThrowArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowAntiThrowList,Integer.parseInt(data.getOrDefault("photoNum",1).toString()),3);
 					data.put("tab21", Tables.of(rowRenderDataAntiThrowArray).create());
+					String str = rowRenderDataAntiThrowArray[0].getCells().get(0).getParagraphs().get(0).getContents().get(0).toString();
+					if(Util.blank.isNotBlank(str))
+					{
+						antiThrowWord = antiThrowWord + "5.3."+photoNo+"~5.3."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1)+"。";
+					}
+					else
+					{
+						antiThrowWord = antiThrowWord + "【照片编号】~【照片编号】";
+					}
 				} catch (Exception e)
 				{
 					e.printStackTrace();
 				}
-				data.put("antiThrowWord",antiThrowWord+"~5.3."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1)+"。");
+				data.put("antiThrowWord",antiThrowWord);
 			}
 			else
 			{
@@ -976,7 +1066,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			}
 			List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowSupportList = new ArrayList<>(bridgeTechnicalConditionRowSupportSet);
 			RowRenderData[] renderDatasSupport = this.setRowRenderDataSupport(data,bridgeTechnicalConditionRowSupportList,"Support",1,4);
-			data.put("tab22", Tables.of(renderDatasSupport).create());
+			data.put("tab22", Tables.of(renderDatasSupport).width(16.63f, new double[]{16.33/13, 16.33*2/13, 16.33*2/13, 16.33*3/13, 16.33*3/13, 16.33*2/13}).create());
 			try {
 				RowRenderData[] rowRenderDataSupportArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowSupportList,1,4);
 				data.put("tab23", Tables.of(rowRenderDataSupportArray).create());
@@ -1068,7 +1158,19 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 		RowRenderData[] rowRenderDataArray ;
 		double a4Width = 14.63f;
 		double a4Height = 24.52f - 2.0f;
-		if(Util.blank.isBlank(list))
+		// 附图表格图片数量
+		int photoQuantity = 0;
+		for (BridgeTechnicalConditionRow bridgeTechnicalConditionRow : list)
+		{
+			if(Util.blank.isNotBlank(bridgeTechnicalConditionRow.getPhotoSessionId()))
+			{
+				List<AttachmentVO> attachmentVOList = fileFeign.findBySessionId(bridgeTechnicalConditionRow.getPhotoSessionId()).getData();
+				attachmentVOAllList.addAll(attachmentVOList);
+				attachmentVOList = BaseUtils.blank.isNotBlank(attachmentVOList) ? attachmentVOList : new ArrayList<>();
+				photoQuantity = photoQuantity + attachmentVOList.size();
+			}
+		}
+		if(photoQuantity == 0)
 		{
 			rowRenderDataArray = new RowRenderData[2];
 			CellRenderData cellRenderData = Cells.of("").create();
@@ -1082,18 +1184,6 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			rowRenderDataArray[0] = rowRenderData;
 			rowRenderDataArray[1] = rowRenderData2;
 			return rowRenderDataArray;
-		}
-		// 附图表格图片数量
-		int photoQuantity = 0;
-		for (BridgeTechnicalConditionRow bridgeTechnicalConditionRow : list)
-		{
-			if(Util.blank.isNotBlank(bridgeTechnicalConditionRow.getPhotoSessionId()))
-			{
-				List<AttachmentVO> attachmentVOList = fileFeign.findBySessionId(bridgeTechnicalConditionRow.getPhotoSessionId()).getData();
-				attachmentVOAllList.addAll(attachmentVOList);
-				attachmentVOList = BaseUtils.blank.isNotBlank(attachmentVOList) ? attachmentVOList : new ArrayList<>();
-				photoQuantity = photoQuantity + attachmentVOList.size();
-			}
 		}
 		data.put("photoNum",photoNum);
 
@@ -1302,7 +1392,13 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			{
 				if(bridgeTechnicalConditionRow.getComponentNo().contains("#"))
 				{
-					bridgeSpanStr = bridgeTechnicalConditionRow.getComponentNo().substring(1,bridgeTechnicalConditionRow.getComponentNo().indexOf('#'));
+					bridgeSpanStr = bridgeTechnicalConditionRow.getComponentNo().substring(0,bridgeTechnicalConditionRow.getComponentNo().indexOf('#'));
+					Pattern pattern = Pattern.compile("\\d+");
+					Matcher matcher = pattern.matcher(bridgeSpanStr);
+					if(matcher.find())
+					{
+						bridgeSpanStr = matcher.group();
+					}
 					if("0".equals(bridgeSpanStr))
 					{
 						bridgeSpanStr = "1";
@@ -1310,7 +1406,13 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 				}
 				if(bridgeTechnicalConditionRow.getComponentNo().contains("-"))
 				{
-					bridgeSpanStr = bridgeTechnicalConditionRow.getComponentNo().substring(1,bridgeTechnicalConditionRow.getComponentNo().indexOf('-'));
+					bridgeSpanStr = bridgeTechnicalConditionRow.getComponentNo().substring(0,bridgeTechnicalConditionRow.getComponentNo().indexOf('-'));
+					Pattern pattern = Pattern.compile("\\d+");
+					Matcher matcher = pattern.matcher(bridgeSpanStr);
+					if(matcher.find())
+					{
+						bridgeSpanStr = matcher.group();
+					}
 					if("0".equals(bridgeSpanStr))
 					{
 						bridgeSpanStr = "1";
