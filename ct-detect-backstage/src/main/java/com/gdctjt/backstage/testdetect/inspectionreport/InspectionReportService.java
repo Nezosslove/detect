@@ -430,7 +430,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			}
 			List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowBearingList = new ArrayList<>(bridgeTechnicalConditionRowBearingSet);
 			RowRenderData[] renderDatasBearing = this.setRowRenderData(data,bridgeTechnicalConditionRowBearingList,"Bearing",1,1);
-			data.put("tab0", Tables.of(renderDatasBearing).create());
+			data.put("tab0", Tables.of(renderDatasBearing).width(16.63f, new double[]{16.33/14, 16.33/14, 16.33/14, 16.33*4/14, 16.33/14, 16.33/14, 16.33*3/14, 16.33/14, 16.63/14}).create());
 			try {
 				RowRenderData[] rowRenderDataBearingArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowBearingList,1,1);
 				data.put("tab1", Tables.of(rowRenderDataBearingArray).create());
@@ -465,7 +465,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			String photoNoCommonly = "5.1."+Integer.parseInt(data.getOrDefault("photoNum",1).toString());
 			List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowCommonlyList = new ArrayList<>(bridgeTechnicalConditionRowCommonlySet);
 			RowRenderData[] renderDatasCommonly = this.setRowRenderData(data,bridgeTechnicalConditionRowCommonlyList,"Commonly",Integer.parseInt(data.getOrDefault("photoNum",1).toString()),1);
-			data.put("tab2", Tables.of(renderDatasCommonly).create());
+			data.put("tab2", Tables.of(renderDatasCommonly).width(16.63f, new double[]{16.33/14, 16.33/14, 16.33/14, 16.33*4/14, 16.33/14, 16.33/14, 16.33*3/14, 16.33/14, 16.63/14}).create());
 			try {
 				RowRenderData[] rowRenderDataCommonlyArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowCommonlyList,Integer.parseInt(data.getOrDefault("photoNum",1).toString()),1);
 				data.put("tab3", Tables.of(rowRenderDataCommonlyArray).create());
@@ -504,10 +504,10 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 				if(Util.blank.isNotBlank(bridgeTechnicalConditionRowWingWallList))
 				{
 					String wingWallWord = "检查发现，该桥翼墙、耳墙整体技术状况【良好/较好/一般/较差】，现存主要病害为：【病害描述】，与上次检查结果对比，原有病害【未见明显发展/有轻微发展/有明显发展】，新发现【病害】。详细病害情况汇总见表5."+titleNum+"，详细病害照见5.2.1";
-					data.put("wingWallTitle","表5."+titleNum+"  "+bridgeInfoVO.getBridgeInfo().getBridgeName()+"下部结构翼墙、耳墙详细病害汇总表");
+					data.put("wingWallTitle",Texts.of("表5."+titleNum+"  "+bridgeInfoVO.getBridgeInfo().getBridgeName()+"下部结构翼墙、耳墙详细病害汇总表").bold().create());
 					titleNum++;
 					RowRenderData[] renderDatasWingWall = this.setRowRenderData(data,bridgeTechnicalConditionRowWingWallList,"WingWall",1,2);
-					data.put("tab4", Tables.of(renderDatasWingWall).create());
+					data.put("tab4", Tables.of(renderDatasWingWall).width(16.63f, new double[]{16.33/14, 16.33/14, 16.33/14, 16.33*4/14, 16.33/14, 16.33/14, 16.33*3/14, 16.33/14, 16.63/14}).create());
 					try {
 						RowRenderData[] rowRenderDataWingWallArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowWingWallList,1,2);
 						data.put("tab5", Tables.of(rowRenderDataWingWallArray).create());
@@ -550,11 +550,11 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 				if(Util.blank.isNotBlank(bridgeTechnicalConditionRowConicalSlopeList))
 				{
 					String conicalSlopeWord = "检查发现，该桥锥坡、护坡整体技术状况【良好/较好/一般/较差】，现存主要病害为：【病害描述】，与上次检查结果对比，原有病害【未见明显发展/有轻微发展/有明显发展】，新发现【病害】。详细病害情况汇总见表5."+titleNum+"，详细病害照见5.2."+Integer.parseInt(data.getOrDefault("photoNum",1).toString())+"";
-					data.put("conicalSlopeTitle","表5."+titleNum+"  "+bridgeInfoVO.getBridgeInfo().getBridgeName()+"下部结构锥坡、护坡详细病害汇总表");
+					data.put("conicalSlopeTitle",Texts.of("表5."+titleNum+"  "+bridgeInfoVO.getBridgeInfo().getBridgeName()+"下部结构锥坡、护坡详细病害汇总表").bold().create());
 					data.put("conicalSlopeTitleNum","表5."+titleNum);
 					titleNum++;
 					RowRenderData[] renderDatasConicalSlope = this.setRowRenderData(data,bridgeTechnicalConditionRowConicalSlopeList,"ConicalSlope",Integer.parseInt(data.getOrDefault("photoNum",1).toString()),2);
-					data.put("tab6", Tables.of(renderDatasConicalSlope).create());
+					data.put("tab6", Tables.of(renderDatasConicalSlope).width(16.63f, new double[]{16.33/14, 16.33/14, 16.33/14, 16.33*4/14, 16.33/14, 16.33/14, 16.33*3/14, 16.33/14, 16.63/14}).create());
 					try {
 						RowRenderData[] rowRenderDataWingWallArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowConicalSlopeList,Integer.parseInt(data.getOrDefault("photoNum",1).toString()),2);
 						data.put("tab7", Tables.of(rowRenderDataWingWallArray).create());
@@ -596,11 +596,11 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 					String pierWord = "检查发现，该桥桥墩整体状况【良好/较好/一般/较差】，现存主要病害为：【病害描述】，与上次检查结果对比，原有病害【未见明显发展/有轻微发展/有明显发展】，新发现【病害】。桥墩详细病害汇总情况见表5."+titleNum+"，详细病害照见";
 					String pierPhoto = "5.2."+Integer.parseInt(data.getOrDefault("photoNum",1).toString());
 
-					data.put("pierTitle","表5."+titleNum+" "+bridgeInfoVO.getBridgeInfo().getBridgeName()+"下部结构桥墩详细病害汇总表");
+					data.put("pierTitle",Texts.of("表5."+titleNum+" "+bridgeInfoVO.getBridgeInfo().getBridgeName()+"下部结构桥墩详细病害汇总表").bold().create());
 					data.put("pierTitleNum","表5."+titleNum);
 					titleNum++;
 					RowRenderData[] renderDatasPier = this.setRowRenderData(data,bridgeTechnicalConditionRowPierList,"Pier",Integer.parseInt(data.getOrDefault("photoNum",1).toString()),2);
-					data.put("tab8", Tables.of(renderDatasPier).create());
+					data.put("tab8", Tables.of(renderDatasPier).width(16.63f, new double[]{16.33/14, 16.33/14, 16.33/14, 16.33*4/14, 16.33/14, 16.33/14, 16.33*3/14, 16.33/14, 16.63/14}).create());
 					try {
 						RowRenderData[] rowRenderDataPierArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowPierList,Integer.parseInt(data.getOrDefault("photoNum",1).toString()),2);
 						data.put("tab9", Tables.of(rowRenderDataPierArray).create());
@@ -651,11 +651,11 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 
 					String abutmentWord = "检查发现，该桥桥台整体状况【良好/较好/一般/较差】，现存主要病害为：【病害描述】，与上次检查结果对比，原有病害【未见明显发展/有轻微发展/有明显发展】，新发现【病害】。桥台详细病害汇总情况见表5."+titleNum+"，详细病害照见5.2."+Integer.parseInt(data.getOrDefault("photoNum",1).toString())+"";
 
-					data.put("abutmentTitle","表5."+titleNum+"  "+bridgeInfoVO.getBridgeInfo().getBridgeName()+"下部结构桥台详细病害汇总表");
+					data.put("abutmentTitle",Texts.of("表5."+titleNum+"  "+bridgeInfoVO.getBridgeInfo().getBridgeName()+"下部结构桥台详细病害汇总表").bold().create());
 					data.put("abutmentTitleNum","表5."+titleNum);
 					titleNum++;
 					RowRenderData[] renderDatasPier = this.setRowRenderData(data,bridgeTechnicalConditionRowAbutmentList,"Abutment",Integer.parseInt(data.getOrDefault("photoNum",1).toString()),2);
-					data.put("tab10", Tables.of(renderDatasPier).create());
+					data.put("tab10", Tables.of(renderDatasPier).width(16.63f, new double[]{16.33/14, 16.33/14, 16.33/14, 16.33*4/14, 16.33/14, 16.33/14, 16.33*3/14, 16.33/14, 16.63/14}).create());
 					try {
 						RowRenderData[] rowRenderDataPierArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowAbutmentList,Integer.parseInt(data.getOrDefault("photoNum",1).toString()),2);
 						data.put("tab11", Tables.of(rowRenderDataPierArray).create());
@@ -689,14 +689,14 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 					}
 				}
 			}
-			data.put("bridgeDeckTitle","表5."+titleNum+"  "+bridgeInfoVO.getBridgeInfo().getBridgeName()+"桥面铺装详细病害汇总表");
+			data.put("bridgeDeckTitle",Texts.of("表5."+titleNum+"  "+bridgeInfoVO.getBridgeInfo().getBridgeName()+"桥面铺装详细病害汇总表").bold().create());
 			data.put("bridgeDeckTitleNum","表5."+titleNum);
 			titleNum++;
 			data.put("photoNum","1");
 			String photoNoBridgeDeck = "5.3.1";
 			List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowBridgeDeckList = new ArrayList<>(bridgeTechnicalConditionRowBridgeDeckSet);
 			RowRenderData[] renderDatasBridgeDeck = this.setRowRenderData(data,bridgeTechnicalConditionRowBridgeDeckList,"BridgeDeck",1,3);
-			data.put("tab12", Tables.of(renderDatasBridgeDeck).create());
+			data.put("tab12", Tables.of(renderDatasBridgeDeck).width(16.63f, new double[]{16.33/14, 16.33/14, 16.33/14, 16.33*4/14, 16.33/14, 16.33/14, 16.33*3/14, 16.33/14, 16.63/14}).create());
 			try {
 				RowRenderData[] rowRenderDataBridgeDeckArray = this.setPictrueRowRenderData(data,bridgeTechnicalConditionRowBridgeDeckList,1,3);
 				data.put("tab13", Tables.of(rowRenderDataBridgeDeckArray).create());
@@ -728,7 +728,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 				}
 			}
 			String photoNoExpansionJoint = "5.3."+Integer.parseInt(data.getOrDefault("photoNum",1).toString());
-			data.put("expansionJointTitle","表5."+titleNum+"  "+bridgeInfoVO.getBridgeInfo().getBridgeName()+"伸缩缝详细病害汇总表");
+			data.put("expansionJointTitle",Texts.of("表5."+titleNum+"  "+bridgeInfoVO.getBridgeInfo().getBridgeName()+"伸缩缝详细病害汇总表").bold().create());
 			data.put("expansionJointTitleNum","表5."+titleNum);
 			titleNum++;
 			List<BridgeTechnicalConditionRow> bridgeTechnicalConditionRowExpansionJointList = new ArrayList<>(bridgeTechnicalConditionRowExpansionJointSet);
@@ -1075,10 +1075,10 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			CellRenderData cellRenderData2 = Cells.of("【照片编号】 【病害描述】").create();
 
 			RowRenderData rowRenderData = Rows.of().rowAtleastHeight(a4Height / 12 * 3 ).center().create();
-			RowRenderData rowRenderData2 = Rows.of().rowAtleastHeight(a4Height / 12).center().create();
+			RowRenderData rowRenderData2 = Rows.of().rowAtleastHeight(a4Height / 24).center().create();
 
-			rowRenderData.addCell(cellRenderData);
-			rowRenderData2.addCell(cellRenderData2);
+			rowRenderData.addCell(cellRenderData).addCell(cellRenderData);
+			rowRenderData2.addCell(cellRenderData2).addCell(cellRenderData2);
 			rowRenderDataArray[0] = rowRenderData;
 			rowRenderDataArray[1] = rowRenderData2;
 			return rowRenderDataArray;
