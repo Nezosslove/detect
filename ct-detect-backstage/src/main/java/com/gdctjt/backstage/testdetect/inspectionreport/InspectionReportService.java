@@ -629,11 +629,11 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 						String str = rowRenderDataPierArray[0].getCells().get(0).getParagraphs().get(0).getContents().get(0).toString();
 						if(Util.blank.isNotBlank(str))
 						{
-							data.put("pierWord",pierPhoto+"~5.2."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1)+"。");
+							data.put("pierWord",pierWord+pierPhoto+"~5.2."+(Integer.parseInt(data.getOrDefault("photoNum",1).toString())-1)+"。");
 						}
 						else
 						{
-							data.put("pierWord",pierWord+pierPhoto+"【照片编号】~【照片编号】");
+							data.put("pierWord",pierWord+"【照片编号】~【照片编号】");
 						}
 
 					} catch (Exception e)
