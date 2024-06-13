@@ -1710,6 +1710,16 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			cellRenderDataGroupVOList.add(cellRenderDataGroupVO);
 			map.put(bridgeTechnicalConditionRow.getDiseaseType() + bridgeTechnicalConditionRow.getScale(), cellRenderDataGroupVO.getComponentNo());
 		}
+		//分组去重
+		List<CellRenderDataGroupVO> cellRenderDataGroupVORemoveList = new ArrayList<>();
+		for (CellRenderDataGroupVO cellRenderDataGroupVO : cellRenderDataGroupVOList) {
+			String componentNo = map.getOrDefault(cellRenderDataGroupVO.getDiseaseType() + cellRenderDataGroupVO.getScale(), "");
+			if (!componentNo.equals(cellRenderDataGroupVO.getComponentNo())) {
+				cellRenderDataGroupVORemoveList.add(cellRenderDataGroupVO);
+			}
+		}
+		cellRenderDataGroupVOList.removeAll(cellRenderDataGroupVORemoveList);
+		//为0添加一行空
 		if(Util.blank.isBlank(cellRenderDataGroupVOList))
 		{
 			CellRenderDataGroupVO cellRenderDataGroupVO = new CellRenderDataGroupVO();
@@ -1721,16 +1731,6 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			cellRenderDataGroupVO.setPartScore("【数字构件评分平均值");
 			cellRenderDataGroupVOList.add(cellRenderDataGroupVO);
 		}
-		//分组去重
-		List<CellRenderDataGroupVO> cellRenderDataGroupVORemoveList = new ArrayList<>();
-		for (CellRenderDataGroupVO cellRenderDataGroupVO : cellRenderDataGroupVOList) {
-			String componentNo = map.getOrDefault(cellRenderDataGroupVO.getDiseaseType() + cellRenderDataGroupVO.getScale(), "");
-			if (!componentNo.equals(cellRenderDataGroupVO.getComponentNo())) {
-				cellRenderDataGroupVORemoveList.add(cellRenderDataGroupVO);
-			}
-		}
-		cellRenderDataGroupVOList.removeAll(cellRenderDataGroupVORemoveList);
-
 		return cellRenderDataGroupVOList;
 	}
 	public RowRenderData[] setRowRenderDataStructure(List<CellRenderDataGroupVO> list)
