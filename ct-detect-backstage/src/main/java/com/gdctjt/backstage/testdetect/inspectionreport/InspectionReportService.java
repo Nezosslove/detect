@@ -1100,10 +1100,10 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 
 
 			//下部结构各部件技术状况检测汇总及评分表
-			List<CellRenderDataGroupVO> cellRenderDataGroupVOListWingWall  = this.getCellRenderDataGroupVO(bridgeTechnicalConditionRowBearingList,"WingWall");
-			List<CellRenderDataGroupVO> cellRenderDataGroupVOListConicalSlope  = this.getCellRenderDataGroupVO(bridgeTechnicalConditionRowCommonlyList,"ConicalSlope");
-			List<CellRenderDataGroupVO> cellRenderDataGroupVOListPier  = this.getCellRenderDataGroupVO(bridgeTechnicalConditionRowSupportList,"Pier");
-			List<CellRenderDataGroupVO> cellRenderDataGroupVOListAbutment  = this.getCellRenderDataGroupVO(bridgeTechnicalConditionRowSupportList,"Abutment");
+			List<CellRenderDataGroupVO> cellRenderDataGroupVOListWingWall  = this.getCellRenderDataGroupVO(bridgeTechnicalConditionRowWingWallList,"WingWall");
+			List<CellRenderDataGroupVO> cellRenderDataGroupVOListConicalSlope  = this.getCellRenderDataGroupVO(bridgeTechnicalConditionRowConicalSlopeList,"ConicalSlope");
+			List<CellRenderDataGroupVO> cellRenderDataGroupVOListPier  = this.getCellRenderDataGroupVO(bridgeTechnicalConditionRowPierList,"Pier");
+			List<CellRenderDataGroupVO> cellRenderDataGroupVOListAbutment  = this.getCellRenderDataGroupVO(bridgeTechnicalConditionRowAbutmentList,"Abutment");
 			List<CellRenderDataGroupVO> cellRenderDataGroupVOListDown  = new ArrayList<>();
 			cellRenderDataGroupVOListDown.addAll(cellRenderDataGroupVOListWingWall);
 			cellRenderDataGroupVOListDown.addAll(cellRenderDataGroupVOListConicalSlope);
