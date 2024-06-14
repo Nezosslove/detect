@@ -1317,7 +1317,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 				data.put("photoNum",photoNum);
 
 				CellRenderData cellRenderData = Cells.of(Texts.of(description).bold().create()).create();
-				RowRenderData rowRenderData = Rows.of().rowAtleastHeight(a4Height / 12).center().create();
+				RowRenderData rowRenderData = Rows.of().rowAtleastHeight(a4Height / 24).center().create();
 				rowRenderData.addCell(cellRenderData);
 				int j = i/2;
 				if(j<attachmentVOAllList.size()-1)
