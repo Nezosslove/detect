@@ -1100,10 +1100,10 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 
 
 			//下部结构各部件技术状况检测汇总及评分表
-			List<CellRenderDataGroupVO> cellRenderDataGroupVOListWingWall  = this.getCellRenderDataGroupVO(bridgeTechnicalConditionRowBearingList,"WingWall");
-			List<CellRenderDataGroupVO> cellRenderDataGroupVOListConicalSlope  = this.getCellRenderDataGroupVO(bridgeTechnicalConditionRowCommonlyList,"ConicalSlope");
-			List<CellRenderDataGroupVO> cellRenderDataGroupVOListPier  = this.getCellRenderDataGroupVO(bridgeTechnicalConditionRowSupportList,"Pier");
-			List<CellRenderDataGroupVO> cellRenderDataGroupVOListAbutment  = this.getCellRenderDataGroupVO(bridgeTechnicalConditionRowSupportList,"Abutment");
+			List<CellRenderDataGroupVO> cellRenderDataGroupVOListWingWall  = this.getCellRenderDataGroupVO(bridgeTechnicalConditionRowWingWallList,"WingWall");
+			List<CellRenderDataGroupVO> cellRenderDataGroupVOListConicalSlope  = this.getCellRenderDataGroupVO(bridgeTechnicalConditionRowConicalSlopeList,"ConicalSlope");
+			List<CellRenderDataGroupVO> cellRenderDataGroupVOListPier  = this.getCellRenderDataGroupVO(bridgeTechnicalConditionRowPierList,"Pier");
+			List<CellRenderDataGroupVO> cellRenderDataGroupVOListAbutment  = this.getCellRenderDataGroupVO(bridgeTechnicalConditionRowAbutmentList,"Abutment");
 			List<CellRenderDataGroupVO> cellRenderDataGroupVOListDown  = new ArrayList<>();
 			cellRenderDataGroupVOListDown.addAll(cellRenderDataGroupVOListWingWall);
 			cellRenderDataGroupVOListDown.addAll(cellRenderDataGroupVOListConicalSlope);
@@ -1315,8 +1315,9 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 				}
 				photoNum++;
 				data.put("photoNum",photoNum);
-				CellRenderData cellRenderData = Cells.of(description).create();
-				RowRenderData rowRenderData = Rows.of().rowAtleastHeight(a4Height / 12).center().create();
+
+				CellRenderData cellRenderData = Cells.of(Texts.of(description).bold().create()).create();
+				RowRenderData rowRenderData = Rows.of().rowAtleastHeight(a4Height / 24).center().create();
 				rowRenderData.addCell(cellRenderData);
 				int j = i/2;
 				if(j<attachmentVOAllList.size()-1)
@@ -1332,7 +1333,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 					}
 					photoNum++;
 					data.put("photoNum",photoNum);
-					CellRenderData cellRenderData2 = Cells.of(description2).create();
+					CellRenderData cellRenderData2 = Cells.of(Texts.of(description2).bold().create()).create();
 //					RowRenderData rowRenderData = Rows.of().rowAtleastHeight(a4Height / 12).center().create();
 					rowRenderData.addCell(cellRenderData2);
 				}
@@ -1710,6 +1711,16 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			cellRenderDataGroupVOList.add(cellRenderDataGroupVO);
 			map.put(bridgeTechnicalConditionRow.getDiseaseType() + bridgeTechnicalConditionRow.getScale(), cellRenderDataGroupVO.getComponentNo());
 		}
+		//分组去重
+		List<CellRenderDataGroupVO> cellRenderDataGroupVORemoveList = new ArrayList<>();
+		for (CellRenderDataGroupVO cellRenderDataGroupVO : cellRenderDataGroupVOList) {
+			String componentNo = map.getOrDefault(cellRenderDataGroupVO.getDiseaseType() + cellRenderDataGroupVO.getScale(), "");
+			if (!componentNo.equals(cellRenderDataGroupVO.getComponentNo())) {
+				cellRenderDataGroupVORemoveList.add(cellRenderDataGroupVO);
+			}
+		}
+		cellRenderDataGroupVOList.removeAll(cellRenderDataGroupVORemoveList);
+		//为0添加一行空
 		if(Util.blank.isBlank(cellRenderDataGroupVOList))
 		{
 			CellRenderDataGroupVO cellRenderDataGroupVO = new CellRenderDataGroupVO();
@@ -1721,16 +1732,6 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 			cellRenderDataGroupVO.setPartScore("【数字构件评分平均值");
 			cellRenderDataGroupVOList.add(cellRenderDataGroupVO);
 		}
-		//分组去重
-		List<CellRenderDataGroupVO> cellRenderDataGroupVORemoveList = new ArrayList<>();
-		for (CellRenderDataGroupVO cellRenderDataGroupVO : cellRenderDataGroupVOList) {
-			String componentNo = map.getOrDefault(cellRenderDataGroupVO.getDiseaseType() + cellRenderDataGroupVO.getScale(), "");
-			if (!componentNo.equals(cellRenderDataGroupVO.getComponentNo())) {
-				cellRenderDataGroupVORemoveList.add(cellRenderDataGroupVO);
-			}
-		}
-		cellRenderDataGroupVOList.removeAll(cellRenderDataGroupVORemoveList);
-
 		return cellRenderDataGroupVOList;
 	}
 	public RowRenderData[] setRowRenderDataStructure(List<CellRenderDataGroupVO> list)
