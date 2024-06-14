@@ -1315,7 +1315,8 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 				}
 				photoNum++;
 				data.put("photoNum",photoNum);
-				CellRenderData cellRenderData = Cells.of(description).create();
+
+				CellRenderData cellRenderData = Cells.of(Texts.of(description).bold().create()).create();
 				RowRenderData rowRenderData = Rows.of().rowAtleastHeight(a4Height / 12).center().create();
 				rowRenderData.addCell(cellRenderData);
 				int j = i/2;
@@ -1332,7 +1333,7 @@ public class InspectionReportService extends BackService<InspectionReport> imple
 					}
 					photoNum++;
 					data.put("photoNum",photoNum);
-					CellRenderData cellRenderData2 = Cells.of(description2).create();
+					CellRenderData cellRenderData2 = Cells.of(Texts.of(description2).bold().create()).create();
 //					RowRenderData rowRenderData = Rows.of().rowAtleastHeight(a4Height / 12).center().create();
 					rowRenderData.addCell(cellRenderData2);
 				}
