@@ -39,6 +39,8 @@ public class SwaggerConfig {
 
     private String version;
 
+	private Boolean production;
+
 	@SuppressWarnings("static-access")
 	@Bean
     public Docket customDocket() {
@@ -50,7 +52,7 @@ public class SwaggerConfig {
         {
         	scanPackage = new String().join(splitor, basePackage);
         }
-        docket.apiInfo(apiInfo()).select().apis(basePackage(scanPackage)).paths(PathSelectors.any()).build().securitySchemes(arrayList);
+        docket.apiInfo(apiInfo()).enable(production).select().apis(basePackage(scanPackage)).paths(PathSelectors.any()).build().securitySchemes(arrayList);
         return docket;
 
     }
